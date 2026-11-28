@@ -933,6 +933,8 @@ html{ color-scheme: dark; }
 .wc-end p{ color: var(--ink-dim); margin:0 0 6px; }
 .wc-end button{ width:100%; margin:0 !important; height:50px; }
 /* --- IMDb --- */
+.bk-isbn-btn{ width:100%; height:48px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; }
+.bk-isbn-sub{ font-size:11px; color: var(--ink-faint); text-align:center; margin-top:6px; }
 .fm-imdb label span{ color: var(--ink-faint); }
 .fm-imdb-row{ display:flex; gap:8px; }
 .fm-imdb-row input{ flex:1; min-width:0; }
@@ -2119,6 +2121,11 @@ html{ color-scheme: dark; }
         <div class="bk-cover-pick">
           <button type="button" id="bkFormCoverBtn" style="border:none; background:none; padding:0; cursor:pointer;" aria-label="Kapak fotoğrafı seç"><span class="bk-cover" id="bkFormCover"></span></button>
           <div style="font-size:13px; color: var(--ink-dim); line-height:1.5;">Kapağa dokunup çektiğin fotoğrafı seç.<br><span style="color: var(--ink-faint); font-size:12px;">Sonra da değiştirebilirsin.</span></div>
+        </div>
+        <div>
+          <button type="button" class="bc-ghost bk-isbn-btn" id="bkIsbnBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>Barkodu okut, bilgiler dolsun</button>
+          <div class="bk-isbn-sub">İsteğe bağlı · arka kapaktaki barkod (ISBN)</div>
+          <div class="fm-imdb-msg" id="bkIsbnMsg" role="status"></div>
         </div>
         <div><label for="bkfTitle">Kitabın adı</label><input type="text" id="bkfTitle" autocomplete="off"></div>
         <div><label for="bkfAuthor">Yazar</label><input type="text" id="bkfAuthor" autocomplete="off"></div>
@@ -8297,8 +8304,24 @@ if (themeToggle) {
   }
 
   // --- Açma / kapama ---
+  // Kamerayı başka bir iş için aç (ör. kitap ISBN'i): okunan numara onCode'a gider, ürün aranmaz
+  let bcAlt = null;
+  window.openCodeScan = (opt) => {
+    bcAlt = opt;
+    document.getElementById("bcEyebrow").textContent = opt.eyebrow || "";
+    document.getElementById("bcTitle").textContent = opt.title || "Barkod okut";
+    bcModal.classList.add("is-active");
+    document.getElementById("bcManual").value = "";
+    bcCurrent = null;
+    bcView("bcScanView");
+    document.getElementById("bcRecentHead").hidden = true;
+    document.getElementById("bcRecent").innerHTML = "";
+    bcStartCamera();
+  };
   async function openBarcode() {
     if (!auth.currentUser) return;
+    bcAlt = null;
+    document.getElementById("bcTitle").textContent = "Barkod okut";
     const ds = logDateInput.value;
     document.getElementById("bcEyebrow").textContent = ds === todayLocalStr() ? "Bugüne eklenecek" : `${document.getElementById("displayDate").innerText} gününe eklenecek`;
     bcModal.classList.add("is-active");
@@ -8308,6 +8331,7 @@ if (themeToggle) {
   }
   function closeBarcode() {
     bcStopCamera();
+    bcAlt = null;
     bcModal.classList.remove("is-active");
     if (!document.querySelector(".full-panel.is-active")) document.body.style.overflow = "";
   }
@@ -8403,6 +8427,7 @@ if (themeToggle) {
     bcHandling = true;
     try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
     bcStopCamera();
+    if (bcAlt) { const fn = bcAlt.onCode; closeBarcode(); fn(code); return; }
     bcLookup(code);
   }
   const bcManualGo = () => {
@@ -9210,6 +9235,7 @@ if (themeToggle) {
     document.getElementById("bkfStart").value = b.startDate || todayLocalStr();
     document.getElementById("bkfEnd").value = b.endDate || "";
     bkSetStatus(b.status || "reading");
+    if (window.isPrepForm) window.isPrepForm();
     bkView("bkFormView");
     document.getElementById("booksPanel").scrollTop = 0;
   }
@@ -9228,6 +9254,8 @@ if (themeToggle) {
       startDate: start, endDate: end, status: BK.status
     };
     if (!BK.editId) { data.createdAt = Date.now(); data.photos = []; data.cover = ""; }
+    const isCov = window.isCoverUrl ? window.isCoverUrl() : null;
+    if (isCov && !BK.coverFile && !(BK.editId && BK.books[BK.editId].cover)) data.cover = isCov;
     this.disabled = true;
     if (BK.coverFile) {
       this.textContent = "Kapak yükleniyor…";
@@ -11562,6 +11590,47 @@ if (themeToggle) {
       </div>
     </section>`;
   };
+
+  // ====== KİTAP BARKODU (ISBN) → Google Books / Open Library ======
+  const IS = { coverUrl: null };
+  const isMsg = (t, cls) => { const el = document.getElementById("bkIsbnMsg"); el.className = "fm-imdb-msg" + (cls ? " " + cls : ""); el.textContent = t || ""; };
+  async function isLookup(isbn) {
+    // 1) Google Books
+    try {
+      const r = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`);
+      const j = await r.json();
+      const v = j && j.items && j.items[0] && j.items[0].volumeInfo;
+      if (v && v.title) {
+        let cover = v.imageLinks ? (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail || "") : "";
+        cover = cover.replace(/^http:/, "https:").replace("&edge=curl", "");
+        return { title: v.title + (v.subtitle && v.subtitle.length < 40 ? ": " + v.subtitle : ""), author: (v.authors || []).join(", "), pages: v.pageCount || "", cover };
+      }
+    } catch (e) { console.warn("Google Books", e); }
+    // 2) Open Library
+    try {
+      const r = await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);
+      const j = await r.json();
+      const v = j && j["ISBN:" + isbn];
+      if (v && v.title) return { title: v.title, author: (v.authors || []).map(a => a.name).join(", "), pages: v.number_of_pages || "", cover: (v.cover && (v.cover.large || v.cover.medium)) || "" };
+    } catch (e) { console.warn("Open Library", e); }
+    return null;
+  }
+  async function isFill(code) {
+    if (!/^97[89]/.test(code)) isMsg("Bu barkod ISBN'e benzemiyor (978 ya da 979 ile başlamalı). Yine de aranıyor…");
+    else isMsg("Kitap aranıyor…");
+    if (!navigator.onLine) { isMsg("İnternet yok.", "err"); return; }
+    const b = await isLookup(code);
+    if (!b) { isMsg(`Bu barkodla (${code}) kitap bulunamadı. Bilgileri kendin yazabilirsin.`, "err"); return; }
+    document.getElementById("bkfTitle").value = b.title;
+    if (b.author) document.getElementById("bkfAuthor").value = b.author;
+    if (b.pages) document.getElementById("bkfPages").value = parseInt(b.pages) || "";
+    IS.coverUrl = b.cover || null;
+    if (IS.coverUrl && !BK.coverFile) document.getElementById("bkFormCover").innerHTML = `<img src="${escHTML(IS.coverUrl)}" alt="">`;
+    isMsg(`Bulundu${b.cover ? "" : " (kapak fotoğrafı yok, kendin çekebilirsin)"}. Kontrol edip Kaydet'e bas.`, "ok");
+  }
+  document.getElementById("bkIsbnBtn").addEventListener("click", () => window.openCodeScan({ eyebrow: "Kitap ekle", title: "Kitabın barkodunu okut", onCode: isFill }));
+  window.isPrepForm = () => { IS.coverUrl = null; isMsg(""); };
+  window.isCoverUrl = () => IS.coverUrl;
 
 window.addEventListener('load', loadTheme);
 
