@@ -11325,7 +11325,7 @@ if (themeToggle) {
   // ====== KİTAP KELİMELERİ + KELİME KARTLARI ======
   // books/{id}.words -> [{ id, w, m (anlam), ex (örnek), page, known, at }]
   const WD = { editBook: null, editId: null, deck: [], i: 0, flipped: false, known: 0, unknown: 0 };
-  const wdKey = (s) => String(s || "").trim().toLocaleLowerCase("tr-TR");
+  const wdKey = (s) => String(s || "").replace(/\([^)]*\)/g, "").replace(/[*_"“”]/g, "").trim().toLocaleLowerCase("tr-TR");
   const wdId = () => "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
   function wdCardHTML(b) {
@@ -11398,6 +11398,7 @@ if (themeToggle) {
       else { const m = l.match(/^(.+?)\s+[—–-]\s+(.+)$/) || l.match(/^([^:]{1,40}):\s*(.+)$/); if (!m) return; parts = [m[1], m[2]]; }
       parts = parts.map(s => s.trim()).filter((s, i) => i === 0 ? s : true);
       if (parts.length < 2 || !parts[0] || !parts[1]) return;
+      if (/^[-:\s]+$/.test(parts[0]) || /^[-:\s]+$/.test(parts[1])) return; // tablo çizgisi
       if (wdKey(parts[0]) === "kelime" && /anlam/i.test(parts[1])) return; // başlık satırı
       out.push({ w: parts[0], m: parts[1], ex: (parts[2] || "").trim() });
     });
