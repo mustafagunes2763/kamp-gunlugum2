@@ -1018,6 +1018,8 @@ html{ color-scheme: dark; }
 .fr-day b{ font-family: var(--font-mono); font-size:11px; color: var(--ink); min-height:13px; }
 .fr-day span{ font-size:10px; color: var(--ink-faint); text-transform:capitalize; }
 .fr-day.cur span{ color: var(--ink); font-weight:700; }
+.fr-kcal{ margin-top:6px; }
+.fr-kcal:empty{ display:none; }
 .fr-week-hint{ font-size:12px; color: var(--ink-dim); margin:8px 0 0; }
 /* --- CLAUDE'A İLET --- */
 .id-types{ display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px; }
@@ -1394,6 +1396,7 @@ html{ color-scheme: dark; }
       <div class="t-head"><span class="t-label">Meyve</span><span class="t-big fr-count" style="font-size:18px;" id="sumFruitCount">0<small>/2</small></span></div>
       <div class="fr-list" id="sumFruitList"></div>
       <div class="fr-segs" id="sumFruitSegs" aria-hidden="true"></div>
+      <div class="t-sub fr-kcal" id="sumFruitKcal"></div>
     </button>
 
     <button class="tile span2" type="button" data-open-edit="sleepHours">
@@ -2441,6 +2444,9 @@ html{ color-scheme: dark; }
     <div class="pr-lab">Son 7 gün</div>
     <div class="fr-week" id="frWeek"></div>
     <p class="fr-week-hint" id="frWeekHint"></p>
+    <div class="pr-lab">Kalori</div>
+    <button type="button" class="pr-chk" id="frKcalSync" aria-pressed="true">Yaklaşık kalorisini günün kalorisine ekle</button>
+    <p class="fr-week-hint">Ortalama boy bir meyveye göre hesaplanır (avuç, dilim yazanlar için o kadar).</p>
     <div class="pr-lab">Günlük hedef</div>
     <div class="pr-seg" id="frGoal"><button type="button" data-goal="1" aria-pressed="false">1</button><button type="button" data-goal="2" aria-pressed="false">2</button><button type="button" data-goal="3" aria-pressed="false">3</button><button type="button" data-goal="4" aria-pressed="false">4</button><button type="button" data-goal="5" aria-pressed="false">5</button></div>
   </div>
@@ -11955,6 +11961,17 @@ if (themeToggle) {
       const mins = C.reduce((a, s) => a + n(s.duration), 0);
       out.push(`Kardiyo: ${C.length} seans${mins ? `, toplam ${Math.round(mins)} dk` : ""} (${C.map(s => `${dl(s.date)} ${s.type || "kardiyo"}${n(s.duration) ? " " + Math.round(n(s.duration)) + " dk" : ""}${n(s.incline) ? ", eğim " + fx(n(s.incline)) : ""}${n(s.speed) ? ", hız " + fx(n(s.speed)) : ""}`).join("; ")})`);
     }
+    // Meyve
+    try {
+      const frS = await getDocs(collection(db, "users", uid, "fruits"));
+      const F = []; frS.forEach(d => { const x = d.data(); if (inR(x.date || d.id)) F.push(x); });
+      const tot = F.reduce((a, x) => a + Object.values(x.items || {}).reduce((b, v) => b + (parseInt(v) || 0), 0), 0);
+      if (F.length) {
+        const kinds = {}; F.forEach(x => Object.keys(x.items || {}).forEach(k => { kinds[k] = (kinds[k] || 0) + (parseInt(x.items[k]) || 0); }));
+        const top = Object.entries(kinds).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k.replace(/\s*\(.*\)/, "")} ${v}`).join(", ");
+        out.push(`Meyve: ${F.length} gün kayıtlı, günde ortalama ${fx(tot / F.length)} meyve (en çok: ${top})`);
+      }
+    } catch (e) {}
     return out.join("\n");
   }
   window.kcContext = kcContext;
@@ -11995,9 +12012,26 @@ if (themeToggle) {
     ["Mandalina", "🍊"], ["Portakal", "🍊"], ["Muz", "🍌"], ["Elma", "🍎"], ["Yeşil elma", "🍏"], ["Armut", "🍐"],
     ["Kivi", "🥝"], ["Nar", "🔴"], ["Üzüm (avuç)", "🍇"], ["Çilek (avuç)", "🍓"], ["Karpuz (dilim)", "🍉"], ["Kavun (dilim)", "🍈"],
     ["Şeftali", "🍑"], ["Kiraz (avuç)", "🍒"], ["Kayısı", "🟠"], ["Erik", "🟣"], ["İncir", "🟤"], ["Hurma", "🟤"],
-    ["Ayva", "🍐"], ["Greyfurt", "🍊"], ["Ananas (dilim)", "🍍"], ["Mango", "🥭"], ["Avokado", "🥑"], ["Böğürtlen (avuç)", "🫐"]
+    ["Ayva", "🍐"], ["Greyfurt", "🍊"], ["Ananas (dilim)", "🍍"], ["Mango", "🥭"], ["Avokado (yarım)", "🥑"], ["Böğürtlen (avuç)", "🫐"]
   ];
-  const FR = { date: null, items: {}, goal: 2, custom: [], prefsLoaded: false, week: {} };
+  // Yaklaşık besin değeri: 1 adet / avuç / dilim için [kcal, protein, karbonhidrat, yağ]
+  const FR_NUT = {
+    "Mandalina": [40, 0.6, 10, 0.2], "Portakal": [62, 1.2, 15.4, 0.2], "Muz": [105, 1.3, 27, 0.4], "Elma": [95, 0.5, 25, 0.3],
+    "Yeşil elma": [95, 0.5, 25, 0.3], "Armut": [100, 0.6, 27, 0.2], "Kivi": [42, 0.8, 10, 0.4], "Nar": [234, 4.7, 53, 3.3],
+    "Üzüm (avuç)": [55, 0.6, 14, 0.1], "Çilek (avuç)": [32, 0.7, 7.7, 0.3], "Karpuz (dilim)": [85, 1.7, 21, 0.4], "Kavun (dilim)": [51, 1.3, 12, 0.3],
+    "Şeftali": [59, 1.4, 14, 0.4], "Kiraz (avuç)": [63, 1.1, 16, 0.2], "Kayısı": [17, 0.5, 3.9, 0.1], "Erik": [30, 0.5, 7.5, 0.2],
+    "İncir": [37, 0.4, 9.6, 0.2], "Hurma": [66, 0.4, 18, 0], "Ayva": [114, 0.8, 30, 0.2], "Greyfurt": [104, 1.9, 26, 0.3],
+    "Ananas (dilim)": [42, 0.5, 11, 0.1], "Mango": [120, 1.6, 30, 0.8], "Avokado (yarım)": [120, 1.5, 6.4, 11], "Böğürtlen (avuç)": [30, 1, 7, 0.3]
+  };
+  const frNut = (name) => {
+    if (FR_NUT[name]) return FR_NUT[name];
+    const k = name.toLocaleLowerCase("tr-TR");
+    const hit = Object.keys(FR_NUT).find(x => k.includes(x.split(" ")[0].toLocaleLowerCase("tr-TR")));
+    return hit ? FR_NUT[hit] : [60, 0.6, 15, 0.2]; // bilinmeyen meyve: ortalama bir meyve
+  };
+  const frKcal = (items) => Math.round(Object.keys(items || {}).reduce((a, k) => a + frNut(k)[0] * (parseInt(items[k]) || 0), 0));
+  window.frKcal = frKcal;
+  const FR = { date: null, items: {}, goal: 2, custom: [], prefsLoaded: false, week: {}, kcalSync: true };
   const frIcon = (name) => { const f = FR_LIST.find(x => x[0] === name); if (f) return f[1]; const k = name.toLocaleLowerCase("tr-TR"); const g = FR_LIST.find(x => k.includes(x[0].split(" ")[0].toLocaleLowerCase("tr-TR"))); return g ? g[1] : "🟢"; };
   const frRef = (d) => doc(db, "users", auth.currentUser.uid, "fruits", d);
   const frPrefRef = () => doc(db, "users", auth.currentUser.uid, "records", "fruitPrefs");
@@ -12006,7 +12040,7 @@ if (themeToggle) {
 
   async function frLoadPrefs() {
     if (FR.prefsLoaded || !auth.currentUser) return;
-    try { const s = await getDocFast(frPrefRef()); if (s.exists()) { const d = s.data(); FR.goal = parseInt(d.goal) || 2; FR.custom = Array.isArray(d.custom) ? d.custom : []; } } catch (e) {}
+    try { const s = await getDocFast(frPrefRef()); if (s.exists()) { const d = s.data(); FR.goal = parseInt(d.goal) || 2; FR.custom = Array.isArray(d.custom) ? d.custom : []; FR.kcalSync = d.kcalSync !== false; } } catch (e) {}
     FR.prefsLoaded = true;
   }
   async function frLoad(dateStr) {
@@ -12030,16 +12064,26 @@ if (themeToggle) {
     document.getElementById("sumFruitList").innerHTML = names.length
       ? names.map(k => `<span class="fr-chip">${frIcon(k)} ${escHTML(k.replace(/\s*\(.*\)/, ""))}${FR.items[k] > 1 ? ` <b>×${FR.items[k]}</b>` : ""}</span>`).join("")
       : `<span class="t-sub">Bugün meyve yemedin mi? Eklemek için dokun</span>`;
+    document.getElementById("sumFruitKcal").textContent = t ? `~${frKcal(FR.items)} kcal` : "";
     document.getElementById("sumFruitSegs").innerHTML = Array.from({ length: Math.max(g, Math.min(t, 8)) }, (_, i) => `<i class="${i < t ? "on" : ""}"></i>`).join("");
   }
 
   async function frSet(name, delta) {
     const n = Math.max(0, (parseInt(FR.items[name]) || 0) + delta);
     const before = frTotal(FR.items);
+    const real = n - (parseInt(FR.items[name]) || 0);
     if (n) FR.items[name] = n; else delete FR.items[name];
     frTile(); frRenderSheet();
+    // Meyvenin yaklaşık kalorisini ve makrolarını günün kutularına ekle / çıkar (barkodla eklenen ürünler gibi)
+    if (real && FR.kcalSync && FR.date === document.getElementById("logDate").value) {
+      const [k, p, c, f] = frNut(name);
+      const add = (id, v, digits) => { const el = document.getElementById(id); const cur = parseFloat(el.value) || 0; const x = Math.max(0, cur + v); el.value = x ? Number(x.toFixed(digits)) : ""; };
+      add("caloriesIn", k * real, 0); add("macroProtein", p * real, 1); add("macroCarb", c * real, 1); add("macroFat", f * real, 1);
+      try { updateCalorieBalance(); } catch (e) {}
+      saveFoodsToDay();
+    }
     if (before < FR.goal && frTotal(FR.items) >= FR.goal) showAppToast(`Bugünkü meyve hedefin tamam 🎉`);
-    try { await setDoc(frRef(FR.date), { date: FR.date, items: FR.items }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+    try { await setDoc(frRef(FR.date), { date: FR.date, items: FR.items, kcal: frKcal(FR.items) }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
   }
 
   async function frLoadWeek() {
@@ -12056,7 +12100,8 @@ if (themeToggle) {
     if (FR.date in FR.week) FR.week[FR.date] = t;
     const isToday = FR.date === todayLocalStr();
     document.getElementById("frTitle").textContent = isToday ? "Bugün yediğim meyveler" : bkD(FR.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " meyveleri";
-    document.getElementById("frSum").innerHTML = `<b>${t}</b> meyve${t ? ` · ${Object.keys(FR.items).length} çeşit` : ""}<span>hedef ${FR.goal}</span>`;
+    document.getElementById("frSum").innerHTML = `<b>${t}</b> meyve${t ? ` · ${Object.keys(FR.items).length} çeşit · ~${frKcal(FR.items)} kcal` : ""}<span>hedef ${FR.goal}</span>`;
+    document.getElementById("frKcalSync").setAttribute("aria-pressed", String(FR.kcalSync));
     const names = Object.keys(FR.items);
     document.getElementById("frToday").innerHTML = names.length ? names.map(k => `
       <div class="fr-row"><span class="fr-ic">${frIcon(k)}</span><span class="fr-n">${escHTML(k)}</span>
@@ -12086,6 +12131,11 @@ if (themeToggle) {
     const st = e.target.closest("[data-fr-d]"); if (st) { frSet(st.dataset.fr, parseInt(st.dataset.frD)); return; }
     const g = e.target.closest("[data-goal]");
     if (g) { FR.goal = parseInt(g.dataset.goal); frRenderSheet(); frTile(); setDoc(frPrefRef(), { goal: FR.goal }, { merge: true }).catch(() => {}); }
+  });
+  document.getElementById("frKcalSync").addEventListener("click", function () {
+    FR.kcalSync = !FR.kcalSync; this.setAttribute("aria-pressed", String(FR.kcalSync));
+    setDoc(frPrefRef(), { kcalSync: FR.kcalSync }, { merge: true }).catch(() => {});
+    showAppToast(FR.kcalSync ? "Bundan sonra eklenen meyveler günün kalorisine eklenecek" : "Meyveler günün kalorisine eklenmeyecek");
   });
   document.getElementById("frCustomAdd").addEventListener("click", async () => {
     const inp = document.getElementById("frCustom");
