@@ -974,6 +974,51 @@ html{ color-scheme: dark; }
 .kc-item.answered{ opacity:1; }
 .kc-send{ grid-template-columns: 1fr auto; }
 .kc-ctx{ grid-column: 1 / -1; min-height:42px; font-size:13px; }
+/* --- HALI SAHA: oynamadığım maçlar --- */
+.mt-played{ display:grid; grid-template-columns: 1fr 1.5fr; gap:6px; }
+.mt-played button{ min-height:42px; border-radius:12px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); font-family: var(--font-display); font-size:13px; font-weight:600; cursor:pointer; padding:0 8px; }
+.mt-played button[aria-pressed="true"]{ color: var(--ink); background: rgba(61,220,151,0.12); border-color: rgba(61,220,151,0.45); }
+.mt-played button[data-played="0"][aria-pressed="true"]{ background: rgba(255,143,163,0.10); border-color: rgba(255,143,163,0.4); }
+.mt-sumlbl{ font-family: var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint); margin-bottom:8px; }
+.mt-sumlbl[hidden], .mt-team[hidden]{ display:none; }
+.mt-team{ margin-top:14px; padding-top:12px; border-top:1px solid var(--line-soft); display:flex; flex-direction:column; gap:2px; }
+.mt-team span{ font-family: var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint); }
+.mt-team b{ font-size:15px; color: var(--ink); }
+.mt-team small{ font-size:12px; color: var(--ink-dim); }
+.match-row.absent{ opacity:.6; }
+.match-row.absent .badge{ background: transparent !important; border:1px dashed var(--line); color: var(--ink-faint) !important; }
+/* --- MEYVE --- */
+.fr-count small{ font-size:12px; color: var(--ink-faint); }
+.fr-count.ok{ color: var(--accent-text); }
+.fr-list{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-height:26px; align-items:center; }
+.fr-chip{ display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background: var(--panel-2); border:1px solid var(--line-soft); font-size:12px; font-weight:600; color: var(--ink); }
+.fr-chip b{ color: var(--accent-text); font-family: var(--font-mono); }
+.fr-segs{ display:flex; gap:4px; margin-top:10px; }
+.fr-segs i{ flex:1; height:5px; border-radius:3px; background: var(--line); }
+.fr-segs i.on{ background: var(--accent); }
+.fr-sum{ display:flex; align-items:baseline; gap:6px; font-size:14px; color: var(--ink-dim); margin:2px 0 10px; }
+.fr-sum b{ font-family: var(--font-mono); font-size:26px; color: var(--ink); }
+.fr-sum span{ margin-left:auto; font-family: var(--font-mono); font-size:11px; color: var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
+.fr-row{ display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--line-soft); }
+.fr-row .fr-ic{ font-size:22px; width:28px; text-align:center; }
+.fr-row .fr-n{ flex:1; font-size:15px; font-weight:600; color: var(--ink); }
+.fr-row button{ width:40px; height:40px; border-radius:12px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink); font-size:20px; cursor:pointer; }
+.fr-row b{ min-width:22px; text-align:center; font-family: var(--font-mono); font-size:16px; color: var(--ink); }
+.fr-empty{ font-size:12px; color: var(--ink-faint); margin:4px 0 0; line-height:1.5; }
+.fr-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; }
+.fr-pick{ position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 4px 8px; border-radius:12px; border:1px solid var(--line); background: var(--panel); color: var(--ink-dim); font-family: var(--font-display); font-size:11.5px; font-weight:600; cursor:pointer; line-height:1.2; text-align:center; }
+.fr-pick span{ font-size:24px; line-height:1; }
+.fr-pick.on{ border-color: rgba(61,220,151,0.5); background: rgba(61,220,151,0.08); color: var(--ink); }
+.fr-pick b{ position:absolute; top:4px; right:6px; font-family: var(--font-mono); font-size:11px; color: var(--accent-text); }
+.fr-week{ display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; align-items:end; }
+.fr-day{ display:flex; flex-direction:column; align-items:center; gap:3px; }
+.fr-day .bar{ width:100%; height:56px; border-radius:8px; background: var(--panel-2); display:flex; align-items:flex-end; overflow:hidden; }
+.fr-day .bar i{ display:block; width:100%; background: #4A4F66; border-radius:8px 8px 0 0; }
+.fr-day .bar i.ok{ background: var(--accent); }
+.fr-day b{ font-family: var(--font-mono); font-size:11px; color: var(--ink); min-height:13px; }
+.fr-day span{ font-size:10px; color: var(--ink-faint); text-transform:capitalize; }
+.fr-day.cur span{ color: var(--ink); font-weight:700; }
+.fr-week-hint{ font-size:12px; color: var(--ink-dim); margin:8px 0 0; }
 /* --- CLAUDE'A İLET --- */
 .id-types{ display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px; }
 .id-types button{ min-height:40px; border-radius:11px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); font-family: var(--font-display); font-size:13px; font-weight:600; cursor:pointer; padding:0 4px; }
@@ -1343,6 +1388,12 @@ html{ color-scheme: dark; }
         </div>
         <div><div class="t-big" style="font-size:20px;" id="sumProt">0g</div><div class="t-sub" id="sumProtGoal">/ 170g</div></div>
       </div>
+    </button>
+
+    <button class="tile span2" type="button" id="sumFruitTile" aria-label="Meyve">
+      <div class="t-head"><span class="t-label">Meyve</span><span class="t-big fr-count" style="font-size:18px;" id="sumFruitCount">0<small>/2</small></span></div>
+      <div class="fr-list" id="sumFruitList"></div>
+      <div class="fr-segs" id="sumFruitSegs" aria-hidden="true"></div>
     </button>
 
     <button class="tile span2" type="button" data-open-edit="sleepHours">
@@ -2379,6 +2430,22 @@ html{ color-scheme: dark; }
   </div>
 </section>
 
+<div class="bc-modal" id="frModal" role="dialog" aria-modal="true" aria-labelledby="frTitle">
+  <div class="bc-sheet">
+    <div class="bc-head"><div><span class="eyebrow">Meyve</span><h2 id="frTitle">Bugün yediğim meyveler</h2></div><button class="drawer-close" id="frClose" type="button" aria-label="Kapat">✕</button></div>
+    <div class="fr-sum" id="frSum"></div>
+    <div id="frToday"></div>
+    <div class="pr-lab">Ekle</div>
+    <div class="fr-grid" id="frGrid"></div>
+    <div class="wd-add" style="margin-top:10px;"><input type="text" id="frCustom" placeholder="Başka meyve (örn. sarı elma)" autocomplete="off" aria-label="Başka meyve"><button type="button" class="k-pill" id="frCustomAdd">Ekle</button></div>
+    <div class="pr-lab">Son 7 gün</div>
+    <div class="fr-week" id="frWeek"></div>
+    <p class="fr-week-hint" id="frWeekHint"></p>
+    <div class="pr-lab">Günlük hedef</div>
+    <div class="pr-seg" id="frGoal"><button type="button" data-goal="1" aria-pressed="false">1</button><button type="button" data-goal="2" aria-pressed="false">2</button><button type="button" data-goal="3" aria-pressed="false">3</button><button type="button" data-goal="4" aria-pressed="false">4</button><button type="button" data-goal="5" aria-pressed="false">5</button></div>
+  </div>
+</div>
+
 <!-- HAFTA KARTI -->
 <section class="full-panel" id="weekCardPanel">
   <div class="panel-inner">
@@ -2849,6 +2916,7 @@ html{ color-scheme: dark; }
         <!-- SEZON -->
         <section class="card">
           <div class="card-body" style="padding-top: 16px;">
+            <div class="mt-sumlbl" id="matchSumLbl" hidden>Oynadığım maçlar</div>
             <div class="res-bar" id="matchResBar"></div>
             <div class="season-grid">
               <div><div class="v" id="mSeasonRes" style="color: var(--accent-text);">0G</div><div class="k" id="mSeasonResSub">0B · 0M</div></div>
@@ -2856,6 +2924,7 @@ html{ color-scheme: dark; }
               <div><div class="v" id="mSeasonAst">0</div><div class="k">asist</div></div>
               <div><div class="v" id="mSeasonGA">—</div><div class="k">G+A / maç</div></div>
             </div>
+            <div class="mt-team" id="matchTeamLine" hidden></div>
           </div>
         </section>
 
@@ -2869,6 +2938,10 @@ html{ color-scheme: dark; }
               <div class="field"><label for="matchDate">Tarih</label><div class="input-shell"><input type="date" id="matchDate"></div></div>
               <div class="field"><label for="matchTime">Saat</label><div class="input-shell"><input type="time" id="matchTime"></div></div>
             </div>
+            <div class="mt-played" id="matchPlayedSeg" role="group" aria-label="Bu maçta oynadın mı?">
+              <button type="button" data-played="1" aria-pressed="true">Ben de oynadım</button>
+              <button type="button" data-played="0" aria-pressed="false">Oynamadım, takımım oynadı</button>
+            </div>
             <div class="field">
               <label>Takımlar ve skor</label>
               <div class="score-row">
@@ -2880,8 +2953,8 @@ html{ color-scheme: dark; }
               </div>
             </div>
             <div class="field-grid">
-              <div class="stepper"><div class="lbl">Golüm</div><div class="row"><button type="button" data-step="matchMyGoals" data-d="-1" aria-label="Gol azalt">−</button><input type="number" id="matchMyGoals" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Golüm"><button type="button" class="plus" data-step="matchMyGoals" data-d="1" aria-label="Gol artır">+</button></div></div>
-              <div class="stepper"><div class="lbl">Asistim</div><div class="row"><button type="button" data-step="matchMyAssists" data-d="-1" aria-label="Asist azalt">−</button><input type="number" id="matchMyAssists" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Asistim"><button type="button" class="plus" data-step="matchMyAssists" data-d="1" aria-label="Asist artır">+</button></div></div>
+              <div class="stepper mt-mine"><div class="lbl">Golüm</div><div class="row"><button type="button" data-step="matchMyGoals" data-d="-1" aria-label="Gol azalt">−</button><input type="number" id="matchMyGoals" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Golüm"><button type="button" class="plus" data-step="matchMyGoals" data-d="1" aria-label="Gol artır">+</button></div></div>
+              <div class="stepper mt-mine"><div class="lbl">Asistim</div><div class="row"><button type="button" data-step="matchMyAssists" data-d="-1" aria-label="Asist azalt">−</button><input type="number" id="matchMyAssists" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Asistim"><button type="button" class="plus" data-step="matchMyAssists" data-d="1" aria-label="Asist artır">+</button></div></div>
             </div>
             <button type="button" id="saveMatchBtn" class="btn-save">Maçı kaydet</button>
           </div>
@@ -3389,6 +3462,7 @@ html{ color-scheme: dark; }
   let dayLoadSeq = 0;
   let currentDayOfflineMiss = false; // gün telefonda yoksa kaydederken buluttakini ezmemek için
   async function loadDayData(dateStr, serverOnly) {
+    if (window.frRefresh && !serverOnly) window.frRefresh(dateStr);
     if(!auth.currentUser) return;
     const mySeq = ++dayLoadSeq; // hızlı gün değiştirmede geç gelen eski cevap ekrana yazılmasın
     clearFields();
@@ -4006,7 +4080,7 @@ saveBtn.addEventListener("click", async () => {
     hyp.forEach(d => { out.hyp[d.id] = Array.isArray(d.data().exercises) ? d.data().exercises : []; });
     cardio.forEach(d => { out.cardio[d.id] = Array.isArray(d.data().sessions) ? d.data().sessions : []; });
     meas.forEach(d => { const x = d.data(); out.meas[x.date || d.id] = x; });
-    matches.forEach(d => out.matches.push(d.data()));
+    matches.forEach(d => { if (d.data().played !== false) out.matches.push(d.data()); });
     study.forEach(d => { const x = d.data(); out.study[x.date || d.id] = Array.isArray(x.sessions) ? x.sessions : []; });
     out.supList = (sup.exists() && Array.isArray(sup.data().list)) ? sup.data().list : [];
     const allDates = [...Object.keys(out.logs), ...Object.keys(out.hyp), ...Object.keys(out.cardio), ...Object.keys(out.study), ...Object.keys(out.meas)].filter(Boolean).sort();
@@ -5229,7 +5303,9 @@ saveBtn.addEventListener("click", async () => {
     const btn = document.getElementById("saveMatchBtn");
     btn.innerText = "Kaydediliyor...";
 
+    const played = document.querySelector('#matchPlayedSeg [aria-pressed="true"]').dataset.played === "1";
     const entry = {
+      played,
       id: "match_" + Date.now(),
       date: dateStr,
       time: time || "",
@@ -5237,8 +5313,8 @@ saveBtn.addEventListener("click", async () => {
       teamRival: teamRival || "Rakip",
       scoreUs: parseInt(scoreUs) || 0,
       scoreRival: parseInt(scoreRival) || 0,
-      myGoals: parseInt(myGoals) || 0,
-      myAssists: parseInt(myAssists) || 0,
+      myGoals: played ? (parseInt(myGoals) || 0) : 0,
+      myAssists: played ? (parseInt(myAssists) || 0) : 0,
       loggedAt: Date.now()
     };
 
@@ -5264,8 +5340,24 @@ saveBtn.addEventListener("click", async () => {
     }
   });
 
-  // Sezon özeti: sonuç çubuğu + gol/asist sayıları
-  function renderMatchSeason(matches) {
+  // Oynadım / oynamadım seçimi
+  document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".mt-mine").forEach(x => { x.style.display = b.dataset.played === "1" ? "" : "none"; });
+  }));
+
+  // Sezon özeti: sonuç çubuğu + gol/asist sayıları (sadece oynadığım maçlar); takımın tüm maçları ayrı satırda
+  function renderMatchSeason(allMatches) {
+    const matches = allMatches.filter(m => m.played !== false);
+    const absent = allMatches.length - matches.length;
+    const tl = document.getElementById("matchTeamLine");
+    document.getElementById("matchSumLbl").hidden = !absent;
+    if (absent) {
+      let tw = 0, td = 0, tlo = 0;
+      allMatches.forEach(m => { const a = parseInt(m.scoreUs) || 0, b = parseInt(m.scoreRival) || 0; if (a > b) tw++; else if (a < b) tlo++; else td++; });
+      tl.hidden = false;
+      tl.innerHTML = `<span>Takımın tüm maçları</span><b>${allMatches.length} maç · ${tw}G ${td}B ${tlo}M</b><small>sen ${matches.length} maçta oynadın · %${Math.round(tw / allMatches.length * 100)} galibiyet</small>`;
+    } else tl.hidden = true;
     let w = 0, dr = 0, l = 0, goals = 0, assists = 0;
     matches.forEach(m => {
       const su = parseInt(m.scoreUs) || 0, sr = parseInt(m.scoreRival) || 0;
@@ -5319,8 +5411,9 @@ saveBtn.addEventListener("click", async () => {
         const g = parseInt(m.myGoals) || 0, a = parseInt(m.myAssists) || 0;
         const [y, mo, d] = (m.date || "").split("-").map(Number);
         const when = (y && mo && d) ? new Date(y, mo - 1, d).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" }) : "";
-        const extra = [g ? `${g} gol` : "", a ? `${a} asist` : ""].filter(Boolean).join(" · ");
-        html += `<div class="match-row">
+        const absent = m.played === false;
+        const extra = absent ? "oynamadım" : [g ? `${g} gol` : "", a ? `${a} asist` : ""].filter(Boolean).join(" · ");
+        html += `<div class="match-row${absent ? " absent" : ""}">
             <span class="badge ${res}">${res}</span>
             <div style="flex:1; min-width:0;">
               <div style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHTML(m.teamUs || "Biz")}<span style="font-family: var(--font-mono); color: var(--ink-dim); margin: 0 8px;">${su}–${sr}</span>${escHTML(m.teamRival || "Rakip")}</div>
@@ -6417,8 +6510,8 @@ mainPPBtn.addEventListener("click", () => {
 mainPPBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mainPPBtn.click(); } });
 
 // --- YEDEKLEME MOTORU ---
-const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films"];
-const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film" };
+const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "fruits"];
+const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", fruits: "meyve günü" };
 
 function backupAgeText() {
   let at = 0;
@@ -7021,7 +7114,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
         // Halı Saha maçları
         const matchSnap = await getDocs(collection(db, "users", auth.currentUser.uid, "matches"));
         let matchList = [];
-        matchSnap.forEach(d => matchList.push(d.data()));
+        matchSnap.forEach(d => { if (d.data().played !== false) matchList.push(d.data()); });
         matchList = matchList.filter(m => m.date && inRange(m.date));
         matchList.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
         let mWins = 0, mDraws = 0, mLosses = 0, mGoals = 0, mAssists = 0, mFor = 0, mAgainst = 0;
@@ -9460,7 +9553,7 @@ if (themeToggle) {
     hyp.forEach(d => { D.hyp[d.id] = Array.isArray(d.data().exercises) ? d.data().exercises : []; });
     cardio.forEach(d => { D.cardio[d.id] = Array.isArray(d.data().sessions) ? d.data().sessions : []; });
     meas.forEach(d => { const x = d.data(); D.meas[x.date || d.id] = x; });
-    matches.forEach(d => D.matches.push(d.data()));
+    matches.forEach(d => { if (d.data().played !== false) D.matches.push(d.data()); });
     study.forEach(d => { const x = d.data(); D.study[x.date || d.id] = Array.isArray(x.sessions) ? x.sessions : []; });
     books.forEach(d => D.books.push(d.data()));
     films.forEach(d => D.films.push(d.data()));
@@ -11894,6 +11987,118 @@ if (themeToggle) {
     try { await navigator.clipboard.writeText(text); } catch (e) { showAppToast("Kopyalanamadı"); return; }
     if (confirm("Mesaj kopyalandı. Koçunun sohbetine yapıştır.\n\nBu sorular 'soruldu' olarak işaretlensin mi?")) await kcMarkAsked(items);
   });
+
+  // ====== MEYVE ======
+  // users/{uid}/fruits/{YYYY-MM-DD} -> { date, items: { "Mandalina": 2, "Muz": 1 } }
+  // users/{uid}/records/fruitPrefs  -> { goal: 2, custom: ["Sarı elma"] }
+  const FR_LIST = [
+    ["Mandalina", "🍊"], ["Portakal", "🍊"], ["Muz", "🍌"], ["Elma", "🍎"], ["Yeşil elma", "🍏"], ["Armut", "🍐"],
+    ["Kivi", "🥝"], ["Nar", "🔴"], ["Üzüm (avuç)", "🍇"], ["Çilek (avuç)", "🍓"], ["Karpuz (dilim)", "🍉"], ["Kavun (dilim)", "🍈"],
+    ["Şeftali", "🍑"], ["Kiraz (avuç)", "🍒"], ["Kayısı", "🟠"], ["Erik", "🟣"], ["İncir", "🟤"], ["Hurma", "🟤"],
+    ["Ayva", "🍐"], ["Greyfurt", "🍊"], ["Ananas (dilim)", "🍍"], ["Mango", "🥭"], ["Avokado", "🥑"], ["Böğürtlen (avuç)", "🫐"]
+  ];
+  const FR = { date: null, items: {}, goal: 2, custom: [], prefsLoaded: false, week: {} };
+  const frIcon = (name) => { const f = FR_LIST.find(x => x[0] === name); if (f) return f[1]; const k = name.toLocaleLowerCase("tr-TR"); const g = FR_LIST.find(x => k.includes(x[0].split(" ")[0].toLocaleLowerCase("tr-TR"))); return g ? g[1] : "🟢"; };
+  const frRef = (d) => doc(db, "users", auth.currentUser.uid, "fruits", d);
+  const frPrefRef = () => doc(db, "users", auth.currentUser.uid, "records", "fruitPrefs");
+  const frTotal = (items) => Object.values(items || {}).reduce((a, v) => a + (parseInt(v) || 0), 0);
+  const frCurDate = () => document.getElementById("logDate").value || todayLocalStr();
+
+  async function frLoadPrefs() {
+    if (FR.prefsLoaded || !auth.currentUser) return;
+    try { const s = await getDocFast(frPrefRef()); if (s.exists()) { const d = s.data(); FR.goal = parseInt(d.goal) || 2; FR.custom = Array.isArray(d.custom) ? d.custom : []; } } catch (e) {}
+    FR.prefsLoaded = true;
+  }
+  async function frLoad(dateStr) {
+    if (!auth.currentUser) return;
+    FR.date = dateStr || frCurDate();
+    const want = FR.date;
+    await frLoadPrefs();
+    const apply = (s) => { if (FR.date !== want) return; FR.items = (s && s.exists() && s.data().items) ? { ...s.data().items } : {}; };
+    try { apply(await getDocFast(frRef(want), (fresh) => { apply(fresh); frTile(); if (frOpen()) frRenderSheet(); })); } catch (e) { FR.items = {}; }
+    frTile();
+  }
+  window.frRefresh = (d) => frLoad(d);
+  const frOpen = () => document.getElementById("frModal").classList.contains("is-active");
+
+  function frTile() {
+    const el = document.getElementById("sumFruitTile"); if (!el) return;
+    const t = frTotal(FR.items), g = FR.goal;
+    document.getElementById("sumFruitCount").innerHTML = `${t}<small>/${g}</small>`;
+    document.getElementById("sumFruitCount").classList.toggle("ok", t >= g && t > 0);
+    const names = Object.keys(FR.items).filter(k => FR.items[k] > 0);
+    document.getElementById("sumFruitList").innerHTML = names.length
+      ? names.map(k => `<span class="fr-chip">${frIcon(k)} ${escHTML(k.replace(/\s*\(.*\)/, ""))}${FR.items[k] > 1 ? ` <b>×${FR.items[k]}</b>` : ""}</span>`).join("")
+      : `<span class="t-sub">Bugün meyve yemedin mi? Eklemek için dokun</span>`;
+    document.getElementById("sumFruitSegs").innerHTML = Array.from({ length: Math.max(g, Math.min(t, 8)) }, (_, i) => `<i class="${i < t ? "on" : ""}"></i>`).join("");
+  }
+
+  async function frSet(name, delta) {
+    const n = Math.max(0, (parseInt(FR.items[name]) || 0) + delta);
+    const before = frTotal(FR.items);
+    if (n) FR.items[name] = n; else delete FR.items[name];
+    frTile(); frRenderSheet();
+    if (before < FR.goal && frTotal(FR.items) >= FR.goal) showAppToast(`Bugünkü meyve hedefin tamam 🎉`);
+    try { await setDoc(frRef(FR.date), { date: FR.date, items: FR.items }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+  }
+
+  async function frLoadWeek() {
+    const end = FR.date || frCurDate();
+    const days = Array.from({ length: 7 }, (_, i) => shiftDateStr(end, i - 6));
+    const snaps = await Promise.all(days.map(d => getDocFast(frRef(d)).catch(() => null)));
+    FR.week = {}; days.forEach((d, i) => { const s = snaps[i]; FR.week[d] = s && s.exists() ? frTotal(s.data().items) : 0; });
+    FR.week[end] = frTotal(FR.items);
+    if (frOpen()) frRenderSheet();
+  }
+
+  function frRenderSheet() {
+    const t = frTotal(FR.items);
+    if (FR.date in FR.week) FR.week[FR.date] = t;
+    const isToday = FR.date === todayLocalStr();
+    document.getElementById("frTitle").textContent = isToday ? "Bugün yediğim meyveler" : bkD(FR.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " meyveleri";
+    document.getElementById("frSum").innerHTML = `<b>${t}</b> meyve${t ? ` · ${Object.keys(FR.items).length} çeşit` : ""}<span>hedef ${FR.goal}</span>`;
+    const names = Object.keys(FR.items);
+    document.getElementById("frToday").innerHTML = names.length ? names.map(k => `
+      <div class="fr-row"><span class="fr-ic">${frIcon(k)}</span><span class="fr-n">${escHTML(k)}</span>
+        <button type="button" data-fr-d="-1" data-fr="${escHTML(k)}" aria-label="${escHTML(k)} azalt">−</button><b>${FR.items[k]}</b><button type="button" data-fr-d="1" data-fr="${escHTML(k)}" aria-label="${escHTML(k)} artır">+</button></div>`).join("")
+      : `<p class="fr-empty">Aşağıdan yediğin meyveye dokun. İki kez dokunursan 2 tane sayılır.</p>`;
+    const all = [...FR.custom.map(c => [c, frIcon(c)]), ...FR_LIST.filter(x => !FR.custom.includes(x[0]))];
+    document.getElementById("frGrid").innerHTML = all.map(([n, ic]) => `<button type="button" class="fr-pick${FR.items[n] ? " on" : ""}" data-fr-add="${escHTML(n)}"><span>${ic}</span>${escHTML(n)}${FR.items[n] ? `<b>${FR.items[n]}</b>` : ""}</button>`).join("");
+    document.querySelectorAll("#frGoal [data-goal]").forEach(b => b.setAttribute("aria-pressed", String(parseInt(b.dataset.goal) === FR.goal)));
+    const days = Object.keys(FR.week).sort();
+    const max = Math.max(FR.goal, ...days.map(d => FR.week[d]));
+    document.getElementById("frWeek").innerHTML = days.map(d => `<div class="fr-day${d === FR.date ? " cur" : ""}"><div class="bar"><i style="height:${max ? FR.week[d] / max * 100 : 0}%;" class="${FR.week[d] >= FR.goal ? "ok" : ""}"></i></div><b>${FR.week[d] || ""}</b><span>${bkD(d).toLocaleDateString("tr-TR", { weekday: "short" }).slice(0, 2)}</span></div>`).join("");
+    const okDays = days.filter(d => FR.week[d] >= FR.goal).length;
+    document.getElementById("frWeekHint").textContent = days.length ? `Son 7 günde ${okDays} gün hedef tuttu` : "";
+  }
+
+  document.getElementById("sumFruitTile").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
+    if (FR.date !== frCurDate()) await frLoad(frCurDate());
+    document.getElementById("frCustom").value = "";
+    document.getElementById("frModal").classList.add("is-active");
+    frRenderSheet(); frLoadWeek();
+  });
+  document.getElementById("frClose").addEventListener("click", () => document.getElementById("frModal").classList.remove("is-active"));
+  document.getElementById("frModal").addEventListener("click", (e) => {
+    if (e.target.id === "frModal") { e.currentTarget.classList.remove("is-active"); return; }
+    const add = e.target.closest("[data-fr-add]"); if (add) { frSet(add.dataset.frAdd, 1); return; }
+    const st = e.target.closest("[data-fr-d]"); if (st) { frSet(st.dataset.fr, parseInt(st.dataset.frD)); return; }
+    const g = e.target.closest("[data-goal]");
+    if (g) { FR.goal = parseInt(g.dataset.goal); frRenderSheet(); frTile(); setDoc(frPrefRef(), { goal: FR.goal }, { merge: true }).catch(() => {}); }
+  });
+  document.getElementById("frCustomAdd").addEventListener("click", async () => {
+    const inp = document.getElementById("frCustom");
+    let name = inp.value.trim(); if (!name) { inp.focus(); return; }
+    name = name.charAt(0).toLocaleUpperCase("tr-TR") + name.slice(1);
+    if (!FR.custom.includes(name) && !FR_LIST.some(x => x[0] === name)) {
+      FR.custom = [name, ...FR.custom].slice(0, 20);
+      setDoc(frPrefRef(), { custom: FR.custom }, { merge: true }).catch(() => {});
+    }
+    inp.value = "";
+    await frSet(name, 1);
+  });
+  document.getElementById("frCustom").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("frCustomAdd").click(); } });
 
 window.addEventListener('load', loadTheme);
 
