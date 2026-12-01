@@ -960,6 +960,20 @@ html{ color-scheme: dark; }
 .pp-words-h{ grid-column: 1 / -1; font-family: "JetBrains Mono", monospace; font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:#8A8F9E; margin-top:8px; }
 .pp-score{ font-family: "JetBrains Mono", monospace; font-weight:700; color:#B07D00; margin-left:4px; }
 .pp-plot{ font-size:9pt; line-height:1.45; color:#4A4F5E; margin-top:5px; }
+/* --- KOÇA SOR --- */
+.id-types.kc-types{ grid-template-columns: repeat(2, 1fr); }
+.id-types button[data-type="agri"][aria-pressed="true"]{ background: rgba(255,143,163,0.12); border-color: rgba(255,143,163,0.45); }
+.id-types button[data-type="program"][aria-pressed="true"]{ background: rgba(169,156,255,0.14); border-color: rgba(169,156,255,0.45); }
+.id-types button[data-type="beslenme"][aria-pressed="true"]{ background: rgba(255,214,107,0.12); border-color: rgba(255,214,107,0.45); }
+.id-type.kc-agri{ background: rgba(255,143,163,0.14); color:#FF8FA3; }
+.id-type.kc-program{ background: rgba(169,156,255,0.16); color:#B9AEFF; }
+.id-type.kc-beslenme{ background: rgba(255,214,107,0.14); color:#FFD66B; }
+.kc-answer{ margin-top:10px; padding:10px 12px; border-radius:12px; background: var(--panel-2); border-left:3px solid var(--accent); font-size:13px; line-height:1.5; color: var(--ink); white-space:pre-wrap; }
+.kc-answer span{ display:block; font-family: var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint); margin-bottom:4px; }
+.kc-ans-in{ margin-top:10px; min-height:80px; }
+.kc-item.answered{ opacity:1; }
+.kc-send{ grid-template-columns: 1fr auto; }
+.kc-ctx{ grid-column: 1 / -1; min-height:42px; font-size:13px; }
 /* --- CLAUDE'A İLET --- */
 .id-types{ display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px; }
 .id-types button{ min-height:40px; border-radius:11px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); font-family: var(--font-display); font-size:13px; font-weight:600; cursor:pointer; padding:0 4px; }
@@ -1438,6 +1452,10 @@ html{ color-scheme: dark; }
       <a href="#" class="drawer-link" id="csvUploadLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
         <span class="link-text"><span class="link-title">CSV yükle</span><span class="link-sub">Mi Home / Huawei raporu</span></span>
+      </a>
+      <a href="#" class="drawer-link" id="coachLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 16.8v.1"/></svg></span>
+        <span class="link-text"><span class="link-title">Koça sor</span><span class="link-sub" id="coachLinkSub">gym koçuna sorulacaklar</span></span>
       </a>
       <a href="#" class="drawer-link" id="ideasLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span>
@@ -2328,6 +2346,38 @@ html{ color-scheme: dark; }
     <div class="wc-acts" id="wcActs" hidden><button type="button" class="no" id="wcDont">Bilmiyorum</button><button type="button" class="yes" id="wcKnow">Biliyorum</button></div>
   </div>
 </div>
+
+<section class="full-panel" id="coachPanel" aria-label="Koça sor">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><span class="eyebrow" id="kcEyebrow">Gym koçu</span><span class="panel-title">Koça sor</span></div>
+      <button class="drawer-close" id="coachCloseBtn" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <div class="stack" style="gap: 14px;">
+      <section class="card">
+        <div class="card-body" style="padding-top:16px;">
+          <div class="id-types kc-types" id="kcTypes" role="group" aria-label="Konu">
+            <button type="button" data-type="soru" aria-pressed="true">Soru</button>
+            <button type="button" data-type="agri" aria-pressed="false">Ağrı / sakatlık</button>
+            <button type="button" data-type="program" aria-pressed="false">Program</button>
+            <button type="button" data-type="beslenme" aria-pressed="false">Beslenme</button>
+          </div>
+          <textarea class="bk-note id-text-in" id="kcText" placeholder="Koçuna ne sormak istiyorsun?" aria-label="Soru"></textarea>
+          <div class="id-form-acts">
+            <button type="button" class="bc-ghost" id="kcCancelEdit" hidden>Vazgeç</button>
+            <button type="button" class="btn-save" id="kcAddBtn" style="margin:0;">Listeye ekle</button>
+          </div>
+        </div>
+      </section>
+      <div id="kcLists"></div>
+    </div>
+    <div class="id-send kc-send" id="kcSendBar" hidden>
+      <button type="button" class="pr-chk kc-ctx" id="kcCtx" aria-pressed="true">Son 14 günün verilerini ekle</button>
+      <button type="button" class="btn-save" id="kcSendBtn" style="margin:0;">Koça gönder</button>
+      <button type="button" class="bc-ghost" id="kcCopyBtn">Kopyala</button>
+    </div>
+  </div>
+</section>
 
 <!-- HAFTA KARTI -->
 <section class="full-panel" id="weekCardPanel">
@@ -6799,6 +6849,7 @@ async function refreshStudyTile() {
     const max = Math.max(60, ...days.map(d => d.total));
     if (window.exRefresh) window.exRefresh();
     if (window.idRefresh) window.idRefresh();
+    if (window.kcRefresh) window.kcRefresh();
     document.getElementById("sumStudyBars").innerHTML = days.map((d, i) =>
       `<div class="${i === 6 ? "is-today" : ""}" style="height:${Math.max(8, Math.round(d.total / max * 100))}%"></div>`).join("");
   } catch (e) { console.error("Ders kutusu güncellenemedi:", e); }
@@ -11632,6 +11683,217 @@ if (themeToggle) {
   document.getElementById("bkIsbnBtn").addEventListener("click", () => window.openCodeScan({ eyebrow: "Kitap ekle", title: "Kitabın barkodunu okut", onCode: isFill }));
   window.isPrepForm = () => { IS.coverUrl = null; isMsg(""); };
   window.isCoverUrl = () => IS.coverUrl;
+
+  // ====== KOÇA SOR (gym koçuna sorulacaklar) ======
+  // users/{uid}/records/coachQs -> { list: [{ id, type, text, status: open|asked|answered, answer, createdAt, askedAt, answeredAt }] }
+  var KC = { list: [], loaded: false, type: "soru", editId: null, answering: null, showDone: false, ctx: true };
+  const KC_TYPES = { soru: "Soru", agri: "Ağrı / sakatlık", program: "Program", beslenme: "Beslenme" };
+  try { KC.ctx = localStorage.getItem("kcCtx") !== "0"; } catch (e) {}
+  const kcRef = () => doc(db, "users", auth.currentUser.uid, "records", "coachQs");
+  const kcDate = (ms) => new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+
+  async function kcLoad() {
+    if (!auth.currentUser) return;
+    const apply = (s) => { KC.list = (s && s.exists() && Array.isArray(s.data().list)) ? s.data().list : []; KC.loaded = true; };
+    try { apply(await getDocFast(kcRef(), (fresh) => { apply(fresh); kcRender(); kcLinkSub(); })); } catch (e) { console.error(e); }
+    kcRender(); kcLinkSub();
+  }
+  async function kcSave() {
+    try { await setDoc(kcRef(), { list: KC.list }, { merge: true }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+    kcRender(); kcLinkSub();
+  }
+  function kcLinkSub() {
+    const n = KC.list.filter(x => x.status === "open").length;
+    const el = document.getElementById("coachLinkSub");
+    if (el) el.textContent = n ? `${n} soru sorulmayı bekliyor` : "gym koçuna sorulacaklar";
+  }
+  window.kcRefresh = () => { if (!KC.loaded) kcLoad(); };
+
+  function openCoach(e) {
+    if (e) e.preventDefault();
+    if (!auth.currentUser) return;
+    closeAllPanels();
+    document.getElementById("coachPanel").classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    kcResetForm(); kcRender(); kcLoad();
+  }
+  document.getElementById("coachLink").addEventListener("click", openCoach);
+  document.getElementById("coachCloseBtn").addEventListener("click", () => {
+    document.getElementById("coachPanel").classList.remove("is-active");
+    document.body.style.overflow = "";
+  });
+
+  function kcItem(x) {
+    const st = x.status === "asked" ? `${kcDate(x.askedAt || x.createdAt)} soruldu` : x.status === "answered" ? `${kcDate(x.answeredAt || x.createdAt)} cevaplandı` : kcDate(x.createdAt);
+    const answering = KC.answering === x.id;
+    return `<article class="id-item kc-item ${x.status}" data-id="${x.id}">
+      <div class="id-top"><span class="id-type kc-${x.type}">${KC_TYPES[x.type] || "Soru"}</span><span class="id-date">${st}</span></div>
+      <p class="id-text">${escHTML(x.text)}</p>
+      ${x.answer && !answering ? `<div class="kc-answer"><span>Koçun cevabı</span>${escHTML(x.answer)}</div>` : ""}
+      ${answering ? `<textarea class="bk-note kc-ans-in" id="kcAnsIn" placeholder="Koçun cevabını kısaca not et…">${escHTML(x.answer || "")}</textarea>` : ""}
+      <div class="id-acts">
+        ${answering ? `<button type="button" data-act="ansSave" class="ok">Kaydet</button><button type="button" data-act="ansCancel">Vazgeç</button>` : `
+        ${x.status === "open" ? `<button type="button" data-act="edit">Düzenle</button>` : ""}
+        ${x.status === "asked" ? `<button type="button" data-act="ans" class="ok">Cevabı not et</button><button type="button" data-act="reopen">Tekrar sor</button>` : ""}
+        ${x.status === "answered" ? `<button type="button" data-act="ans">Cevabı düzenle</button>` : ""}
+        <button type="button" data-act="del" class="del">Sil</button>`}
+      </div>
+    </article>`;
+  }
+  function kcRender() {
+    const box = document.getElementById("kcLists"); if (!box) return;
+    const open = KC.list.filter(x => x.status === "open").sort((a, b) => a.createdAt - b.createdAt);
+    const asked = KC.list.filter(x => x.status === "asked").sort((a, b) => (b.askedAt || 0) - (a.askedAt || 0));
+    const done = KC.list.filter(x => x.status === "answered").sort((a, b) => (b.answeredAt || 0) - (a.answeredAt || 0));
+    document.getElementById("kcEyebrow").textContent = open.length ? `${open.length} soru bekliyor` : "Gym koçu";
+    let html = open.length ? `<div class="bk-sec">Sorulacaklar · ${open.length}</div>${open.map(kcItem).join("")}`
+      : `<div class="bk-empty" style="padding:22px 12px;">${KC.list.length ? "Sorulacak yeni soru yok." : "Antrenmanda, yemekte aklına takılanları buraya yaz.<br>Biriktirince hepsini son günlerinin verileriyle birlikte koçuna tek mesajla gönderirsin."}</div>`;
+    if (asked.length) html += `<div class="bk-sec" style="margin-top:20px;">Soruldu · ${asked.length}</div><p class="id-hint">Koçun cevap verince "Cevabı not et"e bas, burada saklansın.</p>${asked.map(kcItem).join("")}`;
+    if (done.length) {
+      html += `<button type="button" class="ex-past-toggle" id="kcDoneToggle" aria-expanded="${KC.showDone}" style="margin-top:14px;">Cevaplananlar · ${done.length}<span>${KC.showDone ? "▴" : "▾"}</span></button>`;
+      if (KC.showDone) html += done.map(kcItem).join("");
+    }
+    box.innerHTML = html;
+    document.getElementById("kcSendBar").hidden = !open.length;
+    document.getElementById("kcSendBtn").textContent = `Koça gönder (${open.length})`;
+    document.getElementById("kcCtx").setAttribute("aria-pressed", String(KC.ctx));
+    const t = document.getElementById("kcDoneToggle"); if (t) t.addEventListener("click", () => { KC.showDone = !KC.showDone; kcRender(); });
+    const ai = document.getElementById("kcAnsIn"); if (ai) ai.focus();
+    box.querySelectorAll(".kc-item [data-act]").forEach(b => b.addEventListener("click", async () => {
+      const id = b.closest(".kc-item").dataset.id, x = KC.list.find(i => i.id === id); if (!x) return;
+      const act = b.dataset.act;
+      if (act === "del") { if (!confirm("Bu soru silinsin mi?")) return; KC.list = KC.list.filter(i => i.id !== id); }
+      else if (act === "reopen") { x.status = "open"; delete x.askedAt; }
+      else if (act === "edit") { kcEdit(x); return; }
+      else if (act === "ans") { KC.answering = id; kcRender(); return; }
+      else if (act === "ansCancel") { KC.answering = null; kcRender(); return; }
+      else if (act === "ansSave") {
+        const v = document.getElementById("kcAnsIn").value.trim();
+        x.answer = v; if (v) { x.status = "answered"; x.answeredAt = Date.now(); }
+        KC.answering = null;
+      }
+      await kcSave();
+    }));
+  }
+
+  function kcSetType(t) {
+    KC.type = t;
+    document.querySelectorAll("#kcTypes [data-type]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === t)));
+    document.getElementById("kcText").placeholder = t === "agri" ? "Nerede, hangi harekette, nasıl bir ağrı?" : t === "program" ? "Programla ilgili ne sormak istiyorsun?" : t === "beslenme" ? "Beslenmeyle ilgili sorun…" : "Koçuna ne sormak istiyorsun?";
+  }
+  function kcResetForm() {
+    KC.editId = null;
+    document.getElementById("kcText").value = "";
+    document.getElementById("kcAddBtn").textContent = "Listeye ekle";
+    document.getElementById("kcCancelEdit").hidden = true;
+    kcSetType("soru");
+  }
+  function kcEdit(x) {
+    KC.editId = x.id; kcSetType(x.type || "soru");
+    document.getElementById("kcText").value = x.text;
+    document.getElementById("kcAddBtn").textContent = "Kaydet";
+    document.getElementById("kcCancelEdit").hidden = false;
+    document.getElementById("coachPanel").scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("kcText").focus();
+  }
+  document.querySelectorAll("#kcTypes [data-type]").forEach(b => b.addEventListener("click", () => kcSetType(b.dataset.type)));
+  document.getElementById("kcCancelEdit").addEventListener("click", kcResetForm);
+  document.getElementById("kcAddBtn").addEventListener("click", async () => {
+    const text = document.getElementById("kcText").value.trim();
+    if (!text) { showAppToast("Önce sorunu yaz"); document.getElementById("kcText").focus(); return; }
+    if (KC.editId) { const x = KC.list.find(i => i.id === KC.editId); if (x) { x.text = text; x.type = KC.type; } }
+    else KC.list = [...KC.list, { id: "k" + Date.now().toString(36), type: KC.type, text, status: "open", answer: "", createdAt: Date.now() }];
+    const was = !!KC.editId; kcResetForm(); await kcSave();
+    showAppToast(was ? "Güncellendi" : "Listeye eklendi");
+  });
+  document.getElementById("kcCtx").addEventListener("click", function () {
+    KC.ctx = !KC.ctx; this.setAttribute("aria-pressed", String(KC.ctx));
+    try { localStorage.setItem("kcCtx", KC.ctx ? "1" : "0"); } catch (e) {}
+  });
+
+  // --- Son 14 günün özeti (koç verilerini görsün) ---
+  async function kcContext(days = 14) {
+    const uid = auth.currentUser.uid, end = todayLocalStr(), start = shiftDateStr(end, -(days - 1));
+    const inR = (d) => d >= start && d <= end;
+    const n = (v) => parseFloat(v) || 0;
+    const fx = (v, d = 1) => (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("tr-TR");
+    const dl = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short", weekday: "short" });
+    const [logS, hypS, carS, phS, prfS] = await Promise.all([
+      getDocs(collection(db, "users", uid, "logs")).catch(() => null),
+      getDocs(collection(db, "users", uid, "hypertrophy")).catch(() => null),
+      getDocs(collection(db, "users", uid, "cardio")).catch(() => null),
+      getDocFast(doc(db, "users", uid, "records", "phase")).catch(() => null),
+      getDocFast(doc(db, "users", uid, "records", "profile")).catch(() => null)
+    ]);
+    const L = [];
+    if (logS) logS.forEach(d => { const x = d.data(), ds = x.date || d.id; if (inR(ds)) L.push({ ...x, date: ds }); });
+    L.sort((a, b) => a.date.localeCompare(b.date));
+    const out = [`--- Kamp Defteri verilerim (son ${days} gün: ${bkD(start).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} – ${bkD(end).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}) ---`];
+    const P = prfS && prfS.exists() ? prfS.data() : null;
+    if (P && (P.height || P.birthYear)) out.push(`Profil: ${[P.birthYear ? (new Date().getFullYear() - P.birthYear) + " yaş" : "", P.height ? P.height + " cm" : "", P.sex === "f" ? "kadın" : P.sex ? "erkek" : ""].filter(Boolean).join(", ")}`);
+    const cur = phS && phS.exists() ? (phS.data().current || null) : null;
+    if (cur) {
+      const nm = { cut: "Cut (yağ yakma)", bulk: "Bulk (kas kazanma)", koruma: "Koruma" }[cur.type] || cur.type;
+      out.push(`Dönem: ${nm}${cur.startDate ? `, ${bkD(cur.startDate).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} başladı` : ""}${cur.startWeight ? `, başlangıç ${fx(n(cur.startWeight))} kg` : ""}${cur.targetWeight ? ` → hedef ${fx(n(cur.targetWeight))} kg` : ""}${cur.rate ? `, haftada ${fx(n(cur.rate))} kg` : ""}`);
+    }
+    const W = L.filter(x => n(x.weight) > 0);
+    if (W.length) out.push(`Kilo: ${W.length > 1 ? `${fx(n(W[0].weight))} → ${fx(n(W[W.length - 1].weight))} kg (${W.length} tartı)` : `${fx(n(W[0].weight))} kg`}`);
+    const BF = L.filter(x => n(x.bodyFat) > 0);
+    if (BF.length) out.push(`Yağ oranı: %${fx(n(BF[BF.length - 1].bodyFat))} (son ölçüm)`);
+    const avg = (arr) => arr.length ? arr.reduce((a, v) => a + v, 0) / arr.length : 0;
+    const kc = L.map(x => n(x.calIn)).filter(v => v > 0), pr = L.map(x => n(x.protein)).filter(v => v > 0);
+    const sl = L.map(x => n(x.sleepHours) * 60 + n(x.sleepMins)).filter(v => v > 0), st = L.map(x => n(x.steps)).filter(v => v > 0);
+    const parts = [];
+    if (kc.length) parts.push(`${Math.round(avg(kc)).toLocaleString("tr-TR")} kcal (${kc.length} gün)`);
+    if (pr.length) parts.push(`${Math.round(avg(pr))} g protein`);
+    if (sl.length) { const m = Math.round(avg(sl)); parts.push(`uyku ${Math.floor(m / 60)} sa ${m % 60} dk`); }
+    if (st.length) parts.push(`${Math.round(avg(st)).toLocaleString("tr-TR")} adım`);
+    if (parts.length) out.push(`Günlük ortalama: ${parts.join(" · ")}`);
+    const H = [];
+    if (hypS) hypS.forEach(d => { if (inR(d.id) && (d.data().exercises || []).length) H.push({ date: d.id, ex: d.data().exercises }); });
+    H.sort((a, b) => a.date.localeCompare(b.date));
+    if (H.length) {
+      out.push(`Antrenmanlar (${H.length} gün, kg×tekrar):`);
+      H.forEach(h => out.push(`• ${dl(h.date)}: ${h.ex.map(e => `${e.name} ${(e.sets || []).filter(s => n(s.reps) > 0).map(s => `${fx(n(s.weight))}×${parseInt(s.reps)}`).join(", ")}`).join(" | ")}`));
+    } else out.push("Antrenman: bu aralıkta kayıt yok");
+    const C = [];
+    if (carS) carS.forEach(d => { if (inR(d.id)) (d.data().sessions || []).forEach(s => C.push({ date: d.id, ...s })); });
+    if (C.length) {
+      const mins = C.reduce((a, s) => a + n(s.duration), 0);
+      out.push(`Kardiyo: ${C.length} seans${mins ? `, toplam ${Math.round(mins)} dk` : ""} (${C.map(s => `${dl(s.date)} ${s.type || "kardiyo"}${n(s.duration) ? " " + Math.round(n(s.duration)) + " dk" : ""}${n(s.incline) ? ", eğim " + fx(n(s.incline)) : ""}${n(s.speed) ? ", hız " + fx(n(s.speed)) : ""}`).join("; ")})`);
+    }
+    return out.join("\n");
+  }
+  window.kcContext = kcContext;
+
+  async function kcMessage(items) {
+    const today = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+    let msg = `Koçum, sorularım var:\n\n${items.map((x, i) => `${i + 1}. [${KC_TYPES[x.type] || "Soru"}] ${x.text}`).join("\n\n")}`;
+    if (KC.ctx) { try { msg += "\n\n" + await kcContext(14); } catch (e) { console.error(e); } }
+    return msg + `\n\n(Kamp Defteri'nden gönderildi · ${today})`;
+  }
+  async function kcMarkAsked(items) {
+    const now = Date.now(), ids = new Set(items.map(x => x.id));
+    KC.list.forEach(x => { if (ids.has(x.id)) { x.status = "asked"; x.askedAt = now; } });
+    await kcSave();
+  }
+  const kcOpenItems = () => KC.list.filter(x => x.status === "open").sort((a, b) => a.createdAt - b.createdAt);
+  document.getElementById("kcSendBtn").addEventListener("click", async function () {
+    const items = kcOpenItems(); if (!items.length) return;
+    this.disabled = true; const text = await kcMessage(items); this.disabled = false;
+    if (navigator.share) {
+      try { await navigator.share({ text }); await kcMarkAsked(items); showAppToast("Soruldu olarak işaretlendi"); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(text); } catch (e) { showAppToast("Kopyalanamadı"); return; }
+    if (confirm("Mesaj kopyalandı. Koçunun sohbetine yapıştır.\n\nBu sorular 'soruldu' olarak işaretlensin mi?")) await kcMarkAsked(items);
+  });
+  document.getElementById("kcCopyBtn").addEventListener("click", async function () {
+    const items = kcOpenItems(); if (!items.length) return;
+    this.disabled = true; const text = await kcMessage(items); this.disabled = false;
+    try { await navigator.clipboard.writeText(text); } catch (e) { showAppToast("Kopyalanamadı"); return; }
+    if (confirm("Mesaj kopyalandı. Koçunun sohbetine yapıştır.\n\nBu sorular 'soruldu' olarak işaretlensin mi?")) await kcMarkAsked(items);
+  });
 
 window.addEventListener('load', loadTheme);
 
