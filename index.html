@@ -1037,6 +1037,39 @@ html{ color-scheme: dark; }
 .cf-new input{ width:100%; box-sizing:border-box; height:44px; border-radius:12px; border:1px solid var(--line); background: var(--panel); color: var(--ink); font-family: var(--font-display); font-size:14px; padding:0 12px; outline:none; }
 .cf-new-row{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
 #cfSugar button[aria-pressed="true"]{ background: rgba(192,133,82,0.16); border-color: rgba(192,133,82,0.5); color: var(--ink); }
+/* --- TOPARLANMA --- */
+:root{ --rc-body:#2E3242; }
+.rc-tile{ display:flex !important; flex-direction:row !important; align-items:center; gap:14px; }
+.rc-mini{ display:flex; gap:2px; flex-shrink:0; }
+.rc-ready{ font-size:15px; font-weight:700; color: var(--ink); margin-top:4px; line-height:1.3; }
+.rc-tired{ font-size:12.5px; color:#FF6B81; margin-top:3px; line-height:1.35; }
+.rc-tired.ok{ color: var(--accent-text); }
+.rc-figs{ display:flex; justify-content:space-around; }
+.rc-figs > div{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+.rc-figs span{ font-family: var(--font-mono); font-size:10px; color: var(--ink-faint); letter-spacing:.1em; }
+.rc-leg{ display:flex; justify-content:center; gap:10px; font-size:11px; color: var(--ink-dim); margin-top:12px; flex-wrap:wrap; }
+.rc-leg i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+.rc-row{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line-soft); }
+.rc-row:last-child{ border-bottom:none; }
+.rc-row .n{ flex:0 0 96px; font-size:14px; font-weight:600; color: var(--ink); }
+.rc-row .b{ flex:1; height:8px; border-radius:4px; background: var(--panel-2); overflow:hidden; }
+.rc-row .b i{ display:block; height:100%; border-radius:4px; }
+.rc-row .p{ flex:0 0 40px; text-align:right; font-family: var(--font-mono); font-size:13px; font-weight:700; }
+.rc-row .h{ flex:0 0 52px; text-align:right; font-size:11px; color: var(--ink-faint); }
+.rc-sug{ background: linear-gradient(135deg, rgba(61,220,151,0.14), rgba(61,220,151,0.03)); border:1px solid rgba(61,220,151,0.35); border-radius:20px; padding:16px; }
+.rc-sug b{ font-size:18px; color: var(--ink); }
+.rc-sug p{ margin:6px 0 0; font-size:13px; line-height:1.5; color: var(--ink-dim); }
+.rc-lab{ font-family: var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color: var(--accent-text); margin-bottom:4px; }
+.rc-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.rc-chips span{ padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--line); background: var(--panel-2); color: var(--ink); }
+.rc-vol{ display:flex; align-items:center; gap:8px; padding:6px 0; font-size:13px; color: var(--ink); }
+.rc-vol .n{ flex:0 0 82px; }
+.rc-vol .t{ flex:1; height:12px; border-radius:4px; background: var(--panel-2); position:relative; }
+.rc-vol .t i{ position:absolute; left:0; top:0; bottom:0; border-radius:4px; }
+.rc-vol .t s{ position:absolute; top:-3px; bottom:-3px; width:2px; background: var(--ink-faint); opacity:.6; }
+.rc-vol .v{ flex:0 0 60px; white-space:nowrap; text-align:right; font-family: var(--font-mono); font-size:12px; }
+.rc-note{ font-size:12px; line-height:1.5; color: var(--ink-faint); margin:10px 0 0; }
+.rc-note:empty{ display:none; }
 /* --- CLAUDE'A İLET --- */
 .id-types{ display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px; }
 .id-types button{ min-height:40px; border-radius:11px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); font-family: var(--font-display); font-size:13px; font-weight:600; cursor:pointer; padding:0 4px; }
@@ -1436,6 +1469,15 @@ html{ color-scheme: dark; }
       <div class="pr-chip" id="sumPrChip" style="display:none;"></div>
     </button>
 
+    <button class="tile span2 rc-tile" type="button" id="sumRecTile" aria-label="Toparlanma haritası">
+      <div class="rc-mini" id="sumRecFigs"></div>
+      <div style="flex:1; min-width:0; text-align:left;">
+        <div class="t-label">Toparlanma</div>
+        <div class="rc-ready" id="sumRecReady">Hesaplanıyor…</div>
+        <div class="rc-tired" id="sumRecTired"></div>
+      </div>
+    </button>
+
     <button class="tile span2" type="button" id="sumStudyTile">
       <div class="t-head"><span class="t-label">Ders</span><span class="t-sub" id="sumStudyLive"></span></div>
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px;">
@@ -1483,6 +1525,10 @@ html{ color-scheme: dark; }
       <a href="#" class="drawer-link" id="homeLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
         <span class="link-text"><span class="link-title">Günü düzenle</span><span class="link-sub">bugünün tüm kayıtları</span></span>
+      </a>
+      <a href="#" class="drawer-link" id="recoveryLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M8 9h8l-1 6h-6zM9.5 15l-1 6M14.5 15l1 6M8 9l-2.5 5M16 9l2.5 5"/></svg></span>
+        <span class="link-text"><span class="link-title">Toparlanma</span><span class="link-sub">hangi kas hazır, bugün ne çalışılır</span></span>
       </a>
       <a href="#" class="drawer-link" id="studyLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg></span>
@@ -2501,6 +2547,41 @@ html{ color-scheme: dark; }
     <p class="fr-week-hint">Değerler otomat bardağına (~150–200 ml) göre yaklaşıktır.</p>
   </div>
 </div>
+
+<section class="full-panel" id="recoveryPanel" aria-label="Toparlanma haritası">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><span class="eyebrow">Son 10 günün setlerine göre</span><span class="panel-title">Toparlanma</span></div>
+      <button class="drawer-close" id="recoveryCloseBtn" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <div class="stack" style="gap: 14px;">
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#3DDC97;"></span><h2>Şu an</h2></div><span class="hint" id="rcStamp"></span></div>
+        <div class="card-body">
+          <div class="rc-figs" id="rcFigs"></div>
+          <div class="rc-leg"><span><i style="background:#FF6B81"></i>yorgun</span><span><i style="background:#FF9F5B"></i></span><span><i style="background:#FFD66B"></i>toparlanıyor</span><span><i style="background:#B6E36B"></i></span><span><i style="background:#3DDC97"></i>hazır</span></div>
+        </div>
+      </section>
+      <section class="card" id="rcTiredCard">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#FF6B81;"></span><h2>Dinlenmesi gerekenler</h2></div><span class="hint rc-ct-r"></span></div>
+        <div class="card-body" id="rcTired"></div>
+      </section>
+      <div class="rc-sug" id="rcSug"></div>
+      <section class="card">
+        <div class="card-body" style="padding-top:6px;">
+          <button type="button" class="ex-past-toggle" id="rcAllBtn">Bütün kaslar<span>▾</span></button>
+          <div id="rcAll"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Son 7 gün · kas başına set</h2></div><span class="hint">hedef 10–20</span></div>
+        <div class="card-body"><div id="rcVol"></div><p class="rc-note" id="rcVolNote"></p></div>
+      </section>
+      <p class="rc-note" style="padding:0 4px;">Tahmini bir hesap: her set çalıştığı kası yorar (yardımcı kaslar yarım sayılır), yorgunluk büyük kaslarda 2–3 günde, küçüklerde 1,5–2 günde geçer. Halı saha maçları ve kardiyo bacağa, son iki gecenin az uykusu toparlanmayı yavaşlatır.</p>
+      <p class="rc-note" id="rcUnknown" style="padding:0 4px;"></p>
+    </div>
+  </div>
+</section>
 
 <!-- HAFTA KARTI -->
 <section class="full-panel" id="weekCardPanel">
@@ -4724,6 +4805,7 @@ saveBtn.addEventListener("click", async () => {
 
       // 1. Günlük Antrenmanı Kaydet (arrayUnion: internetsizken de diğer kayıtları ezmeden ekler)
       await setDoc(docRef, { exercises: arrayUnion({ name: exName, sets: setsData, loggedAt: Date.now() }) }, { merge: true });
+      if (window.rcRefresh) setTimeout(() => window.rcRefresh(true), 500);
 
       // 2. PR KONTROLÜ VE KAYDI
       if(bestSetThisSession) {
@@ -7000,6 +7082,7 @@ async function refreshStudyTile() {
     if (window.exRefresh) window.exRefresh();
     if (window.idRefresh) window.idRefresh();
     if (window.kcRefresh) window.kcRefresh();
+    if (window.rcRefresh) window.rcRefresh();
     document.getElementById("sumStudyBars").innerHTML = days.map((d, i) =>
       `<div class="${i === 6 ? "is-today" : ""}" style="height:${Math.max(8, Math.round(d.total / max * 100))}%"></div>`).join("");
   } catch (e) { console.error("Ders kutusu güncellenemedi:", e); }
@@ -12365,6 +12448,193 @@ if (themeToggle) {
     await setDoc(cfPrefRef(), { custom: CF.custom }, { merge: true }).catch(() => {});
     cfRender();
   };
+
+  // ====== TOPARLANMA HARİTASI ======
+  // Son günlerin setlerinden her kas için tahmini "hazır olma" yüzdesi. Bilimsel ölçüm değil, makul bir tahmin.
+  const RC_NM = { gogus: "Göğüs", onOmuz: "Ön omuz", yanOmuz: "Yan omuz", arkaOmuz: "Arka omuz", biceps: "Biceps", triceps: "Triceps", onkol: "Ön kol", karin: "Karın",
+    lat: "Sırt (kanat)", trapez: "Üst sırt", bel: "Bel", kalca: "Kalça", quad: "Ön bacak", hams: "Arka bacak", adduktor: "İç bacak", abduktor: "Dış kalça", baldir: "Baldır" };
+  // Toparlanma hızı (saat): büyük kaslar yavaş, küçükler hızlı
+  const RC_TAU = { quad: 34, hams: 32, kalca: 32, adduktor: 26, abduktor: 24, baldir: 22, gogus: 28, lat: 28, trapez: 24, bel: 30, onOmuz: 24, yanOmuz: 20, arkaOmuz: 20, biceps: 22, triceps: 22, onkol: 18, karin: 20 };
+  // Hareket adı → [ana kaslar, yardımcı kaslar]. Sıra önemli: ilk eşleşen kullanılır.
+  const RC_MAP = [
+    [/scapular|scap/, ["trapez", "lat"], []],
+    [/face ?pull/, ["arkaOmuz", "trapez"], ["biceps"]],
+    [/reverse fly|rear delt|arka omuz/, ["arkaOmuz"], ["trapez"]],
+    [/lateral|yan omuz|side raise/, ["yanOmuz"], ["trapez"]],
+    [/front raise|ön omuz/, ["onOmuz"], []],
+    [/shoulder press|overhead press|military|omuz pres|arnold/, ["onOmuz", "yanOmuz"], ["triceps"]],
+    [/fly|pec deck|butterfly|kelebek|crossover/, ["gogus"], ["onOmuz"]],
+    [/bench|chest press|göğüs pres|push.?up|şınav|dips?\b|incline|decline press/, ["gogus"], ["onOmuz", "triceps"]],
+    [/pulldown|pull.?up|chin.?up|barfiks|lat /, ["lat"], ["biceps", "arkaOmuz"]],
+    [/row|kürek|çekiş/, ["lat", "trapez"], ["biceps", "arkaOmuz"]],
+    [/shrug/, ["trapez"], []],
+    [/deadlift|ölü/, ["hams", "kalca", "bel"], ["trapez", "quad", "onkol"]],
+    [/back extension|hyperextension|bel /, ["bel"], ["kalca", "hams"]],
+    [/leg curl|hamstring/, ["hams"], ["baldir"]],
+    [/leg extension|quad/, ["quad"], []],
+    [/triceps|tricep|pushdown|skull|kickback|french/, ["triceps"], []],
+    [/hammer/, ["biceps", "onkol"], []],
+    [/curl/, ["biceps"], ["onkol"]],
+    [/wrist|bilek|forearm|ön kol/, ["onkol"], []],
+    [/leg press|squat|hack|lunge|split|step.?up|çömel/, ["quad", "kalca"], ["hams", "adduktor"]],
+    [/hip thrust|glute|kalça/, ["kalca"], ["hams"]],
+    [/adduction|adductor|iç bacak/, ["adduktor"], []],
+    [/abduction|abductor|dış/, ["abduktor"], ["kalca"]],
+    [/calf|baldır/, ["baldir"], []],
+    [/crunch|plank|karın|ab |abs|leg raise|sit.?up/, ["karin"], []]
+  ];
+  const rcMuscles = (name) => { const n = " " + String(name || "").replace(/İ/g, "i").replace(/I/g, "i").toLowerCase() + " "; const hit = RC_MAP.find(([re]) => re.test(n)); return hit ? { p: hit[1], s: hit[2] } : null; };
+  // Program günlerin
+  const RC_DAYS = [
+    { key: "gt", name: "Göğüs + Triceps", m: ["gogus", "onOmuz", "triceps"], def: ["Incline Dumbbell Bench Press", "Machine Fly", "Seated Dumbbell Shoulder Press", "High Cable Overhead Triceps Ext.", "Single Arm Cable Triceps Ext."] },
+    { key: "sb", name: "Sırt + Biceps", m: ["lat", "trapez", "arkaOmuz", "biceps"], def: ["Lat Pulldown", "Cable Row", "Face Pull", "Dumbbell Preacher Curl", "Hammer Curl"] },
+    { key: "bc", name: "Bacak", m: ["quad", "hams", "kalca", "adduktor", "baldir"], def: ["Leg Press", "Leg Extension", "Lying Leg Curl", "Hip Adduction", "Calf Raise"] },
+    { key: "up", name: "Upper", m: ["gogus", "lat", "yanOmuz", "biceps", "triceps"], def: ["Incline Dumbbell Bench Press", "Lat Pulldown", "Cable Row", "Cable Lateral Raise", "Dumbbell Preacher Curl"] }
+  ];
+  const rcColor = (p) => p >= 90 ? "#3DDC97" : p >= 70 ? "#B6E36B" : p >= 50 ? "#FFD66B" : p >= 30 ? "#FF9F5B" : "#FF6B81";
+  const RC = { data: null, at: 0, showAll: false };
+
+  async function rcCompute() {
+    const uid = auth.currentUser.uid, now = Date.now();
+    const today = todayLocalStr(), from10 = shiftDateStr(today, -10), from7 = shiftDateStr(today, -6), from60 = shiftDateStr(today, -60);
+    const at = (ds, hhmm) => { const [y, m, d] = ds.split("-").map(Number); const [h, mi] = (hhmm || "18:00").split(":").map(Number); return new Date(y, m - 1, d, h || 18, mi || 0).getTime(); };
+    const [hyp, mat, car, logs] = await Promise.all(["hypertrophy", "matches", "cardio", "logs"].map(c => getDocs(collection(db, "users", uid, c)).catch(() => null)));
+    const F = {}, W = {}; Object.keys(RC_NM).forEach(k => { F[k] = 0; W[k] = 0; });
+    const freq = {}; const lastDay = {};
+    // Uyku: son 2 gecenin ortalaması 6 saatin altındaysa toparlanma yavaşlar
+    let slow = 1;
+    if (logs) { const sl = []; logs.forEach(d => { const x = d.data(); const ds = x.date || d.id; if (ds >= shiftDateStr(today, -1)) { const m = (parseFloat(x.sleepHours) || 0) * 60 + (parseFloat(x.sleepMins) || 0); if (m > 0) sl.push(m); } }); if (sl.length && sl.reduce((a, v) => a + v, 0) / sl.length < 360) slow = 1.15; }
+    const hit = (m, amount, t) => { const h = Math.max(0, (now - t) / 3600000); F[m] += amount * Math.exp(-h / (RC_TAU[m] * slow)); };
+    const unknown = new Set();
+    if (hyp) hyp.forEach(d => {
+      const ds = d.id; if (ds < from60) return;
+      (d.data().exercises || []).forEach(e => {
+        const mm = rcMuscles(e.name);
+        const sets = (e.sets || []).filter(s => (parseInt(s.reps) || 0) > 0);
+        if (!mm) { if (ds >= from10 && sets.length) unknown.add(e.name); return; }
+        freq[e.name] = (freq[e.name] || 0) + 1;
+        RC_DAYS.forEach(D => { if (mm.p.some(m => D.m.includes(m))) { if (!lastDay[D.key] || ds > lastDay[D.key]) lastDay[D.key] = ds; } });
+        if (ds < from10) return;
+        const t = e.loggedAt && String(new Date(e.loggedAt).toISOString()).slice(0, 10) <= ds ? e.loggedAt : at(ds);
+        sets.forEach(s => {
+          const reps = parseInt(s.reps) || 0; const load = Math.min(1.3, Math.max(0.6, reps / 10)); // çok tekrar biraz daha yorar
+          mm.p.forEach(m => { hit(m, 13 * load, t); if (ds >= from7) W[m] += 1; });
+          mm.s.forEach(m => { hit(m, 6 * load, t); if (ds >= from7) W[m] += 0.5; });
+        });
+      });
+    });
+    // Halı saha: ~60 dk maç bacağa yük
+    if (mat) mat.forEach(d => { const x = d.data(); if (x.played === false || !x.date || x.date < from10) return; const t = at(x.date, x.time);
+      [["quad", 4], ["hams", 4], ["kalca", 3], ["baldir", 4], ["adduktor", 3], ["abduktor", 2]].forEach(([m, n]) => hit(m, 13 * n * 0.8, t)); });
+    // Kardiyo: 30 dk eğimli yürüyüş ≈ hafif bacak yükü
+    if (car) car.forEach(d => { if (d.id < from10) return; (d.data().sessions || []).forEach(s => { const k = Math.min(3, (parseFloat(s.duration) || 30) / 30); const t = s.loggedAt || at(d.id);
+      [["quad", 1], ["baldir", 1.5], ["kalca", (parseFloat(s.incline) || 0) > 4 ? 1.5 : 0.8]].forEach(([m, n]) => hit(m, 13 * n * 0.6 * k, t)); }); });
+    const R = {}, H = {};
+    Object.keys(RC_NM).forEach(m => { R[m] = Math.max(0, Math.min(100, Math.round(100 - F[m]))); H[m] = F[m] > 10 ? Math.round(RC_TAU[m] * slow * Math.log(F[m] / 10)) : 0; });
+    // Öneri
+    const scored = RC_DAYS.map(D => {
+      const vals = D.m.map(m => R[m]); const mn = Math.min(...vals), av = vals.reduce((a, v) => a + v, 0) / vals.length;
+      const ago = lastDay[D.key] ? Math.round((bkD(today) - bkD(lastDay[D.key])) / 86400000) : 30;
+      return { ...D, score: 0.6 * mn + 0.4 * av + Math.min(ago, 7) * 1.5 - (D.key === "up" ? 4 : 0), min: mn, ago };
+    }).sort((a, b) => b.score - a.score);
+    const best = scored[0];
+    const exList = Object.keys(freq).filter(n => { const mm = rcMuscles(n); return mm && mm.p.some(m => best.m.includes(m)) && !(best.key !== "bc" && mm.p.every(m => RC_DAYS[2].m.includes(m))); })
+      .sort((a, b) => freq[b] - freq[a]).slice(0, 6);
+    return { R, H, W, slow, best, scored, ex: exList.length >= 3 ? exList : best.def, unknown: [...unknown], at: now };
+  }
+
+  function rcFront(s, P) { const k = (m) => rcColor(P[m]); return `<svg width="${120 * s}" height="${250 * s}" viewBox="0 0 120 250" aria-hidden="true">
+<circle cx="60" cy="18" r="13" fill="var(--rc-body)"/><rect x="54" y="30" width="12" height="9" fill="var(--rc-body)"/>
+<path d="M44 40 Q60 34 76 40 L72 46 Q60 43 48 46Z" fill="${k("trapez")}"/>
+<ellipse cx="34" cy="52" rx="11" ry="10" fill="${k("onOmuz")}"/><ellipse cx="86" cy="52" rx="11" ry="10" fill="${k("onOmuz")}"/>
+<ellipse cx="27" cy="51" rx="5" ry="8" fill="${k("yanOmuz")}"/><ellipse cx="93" cy="51" rx="5" ry="8" fill="${k("yanOmuz")}"/>
+<path d="M45 46 Q58 44 59 48 L59 72 Q50 76 42 70 Q39 58 45 46Z" fill="${k("gogus")}"/><path d="M75 46 Q62 44 61 48 L61 72 Q70 76 78 70 Q81 58 75 46Z" fill="${k("gogus")}"/>
+<ellipse cx="28" cy="76" rx="7" ry="15" fill="${k("biceps")}"/><ellipse cx="92" cy="76" rx="7" ry="15" fill="${k("biceps")}"/>
+<ellipse cx="24" cy="108" rx="6" ry="16" fill="${k("onkol")}"/><ellipse cx="96" cy="108" rx="6" ry="16" fill="${k("onkol")}"/>
+${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx="3" fill="${k("karin")}"/><rect x="61" y="${77 + i * 13}" width="10" height="11" rx="3" fill="${k("karin")}"/>`).join("")}
+<path d="M44 122 Q52 118 58 124 L56 176 Q48 180 42 172 Q38 146 44 122Z" fill="${k("quad")}"/><path d="M76 122 Q68 118 62 124 L64 176 Q72 180 78 172 Q82 146 76 122Z" fill="${k("quad")}"/>
+<path d="M57 126 L59 162 L54 150Z" fill="${k("adduktor")}"/><path d="M63 126 L61 162 L66 150Z" fill="${k("adduktor")}"/>
+<ellipse cx="47" cy="204" rx="7" ry="20" fill="${k("baldir")}"/><ellipse cx="73" cy="204" rx="7" ry="20" fill="${k("baldir")}"/>
+<rect x="43" y="226" width="9" height="16" rx="4" fill="var(--rc-body)"/><rect x="68" y="226" width="9" height="16" rx="4" fill="var(--rc-body)"/></svg>`; }
+  function rcBack(s, P) { const k = (m) => rcColor(P[m]); return `<svg width="${120 * s}" height="${250 * s}" viewBox="0 0 120 250" aria-hidden="true">
+<circle cx="60" cy="18" r="13" fill="var(--rc-body)"/>
+<path d="M42 40 Q60 28 78 40 L70 62 L60 70 L50 62Z" fill="${k("trapez")}"/>
+<ellipse cx="33" cy="52" rx="11" ry="10" fill="${k("arkaOmuz")}"/><ellipse cx="87" cy="52" rx="11" ry="10" fill="${k("arkaOmuz")}"/>
+<path d="M44 58 L58 72 L58 98 Q48 96 42 84 Q40 70 44 58Z" fill="${k("lat")}"/><path d="M76 58 L62 72 L62 98 Q72 96 78 84 Q80 70 76 58Z" fill="${k("lat")}"/>
+<rect x="50" y="98" width="20" height="18" rx="5" fill="${k("bel")}"/>
+<ellipse cx="28" cy="76" rx="7" ry="15" fill="${k("triceps")}"/><ellipse cx="92" cy="76" rx="7" ry="15" fill="${k("triceps")}"/>
+<ellipse cx="24" cy="108" rx="6" ry="16" fill="${k("onkol")}"/><ellipse cx="96" cy="108" rx="6" ry="16" fill="${k("onkol")}"/>
+<ellipse cx="38" cy="124" rx="5" ry="9" fill="${k("abduktor")}"/><ellipse cx="82" cy="124" rx="5" ry="9" fill="${k("abduktor")}"/>
+<ellipse cx="50" cy="130" rx="11" ry="12" fill="${k("kalca")}"/><ellipse cx="70" cy="130" rx="11" ry="12" fill="${k("kalca")}"/>
+<path d="M42 144 Q50 140 58 146 L56 180 Q48 182 43 176 Q40 160 42 144Z" fill="${k("hams")}"/><path d="M78 144 Q70 140 62 146 L64 180 Q72 182 77 176 Q80 160 78 144Z" fill="${k("hams")}"/>
+<ellipse cx="47" cy="204" rx="8" ry="20" fill="${k("baldir")}"/><ellipse cx="73" cy="204" rx="8" ry="20" fill="${k("baldir")}"/>
+<rect x="43" y="226" width="9" height="16" rx="4" fill="var(--rc-body)"/><rect x="68" y="226" width="9" height="16" rx="4" fill="var(--rc-body)"/></svg>`; }
+
+  async function rcRefresh(force) {
+    if (!auth.currentUser) return null;
+    if (!force && RC.data && Date.now() - RC.at < 60000) return RC.data;
+    try { RC.data = await rcCompute(); RC.at = Date.now(); } catch (e) { console.error("Toparlanma", e); }
+    rcTile();
+    return RC.data;
+  }
+  window.rcRefresh = rcRefresh;
+  const rcGroupName = (ms) => {
+    // Okunabilir özet: ilgili kasları gruplar
+    const G = [["Göğüs", ["gogus"]], ["Sırt", ["lat", "trapez"]], ["Omuz", ["onOmuz", "yanOmuz", "arkaOmuz"]], ["Biceps", ["biceps"]], ["Triceps", ["triceps"]], ["Bacak", ["quad", "hams", "kalca", "adduktor"]], ["Baldır", ["baldir"]], ["Karın", ["karin"]]];
+    return G.filter(([, list]) => list.every(m => ms.includes(m))).map(([n]) => n);
+  };
+  function rcTile() {
+    const el = document.getElementById("sumRecTile"); if (!el || !RC.data) return;
+    const { R } = RC.data;
+    document.getElementById("sumRecFigs").innerHTML = rcFront(0.36, R) + rcBack(0.36, R);
+    const ready = rcGroupName(Object.keys(R).filter(m => R[m] >= 85));
+    const tired = Object.keys(R).filter(m => R[m] < 60).sort((a, b) => R[a] - R[b]).slice(0, 2);
+    document.getElementById("sumRecReady").textContent = ready.length >= 7 ? "Bütün kaslar hazır" : ready.length ? "Hazır: " + ready.slice(0, 4).join(", ") : "Kaslar toparlanıyor";
+    const t = document.getElementById("sumRecTired");
+    t.textContent = tired.length ? "Dinlen: " + tired.map(m => `${RC_NM[m]} %${R[m]}`).join(" · ") : `Öneri: ${RC.data.best.name}`;
+    t.className = "rc-tired" + (tired.length ? "" : " ok");
+  }
+
+  function rcRow(m, R, H) {
+    return `<div class="rc-row"><span class="n">${RC_NM[m]}</span><span class="b"><i style="width:${R[m]}%; background:${rcColor(R[m])};"></i></span><span class="p" style="color:${rcColor(R[m])};">%${R[m]}</span><span class="h">${R[m] >= 90 ? "hazır" : "~" + Math.max(1, H[m]) + " sa"}</span></div>`;
+  }
+  function rcRender() {
+    const d = RC.data; if (!d) return;
+    const { R, H, W } = d;
+    document.getElementById("rcStamp").textContent = new Date(d.at).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    document.getElementById("rcFigs").innerHTML = `<div>${rcFront(1.1, R)}<span>ÖN</span></div><div>${rcBack(1.1, R)}<span>ARKA</span></div>`;
+    const tired = Object.keys(R).filter(m => R[m] < 80).sort((a, b) => R[a] - R[b]);
+    document.getElementById("rcTired").innerHTML = tired.length ? tired.slice(0, 5).map(m => rcRow(m, R, H)).join("") : `<p class="rc-note" style="margin:0;">Bütün kasların %80'in üstünde, istediğin günü çalışabilirsin.</p>`;
+    document.getElementById("rcTiredCard").querySelector(".rc-ct-r").textContent = d.slow > 1 ? "az uyku · yavaş" : "";
+    const b = d.best;
+    const rest = b.min < 55;
+    document.getElementById("rcSug").innerHTML = rest
+      ? `<div class="rc-lab">Öneri</div><b>Dinlenme ya da hafif kardiyo</b><p>Programındaki günlerin hepsinde yorgun kaslar var (en iyisi ${b.name}, en yorgun kas %${b.min}). Bugün yürüyüş ya da esneme iyi gelir.</p>`
+      : `<div class="rc-lab">Öneri</div><b>${b.name}</b><p>${b.m.map(m => `${RC_NM[m]} %${R[m]}`).join(", ")}.${b.ago < 30 ? ` Bu günü en son ${b.ago === 0 ? "bugün" : b.ago + " gün önce"} yaptın.` : ""}${d.scored[1] ? ` Sonraki seçenek: ${d.scored[1].name}.` : ""}</p>
+         <div class="rc-chips">${d.ex.map(n => `<span>${escHTML(n)}</span>`).join("")}</div>`;
+    const all = Object.keys(R).sort((a, b) => b === a ? 0 : R[b] - R[a]);
+    document.getElementById("rcAll").innerHTML = RC.showAll ? all.map(m => rcRow(m, R, H)).join("") : "";
+    document.getElementById("rcAllBtn").innerHTML = `Bütün kaslar<span>${RC.showAll ? "▴" : "▾"}</span>`;
+    const VG = [["Göğüs", ["gogus"]], ["Sırt", ["lat"]], ["Üst sırt", ["trapez"]], ["Omuz", ["onOmuz", "yanOmuz", "arkaOmuz"]], ["Biceps", ["biceps"]], ["Triceps", ["triceps"]], ["Ön bacak", ["quad"]], ["Arka bacak", ["hams"]], ["Kalça", ["kalca"]], ["Baldır", ["baldir"]], ["Karın", ["karin"]]];
+    const vols = VG.map(([n, ms]) => [n, Math.round(Math.max(...ms.map(m => W[m])) * 2) / 2]);
+    document.getElementById("rcVol").innerHTML = vols.map(([n, v]) => `<div class="rc-vol"><span class="n">${n}</span><span class="t"><i style="width:${Math.min(100, v / 24 * 100)}%; background:${v >= 10 ? "#3DDC97" : v >= 6 ? "#FFD66B" : "#FF9F5B"};"></i><s style="left:${10 / 24 * 100}%"></s><s style="left:${20 / 24 * 100}%"></s></span><span class="v">${String(v).replace(".", ",")} set</span></div>`).join("");
+    const low = vols.filter(([, v]) => v < 10).map(([n]) => n);
+    document.getElementById("rcVolNote").textContent = low.length ? `${low.join(", ")} son 7 günde 10 setin altında.` : "Bütün kas grupları son 7 günde 10 setin üstünde, harika.";
+    document.getElementById("rcUnknown").textContent = d.unknown.length ? `Tanıyamadığım hareketler (hesaba katılmadı): ${d.unknown.join(", ")}. Bunları Claude'a ilet, ekleyeyim.` : "";
+  }
+  async function openRecovery(e) {
+    if (e) e.preventDefault();
+    if (!auth.currentUser) return;
+    closeAllPanels();
+    document.getElementById("recoveryPanel").classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    if (RC.data) rcRender();
+    await rcRefresh(true); rcRender();
+  }
+  document.getElementById("sumRecTile").addEventListener("click", openRecovery);
+  document.getElementById("recoveryLink").addEventListener("click", openRecovery);
+  document.getElementById("recoveryCloseBtn").addEventListener("click", () => { document.getElementById("recoveryPanel").classList.remove("is-active"); document.body.style.overflow = ""; });
+  document.getElementById("rcAllBtn").addEventListener("click", () => { RC.showAll = !RC.showAll; rcRender(); });
 
 window.addEventListener('load', loadTheme);
 
