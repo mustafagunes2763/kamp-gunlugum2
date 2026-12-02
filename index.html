@@ -1021,6 +1021,22 @@ html{ color-scheme: dark; }
 .fr-kcal{ margin-top:6px; }
 .fr-kcal:empty{ display:none; }
 .fr-week-hint{ font-size:12px; color: var(--ink-dim); margin:8px 0 0; }
+/* --- KAHVE --- */
+.cf-meta{ font-size:12px; color: var(--ink-dim); margin-top:6px; min-height:16px; }
+.cf-over{ color: var(--coral) !important; font-weight:700; }
+.cf-cafbar{ height:6px; border-radius:3px; background: var(--panel-2); overflow:hidden; margin:-4px 0 10px; }
+.cf-cafbar i{ display:block; height:100%; background:#C08552; border-radius:3px; }
+.cf-cafbar i.over{ background: var(--coral); }
+.cf-t{ font-family: var(--font-mono); font-size:12px; color: var(--ink-faint); width:42px; }
+.fr-row .fr-n small{ display:block; font-size:11px; font-weight:500; color: var(--ink-faint); margin-top:1px; }
+.fr-pick small{ font-family: var(--font-mono); font-size:9.5px; color: var(--ink-faint); font-weight:500; }
+.fr-day .bar i.cf{ background:#C08552; }
+.fr-day .bar i.cf.over{ background: var(--coral); }
+.cf-new{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.cf-new[hidden]{ display:none; }
+.cf-new input{ width:100%; box-sizing:border-box; height:44px; border-radius:12px; border:1px solid var(--line); background: var(--panel); color: var(--ink); font-family: var(--font-display); font-size:14px; padding:0 12px; outline:none; }
+.cf-new-row{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+#cfSugar button[aria-pressed="true"]{ background: rgba(192,133,82,0.16); border-color: rgba(192,133,82,0.5); color: var(--ink); }
 /* --- CLAUDE'A İLET --- */
 .id-types{ display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px; }
 .id-types button{ min-height:40px; border-radius:11px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); font-family: var(--font-display); font-size:13px; font-weight:600; cursor:pointer; padding:0 4px; }
@@ -1397,6 +1413,12 @@ html{ color-scheme: dark; }
       <div class="fr-list" id="sumFruitList"></div>
       <div class="fr-segs" id="sumFruitSegs" aria-hidden="true"></div>
       <div class="t-sub fr-kcal" id="sumFruitKcal"></div>
+    </button>
+
+    <button class="tile span2" type="button" id="sumCoffeeTile" aria-label="Kahve">
+      <div class="t-head"><span class="t-label">Kahve</span><span class="t-big" style="font-size:18px;" id="sumCoffeeCount">0<small> bardak</small></span></div>
+      <div class="cf-meta" id="sumCoffeeMeta"></div>
+      <div class="t-bar"><div id="sumCoffeeBar" style="width:0; background:#C08552;"></div></div>
     </button>
 
     <button class="tile span2" type="button" data-open-edit="sleepHours">
@@ -2452,6 +2474,34 @@ html{ color-scheme: dark; }
   </div>
 </div>
 
+<div class="bc-modal" id="cfModal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="bc-sheet">
+    <div class="bc-head"><div><span class="eyebrow">Kahve</span><h2 id="cfTitle">Bugün içtiğim kahveler</h2></div><button class="drawer-close" id="cfClose" type="button" aria-label="Kapat">✕</button></div>
+    <div class="fr-sum" id="cfSum"></div>
+    <div class="cf-cafbar" id="cfCafBar"></div>
+    <div id="cfToday"></div>
+    <div class="pr-lab">Şeker</div>
+    <div class="pr-seg" id="cfSugar"><button type="button" data-sugar="0">Şekersiz</button><button type="button" data-sugar="1">Az şekerli</button><button type="button" data-sugar="2">Şekerli</button></div>
+    <div class="pr-lab">Otomattan ekle</div>
+    <div class="fr-grid" id="cfGrid"></div>
+    <button type="button" class="bc-ghost" id="cfNewBtn" style="width:100%; margin-top:8px; height:44px;">+ Listede olmayan içecek</button>
+    <div class="cf-new" id="cfNewForm" hidden>
+      <input type="text" id="cfNewName" placeholder="Adı (örn. Karamelli latte)" autocomplete="off" aria-label="İçeceğin adı">
+      <div class="cf-new-row">
+        <input type="number" id="cfNewKcal" inputmode="numeric" placeholder="Kalori (kcal)" aria-label="Kalori">
+        <input type="number" id="cfNewCaf" inputmode="numeric" placeholder="Kafein (mg) · 60" aria-label="Kafein">
+      </div>
+      <button type="button" class="btn-save" id="cfNewSave" style="margin:0;">Listeye ekle</button>
+    </div>
+    <div class="pr-lab">Son 7 gün · kafein</div>
+    <div class="fr-week" id="cfWeek"></div>
+    <p class="fr-week-hint" id="cfWeekHint"></p>
+    <div class="pr-lab">Kalori</div>
+    <button type="button" class="pr-chk" id="cfKcalSync" aria-pressed="true">Kalorisini günün kalorisine ekle</button>
+    <p class="fr-week-hint">Değerler otomat bardağına (~150–200 ml) göre yaklaşıktır.</p>
+  </div>
+</div>
+
 <!-- HAFTA KARTI -->
 <section class="full-panel" id="weekCardPanel">
   <div class="panel-inner">
@@ -3469,6 +3519,7 @@ html{ color-scheme: dark; }
   let currentDayOfflineMiss = false; // gün telefonda yoksa kaydederken buluttakini ezmemek için
   async function loadDayData(dateStr, serverOnly) {
     if (window.frRefresh && !serverOnly) window.frRefresh(dateStr);
+    if (window.cfRefresh && !serverOnly) window.cfRefresh(dateStr);
     if(!auth.currentUser) return;
     const mySeq = ++dayLoadSeq; // hızlı gün değiştirmede geç gelen eski cevap ekrana yazılmasın
     clearFields();
@@ -6516,8 +6567,8 @@ mainPPBtn.addEventListener("click", () => {
 mainPPBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mainPPBtn.click(); } });
 
 // --- YEDEKLEME MOTORU ---
-const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "fruits"];
-const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", fruits: "meyve günü" };
+const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "fruits", "coffee"];
+const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", fruits: "meyve günü", coffee: "kahve günü" };
 
 function backupAgeText() {
   let at = 0;
@@ -11972,6 +12023,17 @@ if (themeToggle) {
         out.push(`Meyve: ${F.length} gün kayıtlı, günde ortalama ${fx(tot / F.length)} meyve (en çok: ${top})`);
       }
     } catch (e) {}
+    // Kahve
+    try {
+      const cfS = await getDocs(collection(db, "users", uid, "coffee"));
+      const K = []; cfS.forEach(d => { const x = d.data(); if (inR(x.date || d.id) && (x.cups || []).length) K.push(x); });
+      if (K.length) {
+        const cups = K.reduce((a, x) => a + x.cups.length, 0), caf = K.reduce((a, x) => a + x.cups.reduce((b, c) => b + (Number(c.caf) || 0), 0), 0);
+        const lastMins = K.map(x => { const t = new Date(Math.max(...x.cups.map(c => c.at || 0))); return t.getHours() * 60 + t.getMinutes(); }).filter(v => v > 0);
+        const lm = lastMins.length ? Math.round(lastMins.reduce((a, v) => a + v, 0) / lastMins.length) : 0;
+        out.push(`Kahve: ${K.length} gün kayıtlı, günde ortalama ${fx(cups / K.length)} bardak, ~${Math.round(caf / K.length)} mg kafein${lm ? `, son kahve ortalama ${String(Math.floor(lm / 60)).padStart(2, "0")}:${String(lm % 60).padStart(2, "0")}` : ""}`);
+      }
+    } catch (e) {}
     return out.join("\n");
   }
   window.kcContext = kcContext;
@@ -12149,6 +12211,160 @@ if (themeToggle) {
     await frSet(name, 1);
   });
   document.getElementById("frCustom").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("frCustomAdd").click(); } });
+
+  // ====== KAHVE (otomat içecekleri) ======
+  // users/{uid}/coffee/{YYYY-MM-DD} -> { date, cups: [{ id, name, kcal, caf, sugar, at }], kcal, caf }
+  // users/{uid}/records/coffeePrefs -> { custom: [{ name, kcal, caf }], sugar: 0|1|2, kcalSync, limit }
+  // Otomat bardağı (~150–200 ml) için yaklaşık değerler: [ad, kcal, kafein mg, simge]
+  const CF_LIST = [
+    ["Espresso", 5, 65, "☕"], ["Americano", 10, 80, "☕"], ["Sade kahve", 5, 60, "☕"], ["Sütlü kahve", 70, 60, "🥛"],
+    ["Cappuccino", 80, 65, "☕"], ["Latte", 100, 65, "🥛"], ["Mocha", 130, 60, "🍫"], ["3'ü 1 arada", 70, 40, "☕"],
+    ["Türk kahvesi", 10, 60, "☕"], ["Filtre kahve", 5, 95, "☕"], ["Sıcak çikolata", 120, 5, "🍫"], ["Çay", 2, 30, "🍵"]
+  ];
+  const CF_SUGAR = [["Şekersiz", 0], ["Az şekerli", 12], ["Şekerli", 24]];
+  const CF = { date: null, cups: [], custom: [], sugar: 0, kcalSync: true, limit: 400, prefsLoaded: false, week: {} };
+  const cfRef = (d) => doc(db, "users", auth.currentUser.uid, "coffee", d);
+  const cfPrefRef = () => doc(db, "users", auth.currentUser.uid, "records", "coffeePrefs");
+  const cfAll = () => [...CF.custom.map(c => [c.name, c.kcal, c.caf, "⭐"]), ...CF_LIST.filter(x => !CF.custom.some(c => c.name === x[0]))];
+  const cfSum = (cups, k) => Math.round((cups || []).reduce((a, c) => a + (Number(c[k]) || 0), 0));
+  const cfTime = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const cfOpen = () => document.getElementById("cfModal").classList.contains("is-active");
+
+  async function cfLoadPrefs() {
+    if (CF.prefsLoaded || !auth.currentUser) return;
+    try {
+      const s = await getDocFast(cfPrefRef());
+      if (s.exists()) { const d = s.data(); CF.custom = Array.isArray(d.custom) ? d.custom : []; CF.sugar = parseInt(d.sugar) || 0; CF.kcalSync = d.kcalSync !== false; CF.limit = parseInt(d.limit) || 400; }
+    } catch (e) {}
+    CF.prefsLoaded = true;
+  }
+  async function cfLoad(dateStr) {
+    if (!auth.currentUser) return;
+    CF.date = dateStr || document.getElementById("logDate").value || todayLocalStr();
+    const want = CF.date;
+    await cfLoadPrefs();
+    const apply = (s) => { if (CF.date !== want) return; CF.cups = (s && s.exists() && Array.isArray(s.data().cups)) ? s.data().cups : []; };
+    try { apply(await getDocFast(cfRef(want), (fresh) => { apply(fresh); cfTile(); if (cfOpen()) cfRender(); })); } catch (e) { CF.cups = []; }
+    cfTile();
+  }
+  window.cfRefresh = (d) => cfLoad(d);
+
+  function cfTile() {
+    const n = CF.cups.length, caf = cfSum(CF.cups, "caf");
+    document.getElementById("sumCoffeeCount").innerHTML = `${n}<small> bardak</small>`;
+    const last = CF.cups.length ? CF.cups[CF.cups.length - 1] : null;
+    document.getElementById("sumCoffeeMeta").innerHTML = n
+      ? `<span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span> · son ${cfTime(last.at)}${cfSum(CF.cups, "kcal") ? ` · ~${cfSum(CF.cups, "kcal")} kcal` : ""}`
+      : `<span class="t-sub">Kahve içince dokun</span>`;
+    const pct = Math.min(100, caf / CF.limit * 100);
+    const bar = document.getElementById("sumCoffeeBar");
+    bar.style.width = pct + "%"; bar.style.background = caf > CF.limit ? "var(--coral)" : "#C08552";
+  }
+
+  async function cfSave() {
+    try { await setDoc(cfRef(CF.date), { date: CF.date, cups: CF.cups, kcal: cfSum(CF.cups, "kcal"), caf: cfSum(CF.cups, "caf") }); }
+    catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+  }
+  function cfSyncKcal(kcal, sign) {
+    if (!kcal || !CF.kcalSync || CF.date !== document.getElementById("logDate").value) return;
+    const el = document.getElementById("caloriesIn"); const cur = parseFloat(el.value) || 0; const x = Math.max(0, cur + kcal * sign);
+    el.value = x ? Math.round(x) : "";
+    try { updateCalorieBalance(); } catch (e) {}
+    saveFoodsToDay();
+  }
+  async function cfAdd(name) {
+    const d = cfAll().find(x => x[0] === name); if (!d) return;
+    const sugarK = CF_SUGAR[CF.sugar][1];
+    const isToday = CF.date === todayLocalStr();
+    const cup = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, kcal: d[1] + sugarK, caf: d[2], sugar: CF.sugar, at: isToday ? Date.now() : new Date(`${CF.date}T12:00`).getTime() };
+    const before = cfSum(CF.cups, "caf");
+    CF.cups = [...CF.cups, cup];
+    cfTile(); cfRender();
+    if (before <= CF.limit && cfSum(CF.cups, "caf") > CF.limit) showAppToast(`Bugün ~${cfSum(CF.cups, "caf")} mg kafein oldu, günlük ${CF.limit} mg sınırını geçtin`);
+    else showAppToast(`${name} eklendi · ~${cup.caf} mg kafein`);
+    cfSyncKcal(cup.kcal, 1);
+    await cfSave();
+  }
+  async function cfRemove(id) {
+    const c = CF.cups.find(x => x.id === id); if (!c) return;
+    CF.cups = CF.cups.filter(x => x.id !== id);
+    cfTile(); cfRender(); cfSyncKcal(c.kcal, -1);
+    await cfSave();
+  }
+
+  async function cfLoadWeek() {
+    const end = CF.date;
+    const days = Array.from({ length: 7 }, (_, i) => shiftDateStr(end, i - 6));
+    const snaps = await Promise.all(days.map(d => getDocFast(cfRef(d)).catch(() => null)));
+    CF.week = {}; days.forEach((d, i) => { const s = snaps[i]; const cups = s && s.exists() ? (s.data().cups || []) : []; CF.week[d] = { n: cups.length, caf: cfSum(cups, "caf") }; });
+    if (cfOpen()) cfRender();
+  }
+
+  function cfRender() {
+    const n = CF.cups.length, caf = cfSum(CF.cups, "caf"), kcal = cfSum(CF.cups, "kcal");
+    if (CF.date in CF.week) CF.week[CF.date] = { n, caf };
+    const isToday = CF.date === todayLocalStr();
+    document.getElementById("cfTitle").textContent = isToday ? "Bugün içtiğim kahveler" : bkD(CF.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " kahveleri";
+    document.getElementById("cfSum").innerHTML = `<b>${n}</b> bardak${n ? ` · <span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span>${kcal ? ` · ~${kcal} kcal` : ""}` : ""}<span>sınır ${CF.limit} mg</span>`;
+    document.getElementById("cfCafBar").innerHTML = `<i style="width:${Math.min(100, caf / CF.limit * 100)}%;" class="${caf > CF.limit ? "over" : ""}"></i>`;
+    document.getElementById("cfToday").innerHTML = n ? CF.cups.slice().reverse().map(c => `
+      <div class="fr-row"><span class="cf-t">${isToday ? cfTime(c.at) : ""}</span><span class="fr-n">${escHTML(c.name)}<small>${c.caf} mg${c.kcal ? ` · ${c.kcal} kcal` : ""}${c.sugar ? ` · ${CF_SUGAR[c.sugar][0].toLocaleLowerCase("tr-TR")}` : ""}</small></span>
+        <button type="button" data-cf-del="${c.id}" aria-label="${escHTML(c.name)} sil">−</button></div>`).join("")
+      : `<p class="fr-empty">Aşağıdan içtiğin içeceğe dokun; saatiyle kaydedilir.</p>`;
+    document.getElementById("cfGrid").innerHTML = cfAll().map(([nm, k, cf, ic]) => {
+      const cnt = CF.cups.filter(c => c.name === nm).length;
+      return `<button type="button" class="fr-pick${cnt ? " on" : ""}" data-cf-add="${escHTML(nm)}"><span>${ic}</span>${escHTML(nm)}<small>${cf} mg</small>${cnt ? `<b>${cnt}</b>` : ""}</button>`;
+    }).join("");
+    document.querySelectorAll("#cfSugar [data-sugar]").forEach(b => b.setAttribute("aria-pressed", String(parseInt(b.dataset.sugar) === CF.sugar)));
+    document.getElementById("cfKcalSync").setAttribute("aria-pressed", String(CF.kcalSync));
+    const days = Object.keys(CF.week).sort();
+    const max = Math.max(CF.limit, ...days.map(d => CF.week[d].caf));
+    document.getElementById("cfWeek").innerHTML = days.map(d => `<div class="fr-day${d === CF.date ? " cur" : ""}"><div class="bar"><i style="height:${max ? CF.week[d].caf / max * 100 : 0}%;" class="cf ${CF.week[d].caf > CF.limit ? "over" : ""}"></i></div><b>${CF.week[d].n || ""}</b><span>${bkD(d).toLocaleDateString("tr-TR", { weekday: "short" }).slice(0, 2)}</span></div>`).join("");
+    const avg = days.length ? Math.round(days.reduce((a, d) => a + CF.week[d].n, 0) / days.length * 10) / 10 : 0;
+    document.getElementById("cfWeekHint").textContent = days.length ? `Son 7 günde günde ortalama ${String(avg).replace(".", ",")} bardak. Uykun için son kahveyi yatmadan 6–8 saat önce içmek iyi olur.` : "";
+  }
+
+  document.getElementById("sumCoffeeTile").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
+    if (CF.date !== document.getElementById("logDate").value) await cfLoad();
+    document.getElementById("cfNewForm").hidden = true;
+    document.getElementById("cfModal").classList.add("is-active");
+    cfRender(); cfLoadWeek();
+  });
+  document.getElementById("cfClose").addEventListener("click", () => document.getElementById("cfModal").classList.remove("is-active"));
+  document.getElementById("cfModal").addEventListener("click", (e) => {
+    if (e.target.id === "cfModal") { e.currentTarget.classList.remove("is-active"); return; }
+    const a = e.target.closest("[data-cf-add]"); if (a) { cfAdd(a.dataset.cfAdd); return; }
+    const d = e.target.closest("[data-cf-del]"); if (d) { cfRemove(d.dataset.cfDel); return; }
+    const s = e.target.closest("[data-sugar]");
+    if (s) { CF.sugar = parseInt(s.dataset.sugar); cfRender(); setDoc(cfPrefRef(), { sugar: CF.sugar }, { merge: true }).catch(() => {}); }
+  });
+  document.getElementById("cfKcalSync").addEventListener("click", function () {
+    CF.kcalSync = !CF.kcalSync; this.setAttribute("aria-pressed", String(CF.kcalSync));
+    setDoc(cfPrefRef(), { kcalSync: CF.kcalSync }, { merge: true }).catch(() => {});
+  });
+  // Kendi içeceğini ekle (otomatta olup listede olmayanlar)
+  document.getElementById("cfNewBtn").addEventListener("click", () => {
+    const f = document.getElementById("cfNewForm"); f.hidden = !f.hidden;
+    if (!f.hidden) { ["cfNewName", "cfNewKcal", "cfNewCaf"].forEach(id => { document.getElementById(id).value = ""; }); document.getElementById("cfNewName").focus(); }
+  });
+  document.getElementById("cfNewSave").addEventListener("click", async () => {
+    let name = document.getElementById("cfNewName").value.trim();
+    if (!name) { showAppToast("İçeceğin adını yaz"); return; }
+    name = name.charAt(0).toLocaleUpperCase("tr-TR") + name.slice(1);
+    const kcal = Math.max(0, parseInt(document.getElementById("cfNewKcal").value) || 0);
+    const caf = Math.max(0, parseInt(document.getElementById("cfNewCaf").value) || 60);
+    CF.custom = [{ name, kcal, caf }, ...CF.custom.filter(c => c.name !== name)].slice(0, 20);
+    await setDoc(cfPrefRef(), { custom: CF.custom }, { merge: true }).catch(() => {});
+    document.getElementById("cfNewForm").hidden = true;
+    cfRender();
+    showAppToast(`${name} listeye eklendi`);
+  });
+  window.cfRemoveCustom = async (name) => {
+    CF.custom = CF.custom.filter(c => c.name !== name);
+    await setDoc(cfPrefRef(), { custom: CF.custom }, { merge: true }).catch(() => {});
+    cfRender();
+  };
 
 window.addEventListener('load', loadTheme);
 
