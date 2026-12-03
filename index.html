@@ -1067,6 +1067,36 @@ html{ color-scheme: dark; }
 .rc-vol .t{ flex:1; height:12px; border-radius:4px; background: var(--panel-2); position:relative; }
 .rc-vol .t i{ position:absolute; left:0; top:0; bottom:0; border-radius:4px; }
 .rc-vol .t s{ position:absolute; top:-3px; bottom:-3px; width:2px; background: var(--ink-faint); opacity:.6; }
+.k14-lab{ display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin:16px 0 8px; }
+.k14-hint{ font-size:11px; line-height:1.45; color:var(--ink-faint); margin:6px 0 0; }
+.k14-mh{ display:flex; justify-content:space-between; align-items:center; margin:18px 0 8px; }
+.k14-mh .k14-lab{ margin:0; }
+.k14-link{ background:none; border:none; color:#3DDC97; font-family:var(--font-display); font-size:12px; font-weight:600; cursor:pointer; padding:6px 4px; min-height:32px; }
+.k14-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.k14-chip{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-family:var(--font-display); text-align:left; cursor:pointer; min-height:46px; }
+.k14-chip:active{ transform:scale(.97); }
+.k14-chip b{ font-size:13px; font-weight:600; }
+.k14-chip span{ font-size:11px; color:var(--ink-dim); font-family:var(--font-mono); }
+.k14-chip.del{ border-color:rgba(255,107,129,.55); }
+.k14-chip.del::after{ content:"×"; position:absolute; top:-7px; right:-7px; width:20px; height:20px; border-radius:50%; background:#FF6B81; color:#0A0C14; font-size:14px; line-height:20px; text-align:center; font-weight:700; }
+.k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
+.k14-mform .input-shell input{ padding:11px 10px; }
+.k14-mform[hidden]{ display:none; }
+.k14-mform button{ grid-column:1 / -1; min-height:42px; border-radius:12px; border:1px solid rgba(61,220,151,.45); background:rgba(61,220,151,.12); color:var(--ink); font-family:var(--font-display); font-weight:600; font-size:13px; cursor:pointer; }
+.k14-pain{ display:grid; grid-template-columns:repeat(11, minmax(0,1fr)); gap:4px; }
+.k14-pain button{ min-height:40px; border-radius:9px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-dim); font-family:var(--font-mono); font-weight:700; font-size:13px; padding:0; cursor:pointer; }
+.k14-pain button[aria-pressed="true"]{ color:#0A0C14; border-color:transparent; }
+.k14-pain-scale{ display:flex; justify-content:space-between; font-size:10px; color:var(--ink-faint); margin-top:4px; }
+.rc-vol .a{ flex:0 0 50px; text-align:right; font-size:11px; color:var(--ink-faint); font-family:var(--font-mono); white-space:nowrap; }
+.rc-vol .a.warn{ color:#FFB46B; } .rc-vol .a.bad{ color:#FF6B81; }
+.k14-mz{ display:flex; align-items:baseline; gap:8px; padding:8px 0; border-top:1px solid var(--line-soft); font-size:13px; color:var(--ink); }
+.k14-mz:first-child{ border-top:none; }
+.k14-mz .n{ flex:1; color:var(--ink-dim); }
+.k14-mz .v{ font-family:var(--font-mono); font-weight:700; }
+.k14-mz .d{ flex:0 0 52px; text-align:right; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); }
+.k14-mz .d.up{ color:#3DDC97; } .k14-mz .d.down{ color:#FF9F5B; }
+.k14-mz .t{ flex:0 0 72px; text-align:right; font-size:11px; color:var(--ink-faint); }
+.k14-mz.arm .n{ color:var(--ink); font-weight:600; }
 .rc-vol .v{ flex:0 0 60px; white-space:nowrap; text-align:right; font-family: var(--font-mono); font-size:12px; }
 .rc-note{ font-size:12px; line-height:1.5; color: var(--ink-faint); margin:10px 0 0; }
 .rc-note:empty{ display:none; }
@@ -1770,6 +1800,16 @@ html{ color-scheme: dark; }
             <p style="color: var(--ink-faint); font-size: 12px; text-align: center;">Yükleniyor...</p>
           </div>
         </section>
+        <section class="card" id="k14PainCard">
+          <div class="card-head"><div class="tag"><span class="dot" style="background:#FF6B81;"></span><h2>Ağrı / sakatlık</h2></div><span class="hint">bu antrenman</span></div>
+          <div class="card-body">
+            <div class="k14-pain" id="k14PainScale" role="group" aria-label="Ağrı puanı 0–10"></div>
+            <div class="k14-pain-scale"><span>0 yok</span><span>5 orta</span><span>10 çok kötü</span></div>
+            <div class="input-shell" style="margin-top:10px;"><input type="text" id="k14PainNote" placeholder="Bölge / hareket (örn. sol omuz, bench'te)" maxlength="160" autocomplete="off"></div>
+            <button type="button" class="btn-save" id="k14PainSave" style="margin-top:10px;">Ağrıyı kaydet</button>
+            <p class="k14-hint" id="k14PainHint">0 = ağrı yok. Koçun raporunda görünür.</p>
+          </div>
+        </section>
         <!-- ANTRENMAN VERİMLİLİK SKORU KARTI -->
 <section class="card">
   <div class="card-head">
@@ -1913,6 +1953,10 @@ html{ color-scheme: dark; }
           </div>
           <span id="pdfOutHint" style="font-size:11px; line-height:1.45; color:var(--ink-faint); display:block; margin-bottom:18px;">Okunaklı, renkli rapor.</span>
 
+          <span style="font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:8px;">Rapor aralığı</span>
+          <div class="pr-seg" id="k14RangeSeg" style="margin-bottom:6px;"><button type="button" data-r="14" aria-pressed="true">14 gün</button><button type="button" data-r="28" aria-pressed="false">28 gün</button><button type="button" data-r="stats" aria-pressed="false">İstatistik</button></div>
+          <span id="k14RangeHint" style="font-size:11px; line-height:1.45; color:var(--ink-faint); display:block; margin-bottom:18px;"></span>
+
           <span style="font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:8px;">Zemin Rengi</span>
           <div style="display:flex; gap:8px; margin-bottom:18px;">
             <button type="button" class="pdf-opt-btn is-active" data-group="theme" data-value="light" style="flex:1; background:var(--panel-2); border:1px solid var(--line-soft); color:var(--ink); padding:10px; border-radius:10px; font-family:var(--font-display); font-weight:600; font-size:12px; cursor:pointer;">Açık</button>
@@ -2019,6 +2063,9 @@ html{ color-scheme: dark; }
             <div class="field"><label>Kilo <span class="unit">KG</span></label><div class="input-shell accent-acid"><input type="number" step="0.1" id="weightValue"></div></div>
             <div class="field"><label>Yağ Oranı <span class="unit">%</span></label><div class="input-shell accent-fire"><input type="number" step="0.1" id="bodyFatValue"></div></div>
           </div>
+          <span class="k14-lab">Nerede tartıldın?</span>
+          <div class="pr-seg" id="k14Src" role="group" aria-label="Tartı yeri"><button type="button" data-v="ev" aria-pressed="true">Sabah · ev</button><button type="button" data-v="salon" aria-pressed="false">Öğleden sonra · salon</button></div>
+          <p class="k14-hint" id="k14SrcHint"></p>
         </div>
       </section>
 
@@ -2069,6 +2116,17 @@ html{ color-scheme: dark; }
             <div class="field"><label><span class="arrow-out">▼</span> Yakılan <span class="unit">KCAL</span></label><div class="input-shell accent-fire"><input type="number" id="caloriesOut"></div></div>
           </div>
           <div class="calorie-balance"><span class="cb-label">Net Denge</span><span class="cb-value" id="calorieBalance">— kcal</span></div>
+          <span class="k14-lab">Bu günün kalori kaydı</span>
+          <div class="pr-seg" id="k14Full" role="group" aria-label="Kalori kaydı tam mı"><button type="button" data-v="1" aria-pressed="false">Tam gün</button><button type="button" data-v="0" aria-pressed="false">Kısmi gün</button></div>
+          <p class="k14-hint" id="k14FullHint"></p>
+          <div class="k14-mh"><span class="k14-lab">Hazır öğünler · dokun, ekle</span><button type="button" id="k14MealEdit" class="k14-link">Düzenle</button></div>
+          <div class="k14-chips" id="k14MealChips"></div>
+          <div class="k14-mform" id="k14MealForm" hidden>
+            <div class="input-shell"><input type="text" id="k14MealName" placeholder="Öğün adı" maxlength="40" autocomplete="off"></div>
+            <div class="input-shell"><input type="number" id="k14MealKcal" placeholder="kcal" inputmode="numeric"></div>
+            <div class="input-shell"><input type="number" id="k14MealProt" placeholder="prot g" inputmode="decimal"></div>
+            <button type="button" id="k14MealAdd">Öğünü ekle</button>
+          </div>
         </div>
       </section>
 
@@ -2951,7 +3009,7 @@ html{ color-scheme: dark; }
   <section class="full-panel" id="mezuraPanel">
     <div class="panel-inner">
       <div class="panel-head">
-        <div><span class="eyebrow">Omuz · bel · Adonis oranı</span><span class="panel-title">Mezura</span></div>
+        <div><span class="eyebrow">Omuz · bel · kol · göğüs · uyluk</span><span class="panel-title">Mezura</span></div>
         <button class="drawer-close" id="mezuraCloseBtn" type="button">✕</button>
       </div>
 
@@ -2973,7 +3031,24 @@ html{ color-scheme: dark; }
                 <label>Bel Çevresi <span class="unit">CM</span></label>
                 <div class="input-shell accent-fire"><input type="number" id="waistMeasure" placeholder="Örn: 82.0" step="0.1"></div>
               </div>
+              <div class="field">
+                <label>Sağ kol (pump) <span class="unit">CM</span></label>
+                <div class="input-shell accent-acid"><input type="number" id="k14RightArm" placeholder="Örn: 38.5" step="0.1"></div>
+              </div>
+              <div class="field">
+                <label>Sol kol (pump) <span class="unit">CM</span></label>
+                <div class="input-shell accent-acid"><input type="number" id="k14LeftArm" placeholder="Örn: 38.0" step="0.1"></div>
+              </div>
+              <div class="field">
+                <label>Göğüs <span class="unit">CM</span></label>
+                <div class="input-shell accent-blue"><input type="number" id="k14Chest" placeholder="Örn: 104.0" step="0.1"></div>
+              </div>
+              <div class="field">
+                <label>Uyluk <span class="unit">CM</span></label>
+                <div class="input-shell accent-coral"><input type="number" id="k14Thigh" placeholder="Örn: 60.0" step="0.1"></div>
+              </div>
             </div>
+            <p class="k14-hint">Kolları pump halinde, aynı noktadan ölç. Uyluk: ortası, sağ bacak.</p>
 
             <div id="adonisLiveBadge" style="display:none; margin-top: 14px; align-items:center; justify-content:space-between; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px;">
               <div>
@@ -2985,6 +3060,11 @@ html{ color-scheme: dark; }
 
             <button type="button" id="saveMezuraBtn" class="btn-save" style="margin-top: 14px;">Ölçümü kaydet</button>
           </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Son ölçümler</h2></div><span class="hint">değişim · tarih</span></div>
+          <div class="card-body" id="k14MzList"></div>
         </section>
 
         <!-- MEZURA TRENDİ (GRAFİK) KARTI -->
@@ -3684,6 +3764,7 @@ html{ color-scheme: dark; }
         dailyCheckedPrayers = [];
         dailyFoods = [];
       }
+      if (window.k14DayLoaded) window.k14DayLoaded(docSnap.exists() ? docSnap.data() : null);
       renderFoodLog();
       // İnternet bekleyen fotoğraf varsa onu göster
       if (pendingPhoto && pendingPhoto.file) {
@@ -4100,7 +4181,9 @@ saveBtn.addEventListener("click", async () => {
     training: document.getElementById("trainingType").value || "",
     note: document.getElementById("dayNote").value || "",
     driveLink: document.getElementById("pdfLinkInput").value || "",
-    foods: dailyFoods
+    foods: dailyFoods,
+    weightSrc: document.getElementById("weightValue").value ? (K14.src || "ev") : "",
+    calFull: K14.full
   };
 
   // --- 3. KAYDET (internet yoksa telefona yazılır, gelince Firebase kendisi gönderir) ---
@@ -4300,7 +4383,7 @@ saveBtn.addEventListener("click", async () => {
       deep: g(x => { const t = n0(x.deepH) + n0(x.deepM) / 60; return t > 0 ? t : null; }),
       rem: g(x => { const t = n0(x.remH) + n0(x.remM) / 60; return t > 0 ? t : null; }),
       score: g(x => nn(x.sleepScore)),
-      calIn: g(x => nn(x.calIn)), calOut: g(x => nn(x.calOut)),
+      calIn: g(x => nn(x.calIn)), calOut: g(x => nn(x.calOut)), calFullV: g(x => k14FullDay(x) ? nn(x.calIn) : null),
       pro: g(x => nn(x.protein)), carb: g(x => nn(x.carb)), fat_g: g(x => nn(x.fat)),
       sups: g(x => Array.isArray(x.supplementsArray) ? x.supplementsArray : null),
       prayers: g(x => Array.isArray(x.prayerArray) ? x.prayerArray : null),
@@ -4402,7 +4485,7 @@ saveBtn.addEventListener("click", async () => {
     const kcalP = (pA || 0) * 4, kcalC = (cA || 0) * 4, kcalF = (fA || 0) * 9, kTot = kcalP + kcalC + kcalF;
     const netA = avg(net);
     body.innerHTML = stKpis([
-      { k: "Ort. alınan", v: fmt(avg(S.calIn)) + " kcal" },
+      { k: "Ort. alınan", v: fmt(avg(S.calFullV)) + " kcal", s: "tam günler" },
       { k: "Ort. yakılan", v: fmt(avg(S.calOut)) + " kcal" },
       { k: "Ort. net", v: netA !== null ? `${netA > 0 ? "+" : ""}${fmt(netA)} kcal` : "—", s: netA !== null ? (netA < 0 ? "açık" : "fazla") : "", c: netA !== null ? (netA < 0 ? "good" : "bad") : "" },
       { k: "Toplam açık", v: fmt(-sum(net.filter(x => x !== null && x < 0))) + " kcal", s: `≈ ${fmt(-sum(net.filter(x => x !== null)) / 7700, 2)} kg yağ` },
@@ -5866,6 +5949,7 @@ saveBtn.addEventListener("click", async () => {
       ]);
       const prMap = prSnapH.exists() ? prSnapH.data() : {};
       const exs = (docSnap.exists() && Array.isArray(docSnap.data().exercises)) ? docSnap.data().exercises : [];
+      if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data().pain : null);
       let setCount = 0;
       exs.forEach(ex => (ex.sets || []).forEach(() => { setCount++; }));
       // Bu gün kırılan rekor sayısı (hacim yerine)
@@ -6377,8 +6461,9 @@ saveBtn.addEventListener("click", async () => {
     const dateStr = document.getElementById("mezuraDate").value;
     const sh = document.getElementById("shoulderMeasure").value;
     const wa = document.getElementById("waistMeasure").value;
+    const k14m = { rightArm: document.getElementById("k14RightArm").value, leftArm: document.getElementById("k14LeftArm").value, chest: document.getElementById("k14Chest").value, thigh: document.getElementById("k14Thigh").value };
 
-    if(!sh && !wa) { alert("En az bir ölçüm girmelisin kanka!"); return; }
+    if(!sh && !wa && !Object.values(k14m).some(Boolean)) { alert("En az bir ölçüm girmelisin kanka!"); return; }
 
     const btn = document.getElementById("saveMezuraBtn");
     btn.innerText = "⏳ Yazılıyor...";
@@ -6388,7 +6473,8 @@ saveBtn.addEventListener("click", async () => {
       await setDoc(doc(db, "users", auth.currentUser.uid, "measurements", dateStr), {
         date: dateStr,
         shoulder: sh,
-        waist: wa
+        waist: wa,
+        ...k14m
       });
       btn.innerText = "✅ Kaydedildi";
       setTimeout(() => { btn.innerText = "Ölçümü kaydet"; }, 2000);
@@ -6410,6 +6496,7 @@ saveBtn.addEventListener("click", async () => {
 
       // Tarihe göre sırala
       records.sort((a, b) => new Date(a.date) - new Date(b.date));
+      if (window.k14MzRender) window.k14MzRender(records);
 
       const labels = [];
       const shoulderData = [];
@@ -7192,7 +7279,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
   }
 
   if (pdfConfirmBtn) {
-    pdfConfirmBtn.addEventListener("click", async () => {
+    const k14Gen = async () => {
       if(!auth.currentUser) return;
       const S = { ...pdfSecSel };
       if (!PDF_SECS.some(([k]) => S[k])) { showAppToast("Raporda en az bir bölüm seç"); return; }
@@ -7246,7 +7333,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
         hypSnap.forEach(d => {
           const data = d.data();
           if (data.exercises && data.exercises.length > 0) {
-            workoutDays.push({ date: d.id, exercises: data.exercises });
+            workoutDays.push({ date: d.id, exercises: data.exercises, pain: data.pain || null });
           }
         });
         if (window.rangeStart && window.rangeEnd) {
@@ -7319,8 +7406,10 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
         const weightStart = weights[0] || 0;
         const weightEnd = weights[weights.length - 1] || 0;
         const weightDelta = weightEnd - weightStart;
+        const k14LastW = weights.length ? null : k14LastWeight(snap, window.rangeEnd || todayLocalStr());
 
-        const calIns = rows.map(r => num(r.calIn)).filter(x => x > 0);
+        const calIns = rows.filter(r => k14FullDay(r)).map(r => num(r.calIn));
+        const calPartial = rows.filter(r => num(r.calIn) > 0 && !k14FullDay(r)).length;
         const avgCalIn = calIns.length ? Math.round(calIns.reduce((a,b)=>a+b,0)/calIns.length) : 0;
 
         const proteins = rows.map(r => num(r.protein)).filter(x => x > 0);
@@ -7443,8 +7532,8 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
         const wRows = rows.filter(r => num(r.weight) > 0);
         let trendPts = [];
         if (wRows.length) {
-          let Tw = num(wRows[0].weight), prev = wRows[0].date;
-          wRows.forEach((r, i) => { if (i) { const gap = Math.max(1, Math.round((bkD(r.date) - bkD(prev)) / 86400000)); Tw += (1 - Math.pow(0.85, gap)) * (num(r.weight) - Tw); prev = r.date; } trendPts.push([r.date, Tw]); });
+          let Tw = k14Adj(wRows[0]), prev = wRows[0].date;
+          wRows.forEach((r, i) => { if (i) { const gap = Math.max(1, Math.round((bkD(r.date) - bkD(prev)) / 86400000)); Tw += (1 - Math.pow(0.85, gap)) * (k14Adj(r) - Tw); prev = r.date; } trendPts.push([r.date, Tw]); });
         }
         const gx = 112, gw = W - M - gx, gy = 34, gh = 26;
         if (trendPts.length >= 2) {
@@ -7466,14 +7555,15 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
           for (let i = 1; i < pts.length; i++) pdf.line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
           fill(K.green); pdf.circle(pts[pts.length - 1][0], pts[pts.length - 1][1], 1.1, "F");
           F("r", 6.5); setInk(C.bandDim); tx(dShort(trendPts[0][0]), gx, gy + gh + 5); tx(dShort(trendPts[trendPts.length - 1][0]), W - M, gy + gh + 5, { align: "right" });
-        } else { F("r", 9); setInk(C.bandDim); tx("Bu aralıkta kilo kaydı yok", W - M, 40, { align: "right" }); }
+        } else { F("r", 9); setInk(C.bandDim); tx("Bu aralıkta kilo kaydı yok", W - M, 40, { align: "right" }); if (k14LastW) { F("r", 7.5); tx(`son bilinen: ${trNum1(num(k14LastW.weight))} kg · ${dShort(k14LastW.date)}`, W - M, 46, { align: "right" }); } }
 
         // ---------- KPI KUTULARI ----------
         y = 80;
         const bfRows = rows.filter(r => num(r.bodyFat) > 0);
         const sign = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "±") + trNum(Math.abs(v), d);
         const kpi = [
-          ["Kilo", weightEnd ? trNum1(weightEnd) : "—", weightEnd ? "kg" : "", weights.length > 1 ? `${sign(weightDelta)} kg` : (weights.length ? "tek ölçüm" : "kayıt yok"), C.dim],
+          weightEnd || !k14LastW ? ["Kilo", weightEnd ? trNum1(weightEnd) : "—", weightEnd ? "kg" : "", weights.length > 1 ? `${sign(weightDelta)} kg` : (weights.length ? "tek ölçüm" : "kayıt yok"), C.dim]
+            : ["Kilo (son bilinen)", trNum1(num(k14LastW.weight)), "kg", `${dShort(k14LastW.date)} · aralık dışı`, C.dim],
           ["Yağ oranı", bfRows.length ? "%" + trNum1(num(bfRows[bfRows.length - 1].bodyFat)) : "—", "", bfRows.length > 1 ? `${sign(num(bfRows[bfRows.length - 1].bodyFat) - num(bfRows[0].bodyFat))} puan` : (bfRows.length ? "tek ölçüm" : "kayıt yok"), C.dim],
           ["Yeni rekor", String(prsSetInPeriod.length), "", `${Object.keys(allTimePRs).length} hareket takipte`, K.greenDk],
           ["Antrenman", String(workoutDays.length), "gün", `${rangeDays.length} günün içinde`, C.dim]
@@ -7517,11 +7607,11 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
               F("r", 7.8); setInk(C.dim); tx(fit(r.text, w - 10), x + 6, cy + 3.8);
             } else if (r.t === "bar") {
               F("r", 8.4); setInk(C.dim); tx(fit(r.l, 30), x + 4, cy + 4.4);
-              const bx = x + 36, bw = w - 36 - 14;
+              const bx = x + 36, bw = w - 36 - (r.vt ? 24 : 14);
               fill(C.track); pdf.roundedRect(bx, cy + 2.2, bw, 2.6, 1.3, 1.3, "F");
               const fw = Math.max(0, Math.min(1, r.v / (r.max || 1))) * bw;
               if (fw > 0.5) { fill(r.c || K.violet); pdf.roundedRect(bx, cy + 2.2, Math.max(fw, 2.6), 2.6, 1.3, 1.3, "F"); }
-              F("sb", 8.2); setInk(C.ink); tx(String(r.v), x + w - 4, cy + 4.4, { align: "right" });
+              F("sb", 8.2); setInk(C.ink); tx(String(r.vt != null ? r.vt : r.v), x + w - 4, cy + 4.4, { align: "right" });
             } else if (r.t === "strip") {
               const n = r.days.length, gapS = n > 40 ? 0.4 : 0.8, sw = (w - 8 - gapS * (n - 1)) / n;
               r.days.forEach((d, i) => { fill(r.on.has(d) ? K.green : C.track); pdf.roundedRect(x + 4 + i * (sw + gapS), cy + 1.5, sw, 6, Math.min(1, sw / 3), Math.min(1, sw / 3), "F"); });
@@ -7570,7 +7660,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
         // Beslenme + Vücut
         if (S.beslenme) {
           const r = [];
-          r.push(st("Ortalama kalori", avgCalIn ? `${avgCalIn.toLocaleString("tr-TR")} kcal` : "kayıt yok", calIns.length ? `${calIns.length} gün` : ""));
+          r.push(st("Ortalama kalori", avgCalIn ? `${avgCalIn.toLocaleString("tr-TR")} kcal` : (calPartial ? "tam gün yok" : "kayıt yok"), calIns.length ? `${calIns.length} tam gün${calPartial ? ` +${calPartial} kısmi` : ""}` : (calPartial ? `${calPartial} kısmi` : "")));
           r.push(st("Ortalama protein", avgProtein ? `${avgProtein} g` : "kayıt yok", proteins.length ? `${proteins.length} gün` : ""));
           const tgt = hgGet("Günlük hedef"); if (tgt) r.push(st("Günlük hedef", tgt));
           const bak = hgGet("Bakım"); if (bak) r.push(st("Bakım kalorisi", bak.split(" (")[0]));
@@ -7580,9 +7670,11 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
           const r = [];
           if (bfRows.length) r.push(st("Yağ oranı", bfRows.length > 1 ? `%${trNum(num(bfRows[0].bodyFat))} → %${trNum(num(bfRows[bfRows.length - 1].bodyFat))}` : `%${trNum(num(bfRows[0].bodyFat))}`));
           if (weights.length) r.push(st("Kilo", weights.length > 1 ? `${trNum(weightStart)} → ${trNum(weightEnd)} kg` : `${trNum(weightEnd)} kg`, `${weights.length} tartı`));
+          else if (k14LastW) r.push(st("Son bilinen kilo", `${trNum(num(k14LastW.weight))} kg`, dShort(k14LastW.date)));
           if (lastMeasure) {
             if (lastMeasure.shoulder || lastMeasure.waist) r.push(st("Omuz / bel", `${lastMeasure.shoulder || "—"} / ${lastMeasure.waist || "—"} cm`));
             if (lastMeasure.shoulder && lastMeasure.waist) r.push(st("Adonis indeksi", trNum(parseFloat(lastMeasure.shoulder) / parseFloat(lastMeasure.waist), 2)));
+            k14PdfMz(measurements).forEach(x => r.push(st(x[0], x[1], x[2])));
           }
           small("Vücut", K.amber, r);
         }
@@ -7609,6 +7701,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
             const on = new Set(workoutDays.map(w => w.date));
             card(`Antrenman günleri · ${workoutDays.length}/${rangeDays.length}`, K.green, [{ t: "strip", days: rangeDays, on }]);
           }
+          try { k14PdfTraining({ card, st, K, hypSnap, rEnd, workoutDays, trNum, dShort }); } catch (e) { console.error("k14 pdf", e); }
         }
         // Takviye, maç, ders, namaz
         if (S.takviye && supList.length) {
@@ -7662,6 +7755,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
             workoutDays.forEach(w => {
               r.push({ t: "sub", text: `${dShort(w.date)} · ${bkD(w.date).toLocaleDateString("tr-TR", { weekday: "long" })}` });
               w.exercises.forEach(ex => r.push({ t: "line", text: `${ex.name}: ${(ex.sets || []).filter(s => num(s.reps) || num(s.weight)).map(s => `${trNum(num(s.weight))}×${parseInt(s.reps) || 0}`).join(", ") || "set yok"}` }));
+              if (w.pain && (w.pain.score > 0 || w.pain.note)) r.push({ t: "line", text: `Ağrı ${w.pain.score != null ? w.pain.score + "/10" : ""}${w.pain.note ? " · " + w.pain.note : ""}` });
             });
             card("Antrenman dökümü", K.green, r);
             const pk = Object.keys(periodBest).sort((a, b) => a.localeCompare(b, "tr"));
@@ -7706,6 +7800,10 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
         exportPdfBtn.innerHTML = "❌ Hata";
         setTimeout(() => { exportPdfBtn.innerHTML = originalText; }, 3000);
       }
+    };
+    pdfConfirmBtn.addEventListener("click", async () => {
+      const rs = window.rangeStart, re = window.rangeEnd;
+      try { k14ApplyRange(); await k14Gen(); } finally { window.rangeStart = rs; window.rangeEnd = re; }
     });
   }
 
@@ -9812,16 +9910,18 @@ if (themeToggle) {
     if (!snap || snap.size < 2) snap = await getDocs(coll); else getDocs(coll).catch(() => {});
     HG.logs = {};
     snap.forEach(d => { const x = d.data(); HG.logs[x.date || d.id] = x; });
+    HG.salonInfo = k14CalcSalonOff(HG.logs); HG.salonOff = HG.salonInfo.off;
     HG.loaded = true;
   }
 
   // Trend kilo: tartı aralıklarına göre ayarlanan üstel ortalama (seyrek tartıda da çalışır)
   function hgTrend(logs, endDate, field = "weight", keep = 0.85, valid = (x) => x > 0) {
+    const gv = (x) => { if (!x) return null; const v = nn(x[field]); return v && field === "weight" && x.weightSrc === "salon" ? v - k14SalonOff() : v; };
     const w = Object.keys(logs).filter(d => nn(logs[d][field]) && valid(n0(logs[d][field])) && d <= endDate).sort();
     if (!w.length) return { series: [], at: () => null, last: null, weighIns: [] };
-    const series = []; let T = n0(logs[w[0]][field]), prevW = w[0];
+    const series = []; let T = gv(logs[w[0]]), prevW = w[0];
     for (let d = w[0]; d <= endDate; d = shiftDateStr(d, 1)) {
-      let x = nn(logs[d] && logs[d][field]); if (x && !valid(x)) x = null;
+      let x = gv(logs[d]); if (x && !valid(x)) x = null;
       if (x && d !== w[0]) { const gap = Math.max(1, hgDays(prevW, d)); T += (1 - Math.pow(keep, gap)) * (x - T); prevW = d; }
       series.push([d, T, x || null]);
     }
@@ -9854,7 +9954,7 @@ if (themeToggle) {
     // 2) Veriye dayalı: son 21 gün (bugün hariç; bugünün kaydı yarım olabilir)
     const W = 21, from = shiftDateStr(today, -W);
     const days = Array.from({ length: W }, (_, i) => shiftDateStr(from, i));
-    const intake = days.map(d => n0(L[d] && L[d].calIn)).filter(v => v >= 800);
+    const intake = days.filter(d => k14FullDay(L[d])).map(d => n0(L[d].calIn));
     const weighIns = tr.weighIns.filter(d => d >= from && d <= yest);
     const t0 = tr.at(shiftDateStr(from, -1)) ?? (weighIns.length ? n0(L[weighIns[0]].weight) : null), t1 = tr.at(yest);
     let data = null;
@@ -9925,7 +10025,7 @@ if (themeToggle) {
     // Bugünün değerleri ekrandaki kutulardan (henüz kaydedilmemiş olabilir)
     const today = todayLocalStr();
     if (logDateInput.value === today && HG.logs) {
-      HG.logs[today] = { ...(HG.logs[today] || {}), date: today, calIn: document.getElementById("caloriesIn").value || (HG.logs[today] || {}).calIn, protein: document.getElementById("macroProtein").value || (HG.logs[today] || {}).protein, weight: document.getElementById("weightValue").value || (HG.logs[today] || {}).weight };
+      HG.logs[today] = { ...(HG.logs[today] || {}), date: today, weightSrc: document.getElementById("weightValue").value ? K14.src : (HG.logs[today] || {}).weightSrc, calFull: K14.full, calIn: document.getElementById("caloriesIn").value || (HG.logs[today] || {}).calIn, protein: document.getElementById("macroProtein").value || (HG.logs[today] || {}).protein, weight: document.getElementById("weightValue").value || (HG.logs[today] || {}).weight };
     }
     const C = hgCompute(), cur = HG.phase && HG.phase.current;
     const protSub = document.getElementById("sumProtGoal"); if (protSub) protSub.textContent = `/ ${C.protein || 170}g`;
@@ -10308,7 +10408,7 @@ if (themeToggle) {
   function hgWeekSummary(ws, we) {
     const L = HG.logs || {}, cur = HG.phase && HG.phase.current;
     const days = []; for (let d = ws; d <= we; d = shiftDateStr(d, 1)) days.push(d);
-    const kc = days.map(d => n0(L[d] && L[d].calIn)).filter(v => v >= 800);
+    const kc = days.filter(d => k14FullDay(L[d])).map(d => n0(L[d].calIn));
     const pr = days.map(d => n0(L[d] && L[d].protein)).filter(v => v > 0);
     const tr = hgTrend(L, we);
     const bf = hgTrend(L, we, "bodyFat", 0.9, (x) => x >= 3 && x <= 60);
@@ -10435,6 +10535,13 @@ if (themeToggle) {
         const dFM = t1 * b1 / 100 - t0 * b0 / 100, dLBM = (t1 - t1 * b1 / 100) - (t0 - t0 * b0 / 100);
         rows.push(["Yağ kütlesi / yağsız kütle", `${hgSignKg(dFM)} / ${hgSignKg(dLBM)}`]);
       }
+    }
+    {
+      const d21 = Array.from({ length: 21 }, (_, i) => shiftDateStr(today, -21 + i));
+      const full = d21.filter(d => k14FullDay(L[d])).length, part = d21.filter(d => n0(L[d] && L[d].calIn) > 0 && !k14FullDay(L[d])).length;
+      if (full || part) rows.push(["Bakım hesabındaki günler", `son 21 günde ${full} tam gün${part ? ` (${part} kısmi gün katılmadı)` : ""}`]);
+      const sal = tr.weighIns.filter(d => (!rangeStart || d >= rangeStart) && d <= end && L[d] && L[d].weightSrc === "salon").length;
+      if (sal) rows.push(["Tartı düzeltmesi", `${sal} salon tartısı trendde −${hgFmt(HG.salonOff ?? 0.8)} kg düzeltildi (${HG.salonInfo && HG.salonInfo.auto ? `${HG.salonInfo.n} ev/salon eşinden` : "varsayılan"})`]);
     }
     const hist = (HG.phase.history || []).filter(h => (!rangeStart || h.endDate >= rangeStart) && (!rangeEnd || h.startDate <= rangeEnd));
     hist.forEach(h => rows.push([`${HG_TYPES[h.type]} (${hgDateTR(h.startDate)} – ${hgDateTR(h.endDate)})`, `${hgFmt(h.startWeight)} → ${h.endWeight ? hgFmt(h.endWeight) : "—"} kg${h.reached ? " · hedefe ulaşıldı" : ""}`]));
@@ -12006,10 +12113,10 @@ if (themeToggle) {
     const BF = L.filter(x => n(x.bodyFat) > 0);
     if (BF.length) out.push(`Yağ oranı: %${fx(n(BF[BF.length - 1].bodyFat))} (son ölçüm)`);
     const avg = (arr) => arr.length ? arr.reduce((a, v) => a + v, 0) / arr.length : 0;
-    const kc = L.map(x => n(x.calIn)).filter(v => v > 0), pr = L.map(x => n(x.protein)).filter(v => v > 0);
+    const kc = L.filter(k14FullDay).map(x => n(x.calIn)), pr = L.map(x => n(x.protein)).filter(v => v > 0);
     const sl = L.map(x => n(x.sleepH ?? x.sleepHours) * 60 + n(x.sleepM ?? x.sleepMins)).filter(v => v > 0), st = L.map(x => n(x.steps)).filter(v => v > 0);
     const parts = [];
-    if (kc.length) parts.push(`${Math.round(avg(kc)).toLocaleString("tr-TR")} kcal (${kc.length} gün)`);
+    if (kc.length) parts.push(`${Math.round(avg(kc)).toLocaleString("tr-TR")} kcal (${kc.length} tam gün)`);
     if (pr.length) parts.push(`${Math.round(avg(pr))} g protein`);
     if (sl.length) { const m = Math.round(avg(sl)); parts.push(`uyku ${Math.floor(m / 60)} sa ${m % 60} dk`); }
     if (st.length) parts.push(`${Math.round(avg(st)).toLocaleString("tr-TR")} adım`);
@@ -12437,7 +12544,7 @@ if (themeToggle) {
     let slow = 1;
     if (logs) { const sl = []; logs.forEach(d => { const x = d.data(); const ds = x.date || d.id; if (ds >= shiftDateStr(today, -1)) { const m = (parseFloat(x.sleepH ?? x.sleepHours) || 0) * 60 + (parseFloat(x.sleepM ?? x.sleepMins) || 0); if (m > 0) sl.push(m); } }); if (sl.length && sl.reduce((a, v) => a + v, 0) / sl.length < 360) slow = 1.15; }
     const hit = (m, amount, t) => { const h = Math.max(0, (now - t) / 3600000); F[m] += amount * Math.exp(-h / (RC_TAU[m] * slow)); };
-    const unknown = new Set();
+    const unknown = new Set(), exLog = [];
     if (hyp) hyp.forEach(d => {
       const ds = d.id; if (ds < from60) return;
       (d.data().exercises || []).forEach(e => {
@@ -12445,6 +12552,7 @@ if (themeToggle) {
         const sets = (e.sets || []).filter(s => (parseInt(s.reps) || 0) > 0);
         if (!mm) { if (ds >= from10 && sets.length) unknown.add(e.name); return; }
         freq[e.name] = (freq[e.name] || 0) + 1;
+        if (sets.length) exLog.push({ ds, mm, n: sets.length });
         RC_DAYS.forEach(D => { if (mm.p.some(m => D.m.includes(m))) { if (!lastDay[D.key] || ds > lastDay[D.key]) lastDay[D.key] = ds; } });
         if (ds < from10) return;
         const t = e.loggedAt && String(new Date(e.loggedAt).toISOString()).slice(0, 10) <= ds ? e.loggedAt : at(ds);
@@ -12472,7 +12580,7 @@ if (themeToggle) {
     const best = scored[0];
     const exList = Object.keys(freq).filter(n => { const mm = rcMuscles(n); return mm && mm.p.some(m => best.m.includes(m)) && !(best.key !== "bc" && mm.p.every(m => RC_DAYS[2].m.includes(m))); })
       .sort((a, b) => freq[b] - freq[a]).slice(0, 6);
-    return { R, H, W, slow, best, scored, ex: exList.length >= 3 ? exList : best.def, unknown: [...unknown], at: now };
+    return { R, H, W, slow, best, scored, ex: exList.length >= 3 ? exList : best.def, unknown: [...unknown], at: now, exLog };
   }
 
   function rcFront(s, P) { const k = (m) => rcColor(P[m]); return `<svg width="${120 * s}" height="${250 * s}" viewBox="0 0 120 250" aria-hidden="true">
@@ -12547,11 +12655,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     const all = Object.keys(R).sort((a, b) => b === a ? 0 : R[b] - R[a]);
     document.getElementById("rcAll").innerHTML = RC.showAll ? all.map(m => rcRow(m, R, H)).join("") : "";
     document.getElementById("rcAllBtn").innerHTML = `Bütün kaslar<span>${RC.showAll ? "▴" : "▾"}</span>`;
-    const VG = [["Göğüs", ["gogus"]], ["Sırt", ["lat"]], ["Üst sırt", ["trapez"]], ["Omuz", ["onOmuz", "yanOmuz", "arkaOmuz"]], ["Biceps", ["biceps"]], ["Triceps", ["triceps"]], ["Ön bacak", ["quad"]], ["Arka bacak", ["hams"]], ["Kalça", ["kalca"]], ["Baldır", ["baldir"]], ["Karın", ["karin"]]];
-    const vols = VG.map(([n, ms]) => [n, Math.round(Math.max(...ms.map(m => W[m])) * 2) / 2]);
-    document.getElementById("rcVol").innerHTML = vols.map(([n, v]) => `<div class="rc-vol"><span class="n">${n}</span><span class="t"><i style="width:${Math.min(100, v / 24 * 100)}%; background:${v >= 10 ? "#3DDC97" : v >= 6 ? "#FFD66B" : "#FF9F5B"};"></i><s style="left:${10 / 24 * 100}%"></s><s style="left:${20 / 24 * 100}%"></s></span><span class="v">${String(v).replace(".", ",")} set</span></div>`).join("");
-    const low = vols.filter(([, v]) => v < 10).map(([n]) => n);
-    document.getElementById("rcVolNote").textContent = low.length ? `${low.join(", ")} son 7 günde 10 setin altında.` : "Bütün kas grupları son 7 günde 10 setin üstünde, harika.";
+    k14VolRender(d);
     document.getElementById("rcUnknown").textContent = d.unknown.length ? `Tanıyamadığım hareketler (hesaba katılmadı): ${d.unknown.join(", ")}. Bunları Claude'a ilet, ekleyeyim.` : "";
   }
   async function openRecovery(e) {
@@ -12641,7 +12745,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
           const rows = await window.hgReport(window.rangeStart, window.rangeEnd);
           if (rows && rows.length) { P(`- Uygulamanın hesapladıkları:`); rows.forEach(([k, v]) => P(`  - ${k}: ${v}`)); }
         } catch (e) {}
-        P(`- Hesap yöntemi: "trend kilo" günlük tartıların üstel ortalaması (tartı dalgalanmasını yumuşatır). "Bakım kalorisi" yeterli kalori kaydı varsa son 21 günün ortalama kalorisi ile trend kilo değişiminden (1 kg ≈ 7700 kcal), yoksa Mifflin-St Jeor / yağ oranı varsa Katch-McArdle formülüyle tahmin edilir.`);
+        P(`- Hesap yöntemi: "trend kilo" günlük tartıların üstel ortalaması (tartı dalgalanmasını yumuşatır; öğleden sonra salonda yapılan tartılar düzeltilerek katılır). "Bakım kalorisi" yeterli kalori kaydı varsa son 21 günün tam gün olarak işaretli günlerinin ortalama kalorisi ile trend kilo değişiminden (1 kg ≈ 7700 kcal), yoksa Mifflin-St Jeor / yağ oranı varsa Katch-McArdle formülüyle tahmin edilir.`);
       }
       P();
     }
@@ -12657,10 +12761,11 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     if (S.ozet || S.kilo || S.beslenme) {
       P(`## Özet (sadece kayıtlı günler)`);
       if (S.kilo && W.length) P(`- Kilo: ${fx(n(W[0].weight))} → ${fx(n(W[W.length - 1].weight))} kg (${dL(W[0].date)} → ${dL(W[W.length - 1].date)}), en düşük ${fx(Math.min(...W.map(x => n(x.weight))))}, en yüksek ${fx(Math.max(...W.map(x => n(x.weight))))}`);
-      else if (S.kilo) P(`- Kilo: kayıt yok`);
+      else if (S.kilo) P(k14LastWeightLine(L, end, dLong));
+      if (S.kilo && W.some(x => x.weightSrc === "salon")) P(`- Tartı yeri: ${W.filter(x => x.weightSrc === "salon").length}/${W.length} tartı öğleden sonra salonda (yemekli, normalden ağır). Uygulamanın trend kilosunda bunlardan ${fx(k14SalonOff())} kg düşüldü; ham değerler aşağıda "(salon)" diye işaretli.`);
       if (S.kilo && BF.length) P(`- Yağ oranı: %${fx(n(BF[0].bodyFat))} → %${fx(n(BF[BF.length - 1].bodyFat))} (aynı tartı, sabah tuvaletten sonra ölçüyorum; tartı biyoimpedans ölçer, mutlak değeri değil eğilimi önemli)`);
       if (S.beslenme) {
-        P(KC.length ? `- Kalori: ${cov(KC.length)} girildi, girilen günlerde ortalama ${Math.round(avg(KC.map(x => n(x.calIn))))} kcal${KC.length < N * 0.6 ? " (kayıtlar seyrek, düzenli kalori saymıyorum)" : ""}` : `- Kalori: kayıt yok (bu dönem kalori saymadım)`);
+        { const KF = KC.filter(k14FullDay), KP = KC.length - KF.length; P(KC.length ? `- Kalori: ${cov(KC.length)} girildi (${KF.length} tam gün${KP ? `, ${KP} kısmi gün` : ""}); ${KF.length ? `tam günlerde ortalama ${Math.round(avg(KF.map(x => n(x.calIn))))} kcal` : "tam gün yok, ortalama hesaplanmadı"}.${KP ? " Kısmi gün = o gün her şeyi girmedim; ortalamaya ve bakım kalorisine katılmadı." : ""}${KC.length < N * 0.6 ? " Kayıtlar seyrek, düzenli kalori saymıyorum." : ""}` : `- Kalori: kayıt yok (bu dönem kalori saymadım)`); }
         if (PR.length) P(`- Protein: ${cov(PR.length)} girildi, ortalama ${Math.round(avg(PR.map(x => n(x.protein))))} g`);
       }
       if (S.ozet) {
@@ -12676,9 +12781,9 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       P(`## Gün gün (boş alanlar yazılmadı)`);
       days.forEach(d => {
         const x = L[d] || {}, parts = [];
-        if (S.kilo && n(x.weight)) parts.push(`kilo ${fx(n(x.weight))}`);
+        if (S.kilo && n(x.weight)) parts.push(`kilo ${fx(n(x.weight))}${x.weightSrc === "salon" ? " (salon)" : ""}`);
         if (S.kilo && n(x.bodyFat)) parts.push(`yağ %${fx(n(x.bodyFat))}`);
-        if (S.beslenme && (n(x.calIn) || n(x.protein))) parts.push(`${n(x.calIn) ? Math.round(n(x.calIn)) + " kcal" : "kcal yok"}${n(x.protein) ? ` P${Math.round(n(x.protein))}` : ""}${n(x.carb) ? ` K${Math.round(n(x.carb))}` : ""}${n(x.fat) ? ` Y${Math.round(n(x.fat))}` : ""}`);
+        if (S.beslenme && (n(x.calIn) || n(x.protein))) parts.push(`${n(x.calIn) ? Math.round(n(x.calIn)) + " kcal" + (k14FullDay(x) ? "" : " (kısmi)") : "kcal yok"}${n(x.protein) ? ` P${Math.round(n(x.protein))}` : ""}${n(x.carb) ? ` K${Math.round(n(x.carb))}` : ""}${n(x.fat) ? ` Y${Math.round(n(x.fat))}` : ""}`);
         if (S.beslenme && FR[d] && Object.keys(FR[d].items || {}).length) parts.push(`meyve: ${Object.entries(FR[d].items).map(([k, v]) => `${k}${v > 1 ? "×" + v : ""}`).join(", ")}`);
         if (S.beslenme && CF[d] && (CF[d].cups || []).length) parts.push(`kahve: ${CF[d].cups.map(c => `${c.name} ${cfTime(c.at)}`).join(", ")} (~${CF[d].caf || 0} mg kafein)`);
         if (S.ozet && sleepMin(x)) parts.push(`uyku ${Math.floor(sleepMin(x) / 60)}s${sleepMin(x) % 60}d${n(x.sleepScore) ? ` puan ${n(x.sleepScore)}` : ""}`);
@@ -12743,6 +12848,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       P();
     }
 
+    if (S.antrenman) { try { await k14ClTraining(P, { H, start, end }); } catch (e) { console.error(e); } }
     // KARDİYO
     if (S.kardiyo) {
       const cs = []; days.forEach(d => (C[d] && C[d].sessions || []).forEach(s => cs.push({ d, ...s })));
@@ -12772,7 +12878,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     // MEZURA
     if (S.kilo && msS) {
       const mm = []; msS.forEach(d => { const m = d.data(); if (m.date && inR(m.date)) mm.push(m); });
-      if (mm.length) { mm.sort((a, b) => a.date.localeCompare(b.date)); P(`## Mezura`); mm.forEach(m => P(`- ${m.date}: ${Object.entries(m).filter(([k]) => k !== "date").map(([k, v]) => `${{ shoulder: "omuz", waist: "bel" }[k] || k} ${v} cm`).join(", ")}`)); P(); }
+      if (mm.length) { mm.sort((a, b) => a.date.localeCompare(b.date)); k14ClMezura(P, mm); }
     }
     // DERS
     if (S.ders) {
@@ -12805,6 +12911,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const fs = []; fmS.forEach(d => { const f = d.data(); if (f.date && inR(f.date)) fs.push(f); });
       if (fs.length) { P(`## Filmler`); fs.sort((a, b) => a.date.localeCompare(b.date)).forEach(f => P(`- ${f.date}: ${f.title}${f.year ? " (" + f.year + ")" : ""}${f.rating ? `, puanım ${f.rating}/10` : ""}`)); P(); }
     }
+    await k14ClCoach(P);
     P(`(Kamp Defteri'nden "Claude için" olarak dışa aktarıldı)`);
     return out.join("\n");
   }
@@ -12827,6 +12934,361 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     return "copied";
   }
   window.clDeliver = clDeliver;
+
+  // ====== KOÇ ÖNERİLERİ (set sayısı, tam/kısmi gün, hazır öğün, tartı yeri, mezura, ağrı, rapor aralığı) ======
+  const K14 = { src: "ev", full: "", meals: null, edit: false, pain: { score: null, note: "" }, painDate: null };
+  const k14Num = (v) => { const x = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isNaN(x) ? 0 : x; };
+  const k14Fmt = (v, d = 1) => (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("tr-TR");
+  const k14Uid = () => auth.currentUser && auth.currentUser.uid;
+
+  // Kalori kaydı "tam gün" mü? İşaretlenmediyse eski kural: 800 kcal ve üstü tam sayılır
+  function k14FullDay(x) {
+    if (!x) return false;
+    const v = k14Num(x.calIn); if (v <= 0) return false;
+    if (x.calFull === true) return true;
+    if (x.calFull === false) return false;
+    return v >= 800;
+  }
+  // Öğleden sonra salonda tartı, sabah evdekinden ağır çıkar (yemek, su). Trendde bu fark düşülür.
+  function k14SalonOff() { try { return HG.salonOff != null ? HG.salonOff : 0.8; } catch (e) { return 0.8; } }
+  function k14Adj(x) { const w = k14Num(x && x.weight); return w > 0 && x.weightSrc === "salon" ? w - k14SalonOff() : w; }
+  function k14CalcSalonOff(L) {
+    const diffs = [];
+    Object.keys(L).forEach(d => {
+      const x = L[d]; if (!x || x.weightSrc !== "salon" || !(k14Num(x.weight) > 0)) return;
+      for (const k of [-1, 1]) {
+        const y = L[shiftDateStr(d, k)];
+        if (y && y.weightSrc !== "salon" && k14Num(y.weight) > 0) { diffs.push(k14Num(x.weight) - k14Num(y.weight)); break; }
+      }
+    });
+    if (diffs.length < 2) return { off: 0.8, n: diffs.length, auto: false };
+    diffs.sort((a, b) => a - b);
+    const mid = diffs.length % 2 ? diffs[(diffs.length - 1) / 2] : (diffs[diffs.length / 2 - 1] + diffs[diffs.length / 2]) / 2;
+    return { off: Math.max(0, Math.min(2, Math.round(mid * 10) / 10)), n: diffs.length, auto: true };
+  }
+  // Aralıkta tartı yoksa: son bilinen tartı (logs haritası ya da snapshot)
+  function k14LastWeight(src, end) {
+    let best = null;
+    const see = (ds, x) => { if (x && k14Num(x.weight) > 0 && ds <= end && (!best || ds > best.date)) best = { ...x, date: ds }; };
+    if (src && typeof src.forEach === "function" && !Array.isArray(src)) src.forEach(d => { const x = d.data(); see(x.date || d.id, x); });
+    else if (src) Object.keys(src).forEach(ds => see(ds, src[ds]));
+    return best;
+  }
+  const k14DaysAgo = (ds, ref) => Math.round((bkD(ref || todayLocalStr()) - bkD(ds)) / 86400000);
+
+  // ---------- Kas grupları ----------
+  const K14_G = [["Göğüs", ["gogus"]], ["Sırt", ["lat", "trapez"]], ["Ön omuz", ["onOmuz"]], ["Yan omuz", ["yanOmuz"]], ["Arka omuz", ["arkaOmuz"]],
+    ["Biceps", ["biceps"]], ["Triceps", ["triceps"]], ["Ön bacak", ["quad"]], ["Arka bacak", ["hams"]], ["Kalça", ["kalca"]], ["Baldır", ["baldir"]], ["Karın", ["karin"]]];
+  // Bir uzun aradan sonra uyarı (gün)
+  const K14_GAP = { "Karın": 14, "Baldır": 14, "Kalça": 14, "Ön omuz": 14 };
+  // { tarih: hypertrophy dokümanı } -> [{ ds, mm, n }]
+  function k14ExLog(H) {
+    const out = [];
+    Object.keys(H || {}).forEach(ds => (H[ds] && H[ds].exercises || []).forEach(e => {
+      const mm = rcMuscles(e.name); if (!mm) return;
+      const n = (e.sets || []).filter(s => (parseInt(s.reps) || 0) > 0).length;
+      if (n) out.push({ ds, mm, n });
+    }));
+    return out;
+  }
+  // Yardımcı kas yarım set. Bir set bir grupta bir kez sayılır.
+  function k14GroupSets(exLog, from, to) {
+    const R = {}; K14_G.forEach(([g]) => { R[g] = 0; });
+    exLog.forEach(({ ds, mm, n }) => {
+      if (ds < from || ds > to) return;
+      K14_G.forEach(([g, ms]) => {
+        if (mm.p.some(m => ms.includes(m))) R[g] += n;
+        else if (mm.s.some(m => ms.includes(m))) R[g] += 0.5 * n;
+      });
+    });
+    return R;
+  }
+  function k14LastHit(exLog, upTo) {
+    const R = {};
+    exLog.forEach(({ ds, mm }) => {
+      if (upTo && ds > upTo) return;
+      K14_G.forEach(([g, ms]) => { if (mm.p.some(m => ms.includes(m)) && (!R[g] || ds > R[g])) R[g] = ds; });
+    });
+    return R;
+  }
+  const k14Gap = (g) => K14_GAP[g] || 10;
+  const k14SetColor = (v) => v >= 10 ? "#3DDC97" : v >= 6 ? "#FFD66B" : "#FF9F5B";
+
+  // Toparlanma sayfası: haftalık set + son çalışılma
+  function k14VolRender(d) {
+    const today = todayLocalStr(), from7 = shiftDateStr(today, -6);
+    const ex = d.exLog || [];
+    const W = k14GroupSets(ex, from7, today), LH = k14LastHit(ex);
+    document.getElementById("rcVol").innerHTML = K14_G.map(([g]) => {
+      const v = Math.round(W[g] * 2) / 2, lh = LH[g], ago = lh ? k14DaysAgo(lh, today) : null;
+      const cls = ago == null || ago > k14Gap(g) + 4 ? "bad" : ago > k14Gap(g) ? "warn" : "";
+      const agoT = ago == null ? "60+ gün" : ago === 0 ? "bugün" : ago === 1 ? "dün" : ago + " gün";
+      return `<div class="rc-vol"><span class="n">${g}</span><span class="t"><i style="width:${Math.min(100, v / 24 * 100)}%; background:${k14SetColor(v)};"></i><s style="left:${10 / 24 * 100}%"></s><s style="left:${20 / 24 * 100}%"></s></span><span class="v">${String(v).replace(".", ",")} set</span><span class="a ${cls}" title="son çalışma">${agoT}</span></div>`;
+    }).join("");
+    const low = K14_G.filter(([g]) => W[g] < 10).map(([g]) => g);
+    const gaps = K14_G.filter(([g]) => !LH[g] || k14DaysAgo(LH[g], today) > k14Gap(g)).map(([g]) => `${g} (${LH[g] ? k14DaysAgo(LH[g], today) + " gün" : "60+ gün"})`);
+    document.getElementById("rcVolNote").innerHTML = (low.length ? `${low.join(", ")} son 7 günde 10 setin altında.` : "Bütün kas grupları son 7 günde 10 setin üstünde, harika.")
+      + (gaps.length ? `<br><b style="color:#FFB46B;">Uzun ara:</b> ${gaps.join(", ")}.` : "")
+      + `<br>Sağdaki sütun: o grubu en son ne zaman ana kas olarak çalıştığın.`;
+  }
+
+  // ---------- Günü düzenle: tartı yeri + tam/kısmi gün ----------
+  function k14SegRender() {
+    document.querySelectorAll("#k14Src [data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === K14.src)));
+    document.querySelectorAll("#k14Full [data-v]").forEach(b => b.setAttribute("aria-pressed", String(K14.full !== "" && (b.dataset.v === "1") === K14.full)));
+    const sh = document.getElementById("k14SrcHint");
+    if (sh) sh.textContent = K14.src === "salon" ? `Salon tartısı trend kiloda yaklaşık −${k14Fmt(k14SalonOff())} kg düzeltilir (yemek ve su farkı).` : "Sabah, tuvaletten sonra, aç karnına ölçüm. Trend kilonun asıl kaynağı.";
+    const fh = document.getElementById("k14FullHint");
+    if (fh) fh.textContent = K14.full === true ? "Her şeyi girdim: bakım kalorisi hesabına ve ortalamalara girer."
+      : K14.full === false ? "Eksik kayıt: ortalamalara ve bakım kalorisine katılmaz."
+      : "Seçmezsen 800 kcal ve üstü tam gün sayılır. Kısmi günler bakım kalorisini bozmasın diye işaretle.";
+  }
+  async function k14QuickSave(fields) {
+    if (!k14Uid() || currentDayOfflineMiss) return;
+    try { await setDoc(doc(db, "users", k14Uid(), "logs", logDateInput.value), { date: logDateInput.value, ...fields }, { merge: true }); } catch (e) { console.error(e); }
+  }
+  document.querySelectorAll("#k14Src [data-v]").forEach(b => b.addEventListener("click", () => {
+    K14.src = b.dataset.v; k14SegRender();
+    if (document.getElementById("weightValue").value) k14QuickSave({ weightSrc: K14.src });
+  }));
+  document.querySelectorAll("#k14Full [data-v]").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.v === "1";
+    K14.full = K14.full === v ? "" : v; k14SegRender();
+    k14QuickSave({ calFull: K14.full });
+  }));
+  window.k14DayLoaded = (data) => {
+    K14.src = data && data.weightSrc === "salon" ? "salon" : "ev";
+    K14.full = data && data.calFull === true ? true : data && data.calFull === false ? false : "";
+    k14SegRender();
+    if (!K14.meals) k14MealsLoad(); else k14MealsRender();
+  };
+
+  // ---------- Hazır öğünler ----------
+  const K14_MEAL_DEF = [
+    { id: "m1", name: "Yurt akşam yemeği", kcal: 1300, p: 45 },
+    { id: "m2", name: "Okul öğle yemeği", kcal: 700, p: 25 },
+    { id: "m3", name: "Yurt kahvaltısı", kcal: 500, p: 20 }
+  ];
+  const k14MealRef = () => doc(db, "users", k14Uid(), "records", "mealPrefs");
+  async function k14MealsLoad() {
+    if (!k14Uid()) return;
+    K14.meals = K14.meals || K14_MEAL_DEF.map(m => ({ ...m }));
+    k14MealsRender();
+    try {
+      const s = await getDocFast(k14MealRef());
+      if (s.exists() && Array.isArray(s.data().list)) K14.meals = s.data().list;
+    } catch (e) {}
+    k14MealsRender();
+  }
+  async function k14MealsSave() { try { await setDoc(k14MealRef(), { list: K14.meals }, { merge: true }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); } }
+  function k14MealsRender() {
+    const box = document.getElementById("k14MealChips"); if (!box) return;
+    const list = K14.meals || [];
+    box.innerHTML = list.length ? list.map(m => `<button type="button" class="k14-chip${K14.edit ? " del" : ""}" data-meal="${escHTML(m.id)}" aria-label="${escHTML(m.name)} ${K14.edit ? "sil" : "ekle"}"><b>${escHTML(m.name)}</b><span>${Math.round(m.kcal)} kcal${m.p ? ` · ${k14Fmt(m.p)} g P` : ""}</span></button>`).join("")
+      : `<span class="k14-hint" style="margin:0;">Hazır öğün yok. Düzenle'den ekle.</span>`;
+    box.querySelectorAll("[data-meal]").forEach(b => b.addEventListener("click", () => {
+      const m = (K14.meals || []).find(x => x.id === b.dataset.meal); if (!m) return;
+      if (K14.edit) { K14.meals = K14.meals.filter(x => x.id !== m.id); k14MealsRender(); k14MealsSave(); }
+      else k14AddMeal(m);
+    }));
+    document.getElementById("k14MealForm").hidden = !K14.edit;
+    document.getElementById("k14MealEdit").textContent = K14.edit ? "Bitti" : "Düzenle";
+  }
+  function k14AddMeal(m) {
+    const add = (id, v, dg) => { if (!v) return; const el = document.getElementById(id); const cur = k14Num(el.value); el.value = Number((cur + v).toFixed(dg)); };
+    add("caloriesIn", k14Num(m.kcal), 0); add("macroProtein", k14Num(m.p), 1); add("macroCarb", k14Num(m.c), 1); add("macroFat", k14Num(m.f), 1);
+    updateCalorieBalance();
+    dailyFoods.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: m.name, amount: 1, unit: "porsiyon", kcal: Math.round(k14Num(m.kcal)), p: k14Num(m.p), c: k14Num(m.c), f: k14Num(m.f), at: Date.now(), meal: true });
+    renderFoodLog();
+    saveFoodsToDay();
+    showAppToast(`${m.name} eklendi · +${Math.round(k14Num(m.kcal))} kcal`);
+  }
+  document.getElementById("k14MealEdit").addEventListener("click", () => { K14.edit = !K14.edit; k14MealsRender(); });
+  document.getElementById("k14MealAdd").addEventListener("click", () => {
+    const name = document.getElementById("k14MealName").value.trim(), kcal = k14Num(document.getElementById("k14MealKcal").value), p = k14Num(document.getElementById("k14MealProt").value);
+    if (!name || !(kcal > 0)) { showAppToast("Öğün adı ve kalori gerekli"); return; }
+    K14.meals = [...(K14.meals || []), { id: "m" + Date.now().toString(36), name: name.slice(0, 40), kcal: Math.round(kcal), p: Math.round(p * 10) / 10 }];
+    ["k14MealName", "k14MealKcal", "k14MealProt"].forEach(id => { document.getElementById(id).value = ""; });
+    k14MealsRender(); k14MealsSave();
+  });
+
+  // ---------- Ağrı / sakatlık (antrenman başına) ----------
+  const k14PainColor = (s) => s == null ? "" : s === 0 ? "#3DDC97" : s <= 3 ? "#B6E36B" : s <= 6 ? "#FFD66B" : s <= 8 ? "#FF9F5B" : "#FF6B81";
+  function k14PainRender() {
+    const box = document.getElementById("k14PainScale"); if (!box) return;
+    box.innerHTML = Array.from({ length: 11 }, (_, i) => `<button type="button" data-p="${i}" aria-pressed="${K14.pain.score === i}" aria-label="Ağrı ${i} / 10"${K14.pain.score === i ? ` style="background:${k14PainColor(i)};"` : ""}>${i}</button>`).join("");
+    box.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { const v = parseInt(b.dataset.p); K14.pain.score = K14.pain.score === v ? null : v; k14PainRender(); }));
+    document.getElementById("k14PainNote").value = K14.pain.note || "";
+  }
+  window.k14PainLoad = (p) => {
+    K14.painDate = document.getElementById("logDate").value;
+    K14.pain = { score: p && p.score != null ? p.score : null, note: (p && p.note) || "" };
+    document.getElementById("k14PainHint").textContent = p && (p.score != null || p.note) ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "0 = ağrı yok. Koçun raporunda görünür.";
+    k14PainRender();
+  };
+  document.getElementById("k14PainNote").addEventListener("input", (e) => { K14.pain.note = e.target.value; });
+  document.getElementById("k14PainSave").addEventListener("click", async () => {
+    if (!k14Uid()) return;
+    const ds = document.getElementById("logDate").value, note = document.getElementById("k14PainNote").value.trim().slice(0, 160);
+    const val = K14.pain.score == null && !note ? null : { score: K14.pain.score, note, at: Date.now() };
+    try {
+      await setDoc(doc(db, "users", k14Uid(), "hypertrophy", ds), { pain: val }, { merge: true });
+      document.getElementById("k14PainHint").textContent = val ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "Silindi.";
+      showAppToast(val ? (val.score >= 7 ? "Kaydedildi. Ağrı yüksek, o bölgeyi zorlama." : "Ağrı kaydı alındı") : "Ağrı kaydı silindi");
+    } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+  });
+  k14PainRender();
+
+  // ---------- Mezura ----------
+  const K14_MZ = [["shoulder", "Omuz"], ["chest", "Göğüs"], ["waist", "Bel"], ["rightArm", "Sağ kol (pump)"], ["leftArm", "Sol kol (pump)"], ["thigh", "Uyluk"]];
+  const K14_MZ_NM = { shoulder: "omuz", waist: "bel", chest: "göğüs", rightArm: "sağ kol (pump)", leftArm: "sol kol (pump)", thigh: "uyluk" };
+  function k14ArmDiff(records) {
+    const r = [...records].reverse().find(x => k14Num(x.rightArm) > 0 && k14Num(x.leftArm) > 0);
+    if (!r) return null;
+    const d = k14Num(r.rightArm) - k14Num(r.leftArm);
+    return { d, pct: d / Math.max(k14Num(r.rightArm), k14Num(r.leftArm)) * 100, date: r.date };
+  }
+  function k14MzLatest(records) {
+    return K14_MZ.map(([k, nm]) => {
+      const has = records.filter(r => k14Num(r[k]) > 0);
+      if (!has.length) return null;
+      const last = has[has.length - 1], prev = has.length > 1 ? has[has.length - 2] : null;
+      return { k, nm, v: k14Num(last[k]), date: last.date, dv: prev ? k14Num(last[k]) - k14Num(prev[k]) : null };
+    }).filter(Boolean);
+  }
+  window.k14MzRender = (records) => {
+    const box = document.getElementById("k14MzList"); if (!box) return;
+    const L = k14MzLatest(records);
+    if (!L.length) { box.innerHTML = `<p class="k14-hint" style="margin:0;">Henüz ölçüm yok.</p>`; return; }
+    const ad = k14ArmDiff(records);
+    box.innerHTML = L.map(x => `<div class="k14-mz"><span class="n">${x.nm}</span><span class="v">${k14Fmt(x.v)} cm</span><span class="d ${x.dv == null || !x.dv ? "" : (x.k === "waist" ? x.dv < 0 : x.dv > 0) ? "up" : "down"}">${x.dv == null ? "" : (x.dv > 0 ? "+" : x.dv < 0 ? "−" : "±") + k14Fmt(Math.abs(x.dv))}</span><span class="t">${bkD(x.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</span></div>`).join("")
+      + (ad ? `<div class="k14-mz arm"><span class="n">Sağ − sol kol</span><span class="v">${ad.d > 0 ? "+" : ad.d < 0 ? "−" : "±"}${k14Fmt(Math.abs(ad.d))} cm</span><span class="d">%${k14Fmt(Math.abs(ad.pct))}</span><span class="t">${Math.abs(ad.d) >= 1 ? "fark belirgin" : "dengeli"}</span></div>` : "");
+  };
+
+  // ---------- Rapor aralığı ----------
+  let k14Range = "14";
+  try { const v = localStorage.getItem("rpRange"); if (v === "14" || v === "28" || v === "stats") k14Range = v; } catch (e) {}
+  function k14RangeRender() {
+    document.querySelectorAll("#k14RangeSeg [data-r]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === k14Range)));
+    const h = document.getElementById("k14RangeHint"); if (!h) return;
+    const t = todayLocalStr(), dd = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    if (k14Range === "stats") h.textContent = window.rangeStart ? `İstatistik ekranındaki aralık: ${dd(window.rangeStart)} – ${dd(window.rangeEnd || t)}.` : "İstatistik ekranındaki aralık: bütün kayıtlar.";
+    else { const n = parseInt(k14Range); h.textContent = `${n === 14 ? "Haftalık" : "Aylık"} rapor: ${dd(shiftDateStr(t, -(n - 1)))} – ${dd(t)} (${n} gün, bugün dahil).`; }
+  }
+  document.querySelectorAll("#k14RangeSeg [data-r]").forEach(b => b.addEventListener("click", () => { k14Range = b.dataset.r; try { localStorage.setItem("rpRange", k14Range); } catch (e) {} k14RangeRender(); }));
+  if (exportPdfBtn) exportPdfBtn.addEventListener("click", k14RangeRender);
+  k14RangeRender();
+  function k14ApplyRange() {
+    if (k14Range === "stats") return;
+    const t = todayLocalStr(), n = parseInt(k14Range) || 14;
+    window.rangeStart = shiftDateStr(t, -(n - 1)); window.rangeEnd = t;
+  }
+
+  // ---------- Hareket gidişatı (aralıktan bağımsız, son N gün) ----------
+  function k14Progress(H, end, span = 42) {
+    const from = shiftDateStr(end, -(span - 1)), P = {};
+    Object.keys(H || {}).filter(d => d >= from && d <= end).sort().forEach(ds => (H[ds].exercises || []).forEach(e => {
+      const sets = (e.sets || []).filter(s => (parseInt(s.reps) || 0) > 0);
+      if (!sets.length || !e.name) return;
+      const key = String(e.name).trim().toLocaleUpperCase("tr-TR");
+      const best = sets.reduce((b, s) => { const r = k14Num(s.weight) * (1 + parseInt(s.reps) / 30); return r > b.r ? { r, w: k14Num(s.weight), reps: parseInt(s.reps) } : b; }, { r: -1 });
+      const o = P[key] = P[key] || { name: String(e.name).trim(), list: [] };
+      const ex = o.list.find(x => x.ds === ds);
+      if (ex) { if (best.r > ex.r) Object.assign(ex, best); } else o.list.push({ ds, ...best });
+      o.name = String(e.name).trim();
+    }));
+    return Object.values(P).filter(o => o.list.length >= 2).map(o => {
+      const f = o.list[0], l = o.list[o.list.length - 1], top = o.list.reduce((a, x) => x.r > a.r ? x : a, f);
+      return { ...o, f, l, top, pct: f.r > 0 ? (l.r - f.r) / f.r * 100 : 0 };
+    }).sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name, "tr"));
+  }
+  const k14Weeks = (start, end, max = 4) => {
+    const out = []; let we = end;
+    while (we >= start && out.length < max) { const ws = shiftDateStr(we, -6); out.unshift([ws, we]); we = shiftDateStr(ws, -1); }
+    return out;
+  };
+
+  // ---------- Claude raporu ekleri ----------
+  async function k14ClTraining(P, o) {
+    const { H, start, end } = o;
+    const dd = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    const ex = k14ExLog(H);
+    P(`## Kas grubu başına set`);
+    P(`Yöntem: tekrar girilen her set ana kasına 1, yardımcı kasına 0,5 set sayılır (örn. bench press: göğüs 1, ön omuz ve triceps 0,5). Bir set bir grupta bir kez sayılır. Isınma setlerini genelde yazmıyorum. Hedef aralık haftada ~10–20 set.`);
+    const wk = k14Weeks(start, end);
+    if (wk.length) {
+      const S = wk.map(([a, b]) => k14GroupSets(ex, a, b));
+      P(`Haftalar (eskiden yeniye): ${wk.map(([a, b]) => `${dd(a)}–${dd(b)}`).join(" | ")}`);
+      K14_G.forEach(([g]) => P(`- ${g}: ${S.map(s => k14Fmt(s[g])).join(" | ")}`));
+    }
+    const ref = end < todayLocalStr() ? end : todayLocalStr();
+    const LH = k14LastHit(ex, ref);
+    P();
+    P(`### Son çalışılma (${dd(ref)} itibarıyla, grup ana kas olarak)`);
+    P(`- ${K14_G.map(([g]) => `${g}: ${LH[g] ? `${k14DaysAgo(LH[g], ref)} gün önce (${dd(LH[g])})` : "kayıtta yok"}`).join(" · ")}`);
+    const gaps = K14_G.filter(([g]) => !LH[g] || k14DaysAgo(LH[g], ref) > k14Gap(g)).map(([g]) => g);
+    if (gaps.length) P(`- Uzun ara verilenler: ${gaps.join(", ")}`);
+    // uzun vadeli gidişat
+    const pr = k14Progress(H, ref, 42);
+    if (pr.length) {
+      P();
+      P(`### Son 6 hafta gidişatı (rapor aralığından bağımsız; seans başına en iyi set, e1RM = Epley)`);
+      pr.forEach(x => P(`- ${x.name} (${x.list.length} seans): ${x.list.map(s => `${dd(s.ds)} ${k14Fmt(s.w)}×${s.reps}`).join(" → ")} · e1RM ${k14Fmt(x.f.r)} → ${k14Fmt(x.l.r)} kg (${x.pct >= 0 ? "+" : ""}${k14Fmt(x.pct)}%), en iyi ${k14Fmt(x.top.r)}`));
+    }
+    // ağrı
+    const pains = Object.keys(H).filter(d => d >= start && d <= end && H[d].pain && (H[d].pain.score != null || H[d].pain.note)).sort();
+    P();
+    P(`### Ağrı / sakatlık (antrenman başına, 0–10)`);
+    if (pains.length) pains.forEach(d => { const p = H[d].pain; P(`- ${d}: ${p.score != null ? p.score + "/10" : "puan yok"}${p.note ? ` · ${String(p.note).replace(/\s+/g, " ")}` : ""}${(H[d].exercises || []).length ? ` (o gün: ${H[d].exercises.map(e => e.name).join(", ")})` : ""}`); });
+    else P(`- Bu aralıkta ağrı kaydı yok.`);
+    P();
+  }
+  async function k14ClCoach(P) {
+    try {
+      const s = await getDocFast(doc(db, "users", k14Uid(), "records", "coachQs"));
+      const list = s.exists() && Array.isArray(s.data().list) ? s.data().list : [];
+      const open = list.filter(q => q.status !== "answered" && q.text);
+      if (!open.length) return;
+      const TY = { soru: "Soru", agri: "Ağrı / sakatlık", program: "Program", beslenme: "Beslenme" };
+      P(`## Koça sormak istediklerim (${open.length})`);
+      open.forEach(q => P(`- [${TY[q.type] || "Soru"}] ${String(q.text).replace(/\s+/g, " ")}${q.status === "asked" ? " (daha önce sordum, cevap bekliyorum)" : ""}`));
+      P();
+    } catch (e) {}
+  }
+  function k14ClMezura(P, mm) {
+    P(`## Mezura`);
+    mm.forEach(m => P(`- ${m.date}: ${K14_MZ.filter(([k]) => k14Num(m[k]) > 0).map(([k]) => `${K14_MZ_NM[k]} ${k14Fmt(k14Num(m[k]))} cm`).join(", ")}`));
+    const ad = k14ArmDiff(mm);
+    if (ad) P(`- Sağ − sol kol farkı (${ad.date}, pump halinde): ${ad.d > 0 ? "+" : ""}${k14Fmt(ad.d)} cm (%${k14Fmt(Math.abs(ad.pct))})`);
+    P();
+  }
+  function k14LastWeightLine(L, end, dLong) {
+    const lw = k14LastWeight(L, end);
+    if (!lw) return `- Kilo: kayıt yok`;
+    return `- Kilo: bu aralıkta tartı yok. Son bilinen ${k14Fmt(k14Num(lw.weight))} kg (${dLong(lw.date)}, ${k14DaysAgo(lw.date, end)} gün önce${lw.weightSrc === "salon" ? ", öğleden sonra salonda" : ""})`;
+  }
+
+  // ---------- PDF ekleri ----------
+  function k14PdfTraining(o) {
+    const { card, st, K, hypSnap, rEnd, workoutDays, trNum, dShort } = o;
+    const H = {}; hypSnap.forEach(d => { H[d.id] = d.data(); });
+    const ex = k14ExLog(H), ref = rEnd < todayLocalStr() ? rEnd : todayLocalStr();
+    const W = k14GroupSets(ex, shiftDateStr(ref, -6), ref), LH = k14LastHit(ex, ref);
+    const col = (v) => v >= 10 ? K.green : v >= 6 ? K.amber : K.coral;
+    const rows = K14_G.map(([g]) => ({ t: "bar", l: g, v: W[g], vt: `${k14Fmt(W[g])} · ${LH[g] ? k14DaysAgo(LH[g], ref) + "g" : "—"}`, max: 20, c: col(W[g]) }));
+    rows.push({ t: "line", text: "Yardımcı kas yarım set, hedef 10–20. Sağda: set · grubun en son ana kas olarak çalışıldığı gün (g = gün önce)." });
+    card(`Kas başına set · ${dShort(shiftDateStr(ref, -6))} – ${dShort(ref)}`, K.green, rows);
+    const pr = k14Progress(H, ref, 42).slice(0, 12);
+    if (pr.length) card("Son 6 hafta · e1RM gidişatı", K.violet, pr.map(x => st(`${x.name} · ${x.list.length} seans`, `${trNum(x.f.r)} → ${trNum(x.l.r)} kg`, `${x.pct >= 0 ? "+" : "−"}${trNum(Math.abs(x.pct), 0)}%`)));
+    const pains = workoutDays.filter(w => w.pain && (w.pain.score > 0 || w.pain.note));
+    if (pains.length) card("Ağrı / sakatlık", K.red, pains.map(w => st(`${dShort(w.date)}${w.pain.note ? " · " + w.pain.note : ""}`, w.pain.score != null ? `${w.pain.score}/10` : "—")));
+  }
+  function k14PdfMz(measurements) {
+    const L = k14MzLatest(measurements).filter(x => ["chest", "thigh"].includes(x.k)).map(x => [x.nm, `${k14Fmt(x.v)} cm`, ""]);
+    const r = [...measurements].reverse().find(x => k14Num(x.rightArm) > 0 && k14Num(x.leftArm) > 0);
+    if (r) { const ad = k14ArmDiff(measurements); L.unshift(["Kol sağ / sol", `${k14Fmt(k14Num(r.rightArm))} / ${k14Fmt(k14Num(r.leftArm))} cm`, `${ad.d >= 0 ? "+" : "−"}${k14Fmt(Math.abs(ad.d))}`]); }
+    return L;
+  }
 
 window.addEventListener('load', loadTheme);
 
