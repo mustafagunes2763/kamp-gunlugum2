@@ -1942,7 +1942,7 @@ html{ color-scheme: dark; }
 
       <!-- PDF AYAR MODALI -->
       <div id="pdfOptionsOverlay" style="display:none; position:fixed; inset:0; background:rgba(5,6,12,0.65); backdrop-filter:blur(4px); z-index:500; align-items:center; justify-content:center; padding:20px;">
-        <div style="background:var(--bg-2); border:1px solid var(--line); border-radius:20px; padding:24px 20px; width:100%; max-width:360px; max-height:calc(100vh - 40px); overflow-y:auto; overscroll-behavior:contain;">
+        <div style="background:var(--bg-2); border:1px solid var(--line); border-radius:20px; padding:24px 20px; width:100%; max-width:360px; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;">
           <span style="font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--ink); display:block; margin-bottom:4px;">Rapor ayarları</span>
           <span style="font-size:11px; color:var(--ink-faint); display:block; margin-bottom:18px;">Göndereceğin kişiye göre ayarla.</span>
 
@@ -13178,6 +13178,8 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   document.querySelectorAll("#k14RangeSeg [data-r]").forEach(b => b.addEventListener("click", () => { k14Range = b.dataset.r; try { localStorage.setItem("rpRange", k14Range); } catch (e) {} k14RangeRender(); }));
   if (exportPdfBtn) exportPdfBtn.addEventListener("click", k14RangeRender);
   k14RangeRender();
+  // Rapor ayarları paneli sekme çubuğunun altında kalmasın: doğrudan sayfaya taşı, en üste koy
+  { const ov = document.getElementById("pdfOptionsOverlay"); if (ov) { if (ov.parentElement !== document.body) document.body.appendChild(ov); ov.style.zIndex = "1000"; } }
   function k14ApplyRange() {
     if (k14Range === "stats") return;
     const t = todayLocalStr(), n = parseInt(k14Range) || 14;
