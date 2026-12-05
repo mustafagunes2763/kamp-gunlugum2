@@ -1082,6 +1082,50 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.ct-daynav{ display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
+.ct-daynav[hidden]{ display:none; }
+.ct-daynav > div{ flex:1; text-align:center; display:flex; flex-direction:column; gap:2px; }
+.ct-daynav button{ width:40px; height:40px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:22px; line-height:1; cursor:pointer; }
+.ct-daynav button:disabled{ opacity:.35; cursor:default; }
+.ct-daylbl{ font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--ink); }
+.ct-dayhint{ font-size:10.5px; color:var(--ink-faint); }
+.ct-st{ font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+.ct-st.ok{ background:rgba(61,220,151,.14); color:#3DDC97; }
+.ct-st.due{ background:rgba(255,180,107,.16); color:#FFB46B; }
+.ct-st.late{ background:rgba(255,107,129,.16); color:#FF6B81; }
+.ct-sub{ font-size:12px; color:var(--ink-faint); margin:0 0 12px; line-height:1.45; }
+.ct-strip{ display:grid; grid-template-columns:repeat(14, minmax(0,1fr)); gap:4px; }
+.ct-cell{ position:relative; aspect-ratio:1; min-height:0; padding:0; border-radius:7px; border:1px solid var(--line); background:var(--panel-2); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.ct-cell.on{ border-color:transparent; }
+.ct-cell.sel{ outline:2px solid var(--ink); outline-offset:1px; }
+.ct-cell b{ font-family:var(--font-mono); font-size:10px; color:#0A0C14; }
+.ct-cell i{ position:absolute; width:42%; height:42%; border-radius:50%; left:29%; top:29%; }
+.ct-cell b + i{ display:none; }
+.ct-dl{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-faint); margin:6px 0 12px; }
+.ct-acts{ display:flex; gap:8px; }
+.ct-b{ flex:1; min-height:46px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-family:var(--font-display); font-weight:600; font-size:14px; cursor:pointer; }
+.ct-cnt{ display:flex; align-items:center; gap:10px; }
+.ct-pm{ width:56px; height:48px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:24px; cursor:pointer; }
+.ct-num{ flex:1; text-align:center; font-family:var(--font-mono); font-size:24px; font-weight:700; color:var(--ink); }
+.ct-num small{ font-size:12px; color:var(--ink-faint); margin-left:6px; font-family:var(--font-display); font-weight:500; }
+.ct-kv{ margin-top:12px; }
+.ct-kv > div{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; padding:7px 0; border-top:1px solid var(--line-soft); }
+.ct-kv > div span:first-child{ color:var(--ink-dim); }
+.ct-kv > div span:last-child{ color:var(--ink); text-align:right; }
+.ct-foot{ display:flex; justify-content:flex-end; margin-top:4px; }
+.ct-goalrow{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+.ct-goalrow .input-shell{ width:90px; }
+.ct-goalrow span{ font-size:13px; color:var(--ink-dim); }
+.ct-colors{ display:flex; gap:10px; }
+.ct-colors button{ width:34px; height:34px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+.ct-colors button[aria-pressed="true"]{ border-color:var(--ink); box-shadow:0 0 0 2px var(--panel) inset; }
+.ct-opts{ display:flex; gap:8px; }
+.ct-opts button{ flex:1; min-height:42px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-dim); font-family:var(--font-display); font-weight:600; font-size:13px; cursor:pointer; }
+.ct-opts button[aria-pressed="true"]{ border-color:rgba(61,220,151,.5); background:rgba(61,220,151,.12); color:var(--ink); }
+.ct-opts button[aria-pressed="true"]::before{ content:"✓ "; color:#3DDC97; }
+.ct-edacts{ display:flex; justify-content:space-between; gap:8px; margin-top:10px; }
+.ct-del{ color:#FF6B81 !important; }
+
 .k14-mform button{ grid-column:1 / -1; min-height:42px; border-radius:12px; border:1px solid rgba(61,220,151,.45); background:rgba(61,220,151,.12); color:var(--ink); font-family:var(--font-display); font-weight:600; font-size:13px; cursor:pointer; }
 .k14-pain{ display:grid; grid-template-columns:repeat(11, minmax(0,1fr)); gap:4px; }
 .k14-pain button{ min-height:40px; border-radius:9px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-dim); font-family:var(--font-mono); font-weight:700; font-size:13px; padding:0; cursor:pointer; }
@@ -1583,6 +1627,10 @@ html{ color-scheme: dark; }
       <a href="#" class="drawer-link" id="mezuraLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg></span>
         <span class="link-text"><span class="link-title">Mezura</span><span class="link-sub">omuz, bel ve Adonis oranı</span></span>
+      </a>
+      <a href="#" class="drawer-link" id="ctLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></span>
+        <span class="link-text"><span class="link-title">Sayaç</span><span class="link-sub" id="ctLinkSub">duş, Ketoral ve diğer sayaçlar</span></span>
       </a>
       <a href="#" class="drawer-link" id="badgesLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z"/><path d="M12 8l1.4 2.9 3.1.4-2.3 2.1.6 3.1L12 15l-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/></svg></span>
@@ -2452,6 +2500,21 @@ html{ color-scheme: dark; }
     </div>
   </div>
 </div>
+
+<section class="full-panel" id="ctPanel" aria-label="Sayaç">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><span class="eyebrow">Takip</span><span class="panel-title">Sayaç</span></div>
+      <button class="drawer-close" id="ctCloseBtn" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <div class="ct-daynav" id="ctDayNav">
+      <button type="button" id="ctPrev" aria-label="Önceki gün">‹</button>
+      <div><span class="ct-daylbl" id="ctDayLbl">Bugün</span><span class="ct-dayhint">işaretlediğin gün · kutulara dokunarak da seçebilirsin</span></div>
+      <button type="button" id="ctNext" aria-label="Sonraki gün">›</button>
+    </div>
+    <div class="stack" id="ctBody" style="gap: 14px;"></div>
+  </div>
+</section>
 
 <section class="full-panel" id="ideasPanel" aria-label="Claude'a ilet">
   <div class="panel-inner">
@@ -7224,7 +7287,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
   // Raporda hangi bölümler olsun (telefonda hatırlanır)
   const PDF_SECS = [["ozet", "Genel özet"], ["kilo", "Kilo ve vücut"], ["beslenme", "Beslenme"], ["takviye", "Takviyeler"],
-    ["antrenman", "Antrenman ve rekorlar"], ["kardiyo", "Kardiyo"], ["namaz", "Namaz"], ["mac", "Halı saha"], ["ders", "Ders çalışma"], ["kitap", "Kitaplar"], ["film", "Filmler"]];
+    ["antrenman", "Antrenman ve rekorlar"], ["kardiyo", "Kardiyo"], ["namaz", "Namaz"], ["mac", "Halı saha"], ["ders", "Ders çalışma"], ["kitap", "Kitaplar"], ["film", "Filmler"], ["sayac", "Sayaçlar"]];
   let pdfSecSel = {};
   PDF_SECS.forEach(([k]) => { pdfSecSel[k] = true; });
   try { const saved = JSON.parse(localStorage.getItem("pdfSections") || "null"); if (saved && typeof saved === "object") { PDF_SECS.forEach(([k]) => { if (k in saved) pdfSecSel[k] = !!saved[k]; }); if ("kitap" in saved && !("film" in saved)) pdfSecSel.film = !!saved.kitap; } } catch (e) {}
@@ -7719,6 +7782,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
           const nmNames = { sabah: "Sabah", ogle: "Öğle", ikindi: "İkindi", aksam: "Akşam", yatsi: "Yatsı" };
           small("Namaz", K.green, [st("5 vakit kılınan gün", `${nmRows.filter(r => r.prayerArray.length >= 5).length} gün`), ...Object.keys(nmNames).map(k => ({ t: "bar", l: nmNames[k], v: nmRows.filter(r => r.prayerArray.includes(k)).length, max: nmRows.length, c: K.green }))]);
         }
+        if (S.sayac) { try { await ctPdf({ small, st, a: rStart, b: rEnd }); } catch (e) { console.error("sayaç pdf", e); } }
         // Kitap / film
         if (S.kitap || S.film) {
           let rpBooks = [], rpFilms = [];
@@ -12911,6 +12975,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const fs = []; fmS.forEach(d => { const f = d.data(); if (f.date && inR(f.date)) fs.push(f); });
       if (fs.length) { P(`## Filmler`); fs.sort((a, b) => a.date.localeCompare(b.date)).forEach(f => P(`- ${f.date}: ${f.title}${f.year ? " (" + f.year + ")" : ""}${f.rating ? `, puanım ${f.rating}/10` : ""}`)); P(); }
     }
+    if (S.sayac) await ctClReport(P, start, end);
     await k14ClCoach(P);
     P(`(Kamp Defteri'nden "Claude için" olarak dışa aktarıldı)`);
     return out.join("\n");
@@ -13290,6 +13355,327 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     const r = [...measurements].reverse().find(x => k14Num(x.rightArm) > 0 && k14Num(x.leftArm) > 0);
     if (r) { const ad = k14ArmDiff(measurements); L.unshift(["Kol sağ / sol", `${k14Fmt(k14Num(r.rightArm))} / ${k14Fmt(k14Num(r.leftArm))} cm`, `${ad.d >= 0 ? "+" : "−"}${k14Fmt(Math.abs(ad.d))}`]); }
     return L;
+  }
+
+  // ====== SAYAÇ: kendi tanımladığın sayaçlar (duş + Ketoral gibi) ======
+  const CT_COLORS = ["#3DDC97", "#6BA8FF", "#9B8CFF", "#FFB46B", "#FF6B81", "#5BD6E6"];
+  const CT = { list: [], days: {}, loaded: false, sel: null, editing: null, draft: null };
+  const ctUid = () => auth.currentUser && auth.currentUser.uid;
+  const ctListRef = () => doc(db, "users", ctUid(), "records", "counters");
+  const ctDayRef = (ds) => doc(db, "users", ctUid(), "counters", ds);
+  const ctEsc = (s) => escHTML(String(s == null ? "" : s));
+  const ctDd = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+  const ctAgo = (ds, ref) => Math.round((bkD(ref || todayLocalStr()) - bkD(ds)) / 86400000);
+  const ctAgoTxt = (n) => n === 0 ? "bugün" : n === 1 ? "dün" : `${n} gün önce`;
+  const ctFmt = (v) => (Math.round(v * 10) / 10).toLocaleString("tr-TR");
+  const ctTagColor = (c) => c === "#9B8CFF" ? "#FFD66B" : "#9B8CFF";
+  const ctRgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+  // gün kaydı: { v: sayı (evet/hayır için 1), t: ek işaret }
+  const ctVal = (id, ds) => { const d = CT.days[ds]; return d && d.v && d.v[id] ? Number(d.v[id]) || 0 : 0; };
+  const ctTag = (id, ds) => { const d = CT.days[ds]; return !!(d && d.t && d.t[id]); };
+  // hedefin saydığı günler (ana ya da ek işaret)
+  const ctHit = (tr, ds) => tr.goal && tr.goal.on === "tag" && tr.tag ? ctTag(tr.id, ds) : ctVal(tr.id, ds) > 0;
+  const ctGoalName = (tr) => tr.goal && tr.goal.on === "tag" && tr.tag ? tr.tag : tr.name;
+  function ctLastHit(tr, upTo, pred) {
+    const p = pred || ((ds) => ctHit(tr, ds));
+    const ds = Object.keys(CT.days).filter(d => d <= upTo && p(d)).sort();
+    return ds.length ? ds[ds.length - 1] : null;
+  }
+  function ctGoalTxt(tr) {
+    const g = tr.goal || {}, n = parseInt(g.n) || 0, who = tr.tag && g.on === "tag" ? `${tr.tag} ` : "";
+    if (g.kind === "every" && n) return `${who}${n === 1 ? "her gün" : `her ${n} günde bir`}`;
+    if (g.kind === "week" && n) return `${who}haftada ${n} kez`;
+    if (g.kind === "day" && n) return `günde ${n}${tr.unit ? " " + tr.unit : ""}`;
+    return "";
+  }
+  // Durum: ok / due (sırası geldi) / late (gecikti) / none
+  function ctStatus(tr, ref) {
+    const t = ref || todayLocalStr(), g = tr.goal || {}, n = parseInt(g.n) || 0;
+    if (!g.kind || g.kind === "none" || !n) return { lvl: "none", txt: "" };
+    const nm = ctGoalName(tr);
+    if (g.kind === "day") {
+      const v = ctVal(tr.id, t);
+      return v >= n ? { lvl: "ok", txt: `bugün tamam · ${ctFmt(v)}/${n}` } : { lvl: "due", txt: `bugün ${ctFmt(v)}/${n}`, msg: `${nm}: bugün ${ctFmt(v)}/${n}` };
+    }
+    const last = ctLastHit(tr, t);
+    const interval = g.kind === "every" ? n : Math.max(1, Math.round(7 / n));
+    if (g.kind === "week") {
+      let c = 0; for (let i = 0; i < 7; i++) if (ctHit(tr, shiftDateStr(t, -i))) c++;
+      if (c >= n) return { lvl: "ok", txt: `son 7 gün tamam · ${c}/${n}` };
+      if (!last) return { lvl: "due", txt: `son 7 gün ${c}/${n}`, msg: `${nm}: son 7 günde ${c}/${n}` };
+      const since = ctAgo(last, t), left = interval - since;
+      if (left > 0) return { lvl: "ok", txt: `${c}/${n} · ${left} gün sonra` };
+      return { lvl: left < -1 ? "late" : "due", txt: `${c}/${n} · sırası geldi`, msg: `${nm}: son 7 günde ${c}/${n}, en son ${ctAgoTxt(since)}` };
+    }
+    if (!last) return { lvl: "due", txt: "henüz kayıt yok", msg: `${nm}: henüz kayıt yok` };
+    const since = ctAgo(last, t), left = interval - since;
+    if (since === 0) return { lvl: "ok", txt: "bugün yapıldı" };
+    if (left > 0) return { lvl: "ok", txt: `${left} gün kaldı` };
+    if (left === 0) return { lvl: "due", txt: "bugün sırası", msg: `${nm}: bugün sırası (en son ${ctAgoTxt(since)})` };
+    return { lvl: "late", txt: `${-left} gün gecikti`, msg: `${nm}: ${-left} gün gecikti (en son ${ctAgoTxt(since)})` };
+  }
+  function ctAvgGap(dates) {
+    if (dates.length < 2) return null;
+    let s = 0; for (let i = 1; i < dates.length; i++) s += ctAgo(dates[i - 1], dates[i]);
+    return s / (dates.length - 1);
+  }
+
+  // ---------- Yükleme / kayıt ----------
+  async function ctLoad(force) {
+    if (!ctUid()) return;
+    if (CT.loaded && !force) return;
+    const take = (snap) => { const o = {}; snap.forEach(d => { const x = d.data(); o[x.date || d.id] = x; }); return o; };
+    try { const c = await getDocsFromCache(collection(db, "users", ctUid(), "counters")); if (c.size) CT.days = take(c); } catch (e) {}
+    try {
+      const s = await getDocFast(ctListRef());
+      if (s.exists() && Array.isArray(s.data().list)) CT.list = s.data().list;
+      else if (!CT.loaded) CT.list = [{ id: "dus", name: "Duş", type: "check", tag: "Ketoral", unit: "", color: CT_COLORS[1], goal: { kind: "none", n: 0, on: "tag" }, report: true, remind: true }];
+    } catch (e) {}
+    ctAfter();
+    try { CT.days = take(await getDocs(collection(db, "users", ctUid(), "counters"))); } catch (e) { console.error("Sayaç günleri yüklenemedi", e); }
+    CT.loaded = true;
+    ctAfter();
+  }
+  function ctAfter() { if (document.getElementById("ctPanel").classList.contains("is-active")) ctRender(); ctLinkSub(); }
+  async function ctSaveList() { try { await setDoc(ctListRef(), { list: CT.list }, { merge: true }); } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); } }
+  async function ctSetDay(tr, ds, v, t) {
+    const d = CT.days[ds] = CT.days[ds] || { date: ds, v: {}, t: {} };
+    d.v = d.v || {}; d.t = d.t || {};
+    d.v[tr.id] = v; d.t[tr.id] = !!t;
+    ctRender(); ctLinkSub();
+    try { await setDoc(ctDayRef(ds), { date: ds, v: { [tr.id]: v }, t: { [tr.id]: !!t } }, { merge: true }); }
+    catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+  }
+
+  // ---------- Çizim ----------
+  function ctDayLabel(ds) {
+    const t = todayLocalStr();
+    if (ds === t) return "Bugün";
+    if (ds === shiftDateStr(t, -1)) return "Dün";
+    return bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
+  }
+  function ctCard(tr) {
+    const t = todayLocalStr(), sel = CT.sel, st = ctStatus(tr, t), c = tr.color || CT_COLORS[0], tc = ctTagColor(c);
+    const days = Array.from({ length: 14 }, (_, i) => shiftDateStr(t, i - 13));
+    const maxV = Math.max(1, ...days.map(d => ctVal(tr.id, d)));
+    const cells = days.map(d => {
+      const v = ctVal(tr.id, d), tg = ctTag(tr.id, d), on = v > 0;
+      const bg = !on ? "" : tr.type === "count" ? `background:${c}${Math.round(40 + 215 * v / maxV).toString(16).padStart(2, "0")};` : `background:${c};`;
+      return `<button type="button" class="ct-cell${d === sel ? " sel" : ""}${on ? " on" : ""}" data-day="${d}" style="${bg}" aria-label="${ctDd(d)}${on ? (tr.type === "count" ? `: ${v}` : ": var") : ": yok"}${tg ? `, ${ctEsc(tr.tag)}` : ""}">${tr.type === "count" && on ? `<b>${v > 99 ? "99+" : ctFmt(v)}</b>` : ""}${tg ? `<i style="background:${tc};"></i>` : ""}</button>`;
+    }).join("");
+    let act;
+    if (tr.type === "count") {
+      const v = ctVal(tr.id, sel);
+      act = `<div class="ct-cnt"><button type="button" class="ct-pm" data-act="minus" aria-label="Azalt">−</button><span class="ct-num">${ctFmt(v)}<small>${ctEsc(tr.unit || "")}</small></span><button type="button" class="ct-pm" data-act="plus" aria-label="Artır">+</button></div>`;
+    } else {
+      const v = ctVal(tr.id, sel) > 0, tg = ctTag(tr.id, sel);
+      act = `<div class="ct-acts"><button type="button" class="ct-b" data-act="main" aria-pressed="${v}" style="${v ? `background:${c};border-color:${c};color:#0A0C14;` : ""}">${v ? "✓ " : ""}${ctEsc(tr.name)}</button>${tr.tag ? `<button type="button" class="ct-b" data-act="tag" aria-pressed="${tg}" style="${tg ? `background:${tc};border-color:${tc};color:#0A0C14;` : ""}">${tg ? "✓ " : "+ "}${ctEsc(tr.tag)}</button>` : ""}</div>`;
+    }
+    // istatistik: son 30 gün
+    const d30 = Array.from({ length: 30 }, (_, i) => shiftDateStr(t, i - 29));
+    const kv = [];
+    if (tr.type === "count") {
+      const tot = d30.reduce((a, d) => a + ctVal(tr.id, d), 0), d7 = d30.slice(-7).reduce((a, d) => a + ctVal(tr.id, d), 0);
+      kv.push(["Son 7 gün", `${ctFmt(d7)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · günde ${ctFmt(d7 / 7)}`]);
+      kv.push(["Son 30 gün", `${ctFmt(tot)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · ${d30.filter(d => ctVal(tr.id, d) > 0).length} gün`]);
+    } else {
+      const n = d30.filter(d => ctVal(tr.id, d) > 0).length, nt = tr.tag ? d30.filter(d => ctTag(tr.id, d)).length : 0;
+      kv.push(["Son 30 gün", `${n} kez${tr.tag ? ` · ${ctEsc(tr.tag)} ${nt}` : ""}`]);
+      const lm = ctLastHit(tr, t, (d) => ctVal(tr.id, d) > 0);
+      kv.push([`Son ${ctEsc(tr.name.toLocaleLowerCase("tr-TR"))}`, lm ? `${ctAgoTxt(ctAgo(lm, t))} · ${ctDd(lm)}` : "kayıt yok"]);
+      if (tr.tag) { const lt = ctLastHit(tr, t, (d) => ctTag(tr.id, d)); kv.push([`Son ${ctEsc(tr.tag)}`, lt ? `${ctAgoTxt(ctAgo(lt, t))} · ${ctDd(lt)}` : "kayıt yok"]); }
+      const from60 = shiftDateStr(t, -59), gs = Object.keys(CT.days).filter(d => d >= from60 && d <= t && ctHit(tr, d)).sort(), gap = ctAvgGap(gs);
+      if (gap != null) kv.push(["Ortalama ara", `${ctGoalName(tr)} ${ctFmt(gap)} günde bir`]);
+    }
+    const goal = ctGoalTxt(tr);
+    const sub = [tr.tag ? `ek işaret: ${ctEsc(tr.tag)}` : "", tr.type === "count" ? `sayı${tr.unit ? " · " + ctEsc(tr.unit) : ""}` : "", goal ? `hedef: ${ctEsc(goal)}` : "hedef yok", tr.report ? "raporda" : "", tr.remind && goal ? "hatırlatır" : ""].filter(Boolean).join(" · ");
+    return `<section class="card ct-card" data-id="${ctEsc(tr.id)}">
+      <div class="card-head"><div class="tag"><span class="dot" style="background:${c};"></span><h2>${ctEsc(tr.name)}</h2></div>${st.txt ? `<span class="ct-st ${st.lvl}">${st.txt}</span>` : ""}</div>
+      <div class="card-body">
+        <p class="ct-sub">${sub}</p>
+        <div class="ct-strip">${cells}</div>
+        <div class="ct-dl"><span>${ctDd(days[0])}</span><span>bugün</span></div>
+        ${act}
+        <div class="ct-kv">${kv.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}</div>
+        <div class="ct-foot"><button type="button" class="k14-link" data-act="edit">Düzenle</button></div>
+      </div></section>`;
+  }
+  function ctEditor() {
+    const d = CT.draft; if (!d) return "";
+    const g = d.goal || { kind: "none", n: 0, on: "main" };
+    const seg = (name, opts, cur) => `<div class="pr-seg ct-seg" data-f="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join("")}</div>`;
+    const goals = [["none", "Yok"], ["every", "Her N günde"], ["week", "Haftada N"]]; if (d.type === "count") goals.push(["day", "Günde N"]);
+    return `<section class="card ct-ed" id="ctEditor">
+      <div class="card-head"><div class="tag"><span class="dot" style="background:${d.color};"></span><h2>${CT.editing === "new" ? "Yeni sayaç" : "Sayacı düzenle"}</h2></div></div>
+      <div class="card-body">
+        <span class="k14-lab" style="margin-top:0;">Ad</span>
+        <div class="input-shell"><input type="text" id="ctName" maxlength="30" placeholder="Duş, Tıraş, Kreatin…" value="${ctEsc(d.name)}" autocomplete="off"></div>
+        <span class="k14-lab">Tür</span>
+        ${seg("type", [["check", "Evet / hayır"], ["count", "Sayı"]], d.type)}
+        ${d.type === "check"
+          ? `<span class="k14-lab">Ek işaret (isteğe bağlı)</span><div class="input-shell"><input type="text" id="ctTagIn" maxlength="24" placeholder="Ketoral gibi" value="${ctEsc(d.tag)}" autocomplete="off"></div><p class="k14-hint">Aynı günün bir türü. Duş kartında "+ Ketoral" düğmesi olur.</p>`
+          : `<span class="k14-lab">Birim (isteğe bağlı)</span><div class="input-shell"><input type="text" id="ctUnit" maxlength="14" placeholder="bardak, sayfa, kez…" value="${ctEsc(d.unit)}" autocomplete="off"></div>`}
+        <span class="k14-lab">Hedef</span>
+        ${seg("goal", goals, g.kind)}
+        ${g.kind !== "none" ? `<div class="ct-goalrow"><div class="input-shell"><input type="number" id="ctN" min="1" max="99" inputmode="numeric" value="${parseInt(g.n) || ""}" placeholder="N"></div><span>${g.kind === "every" ? "günde bir" : g.kind === "week" ? "kez / hafta" : `${ctEsc(d.unit || "")} / gün`}</span></div>
+          ${d.type === "check" && d.tag ? `<span class="k14-lab">Hedef neyi saysın?</span>${seg("on", [["main", ctEsc(d.name || "Ana")], ["tag", ctEsc(d.tag)]], g.on || "main")}` : ""}` : ""}
+        <span class="k14-lab">Renk</span>
+        <div class="ct-colors">${CT_COLORS.map(c => `<button type="button" data-color="${c}" aria-label="Renk" aria-pressed="${c === d.color}" style="background:${c};"></button>`).join("")}</div>
+        <span class="k14-lab">Seçenekler</span>
+        <div class="ct-opts"><button type="button" data-opt="report" aria-pressed="${!!d.report}">Rapora ekle</button><button type="button" data-opt="remind" aria-pressed="${!!d.remind}">Hatırlat</button></div>
+        <p class="k14-hint">Hatırlat: hedefi olan sayaç gecikince uygulamayı açtığında uyarır, menüde turuncu yazar.</p>
+        <button type="button" class="btn-save" id="ctSave" style="margin-top:14px;">Kaydet</button>
+        <div class="ct-edacts"><button type="button" class="bc-ghost" id="ctCancel">Vazgeç</button>${CT.editing !== "new" ? `<button type="button" class="bc-ghost ct-del" id="ctDel">Sayacı sil</button>` : ""}</div>
+      </div></section>`;
+  }
+  function ctReadDraft() {
+    const d = CT.draft; if (!d) return;
+    const v = (id) => { const el = document.getElementById(id); return el ? el.value : null; };
+    if (v("ctName") != null) d.name = v("ctName").trim();
+    if (v("ctTagIn") != null) d.tag = v("ctTagIn").trim();
+    if (v("ctUnit") != null) d.unit = v("ctUnit").trim();
+    if (v("ctN") != null) d.goal.n = parseInt(v("ctN")) || 0;
+  }
+  function ctRender() {
+    const box = document.getElementById("ctBody"); if (!box) return;
+    const t = todayLocalStr();
+    if (!CT.sel || CT.sel > t) CT.sel = t;
+    document.getElementById("ctDayLbl").textContent = ctDayLabel(CT.sel);
+    document.getElementById("ctNext").disabled = CT.sel >= t;
+    document.getElementById("ctDayNav").hidden = !!CT.editing || !CT.list.length;
+    const list = CT.list.filter(x => !x.archived);
+    box.innerHTML = CT.editing ? ctEditor()
+      : (list.length ? list.map(ctCard).join("") : `<p class="k14-hint" style="text-align:center;">Henüz sayaç yok.</p>`) + `<button type="button" class="btn-save" id="ctAdd" style="margin-top:4px;">Yeni sayaç</button>`;
+    if (CT.editing) return ctWireEditor();
+    document.getElementById("ctAdd").addEventListener("click", () => {
+      CT.editing = "new"; CT.draft = { id: "c" + Date.now().toString(36), name: "", type: "check", tag: "", unit: "", color: CT_COLORS.find(c => !CT.list.some(x => x.color === c)) || CT_COLORS[list.length % CT_COLORS.length], goal: { kind: "none", n: 0, on: "main" }, report: true, remind: true };
+      ctRender(); window.scrollTo && document.getElementById("ctPanel").scrollTo({ top: 0 });
+    });
+    box.querySelectorAll(".ct-card").forEach(cardEl => {
+      const tr = CT.list.find(x => x.id === cardEl.dataset.id); if (!tr) return;
+      cardEl.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => { CT.sel = b.dataset.day; ctRender(); }));
+      cardEl.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => {
+        const a = b.dataset.act, ds = CT.sel, v = ctVal(tr.id, ds), tg = ctTag(tr.id, ds);
+        if (a === "main") ctSetDay(tr, ds, v > 0 ? 0 : 1, v > 0 ? false : tg);
+        else if (a === "tag") ctSetDay(tr, ds, !tg ? Math.max(1, v) : v, !tg);
+        else if (a === "plus") ctSetDay(tr, ds, v + 1, false);
+        else if (a === "minus") ctSetDay(tr, ds, Math.max(0, v - 1), false);
+        else if (a === "edit") { CT.editing = tr.id; CT.draft = JSON.parse(JSON.stringify({ unit: "", tag: "", goal: { kind: "none", n: 0, on: "main" }, ...tr })); ctRender(); document.getElementById("ctPanel").scrollTo({ top: 0 }); }
+      }));
+    });
+  }
+  function ctWireEditor() {
+    const ed = document.getElementById("ctEditor"), d = CT.draft;
+    ed.querySelectorAll(".ct-seg").forEach(sg => sg.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => {
+      ctReadDraft();
+      const f = sg.dataset.f, v = b.dataset.v;
+      if (f === "type") { d.type = v; if (v === "check" && d.goal.kind === "day") d.goal.kind = "none"; }
+      if (f === "goal") { d.goal.kind = v; if (v !== "none" && !d.goal.n) d.goal.n = v === "every" ? 3 : v === "week" ? 2 : 1; }
+      if (f === "on") d.goal.on = v;
+      ctRender();
+    })));
+    const tagIn = document.getElementById("ctTagIn");
+    if (tagIn) tagIn.addEventListener("change", () => { ctReadDraft(); ctRender(); });
+    ed.querySelectorAll("[data-color]").forEach(b => b.addEventListener("click", () => { ctReadDraft(); d.color = b.dataset.color; ctRender(); }));
+    ed.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => { ctReadDraft(); d[b.dataset.opt] = !d[b.dataset.opt]; ctRender(); }));
+    document.getElementById("ctCancel").addEventListener("click", () => { CT.editing = null; CT.draft = null; ctRender(); });
+    const del = document.getElementById("ctDel");
+    if (del) del.addEventListener("click", () => {
+      if (!confirm(`"${d.name}" sayacı silinsin mi? Geçmiş kayıtları raporlarda görünmez.`)) return;
+      CT.list = CT.list.filter(x => x.id !== CT.editing); CT.editing = null; CT.draft = null;
+      ctSaveList(); ctRender(); ctLinkSub();
+    });
+    document.getElementById("ctSave").addEventListener("click", () => {
+      ctReadDraft();
+      if (!d.name) { showAppToast("Sayaca bir ad ver"); return; }
+      if (d.goal.kind !== "none" && !(d.goal.n > 0)) { showAppToast("Hedef için bir sayı gir"); return; }
+      if (d.type === "count") d.tag = "";
+      if (!d.tag && d.goal.on === "tag") d.goal.on = "main";
+      const i = CT.list.findIndex(x => x.id === d.id);
+      if (i >= 0) CT.list[i] = d; else CT.list.push(d);
+      CT.editing = null; CT.draft = null;
+      ctSaveList(); ctRender(); ctLinkSub();
+      showAppToast("Sayaç kaydedildi");
+    });
+  }
+
+  // ---------- Menü satırı + hatırlatma ----------
+  function ctLinkSub() {
+    const el = document.getElementById("ctLinkSub"); if (!el) return;
+    const due = CT.list.filter(x => !x.archived && x.remind).map(x => ({ x, s: ctStatus(x) })).filter(o => o.s.lvl === "due" || o.s.lvl === "late");
+    el.textContent = due.length ? due.map(o => `${ctGoalName(o.x)}: ${o.s.txt}`).join(" · ") : CT.list.length ? CT.list.filter(x => !x.archived).map(x => x.tag ? `${x.name}, ${x.tag}` : x.name).join(" · ") : "duş, Ketoral ve diğer sayaçlar";
+    el.style.color = due.some(o => o.s.lvl === "late") ? "#FF6B81" : due.length ? "#FFB46B" : "";
+  }
+  async function ctBoot() {
+    await ctLoad();
+    const due = CT.list.filter(x => !x.archived && x.remind).map(x => ctStatus(x)).filter(s => s.lvl === "due" || s.lvl === "late");
+    if (!due.length) return;
+    const t = todayLocalStr(); let sent = null;
+    try { sent = localStorage.getItem("ctRemindSent"); } catch (e) {}
+    if (sent === t) return;
+    try { localStorage.setItem("ctRemindSent", t); } catch (e) {}
+    const msg = due.map(s => s.msg).join(" · ");
+    setTimeout(() => showAppToast(`Sayaç · ${msg}`), 6000);
+    const h = new Date().getHours();
+    if (h >= 9 && h < 22 && typeof sendNotification === "function") { try { sendNotification("Sayaç hatırlatması", msg, "counter"); } catch (e) {} }
+  }
+  onAuthStateChanged(auth, (user) => { if (user) setTimeout(ctBoot, 2500); else { CT.list = []; CT.days = {}; CT.loaded = false; } });
+
+  // ---------- Panel ----------
+  function openCounters(e) {
+    if (e) e.preventDefault();
+    if (!auth.currentUser) return;
+    closeAllPanels();
+    document.getElementById("ctPanel").classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    CT.sel = todayLocalStr(); CT.editing = null; CT.draft = null;
+    ctRender(); ctLoad(true);
+  }
+  document.getElementById("ctLink").addEventListener("click", openCounters);
+  document.getElementById("ctCloseBtn").addEventListener("click", () => { document.getElementById("ctPanel").classList.remove("is-active"); document.body.style.overflow = ""; });
+  document.getElementById("ctPrev").addEventListener("click", () => { CT.sel = shiftDateStr(CT.sel || todayLocalStr(), -1); ctRender(); });
+  document.getElementById("ctNext").addEventListener("click", () => { const n = shiftDateStr(CT.sel || todayLocalStr(), 1); if (n <= todayLocalStr()) { CT.sel = n; ctRender(); } });
+
+  // ---------- Rapor ----------
+  async function ctRangeData() {
+    if (!ctUid()) return [];
+    if (!CT.loaded) await ctLoad(true);
+    return CT.list.filter(x => !x.archived && x.report && Object.values(CT.days).some(d => d && d.v && Number(d.v[x.id]) > 0));
+  }
+  function ctSummary(tr, a, b) {
+    const days = []; for (let d = a; d <= b && days.length < 400; d = shiftDateStr(d, 1)) days.push(d);
+    const N = days.length, goal = ctGoalTxt(tr);
+    if (tr.type === "count") {
+      const vals = days.map(d => ctVal(tr.id, d)), tot = vals.reduce((x, y) => x + y, 0), logged = vals.filter(v => v > 0).length, mx = Math.max(0, ...vals);
+      const u = tr.unit ? " " + tr.unit : "";
+      const hitDays = tr.goal && tr.goal.kind === "day" && tr.goal.n ? vals.filter(v => v >= tr.goal.n).length : null;
+      return {
+        text: `- ${tr.name} (sayı${tr.unit ? ", " + tr.unit : ""}${goal ? `, hedef ${goal}` : ""}): ${N} günde toplam ${ctFmt(tot)}${u}, ${logged} günde kayıt var, günde ortalama ${ctFmt(tot / Math.max(1, N))}${u}, en yüksek ${ctFmt(mx)}${hitDays != null ? `; hedefin tuttuğu gün ${hitDays}/${N}` : ""}. Günler: ${days.filter(d => ctVal(tr.id, d) > 0).map(d => `${d.slice(5)} ${ctFmt(ctVal(tr.id, d))}`).join(", ") || "yok"}`,
+        rows: [["Toplam", `${ctFmt(tot)}${u}`, `${N} gün`], ["Günde ortalama", `${ctFmt(tot / Math.max(1, N))}${u}`, ""], ["Kayıtlı gün", `${logged} gün`, ""], ...(hitDays != null ? [["Hedef tutan gün", `${hitDays} / ${N}`, ""]] : [])]
+      };
+    }
+    const on = days.filter(d => ctVal(tr.id, d) > 0), tg = tr.tag ? days.filter(d => ctTag(tr.id, d)) : [];
+    const gs = days.filter(d => ctHit(tr, d)), gap = ctAvgGap(gs);
+    const last = ctLastHit(tr, b, (d) => ctVal(tr.id, d) > 0), lastT = tr.tag ? ctLastHit(tr, b, (d) => ctTag(tr.id, d)) : null;
+    return {
+      text: `- ${tr.name}${tr.tag ? ` (ek işaret: ${tr.tag})` : ""}${goal ? `, hedef ${goal}` : ""}: ${N} günde ${on.length} kez${tr.tag ? `, ${tr.tag} ${tg.length} kez` : ""}${gap != null ? `; ${ctGoalName(tr)} ortalama ${ctFmt(gap)} günde bir` : ""}. Son ${tr.name.toLocaleLowerCase("tr-TR")}: ${last || "kayıt yok"}${tr.tag ? `, son ${tr.tag}: ${lastT || "kayıt yok"}` : ""}. Günler: ${on.map(d => d.slice(5) + (ctTag(tr.id, d) ? ` (${tr.tag})` : "")).join(", ") || "yok"}`,
+      rows: [[tr.name, `${on.length} / ${N} gün`, ""], ...(tr.tag ? [[tr.tag, `${tg.length} kez`, lastT ? `son ${ctDd(lastT)}` : ""]] : []), ...(gap != null ? [["Ortalama ara", `${ctFmt(gap)} gün`, ""]] : []), ...(goal ? [["Hedef", goal, ""]] : [])]
+    };
+  }
+  async function ctClReport(P, start, end) {
+    try {
+      const list = await ctRangeData(); if (!list.length) return;
+      const a = start || Object.keys(CT.days).sort()[0] || end;
+      P(`## Sayaçlar`);
+      list.forEach(tr => P(ctSummary(tr, a, end).text));
+      P();
+    } catch (e) { console.error(e); }
+  }
+  async function ctPdf(o) {
+    const { small, st, a, b } = o;
+    const list = await ctRangeData();
+    list.forEach(tr => { const s = ctSummary(tr, a, b); small(tr.name, ctRgb(tr.color || CT_COLORS[0]), s.rows.map(r => st(r[0], r[1], r[2]))); });
   }
 
 window.addEventListener('load', loadTheme);
