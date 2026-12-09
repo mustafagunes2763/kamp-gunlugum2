@@ -1082,6 +1082,24 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.st-big{ display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+.st-big b{ font-family:var(--font-display); font-size:34px; font-weight:800; color:var(--ink); letter-spacing:-0.02em; }
+.st-big span{ font-size:13px; color:var(--ink-dim); }
+.st-bar{ height:8px; border-radius:99px; background:var(--panel-2); overflow:hidden; margin:4px 0 8px; }
+.st-bar i{ display:block; height:100%; border-radius:99px; }
+.st-row{ display:flex; align-items:baseline; gap:10px; font-size:13px; margin-top:8px; }
+.st-row .n{ flex:1; color:var(--ink-dim); }
+.st-row .c{ font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); }
+.st-row .b{ font-family:var(--font-mono); font-weight:700; color:var(--ink); text-align:right; }
+.st-sync{ display:flex; flex-direction:column; gap:4px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); }
+.st-sync b{ font-size:14px; color:var(--ink); }
+.st-sync span{ font-size:12px; color:var(--ink-dim); line-height:1.45; }
+.st-sync.ok{ border-color:rgba(61,220,151,.4); background:rgba(61,220,151,.08); }
+.st-sync.due{ border-color:rgba(255,180,107,.45); background:rgba(255,180,107,.08); }
+.hyp-dup{ display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:10px; border-radius:12px; border:1px solid rgba(255,180,107,.45); background:rgba(255,180,107,.08); font-size:12.5px; color:var(--ink); line-height:1.4; }
+.hyp-dup span{ flex:1; }
+.hyp-dup button{ flex:none; min-height:38px; padding:0 12px; border-radius:10px; border:1px solid rgba(255,180,107,.6); background:transparent; color:#FFB46B; font-family:var(--font-display); font-weight:600; font-size:12.5px; cursor:pointer; }
+
 .ct-daynav{ display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
 .ct-daynav[hidden]{ display:none; }
 .ct-daynav > div{ flex:1; text-align:center; display:flex; flex-direction:column; gap:2px; }
@@ -1648,6 +1666,10 @@ html{ color-scheme: dark; }
       <a href="#" class="drawer-link" id="backupLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></span>
         <span class="link-text"><span class="link-title">Yedekleme</span><span class="link-sub" id="backupLinkSub">Verilerini indir / geri yükle</span></span>
+      </a>
+      <a href="#" class="drawer-link" id="stLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span>
+        <span class="link-text"><span class="link-title">Depolama</span><span class="link-sub" id="stLinkSub">Firebase kotası ve senkron durumu</span></span>
       </a>
       <a href="#" class="drawer-link" id="csvUploadLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
@@ -2501,6 +2523,16 @@ html{ color-scheme: dark; }
   </div>
 </div>
 
+<section class="full-panel" id="storagePanel" aria-label="Depolama">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><span class="eyebrow">Firebase</span><span class="panel-title">Depolama</span></div>
+      <button class="drawer-close" id="stCloseBtn" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <div class="stack" id="sgBody" style="gap: 14px;"></div>
+  </div>
+</section>
+
 <section class="full-panel" id="ctPanel" aria-label="Sayaç">
   <div class="panel-inner">
     <div class="panel-head">
@@ -3315,7 +3347,7 @@ html{ color-scheme: dark; }
 <!-- FIREBASE BAĞLANTISI (MODÜL OLARAK) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, waitForPendingWrites, arrayUnion, where, doc, setDoc as fsSetDoc, getDocs, collection, query, orderBy, getDoc as fsGetDoc, deleteDoc as fsDeleteDoc, getDocFromCache, getDocsFromCache } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, waitForPendingWrites, arrayUnion, where, doc, setDoc as fsSetDoc, getDocs as fsGetDocs, collection, query, orderBy, getDoc as fsGetDoc, deleteDoc as fsDeleteDoc, getDocFromCache, getDocsFromCache } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
@@ -3347,7 +3379,35 @@ html{ color-scheme: dark; }
   // Veri anında telefona yazılır; sunucu onayı beklenmez (en fazla 4 sn).
   const PENDING_SYNC_KEY = "kampPendingSync";
   function markPendingSync() { try { localStorage.setItem(PENDING_SYNC_KEY, "1"); } catch (e) {} }
+  // Bugün bu telefonun yaptığı okuma/yazma sayısı (Depolama sayfası için, yaklaşık)
+  function opsBump(k, n) {
+    try {
+      const t = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Los_Angeles" }), o = JSON.parse(localStorage.getItem("kampOps") || "{}");
+      if (o.d !== t) { o.d = t; o.r = 0; o.w = 0; }
+      o[k] = (o[k] || 0) + n; localStorage.setItem("kampOps", JSON.stringify(o));
+    } catch (e) {}
+  }
+  let slowNetToastAt = 0;
+  function noteSlowNet() {
+    if (Date.now() - slowNetToastAt < 5 * 60000) return;
+    slowNetToastAt = Date.now();
+    if (typeof showAppToast === "function") showAppToast("İnternet çok yavaş: telefondaki kayıtlar kullanılıyor, kaydettiklerin sonra buluta gider");
+  }
+  const rwSleep = (ms) => new Promise(r => setTimeout(() => r(null), ms));
+  // Sorgu: önce sunucu; 4 sn'de gelmezse telefondaki kopya; o da boşsa en fazla 12 sn bekle
+  async function getDocs(q) {
+    const net = fsGetDocs(q).then(snap => { if (!(snap.metadata && snap.metadata.fromCache)) opsBump("r", Math.max(1, snap.size)); return { snap }; }, err => ({ err }));
+    const fromCache = async () => { try { return await getDocsFromCache(q); } catch (e) { return null; } };
+    if (!navigator.onLine) { const c = await fromCache(); if (c) return c; }
+    let r = await Promise.race([net, rwSleep(4000)]);
+    if (r && r.snap) return r.snap;
+    if (!r) { const c = await fromCache(); if (c && c.size) { noteSlowNet(); return c; } r = await Promise.race([net, rwSleep(8000)]); if (r && r.snap) return r.snap; }
+    const c = await fromCache(); if (c) { noteSlowNet(); return c; }
+    if (r && r.err) throw r.err;
+    throw new Error("unavailable: bağlantı zaman aşımı");
+  }
   function trackedWrite(p) {
+    opsBump("w", 1);
     let answered = false;
     p.then(() => {}, (e) => {
       console.error("Buluta yazma reddedildi:", e);
@@ -3369,14 +3429,16 @@ html{ color-scheme: dark; }
   // Telefonda kopyası olmayan bir belge internetsizken istenirse hata yerine
   // "yok" döner; offlineMiss bayrağı sayesinde varsayılanlar üstüne yazılmaz.
   async function getDoc(ref) {
-    try {
-      return await fsGetDoc(ref);
-    } catch (e) {
-      if (e && (e.code === "unavailable" || /offline/i.test(e.message || ""))) {
-        return { id: ref.id, ref, offlineMiss: true, exists: () => false, data: () => undefined };
-      }
-      throw e;
-    }
+    const miss = () => ({ id: ref.id, ref, offlineMiss: true, exists: () => false, data: () => undefined, metadata: { fromCache: true } });
+    const net = fsGetDoc(ref).then(snap => { if (!(snap.metadata && snap.metadata.fromCache)) opsBump("r", 1); return { snap }; }, err => ({ err }));
+    const fromCache = async () => { try { return await getDocFromCache(ref); } catch (e) { return null; } };
+    // İnternet yavaşsa 4 sn sonra telefondaki kopya, o da yoksa en fazla 12 sn bekler
+    let r = await Promise.race([net, rwSleep(4000)]);
+    if (!r) { const c = await fromCache(); if (c) { noteSlowNet(); return c; } r = await Promise.race([net, rwSleep(8000)]); if (!r) { noteSlowNet(); return miss(); } }
+    if (r.snap) return r.snap;
+    const e = r.err;
+    if (e && (e.code === "unavailable" || /offline/i.test(e.message || ""))) { const c = await fromCache(); return c || miss(); }
+    throw e;
   }
   // Sadece e-posta/şifre girişi kullanılıyor: açılır pencere/yönlendirme modülü yüklenmez, açılış hızlanır
   const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
@@ -3399,6 +3461,14 @@ html{ color-scheme: dark; }
   // CSV/JSON içe aktarma (modül dışındaki klasik script) bunlara ihtiyaç duyuyor
   Object.assign(window, { auth, db, doc, setDoc, getDocs, collection, loadDayData, loadDashboardData });
   let dailyFoods = []; // barkodla güne eklenen ürünler (logs/{gün}.foods)
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button");
+    if (b && /Kaydediliyor|Fotoğraf Yükleniyor/.test(b.textContent || "")) {
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (typeof showAppToast === "function") showAppToast("Kaydediliyor, bir saniye…");
+    }
+  }, true);
 
   // --- IMGBB CO-PILOT FOTOĞRAF MOTORU ---
   const IMGBB_API_KEY = "b1be1a2e30e133266d41527d42e00464";
@@ -3441,7 +3511,10 @@ html{ color-scheme: dark; }
   async function uploadToImgBB(file) {
     const formData = new FormData();
     formData.append("image", file);
-    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: formData });
+    const ctrl = new AbortController(), tmo = setTimeout(() => ctrl.abort(), 40000);
+    let response;
+    try { response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: formData, signal: ctrl.signal }); }
+    finally { clearTimeout(tmo); }
     const imgData = await response.json();
     if (!imgData.success) { const err = new Error((imgData.error && imgData.error.message) || "ImgBB hatası"); err.imgbb = true; throw err; }
     return imgData.data.url;
@@ -4947,6 +5020,10 @@ saveBtn.addEventListener("click", async () => {
     const dateStr = document.getElementById("logDate").value;
     const docRef = doc(db, "users", auth.currentUser.uid, "hypertrophy", dateStr);
     const prRef = doc(db, "users", auth.currentUser.uid, "records", "prList"); // PR KASASI
+    const sig = dateStr + "|" + exName.toLocaleUpperCase("tr-TR") + "|" + JSON.stringify(setsData.map(x => [x.weight, x.reps]));
+    if (window.__lastExSave && window.__lastExSave.sig === sig && Date.now() - window.__lastExSave.at < 10 * 60000
+        && !confirm(`${exName} bu setlerle az önce kaydedildi. Bir daha eklensin mi?`)) return;
+    window.__lastExSave = { sig, at: Date.now() };
     
     document.getElementById("saveExerciseBtn").innerText = "Kaydediliyor...";
 
@@ -4981,7 +5058,7 @@ saveBtn.addEventListener("click", async () => {
         }
         // Kasayı her kayıtta geçmişle birebir eşitle (eski hatalı değerler de temizlenir).
         // İnternetsizken telefondaki geçmiş eksik olabilir; kasa internet gelince Rekorlar Odası'nda eşitlenir.
-        if (navigator.onLine) await setDoc(prRef, prList);
+        if (navigator.onLine && !(hypBeforeSnap.metadata && hypBeforeSnap.metadata.fromCache)) await setDoc(prRef, prList);
 
         if(isNewPR) {
 
@@ -5994,8 +6071,10 @@ saveBtn.addEventListener("click", async () => {
     await calculatePR1RM(exKey);
   }
 
+  let hypLoadSeq = 0;
   async function loadHypertrophyData(dateStr) {
     if(!auth.currentUser) return;
+    const mySeq = ++hypLoadSeq; // yavaş internette geç gelen eski günün cevabı ekrana yazılmasın
     isEditMode = false;
     document.getElementById("toggleEditBtn").innerHTML = "Düzenle";
     document.getElementById("toggleEditBtn").style.background = "var(--panel-2)";
@@ -6007,9 +6086,10 @@ saveBtn.addEventListener("click", async () => {
 
     try {
       const [docSnap, prSnapH] = await Promise.all([
-        getDoc(doc(db, "users", auth.currentUser.uid, "hypertrophy", dateStr)),
-        getDoc(doc(db, "users", auth.currentUser.uid, "records", "prList"))
+        getDocFast(doc(db, "users", auth.currentUser.uid, "hypertrophy", dateStr), () => { if (mySeq === hypLoadSeq) loadHypertrophyData(dateStr); }),
+        getDocFast(doc(db, "users", auth.currentUser.uid, "records", "prList"))
       ]);
+      if (mySeq !== hypLoadSeq) return;
       const prMap = prSnapH.exists() ? prSnapH.data() : {};
       const exs = (docSnap.exists() && Array.isArray(docSnap.data().exercises)) ? docSnap.data().exercises : [];
       if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data().pain : null);
@@ -6045,6 +6125,7 @@ saveBtn.addEventListener("click", async () => {
                    </div>`;
         });
         container.innerHTML = html;
+        if (window.hypDupBanner) window.hypDupBanner(container, exs, dateStr);
       } else {
         container.innerHTML = "<p style='color: var(--ink-faint); font-size: 12px; text-align: center;'>Bu gün henüz hareket kaydedilmedi.</p>";
       }
@@ -13677,6 +13758,159 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     const list = await ctRangeData();
     list.forEach(tr => { const s = ctSummary(tr, a, b); small(tr.name, ctRgb(tr.color || CT_COLORS[0]), s.rows.map(r => st(r[0], r[1], r[2]))); });
   }
+
+  // ====== DEPOLAMA: Firebase kotası, bugünkü okuma/yazma, senkron durumu ======
+  const SG_COLS = [["logs", "Günlük kayıtlar"], ["hypertrophy", "Antrenmanlar"], ["cardio", "Kardiyo"], ["study", "Ders çalışma"], ["matches", "Halı saha"], ["measurements", "Mezura"], ["books", "Kitaplar"], ["films", "Filmler"], ["counters", "Sayaçlar"], ["fruits", "Meyve"], ["coffee", "Kahve"], ["records", "Ayarlar ve listeler"]];
+  const SG_QUOTA = 1024 * 1024 * 1024; // Spark planı: 1 GiB
+  const sgEnc = new TextEncoder();
+  const sgStr = (s) => sgEnc.encode(String(s)).length + 1;
+  function sgVal(v) {
+    if (v === null || v === undefined || typeof v === "boolean") return 1;
+    if (typeof v === "number") return 8;
+    if (typeof v === "string") return sgStr(v);
+    if (Array.isArray(v)) return v.reduce((a, x) => a + sgVal(x), 0);
+    if (typeof v === "object") {
+      if (typeof v.seconds === "number" && typeof v.nanoseconds === "number") return 8;
+      if (typeof v.latitude === "number") return 16;
+      return Object.keys(v).reduce((a, k) => a + sgStr(k) + sgVal(v[k]), 0);
+    }
+    return 8;
+  }
+  // Firestore'un belge boyutu kuralı: belge adı + alanlar + 32 bayt
+  const sgDocSize = (path, data) => path.split("/").reduce((a, s) => a + sgStr(s), 16) + sgVal(data || {}) + 32;
+  const sgMB = (b) => b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024)).toLocaleString("tr-TR")} KB` : `${(b / 1024 / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`;
+  const sgPct = (x) => x < 0.1 ? (x < 0.01 ? "<%0,01" : "%" + x.toLocaleString("tr-TR", { maximumFractionDigits: 2 })) : "%" + x.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+  let sgBusy = false;
+
+  function sgOps() { try { const o = JSON.parse(localStorage.getItem("kampOps") || "{}"); return o.d === new Date().toLocaleDateString("sv-SE", { timeZone: "America/Los_Angeles" }) ? o : { r: 0, w: 0 }; } catch (e) { return { r: 0, w: 0 }; } }
+  function sgLast() { try { return JSON.parse(localStorage.getItem("kampStorage") || "null"); } catch (e) { return null; } }
+  function sgBar(pct, color) { return `<div class="st-bar"><i style="width:${Math.max(pct > 0 ? 1.5 : 0, Math.min(100, pct))}%; background:${color};"></i></div>`; }
+  function sgLinkSub() {
+    const el = document.getElementById("stLinkSub"); if (!el) return;
+    const L = sgLast();
+    el.textContent = L ? `Firebase ${sgPct(L.total * 2 / SG_QUOTA * 100)} dolu · senkron` : "Firebase kotası ve senkron durumu";
+  }
+
+  async function sgCalc() {
+    if (!auth.currentUser || sgBusy) return;
+    sgBusy = true; sgRender();
+    const uid = auth.currentUser.uid, rows = [];
+    let total = 0, docs = 0, fromCache = false;
+    for (const [c, nm] of SG_COLS) {
+      try {
+        const snap = await getDocs(collection(db, "users", uid, c));
+        if (snap.metadata && snap.metadata.fromCache) fromCache = true;
+        let b = 0; snap.forEach(d => { b += sgDocSize(`users/${uid}/${c}/${d.id}`, d.data()); });
+        rows.push({ c, nm, n: snap.size, b }); total += b; docs += snap.size;
+      } catch (e) { rows.push({ c, nm, n: 0, b: 0, err: true }); }
+    }
+    const res = { at: Date.now(), total, docs, rows: rows.sort((a, b) => b.b - a.b), fromCache };
+    try { localStorage.setItem("kampStorage", JSON.stringify(res)); } catch (e) {}
+    sgBusy = false; sgRender(); sgLinkSub();
+  }
+
+  async function sgSync() {
+    const el = document.getElementById("sgSync"); if (!el) return;
+    el.innerHTML = `<p class="k14-hint" style="margin:0;">Kontrol ediliyor…</p>`;
+    const ok = await Promise.race([waitForPendingWrites(db).then(() => true, () => false), new Promise(r => setTimeout(() => r(null), 2500))]);
+    let pendingFlag = false; try { pendingFlag = localStorage.getItem("kampPendingSync") === "1"; } catch (e) {}
+    const on = navigator.onLine;
+    const [cls, title, sub] = ok === true
+      ? ["ok", "Bütün kayıtlar bulutta", "Telefondaki her kayıt Firebase'e ulaştı."]
+      : on ? ["due", "Gönderilmeyi bekleyen kayıt var", "İnternet yavaş ya da yok gibi. Kayıtların telefonda güvende; bağlantı düzelince kendiliğinden gider. Uygulamayı kapatman sorun değil."]
+        : ["due", "İnternet yok", "Kayıtların telefonda güvende, internet gelince kendiliğinden gönderilir."];
+    if (ok === true && pendingFlag) { try { localStorage.removeItem("kampPendingSync"); } catch (e) {} }
+    el.innerHTML = `<div class="st-sync ${cls}"><b>${title}</b><span>${sub}</span></div>`;
+  }
+
+  async function sgRender() {
+    const box = document.getElementById("sgBody"); if (!box) return;
+    const L = sgLast(), ops = sgOps();
+    const est = L ? L.total * 2 : 0, pct = est / SG_QUOTA * 100;
+    let phone = "";
+    try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) phone = sgMB(e.usage); } } catch (e) {}
+    const age = L ? Math.round((Date.now() - L.at) / 60000) : null;
+    const ageTxt = age == null ? "" : age < 2 ? "Az önce hesaplandı" : age < 60 ? `${age} dk önce hesaplandı` : age < 1440 ? `${Math.round(age / 60)} saat önce hesaplandı` : `${Math.round(age / 1440)} gün önce hesaplandı`; const ageCap = ageTxt.charAt(0).toLocaleUpperCase("tr-TR") + ageTxt.slice(1);
+    box.innerHTML = `
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#3DDC97;"></span><h2>Firebase veritabanı</h2></div><span class="hint">ücretsiz kota 1 GB</span></div>
+        <div class="card-body">
+          ${L ? `<div class="st-big"><b>${sgPct(pct)}</b><span>dolu · yaklaşık ${sgMB(est)} / 1 GB</span></div>${sgBar(pct, pct > 80 ? "#FF6B81" : pct > 50 ? "#FFB46B" : "#3DDC97")}
+          <p class="k14-hint">${L.docs.toLocaleString("tr-TR")} belge, veri ${sgMB(L.total)}. Firebase arama indeksleri için aynı kadar daha yer ayırır, yüzde bu payla birlikte. ${ageCap}.${L.fromCache ? " İnternet yavaştı, bir kısmı telefondaki kopyadan sayıldı." : ""}</p>`
+            : `<p class="k14-hint" style="margin:0 0 4px;">Henüz hesaplanmadı.</p>`}
+          <button type="button" class="btn-save" id="stCalcBtn" style="margin-top:12px;"${sgBusy ? " disabled" : ""}>${sgBusy ? "Hesaplanıyor…" : L ? "Yeniden hesapla" : "Hesapla"}</button>
+          <p class="k14-hint">Hesaplamak için bütün kayıtların bir kez okunur${L ? ` (yaklaşık ${L.docs.toLocaleString("tr-TR")} okuma; günlük 50.000 ücretsiz)` : ""}.</p>
+        </div>
+      </section>
+      ${L ? `<section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#6BA8FF;"></span><h2>Neler yer kaplıyor</h2></div><span class="hint">belge · boyut</span></div>
+        <div class="card-body">${L.rows.filter(r => r.n).map(r => `<div class="st-row"><span class="n">${r.nm}</span><span class="c">${r.n.toLocaleString("tr-TR")}</span><span class="b">${sgMB(r.b)}</span></div>${sgBar(L.total ? r.b / L.total * 100 : 0, "#6BA8FF")}`).join("")}
+          <p class="k14-hint">Fotoğraflar ImgBB'de duruyor, Firebase kotasından yemez. Kayıtlarda sadece bağlantıları var.</p></div>
+      </section>` : ""}
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#FFB46B;"></span><h2>Bugün bu telefondan</h2></div><span class="hint">her gün ~11:00'de sıfırlanır</span></div>
+        <div class="card-body">
+          <div class="st-row"><span class="n">Okuma</span><span class="c"></span><span class="b">${(ops.r || 0).toLocaleString("tr-TR")} / 50.000</span></div>${sgBar((ops.r || 0) / 50000 * 100, "#FFB46B")}
+          <div class="st-row"><span class="n">Yazma</span><span class="c"></span><span class="b">${(ops.w || 0).toLocaleString("tr-TR")} / 20.000</span></div>${sgBar((ops.w || 0) / 20000 * 100, "#FFB46B")}
+          <p class="k14-hint">Yaklaşık sayı: sadece bu telefonun yaptıkları sayılır. Günlük ücretsiz kota bütün cihazlar için ortaktır; Firebase onu Türkiye saatiyle 10:00–11:00 arasında sıfırlar (yaz/kış saatine göre).</p>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#9B8CFF;"></span><h2>Senkron</h2></div><button type="button" class="k14-link" id="stSyncBtn">Kontrol et</button></div>
+        <div class="card-body"><div id="sgSync"></div>
+          ${phone ? `<div class="st-row" style="margin-top:12px;"><span class="n">Telefondaki kopya</span><span class="c"></span><span class="b">${phone}</span></div>` : ""}
+        </div>
+      </section>`;
+    document.getElementById("stCalcBtn").addEventListener("click", sgCalc);
+    document.getElementById("stSyncBtn").addEventListener("click", sgSync);
+    sgSync();
+  }
+  function openStorage(e) {
+    if (e) e.preventDefault();
+    if (!auth.currentUser) return;
+    closeAllPanels();
+    document.getElementById("storagePanel").classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    sgRender();
+    const L = sgLast();
+    if (!L || Date.now() - L.at > 7 * 86400000) sgCalc();
+  }
+  document.getElementById("stLink").addEventListener("click", openStorage);
+  document.getElementById("stCloseBtn").addEventListener("click", () => { document.getElementById("storagePanel").classList.remove("is-active"); document.body.style.overflow = ""; });
+  sgLinkSub();
+
+  // ====== Çift kayıt temizleyici (aynı hareket art arda birkaç kez kaydedildiyse) ======
+  function hypDupIdx(exs) {
+    const out = [];
+    exs.forEach((e, j) => {
+      const key = String(e.name || "").trim().toLocaleUpperCase("tr-TR") + "|" + JSON.stringify((e.sets || []).map(s => [parseFloat(s.weight) || 0, parseInt(s.reps) || 0]));
+      for (let i = 0; i < j; i++) {
+        if (out.includes(i)) continue;
+        const f = exs[i];
+        const k2 = String(f.name || "").trim().toLocaleUpperCase("tr-TR") + "|" + JSON.stringify((f.sets || []).map(s => [parseFloat(s.weight) || 0, parseInt(s.reps) || 0]));
+        if (k2 === key && (!e.loggedAt || !f.loggedAt || Math.abs(e.loggedAt - f.loggedAt) < 30 * 60000)) { out.push(j); break; }
+      }
+    });
+    return out;
+  }
+  window.hypDupBanner = (container, exs, dateStr) => {
+    const dup = hypDupIdx(exs); if (!dup.length) return;
+    const names = [...new Set(dup.map(i => exs[i].name))].join(", ");
+    const el = document.createElement("div");
+    el.className = "hyp-dup";
+    el.innerHTML = `<span>${escHTML(names)} aynı setlerle birden fazla kaydedilmiş (${dup.length} fazla kayıt).</span><button type="button">Fazlaları sil</button>`;
+    el.querySelector("button").addEventListener("click", async () => {
+      if (!confirm(`${dup.length} çift kayıt silinsin mi? Her hareketin ilk kaydı kalır.`)) return;
+      const keep = exs.filter((_, i) => !dup.includes(i));
+      try {
+        await setDoc(doc(db, "users", auth.currentUser.uid, "hypertrophy", dateStr), { exercises: keep }, { merge: true });
+        showAppToast(`${dup.length} çift kayıt silindi`);
+        loadHypertrophyData(dateStr);
+        if (window.rcRefresh) setTimeout(() => window.rcRefresh(true), 500);
+      } catch (e) { showAppToast("Silinemedi"); }
+    });
+    container.prepend(el);
+  };
 
 window.addEventListener('load', loadTheme);
 
