@@ -11502,7 +11502,16 @@ if (themeToggle) {
       const files = await idPhotoFiles(items);
       this.disabled = false;
       const data = { text };
-      if (files && files.length && navigator.canShare && navigator.canShare({ files })) data.files = files;
+      // Fotoğrafla birlikte paylaşınca Claude uygulaması yazıyı atıyor: yazı hem .txt dosyası olarak eklenir hem panoya kopyalanır
+      if (files && files.length) {
+        const txt = new File([text], "istekler.txt", { type: "text/plain" });
+        const all = [txt, ...files];
+        if (navigator.canShare && navigator.canShare({ files: all })) data.files = all;
+        else if (navigator.canShare && navigator.canShare({ files })) data.files = files;
+        if (data.files) {
+          try { await navigator.clipboard.writeText(text); showAppToast("Yazı panoya da kopyalandı; gelmezse Claude'da yapıştır"); } catch (e) {}
+        }
+      }
       try {
         await navigator.share(data);
         await idMarkSent(items);
