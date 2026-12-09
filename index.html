@@ -13827,8 +13827,16 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     const box = document.getElementById("sgBody"); if (!box) return;
     const L = sgLast(), ops = sgOps();
     const est = L ? L.total * 2 : 0, pct = est / SG_QUOTA * 100;
-    let phone = "";
-    try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) phone = sgMB(e.usage); } } catch (e) {}
+    let ph = null;
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        const e = await navigator.storage.estimate();
+        if (e && e.usage != null) {
+          ph = { usage: e.usage, det: e.usageDetails || null, photos: 0 };
+          if (window.caches) for (const k of await caches.keys()) if (/^kamp-img/.test(k)) ph.photos += (await (await caches.open(k)).keys()).length;
+        }
+      }
+    } catch (e) {}
     const age = L ? Math.round((Date.now() - L.at) / 60000) : null;
     const ageTxt = age == null ? "" : age < 2 ? "Az önce hesaplandı" : age < 60 ? `${age} dk önce hesaplandı` : age < 1440 ? `${Math.round(age / 60)} saat önce hesaplandı` : `${Math.round(age / 1440)} gün önce hesaplandı`; const ageCap = ageTxt.charAt(0).toLocaleUpperCase("tr-TR") + ageTxt.slice(1);
     box.innerHTML = `
@@ -13858,11 +13866,26 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       <section class="card">
         <div class="card-head"><div class="tag"><span class="dot" style="background:#9B8CFF;"></span><h2>Senkron</h2></div><button type="button" class="k14-link" id="stSyncBtn">Kontrol et</button></div>
         <div class="card-body"><div id="sgSync"></div>
-          ${phone ? `<div class="st-row" style="margin-top:12px;"><span class="n">Telefondaki kopya</span><span class="c"></span><span class="b">${phone}</span></div>` : ""}
         </div>
-      </section>`;
+      </section>
+      ${ph ? `<section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#5BD6E6;"></span><h2>Telefondaki kopya</h2></div><span class="hint">Firebase'den ayrı</span></div>
+        <div class="card-body">
+          <div class="st-row" style="margin-top:0;"><span class="n">Toplam (Chrome'un saydığı)</span><span class="c"></span><span class="b">${sgMB(ph.usage)}</span></div>
+          ${ph.det && ph.det.indexedDB != null ? `<div class="st-row"><span class="n">Kayıtların telefondaki kopyası</span><span class="c"></span><span class="b">${sgMB(ph.det.indexedDB)}</span></div>` : ""}
+          ${ph.det && ph.det.caches != null ? `<div class="st-row"><span class="n">Fotoğraflar ve uygulama dosyaları</span><span class="c">${ph.photos} foto</span><span class="b">${sgMB(ph.det.caches)}</span></div>` : `<div class="st-row"><span class="n">Telefonda saklanan fotoğraf</span><span class="c"></span><span class="b">${ph.photos}</span></div>`}
+          <p class="k14-hint">Bu, internetsiz çalışmak için telefonda tutulan kopya: kayıtların, bir kez gördüğün fotoğraflar (kitap kapakları, film kareleri, ilerleme fotoğrafları) ve uygulamanın kendisi. Firebase kotasına sayılmaz. Eski sürüm fotoğrafları Chrome'un tanımadığı biçimde sakladığı için Chrome her birini gerçekte olduğundan çok büyük (~7 MB) sayıyordu; yeni sürüm gerçek boyutuyla saklar.</p>
+          <button type="button" class="bc-ghost" id="sgImgClear" style="margin-top:10px; width:100%;">Fotoğraf önbelleğini temizle</button>
+        </div>
+      </section>` : ""}`;
     document.getElementById("stCalcBtn").addEventListener("click", sgCalc);
     document.getElementById("stSyncBtn").addEventListener("click", sgSync);
+    const clr = document.getElementById("sgImgClear");
+    if (clr) clr.addEventListener("click", async () => {
+      if (!confirm("Telefonda saklanan fotoğraflar silinsin mi? Fotoğrafların kendisi ImgBB'de duruyor, tekrar gördüğünde yeniden iner.")) return;
+      try { for (const k of await caches.keys()) if (/^kamp-img/.test(k)) await caches.delete(k); } catch (e) {}
+      showAppToast("Fotoğraf önbelleği temizlendi"); sgRender();
+    });
     sgSync();
   }
   function openStorage(e) {

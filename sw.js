@@ -2,8 +2,8 @@
 // Bu dosya index.html ile AYNI klasörde olmalı.
 // Kodu değiştirdiğinde SHELL_VERSION'ı artırırsan eski önbellek temizlenir.
 
-const SHELL_VERSION = 'kamp-shell-v1';
-const IMG_CACHE = 'kamp-img-v1';
+const SHELL_VERSION = 'kamp-shell-v2';
+const IMG_CACHE = 'kamp-img-v2';
 const IMG_LIMIT = 150; // en fazla bu kadar fotoğraf telefonda tutulur
 
 // Uygulamanın internetsiz açılması için gereken dış kütüphaneler
@@ -45,6 +45,18 @@ self.addEventListener('activate', (event) => {
     await self.clients.claim();
   })());
 });
+
+// <img> ve <script> istekleri "no-cors" gider; cevabı kapalı (opaque) olur ve Chrome
+// telefondaki boyutunu her biri için ~7 MB sayar. Aynı dosyayı CORS ile alırsak gerçek boyutu sayılır.
+async function fetchReadable(request) {
+  if (request.mode === 'no-cors') {
+    try {
+      const res = await fetch(new Request(request.url, { mode: 'cors', credentials: 'omit' }));
+      if (res && res.ok) return res;
+    } catch (e) { /* bu sunucu CORS vermiyorsa eski yoldan al */ }
+  }
+  return fetch(request);
+}
 
 function timeout(ms) {
   return new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms));
@@ -97,9 +109,9 @@ async function handleNavigation(event) {
 // Kütüphaneler: telefondaki kopyayı hemen ver, arka planda tazele
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(SHELL_VERSION);
-  const cached = await cache.match(request, { ignoreVary: true });
-  const network = fetch(request).then((res) => {
-    if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone());
+  const cached = await cache.match(request.url, { ignoreVary: true });
+  const network = fetchReadable(request).then((res) => {
+    if (res && (res.ok || res.type === 'opaque')) cache.put(request.url, res.clone());
     return res;
   }).catch(() => null);
   return cached || (await network) || Response.error();
@@ -108,12 +120,12 @@ async function staleWhileRevalidate(request) {
 // Fotoğraflar: bir kez görülen fotoğraf telefonda kalır
 async function cacheFirstImage(request) {
   const cache = await caches.open(IMG_CACHE);
-  const cached = await cache.match(request);
+  const cached = await cache.match(request.url);
   if (cached) return cached;
   try {
-    const res = await fetch(request);
+    const res = await fetchReadable(request);
     if (res && (res.ok || res.type === 'opaque')) {
-      await cache.put(request, res.clone());
+      await cache.put(request.url, res.clone());
       const keys = await cache.keys();
       for (let i = 0; i < keys.length - IMG_LIMIT; i++) await cache.delete(keys[i]);
     }
