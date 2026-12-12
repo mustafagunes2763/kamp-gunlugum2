@@ -1082,11 +1082,17 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.ph-box{ border-color:rgba(155,140,255,.35) !important; }
+.ph-box .ic{ background:rgba(155,140,255,.14) !important; color:#B8ADFF !important; }
+.ph-thumbs{ flex:none; display:flex; }
+.ph-thumbs img{ width:34px; height:44px; object-fit:cover; border-radius:7px; border:2px solid var(--panel); margin-left:-12px; }
+.ph-thumbs img:first-child{ margin-left:0; }
+
 .wd-box{ display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px; border-radius:20px; border:1px solid rgba(111,195,255,.35); background:var(--panel); color:var(--ink); text-align:left; cursor:pointer; font:inherit; }
 .wd-box:active{ transform:scale(.98); }
 .wd-box .ic{ flex:none; width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(111,195,255,.14); color:#6FC3FF; font-family:var(--font-display); font-weight:800; font-size:15px; }
 .wd-box .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
-.wd-box .tx b{ font-family:var(--font-display); font-size:16px; font-weight:700; }
+.wd-box .tx b{ font-family:var(--font-display); font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .wd-box .tx small{ font-size:12px; color:var(--ink-faint); }
 .wd-box .tx em{ font-style:normal; color:#FFB46B; }
 .wd-box .chev{ flex:none; font-size:24px; color:var(--ink-faint); }
@@ -9645,16 +9651,7 @@ if (themeToggle) {
       ${pageLine ? `<div style="font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:-4px;">${pageLine}</div>` : ""}
       ${b.status === "reading" ? `<div class="bk-actions"><button type="button" class="btn-save" id="bkFinish">Bitirdim</button><button type="button" class="bc-ghost" id="bkDrop">Yarım bıraktım</button></div>` : ""}
       ${b.status === "dropped" ? `<button type="button" class="bc-ghost" id="bkResume">Okumaya devam ediyorum</button>` : ""}
-      <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Okurken çektiklerim</h2></div><span class="hint">${photos.length}</span></div>
-        <div class="card-body">
-          <div class="bk-photos">
-            <button type="button" class="bk-add-photo" id="bkAddPhoto"><span style="font-size:22px; line-height:1;">+</span><span id="bkAddPhotoTxt">Fotoğraf ekle</span></button>
-            ${photos.map((p, i) => `<button type="button" data-ph="${i}" aria-label="Fotoğraf ${i + 1}${p.page ? ", sayfa " + p.page : ""}"><img src="${escHTML(p.url)}" alt="" loading="lazy">${p.page ? `<span class="pg">s. ${escHTML(p.page)}</span>` : ""}${p.caption ? `<span class="note-dot"></span>` : ""}</button>`).join("")}
-          </div>
-          ${photos.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Altını çizdiğin, sevdiğin sayfaların fotoğrafını ekle. Fotoğrafa dokunup sayfa numarası ve not yazabilirsin.</p>`}
-        </div>
-      </section>
+      ${phBoxHTML(b)}
       ${wdBoxHTML(b)}
       <section class="card">
         <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint">${(b.notes || []).length ? `${b.notes.length} sayfalı not` : "sayfa numarasıyla"}</span></div>
@@ -9680,8 +9677,8 @@ if (themeToggle) {
     if (drop) drop.addEventListener("click", async () => { await bkSave(b.id, { status: "dropped", endDate: today }); bkRenderDetail(); });
     const res = document.getElementById("bkResume");
     if (res) res.addEventListener("click", async () => { await bkSave(b.id, { status: "reading", endDate: "" }); bkRenderDetail(); });
-    document.getElementById("bkAddPhoto").addEventListener("click", () => document.getElementById("bkPhotoInput").click());
-    document.querySelectorAll("[data-ph]").forEach(t => t.addEventListener("click", () => bkViewerOpen(parseInt(t.dataset.ph))));
+    const phBoxEl = document.getElementById("phBox"); if (phBoxEl) phBoxEl.addEventListener("click", () => phPopOpen(b.id));
+    if (BK.phOpen) phPopRender();
     const note = document.getElementById("bkNote");
     note.addEventListener("input", () => {
       document.getElementById("bkNoteState").textContent = "yazılıyor…";
@@ -9803,6 +9800,57 @@ if (themeToggle) {
   });
 
   // --- Sayfa fotoğrafları ---
+  // --- Okurken çektiklerim: kitap sayfasında tek kutu, dokununca pencere ---
+  function phCardHTML(b) {
+    const photos = b.photos || [];
+    return `<section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Okurken çektiklerim</h2></div><span class="hint">${photos.length}</span></div>
+        <div class="card-body">
+          <div class="bk-photos">
+            <button type="button" class="bk-add-photo" id="bkAddPhoto"><span style="font-size:22px; line-height:1;">+</span><span id="bkAddPhotoTxt">Fotoğraf ekle</span></button>
+            ${photos.map((p, i) => `<button type="button" data-ph="${i}" aria-label="Fotoğraf ${i + 1}${p.page ? ", sayfa " + p.page : ""}"><img src="${escHTML(p.url)}" alt="" loading="lazy">${p.page ? `<span class="pg">s. ${escHTML(p.page)}</span>` : ""}${p.caption ? `<span class="note-dot"></span>` : ""}</button>`).join("")}
+          </div>
+          ${photos.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Altını çizdiğin, sevdiğin sayfaların fotoğrafını ekle. Fotoğrafa dokunup sayfa numarası ve not yazabilirsin.</p>`}
+        </div>
+      </section>`;
+  }
+  function phBoxHTML(b) {
+    const photos = b.photos || [];
+    return `<button type="button" class="wd-box ph-box" id="phBox" aria-label="Okurken çektiklerim: ${photos.length} fotoğraf. Aç">
+      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span class="tx"><b>Okurken çektiklerim</b><small>${photos.length ? `${photos.length} fotoğraf · dokun, bak ya da ekle` : "Sevdiğin sayfaların fotoğrafını eklemek için dokun"}</small></span>
+      ${photos.length ? `<span class="ph-thumbs" aria-hidden="true">${photos.slice(-3).reverse().map(p => `<img src="${escHTML(p.url)}" alt="" loading="lazy">`).join("")}</span>` : ""}
+      <span class="chev" aria-hidden="true">›</span>
+    </button>`;
+  }
+  function phPopRender() {
+    const b = BK.books[BK.phBook]; if (!b) return;
+    const photos = b.photos || [];
+    document.getElementById("phPopTitle").textContent = b.title || "";
+    document.getElementById("phPopCount").textContent = photos.length ? `${photos.length} fotoğraf` : "";
+    document.getElementById("phPopBody").innerHTML = phCardHTML(b);
+    document.getElementById("bkAddPhoto").addEventListener("click", () => document.getElementById("bkPhotoInput").click());
+    document.querySelectorAll("#phPopBody [data-ph]").forEach(t => t.addEventListener("click", () => bkViewerOpen(parseInt(t.dataset.ph))));
+  }
+  function phPopOpen(id) {
+    BK.phBook = id; BK.phOpen = true; phPopRender();
+    document.getElementById("phPop").classList.add("is-active");
+  }
+  function phPopClose() {
+    BK.phOpen = false;
+    document.getElementById("phPop").classList.remove("is-active");
+    if (BK.cur && !document.getElementById("bkDetailView").hidden) bkRenderDetail();
+  }
+  {
+    const m = document.createElement("div");
+    m.className = "bc-modal wd-pop"; m.id = "phPop";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Okurken çektiklerim");
+    m.innerHTML = `<div class="wd-pop-sheet"><div class="bk-pg-head"><div><span class="bk-pg-eye">Okurken çektiklerim</span><b id="phPopTitle"></b><span class="wd-pop-count" id="phPopCount"></span></div><button type="button" class="drawer-close" id="phPopClose" aria-label="Kapat">✕</button></div><div class="wd-pop-body" id="phPopBody"></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) phPopClose(); });
+    document.getElementById("phPopClose").addEventListener("click", phPopClose);
+  }
+
   document.getElementById("bkPhotoInput").addEventListener("change", async function () {
     const files = [...this.files]; this.value = "";
     const b = BK.books[BK.cur]; if (!b || !files.length) return;
