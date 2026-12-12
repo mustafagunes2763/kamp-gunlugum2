@@ -883,7 +883,7 @@ html{ color-scheme: dark; }
 .bs .fill.half{ right:50%; }
 .bs .fill.half svg{ width:200%; }
 .bs button{ position:absolute; top:-6px; bottom:-6px; width:50%; border:none; background:none; padding:0; cursor:pointer; z-index:1; }
-.bs button.l{ left:0; } .bs button.r{ right:0; }
+.bs button.l{ left:0; } .bs button.r{ right:0; } .bs button.w{ left:0; width:100%; }
 .bs-hint{ font-size:11px; color: var(--ink-faint); margin:10px 0 0; }
 .bk-tile .badge.sc{ left:auto; right:6px; bottom:auto; top:6px; color:#FFD66B; }
 /* --- KELİMELER --- */
@@ -11206,6 +11206,8 @@ if (themeToggle) {
   const fmPosterSrc = (f) => f && (f.poster || ((f.frames || [])[0] || {}).url || "");
   const fmPosterInner = (f) => { const src = fmPosterSrc(f); return src ? `<img src="${escHTML(src)}" alt="" loading="lazy">` : (f && f.title ? `<span class="bk-ph">${escHTML(f.title)}</span>` : FM_ICON); };
   const fmPosterHTML = (f) => `<span class="bk-cover fm-poster">${fmPosterInner(f)}</span>`;
+  // Film puanı: 10 yıldız, her biri tam puan (buçuk yok)
+  const fmStarRow = (id, r) => `<div class="bs-row" id="${id}" role="group" aria-label="Puan, 10 üzerinden">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<span class="bs">${STAR}${r >= n ? `<span class="fill">${STAR}</span>` : ""}<button type="button" class="w" data-rate="${n}" aria-label="${n} puan"></button></span>`).join("")}</div>`;
   const fmRateFmt = (r) => r ? `${r}/10` : "Puan yok";
   const fmRateBar = (id, r) => `<div class="fm-rate" id="${id}" role="group" aria-label="Puan, 10 üzerinden">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-rate="${n}" class="${r >= n ? "on" : ""}${r === n ? " cur" : ""}" aria-label="${n} puan" aria-pressed="${r === n}">${n}</button>`).join("")}</div>`;
 
@@ -11447,7 +11449,7 @@ if (themeToggle) {
   function fmSetFormRate(r) {
     FM.rating = r;
     const box = document.getElementById("fmfRateWrap");
-    box.innerHTML = fmRateBar("fmfRate", r);
+    box.innerHTML = fmStarRow("fmfRate", r);
     document.getElementById("fmfRateVal").textContent = r ? `${r}/10` : "İSTEĞE BAĞLI";
     box.querySelectorAll("[data-rate]").forEach(s => s.addEventListener("click", () => { const n = parseInt(s.dataset.rate); fmSetFormRate(FM.rating === n ? 0 : n); }));
   }
@@ -14243,7 +14245,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   function fmRatePop(id) {
     const render = (box) => {
       const f = FM.films[id]; if (!f) return;
-      box.innerHTML = `<div class="kdp-big${f.rating ? "" : " none"}">${f.rating ? `<span class="star">★</span>${f.rating}<small>/10</small>` : "Puan yok"}</div>${fmRateBar("fmPopRate", f.rating || 0)}<p class="k14-hint" style="text-align:center;">Aynı puana tekrar dokunursan puan silinir.</p>`;
+      box.innerHTML = `<div class="kdp-big${f.rating ? "" : " none"}">${f.rating ? `<span class="star">★</span>${f.rating}<small>/10</small>` : "Puan yok"}</div>${fmStarRow("fmPopRate", f.rating || 0)}<p class="k14-hint" style="text-align:center;">Aynı puana tekrar dokunursan puan silinir.</p>`;
       box.querySelectorAll("#fmPopRate [data-rate]").forEach(s => s.addEventListener("click", async () => {
         const n = parseInt(s.dataset.rate), r = FM.films[id].rating === n ? 0 : n;
         const p = fmSave(id, { rating: r }); render(box); await p;
