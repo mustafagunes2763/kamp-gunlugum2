@@ -1082,6 +1082,22 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.sum-strip-4{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; gap:6px !important; }
+.sum-strip-4 > div, .sum-strip-4 > button{ padding:12px 9px !important; }
+.sum-pain{ text-align:left; border-radius:16px; background:var(--panel); border:1px dashed var(--line); min-width:0; cursor:pointer; font:inherit; color:inherit; }
+.sum-pain.on{ border-style:solid; border-color:rgba(255,159,91,.5); }
+.sum-pain:active, .kdp-tap:active{ transform:scale(.97); }
+.sum-pain .k{ font-family:var(--font-mono); font-size:10px; letter-spacing:.5px; color:var(--ink-faint); text-transform:uppercase; }
+.sum-pain .v{ font-family:var(--font-mono); font-size:17px; font-weight:700; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bk-pg-eye{ font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); font-family:var(--font-mono); }
+.kdp-tap{ background:var(--panel); border:1px solid rgba(255,214,107,.35); border-radius:14px; padding:10px 12px; cursor:pointer; width:max-content; max-width:100%; }
+.kdp-tap.none{ color:#FFD66B !important; font-size:13px; }
+.kdp-big{ display:flex; align-items:baseline; justify-content:center; gap:4px; margin:4px 0 16px; font-family:var(--font-mono); font-size:40px; font-weight:700; color:var(--ink); line-height:1; }
+.kdp-big .star{ color:#FFD66B; font-size:30px; }
+.kdp-big small{ font-size:15px; color:var(--ink-faint); font-weight:600; }
+.kdp-big.none{ font-size:15px; color:var(--ink-faint); font-family:var(--font-display); font-weight:600; }
+#kdPopBody .bs-row{ justify-content:center; }
+
 .bk-pgbox{ position:relative; overflow:hidden; text-align:left; padding:12px 10px; border-radius:14px; background: var(--panel); border:1px solid rgba(61,220,151,.35); min-width:0; cursor:pointer; font:inherit; color:inherit; }
 .bk-pgbox:active{ transform:scale(.97); }
 .bk-pgbox .v small{ font-size:11px; color:var(--ink-faint); font-weight:500; margin-left:1px; }
@@ -1880,10 +1896,11 @@ html{ color-scheme: dark; }
 
       <!-- GÜÇ SEKMESİ -->
       <div class="stack" id="strengthTabContent">
-        <div class="sum-strip">
+        <div class="sum-strip sum-strip-4">
           <div><div class="k">Hareket</div><div class="v" id="hypSumEx">0</div></div>
           <div><div class="k">Set</div><div class="v" id="hypSumSets">0</div></div>
           <div><div class="k">Rekor</div><div class="v" id="hypSumPR">0</div></div>
+          <button type="button" class="sum-pain" id="k14PainBox" aria-label="Ağrı / sakatlık kaydı"><div class="k">Ağrı</div><div class="v" id="k14PainBoxV">yok</div></button>
         </div>
         <section class="card">
           <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Hareket ekle</h2></div></div>
@@ -1911,16 +1928,18 @@ html{ color-scheme: dark; }
             <p style="color: var(--ink-faint); font-size: 12px; text-align: center;">Yükleniyor...</p>
           </div>
         </section>
-        <section class="card" id="k14PainCard">
-          <div class="card-head"><div class="tag"><span class="dot" style="background:#FF6B81;"></span><h2>Ağrı / sakatlık</h2></div><span class="hint">bu antrenman</span></div>
-          <div class="card-body">
+        <div class="bc-modal bk-pg-modal" id="k14PainPop" role="dialog" aria-modal="true" aria-label="Ağrı / sakatlık">
+          <div class="bk-pg-sheet">
+          <div class="bk-pg-head"><div><span class="bk-pg-eye" id="k14PainEye">Bu antrenman</span><b>Ağrı / sakatlık</b></div><button type="button" class="drawer-close" id="k14PainClose" aria-label="Kapat">✕</button></div>
+          <div>
             <div class="k14-pain" id="k14PainScale" role="group" aria-label="Ağrı puanı 0–10"></div>
             <div class="k14-pain-scale"><span>0 yok</span><span>5 orta</span><span>10 çok kötü</span></div>
             <div class="input-shell" style="margin-top:10px;"><input type="text" id="k14PainNote" placeholder="Bölge / hareket (örn. sol omuz, bench'te)" maxlength="160" autocomplete="off"></div>
             <button type="button" class="btn-save" id="k14PainSave" style="margin-top:10px;">Ağrıyı kaydet</button>
             <p class="k14-hint" id="k14PainHint">0 = ağrı yok. Koçun raporunda görünür.</p>
           </div>
-        </section>
+          </div>
+        </div>
         <!-- ANTRENMAN VERİMLİLİK SKORU KARTI -->
 <section class="card">
   <div class="card-head">
@@ -9583,7 +9602,7 @@ if (themeToggle) {
           <h2>${escHTML(b.title)}</h2>
           ${b.author ? `<div class="au">${escHTML(b.author)}</div>` : ""}
           <span class="bk-status ${b.status || "reading"}">${statusTxt}</span>
-          ${b.status !== "reading" ? `<div class="bk-score${bkScore(b) ? "" : " none"}">${bkScore(b) ? `<span class="star">★</span>${bkScoreFmt(bkScore(b))}<small>/10</small>` : "Puan yok"}</div>` : ""}
+          ${b.status !== "reading" ? `<button type="button" class="bk-score kdp-tap${bkScore(b) ? "" : " none"}" id="bkScoreBtn" aria-label="Puanım: ${bkScore(b) ? bkScoreFmt(bkScore(b)) + " / 10" : "yok"}. Değiştir">${bkScore(b) ? `<span class="star">★</span>${bkScoreFmt(bkScore(b))}<small>/10</small>` : "★ Puan ver"}</button>` : ""}
         </div>
       </div>
       <div class="bk-stats">
@@ -9594,10 +9613,6 @@ if (themeToggle) {
       ${pageLine ? `<div style="font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:-4px;">${pageLine}</div>` : ""}
       ${b.status === "reading" ? `<div class="bk-actions"><button type="button" class="btn-save" id="bkFinish">Bitirdim</button><button type="button" class="bc-ghost" id="bkDrop">Yarım bıraktım</button></div>` : ""}
       ${b.status === "dropped" ? `<button type="button" class="bc-ghost" id="bkResume">Okumaya devam ediyorum</button>` : ""}
-      ${b.status !== "reading" ? `<section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background:#FFD66B;"></span><h2>Puanım</h2></div><span class="hint">${bkScore(b) ? bkScoreFmt(bkScore(b)) + "/10" : "puan yok"}</span></div>
-        <div class="card-body">${bkStarRow(bkScore(b))}<p class="bs-hint">Yıldızın sol yarısına dokunursan buçuk puan verirsin.</p></div>
-      </section>` : ""}
       <section class="card">
         <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Okurken çektiklerim</h2></div><span class="hint">${photos.length}</span></div>
         <div class="card-body">
@@ -9622,10 +9637,7 @@ if (themeToggle) {
       <button type="button" class="bk-del" id="bkDelete">Kitabı sil</button>`;
 
     document.getElementById("bkHeroCover").addEventListener("click", () => { BK.coverFor = "detail"; document.getElementById("bkCoverInput").click(); });
-    document.querySelectorAll("#bkDetail [data-sc]").forEach(s => s.addEventListener("click", async () => {
-      const n = parseFloat(s.dataset.sc); const v = (bkScore(b) === n) ? 0 : n;
-      await bkSave(b.id, { score: v }); bkRenderDetail();
-    }));
+    const scBtn = document.getElementById("bkScoreBtn"); if (scBtn) scBtn.addEventListener("click", () => bkScorePop(b.id));
     wdBind(b);
     const pgBox = document.getElementById("bkPgBox"); if (pgBox) pgBox.addEventListener("click", () => bkPgOpen(b.id));
     bkNotesBind(b);
@@ -11280,15 +11292,11 @@ if (themeToggle) {
         <div style="min-width:0; flex:1;">
           <h2>${escHTML(f.title)}</h2>
           ${f.year ? `<div class="au">${escHTML(f.year)}</div>` : ""}
-          <div class="fm-big-rate${f.rating ? "" : " none"}">${f.rating ? `<span class="star">★</span>${f.rating}<small>/10</small>` : "Puan yok"}</div>
+          <button type="button" class="fm-big-rate kdp-tap${f.rating ? "" : " none"}" id="fmRateBtn" aria-label="Puanım: ${f.rating ? f.rating + " / 10" : "yok"}. Değiştir">${f.rating ? `<span class="star">★</span>${f.rating}<small>/10</small>` : "★ Puan ver"}</button>
           <div class="fm-watched">İzledim: ${f.date ? bkLong(f.date) : "—"}</div>
         </div>
       </div>
       ${window.fmInfoHTML ? window.fmInfoHTML(f) : ""}
-      <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background:#FFD66B;"></span><h2>Puanım</h2></div><span class="hint">${fmRateFmt(f.rating)}</span></div>
-        <div class="card-body">${fmRateBar("fmDetailRate", f.rating || 0)}</div>
-      </section>
       <section class="card">
         <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Filmden kareler</h2></div><span class="hint">${frames.length}</span></div>
         <div class="card-body">
@@ -11306,10 +11314,7 @@ if (themeToggle) {
       <button type="button" class="bk-del" id="fmDelete">Filmi sil</button>`;
 
     document.getElementById("fmHeroPoster").addEventListener("click", () => { FM.posterFor = "detail"; document.getElementById("fmPosterInput").click(); });
-    document.querySelectorAll("#fmDetailRate [data-rate]").forEach(s => s.addEventListener("click", async () => {
-      const n = parseInt(s.dataset.rate); const r = (f.rating === n) ? 0 : n;
-      await fmSave(f.id, { rating: r }); fmRenderDetail();
-    }));
+    document.getElementById("fmRateBtn").addEventListener("click", () => fmRatePop(f.id));
     document.getElementById("fmAddFrame").addEventListener("click", () => document.getElementById("fmFrameInput").click());
     document.querySelectorAll("[data-fr]").forEach(t => t.addEventListener("click", () => fmViewerOpen(parseInt(t.dataset.fr))));
     const note = document.getElementById("fmNote");
@@ -13474,9 +13479,34 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     box.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { const v = parseInt(b.dataset.p); K14.pain.score = K14.pain.score === v ? null : v; k14PainRender(); }));
     document.getElementById("k14PainNote").value = K14.pain.note || "";
   }
+  function k14PainBox(p) {
+    const v = document.getElementById("k14PainBoxV"), box = document.getElementById("k14PainBox"); if (!v) return;
+    K14.painSaved = p || null;
+    const has = p && (p.score != null || p.note);
+    v.textContent = !has ? "yok" : p.score != null ? `${p.score}/10` : "not var";
+    v.style.color = has && p.score != null ? k14PainColor(p.score) : has ? "#FFB46B" : "var(--ink-faint)";
+    box.classList.toggle("on", !!(has && (p.score > 0 || p.note)));
+  }
+  function k14PainPopOpen() {
+    k14PainRender();
+    const d = document.getElementById("logDate").value;
+    document.getElementById("k14PainEye").textContent = d === todayLocalStr() ? "Bugünkü antrenman" : bkD(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
+    document.getElementById("k14PainPop").classList.add("is-active");
+  }
+  function k14PainPopClose() {
+    const p = K14.painSaved; K14.pain = { score: p && p.score != null ? p.score : null, note: (p && p.note) || "" }; // kaydetmeden kapatınca seçim geri alınır
+    document.getElementById("k14PainPop").classList.remove("is-active"); if (document.activeElement) document.activeElement.blur(); }
+  {
+    const pop = document.getElementById("k14PainPop");
+    document.body.appendChild(pop); // panelin içindeyken ekranı tam kaplamıyor
+    pop.addEventListener("click", (e) => { if (e.target === pop) k14PainPopClose(); });
+    document.getElementById("k14PainClose").addEventListener("click", k14PainPopClose);
+    document.getElementById("k14PainBox").addEventListener("click", k14PainPopOpen);
+  }
   window.k14PainLoad = (p) => {
     K14.painDate = document.getElementById("logDate").value;
     K14.pain = { score: p && p.score != null ? p.score : null, note: (p && p.note) || "" };
+    k14PainBox(p);
     document.getElementById("k14PainHint").textContent = p && (p.score != null || p.note) ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "0 = ağrı yok. Koçun raporunda görünür.";
     k14PainRender();
   };
@@ -13488,6 +13518,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     try {
       await setDoc(doc(db, "users", k14Uid(), "hypertrophy", ds), { pain: val }, { merge: true });
       document.getElementById("k14PainHint").textContent = val ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "Silindi.";
+      k14PainBox(val); k14PainPopClose();
       showAppToast(val ? (val.score >= 7 ? "Kaydedildi. Ağrı yüksek, o bölgeyi zorlama." : "Ağrı kaydı alındı") : "Ağrı kaydı silindi");
     } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
   });
@@ -14154,6 +14185,58 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     });
     container.prepend(el);
   };
+
+  // ====== Bulanık arka planlı küçük pencere (kitap ve film puanı) ======
+  const KDP = { onClose: null };
+  {
+    const m = document.createElement("div");
+    m.className = "bc-modal bk-pg-modal"; m.id = "kdPop";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = `<div class="bk-pg-sheet"><div class="bk-pg-head"><div><span class="bk-pg-eye" id="kdPopEye"></span><b id="kdPopTitle"></b></div><button type="button" class="drawer-close" id="kdPopClose" aria-label="Kapat">✕</button></div><div id="kdPopBody"></div><button type="button" class="btn-save" id="kdPopOk" style="margin-top:14px;">Tamam</button></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) kdPopClose(); });
+    document.getElementById("kdPopClose").addEventListener("click", kdPopClose);
+    document.getElementById("kdPopOk").addEventListener("click", kdPopClose);
+  }
+  function kdPopOpen(o) {
+    document.getElementById("kdPopEye").textContent = o.eyebrow || "";
+    document.getElementById("kdPopTitle").textContent = o.title || "";
+    document.getElementById("kdPop").setAttribute("aria-label", o.eyebrow || o.title || "");
+    KDP.onClose = o.onClose || null; KDP.render = o.render;
+    o.render(document.getElementById("kdPopBody"));
+    document.getElementById("kdPop").classList.add("is-active");
+  }
+  function kdPopClose() {
+    const m = document.getElementById("kdPop"); if (!m.classList.contains("is-active")) return;
+    m.classList.remove("is-active");
+    if (document.activeElement) document.activeElement.blur();
+    const f = KDP.onClose; KDP.onClose = null; if (f) f();
+  }
+  // Kitap puanı
+  function bkScorePop(id) {
+    const render = (box) => {
+      const b = BK.books[id]; if (!b) return;
+      const v = bkScore(b);
+      box.innerHTML = `<div class="kdp-big${v ? "" : " none"}">${v ? `<span class="star">★</span>${bkScoreFmt(v)}<small>/10</small>` : "Puan yok"}</div>${bkStarRow(v)}<p class="k14-hint" style="text-align:center;">Yıldızın sol yarısına dokunursan buçuk puan verirsin. Aynı puana tekrar dokunursan puan silinir.</p>`;
+      box.querySelectorAll("[data-sc]").forEach(s => s.addEventListener("click", async () => {
+        const n = parseFloat(s.dataset.sc), cur = bkScore(BK.books[id]); const nv = cur === n ? 0 : n;
+        const p = bkSave(id, { score: nv }); render(box); await p;
+      }));
+    };
+    kdPopOpen({ eyebrow: "Puanım", title: (BK.books[id] || {}).title, render, onClose: () => { if (BK.cur === id) bkRenderDetail(); } });
+  }
+  // Film puanı
+  function fmRatePop(id) {
+    const render = (box) => {
+      const f = FM.films[id]; if (!f) return;
+      box.innerHTML = `<div class="kdp-big${f.rating ? "" : " none"}">${f.rating ? `<span class="star">★</span>${f.rating}<small>/10</small>` : "Puan yok"}</div>${fmRateBar("fmPopRate", f.rating || 0)}<p class="k14-hint" style="text-align:center;">Aynı puana tekrar dokunursan puan silinir.</p>`;
+      box.querySelectorAll("#fmPopRate [data-rate]").forEach(s => s.addEventListener("click", async () => {
+        const n = parseInt(s.dataset.rate), r = FM.films[id].rating === n ? 0 : n;
+        const p = fmSave(id, { rating: r }); render(box); await p;
+      }));
+    };
+    kdPopOpen({ eyebrow: "Puanım", title: (FM.films[id] || {}).title, render, onClose: () => { if (FM.cur === id) fmRenderDetail(); } });
+  }
 
 window.addEventListener('load', loadTheme);
 
