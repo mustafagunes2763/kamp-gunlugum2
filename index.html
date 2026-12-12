@@ -1082,6 +1082,20 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.sp-count{ text-align:center; font-family:var(--font-mono); font-size:15px; color:var(--ink-faint); margin:0 0 14px; }
+.sp-count b{ font-size:34px; color:var(--ink); }
+.sp-count span{ display:block; font-family:var(--font-display); font-size:12px; margin-top:2px; }
+.sp-list{ display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto; }
+.sp-row{ display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-align:left; cursor:pointer; font:inherit; }
+.sp-row:active{ transform:scale(.98); }
+.sp-row .ic{ font-size:20px; flex:none; }
+.sp-row .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sp-row .tx b{ font-family:var(--font-display); font-size:14px; font-weight:600; }
+.sp-row .tx small{ font-size:11.5px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sp-row .ck{ flex:none; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; color:#0A0C14; }
+.sp-row.on{ border-color:rgba(61,220,151,.45); background:rgba(61,220,151,.08); }
+.sp-row.on .ck{ background:#3DDC97; border-color:#3DDC97; }
+
 .sum-strip-4{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; gap:6px !important; }
 .sum-strip-4 > div, .sum-strip-4 > button{ padding:12px 9px !important; }
 .sum-pain{ text-align:left; border-radius:16px; background:var(--panel); border:1px dashed var(--line); min-width:0; cursor:pointer; font:inherit; color:inherit; }
@@ -1641,7 +1655,7 @@ html{ color-scheme: dark; }
       <div class="t-bar"><div id="sumStepsBar" style="background: var(--coral);"></div></div>
     </button>
 
-    <button class="tile" type="button" data-open-edit="supplementsContainer">
+    <button class="tile" type="button" id="sumSupTile" aria-label="Takviyeler: işaretle">
       <div class="t-label">Takviye</div>
       <div class="t-big" id="sumSup">0<small>/0</small></div>
       <div class="t-segs" id="sumSupSegs"></div>
@@ -14237,6 +14251,38 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     };
     kdPopOpen({ eyebrow: "Puanım", title: (FM.films[id] || {}).title, render, onClose: () => { if (FM.cur === id) fmRenderDetail(); } });
   }
+
+  // ====== Ana ekran: takviyeler kutusu -> bulanık pencerede işaretle ======
+  function supPopOpen() {
+    const ds = logDateInput.value, t = todayLocalStr();
+    const render = (box) => {
+      const list = masterSupplements || [];
+      if (!list.length) {
+        box.innerHTML = `<p class="k14-hint" style="text-align:center; margin:4px 0 12px;">Henüz takviye listen yok.</p><button type="button" class="bc-ghost" id="supPopAdd" style="width:100%;">Takviye ekle</button>`;
+        document.getElementById("supPopAdd").addEventListener("click", () => { kdPopClose(); openEditPanel("supplementsContainer"); });
+        return;
+      }
+      const done = list.filter(x => dailyCheckedSupplements.includes(x.id)).length;
+      box.innerHTML = `<div class="sp-count"><b>${done}</b>/${list.length} <span>${done === list.length ? "hepsi tamam" : "işaretlendi"}</span></div>
+        <div class="sp-list">${list.map(x => { const on = dailyCheckedSupplements.includes(x.id); return `<button type="button" class="sp-row${on ? " on" : ""}" data-sp="${escHTML(x.id)}" aria-pressed="${on}"><span class="ic">${x.icon || "💊"}</span><span class="tx"><b>${escHTML(x.name)}</b>${x.desc ? `<small>${escHTML(x.desc)}</small>` : ""}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div>
+        ${done < list.length ? `<button type="button" class="k14-link" id="supPopAll" style="display:block; margin:10px auto 0;">Hepsini işaretle</button>` : ""}`;
+      const save = async () => {
+        renderSupTile(); render(box);
+        if (!auth.currentUser) return;
+        try { await setDoc(doc(db, "users", auth.currentUser.uid, "logs", ds), { date: ds, supplementsArray: [...dailyCheckedSupplements] }, { merge: true }); }
+        catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+      };
+      box.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { toggleSupplementState(b.dataset.sp); save(); }));
+      const all = document.getElementById("supPopAll");
+      if (all) all.addEventListener("click", () => { list.forEach(x => { if (!dailyCheckedSupplements.includes(x.id)) dailyCheckedSupplements.push(x.id); }); save(); });
+    };
+    kdPopOpen({
+      eyebrow: ds === t ? "Bugün" : bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" }),
+      title: "Takviyeler", render,
+      onClose: () => { try { loadSupplementsStructure(ds); } catch (e) {} }
+    });
+  }
+  document.getElementById("sumSupTile").addEventListener("click", supPopOpen);
 
 window.addEventListener('load', loadTheme);
 
