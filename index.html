@@ -1082,6 +1082,35 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.kc-yenilik{ background:rgba(155,140,255,.16) !important; color:#B8ADFF !important; }
+.kc-news-row{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+.kc-news-row[hidden]{ display:none; }
+.kc-news-row label{ font-size:12px; color:var(--ink-dim); }
+.kc-news-row .input-shell{ flex:1; }
+.bk-pg{ display:flex; align-items:center; gap:10px; }
+.bk-pg > button{ width:52px; height:52px; border-radius:14px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:24px; cursor:pointer; flex:none; }
+.bk-pg-in{ flex:1; display:flex; align-items:baseline; justify-content:center; gap:8px; }
+.bk-pg-in input{ width:96px; min-width:0; text-align:center; height:52px; border-radius:14px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-family:var(--font-mono); font-size:24px; font-weight:700; outline:none; }
+.bk-pg-in input:focus{ border-color:rgba(61,220,151,.5); }
+.bk-pg-in span{ font-family:var(--font-mono); font-size:14px; color:var(--ink-faint); }
+.bk-nn{ min-height:80px; }
+.bk-nn-row{ display:flex; align-items:center; gap:8px; margin-top:8px; }
+.bk-nn-row label{ font-size:12px; color:var(--ink-dim); }
+.bk-nn-row input{ width:70px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-family:var(--font-mono); font-size:15px; text-align:center; outline:none; }
+.bk-nn-row .k-pill{ margin-left:auto; height:42px; padding:0 16px; }
+.bk-nn-row .bc-ghost{ height:42px; padding:0 12px; margin-left:auto; }
+.bk-nn-row .bc-ghost[hidden]{ display:none; }
+.bk-nn-row .bc-ghost:not([hidden]) + .k-pill{ margin-left:0; }
+.bk-nlist{ margin-top:12px; border-top:1px solid var(--line-soft); }
+.bk-n{ padding:11px 0; border-bottom:1px solid var(--line-soft); }
+.bk-n p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink); }
+.bk-n .pg{ font-family:var(--font-mono); font-size:12px; color:#3DDC97; white-space:nowrap; }
+.bk-n-meta{ display:flex; align-items:center; gap:12px; margin-top:4px; font-size:11px; color:var(--ink-faint); }
+.bk-n-meta button{ background:none; border:none; padding:4px 0; color:var(--ink-dim); font-family:var(--font-display); font-size:11.5px; font-weight:600; cursor:pointer; }
+.bk-n-meta button[data-nact="del"]{ color:#FF9DB7; }
+.bk-gn-h{ display:flex; justify-content:space-between; align-items:baseline; margin:18px 0 8px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); }
+.bk-gn-h .hint{ text-transform:none; letter-spacing:0; }
+
 .st-big{ display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
 .st-big b{ font-family:var(--font-display); font-size:34px; font-weight:800; color:var(--ink); letter-spacing:-0.02em; }
 .st-big span{ font-size:13px; color:var(--ink-dim); }
@@ -2643,8 +2672,11 @@ html{ color-scheme: dark; }
             <button type="button" data-type="agri" aria-pressed="false">Ağrı / sakatlık</button>
             <button type="button" data-type="program" aria-pressed="false">Program</button>
             <button type="button" data-type="beslenme" aria-pressed="false">Beslenme</button>
+            <button type="button" data-type="yenilik" aria-pressed="false">Yenilik</button>
           </div>
           <textarea class="bk-note id-text-in" id="kcText" placeholder="Koçuna ne sormak istiyorsun?" aria-label="Soru"></textarea>
+          <div class="kc-news-row" id="kcNewsRow" hidden><label for="kcNewsDate">Eklendiği gün</label><div class="input-shell"><input type="date" id="kcNewsDate"></div></div>
+          <p class="k14-hint" id="kcNewsHint" hidden>Uygulamaya eklenen bir özelliği koça bir kez bildirir: bir sonraki "Koça gönder"de ve "Claude için" raporunda gider, sonra "iletildi" olur.</p>
           <div class="id-form-acts">
             <button type="button" class="bc-ghost" id="kcCancelEdit" hidden>Vazgeç</button>
             <button type="button" class="btn-save" id="kcAddBtn" style="margin:0;">Listeye ekle</button>
@@ -3434,7 +3466,7 @@ html{ color-scheme: dark; }
     const fromCache = async () => { try { return await getDocFromCache(ref); } catch (e) { return null; } };
     // İnternet yavaşsa 4 sn sonra telefondaki kopya, o da yoksa en fazla 12 sn bekler
     let r = await Promise.race([net, rwSleep(4000)]);
-    if (!r) { const c = await fromCache(); if (c) { noteSlowNet(); return c; } r = await Promise.race([net, rwSleep(8000)]); if (!r) { noteSlowNet(); return miss(); } }
+    if (!r) { const c = await fromCache(); if (c) { noteSlowNet(); return c; } r = await Promise.race([net, rwSleep(3000)]); if (!r) { noteSlowNet(); return miss(); } }
     if (r.snap) return r.snap;
     const e = r.err;
     if (e && (e.code === "unavailable" || /offline/i.test(e.message || ""))) { const c = await fromCache(); return c || miss(); }
@@ -5059,6 +5091,8 @@ saveBtn.addEventListener("click", async () => {
         // Kasayı her kayıtta geçmişle birebir eşitle (eski hatalı değerler de temizlenir).
         // İnternetsizken telefondaki geçmiş eksik olabilir; kasa internet gelince Rekorlar Odası'nda eşitlenir.
         if (navigator.onLine && !(hypBeforeSnap.metadata && hypBeforeSnap.metadata.fromCache)) await setDoc(prRef, prList);
+        // İnternet yok/yavaşsa bütün kasayı ezme; sadece bu hareketin rekorunu ekle (internet gelince Rekorlar'da eşitlenir)
+        else if (isNewPR) setDoc(prRef, { [exKey]: prList[exKey] }, { merge: true }).catch(() => {});
 
         if(isNewPR) {
 
@@ -6092,6 +6126,16 @@ saveBtn.addEventListener("click", async () => {
       if (mySeq !== hypLoadSeq) return;
       const prMap = prSnapH.exists() ? prSnapH.data() : {};
       const exs = (docSnap.exists() && Array.isArray(docSnap.data().exercises)) ? docSnap.data().exercises : [];
+      // Rekor kasası internetsizken güncellenemediyse: bu günün en iyi seti kasadakini geçiyorsa yine rekor say
+      if (prSnapH.exists()) {
+        const beats = (a, b) => a.weight > b.weight || (a.weight === b.weight && a.reps > b.reps);
+        const bestOf = {};
+        exs.forEach(ex => { const k = (ex.name || "").trim().toUpperCase(); (ex.sets || []).forEach(st => { const c = { weight: parseFloat(st.weight) || 0, reps: parseInt(st.reps) || 0 }; if (c.reps > 0 && (!bestOf[k] || beats(c, bestOf[k]))) bestOf[k] = c; }); });
+        Object.keys(bestOf).forEach(k => {
+          const pr = prMap[k], b = bestOf[k];
+          if (!pr || ((pr.date || "") <= dateStr && beats(b, pr))) prMap[k] = { ...(pr || {}), weight: b.weight, reps: b.reps, date: dateStr };
+        });
+      }
       if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data().pain : null);
       let setCount = 0;
       exs.forEach(ex => (ex.sets || []).forEach(() => { setCount++; }));
@@ -9536,6 +9580,7 @@ if (themeToggle) {
         <div><div class="k">Süre</div><div class="v">${days == null ? "—" : (b.status === "reading" ? `${days}. gün` : `${days} gün`)}</div></div>
       </div>
       ${pageLine ? `<div style="font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:-4px;">${pageLine}</div>` : ""}
+      ${b.status === "reading" ? bkNowHTML(b) : ""}
       ${b.status === "reading" ? `<div class="bk-actions"><button type="button" class="btn-save" id="bkFinish">Bitirdim</button><button type="button" class="bc-ghost" id="bkDrop">Yarım bıraktım</button></div>` : ""}
       ${b.status === "dropped" ? `<button type="button" class="bc-ghost" id="bkResume">Okumaya devam ediyorum</button>` : ""}
       ${b.status !== "reading" ? `<section class="card">
@@ -9554,8 +9599,14 @@ if (themeToggle) {
       </section>
       ${wdCardHTML(b)}
       <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint" id="bkNoteState"></span></div>
-        <div class="card-body"><textarea class="bk-note" id="bkNote" placeholder="Kitap hakkında düşüncelerin, sevdiğin alıntılar…">${escHTML(b.note || "")}</textarea></div>
+        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint">${(b.notes || []).length ? `${b.notes.length} sayfalı not` : "sayfa numarasıyla"}</span></div>
+        <div class="card-body">
+          <textarea class="bk-note bk-nn" id="bkNewNote" placeholder="Bu sayfada ne düşündün? Sevdiğin bir alıntı…"></textarea>
+          <div class="bk-nn-row"><label for="bkNewNotePg">Sayfa</label><input type="number" id="bkNewNotePg" inputmode="numeric" min="1" value="${parseInt(b.curPage) || ""}" placeholder="—"><button type="button" class="bc-ghost" id="bkNewNoteCancel" hidden>Vazgeç</button><button type="button" class="k-pill" id="bkNewNoteAdd">Not ekle</button></div>
+          ${bkNotesHTML(b)}
+          <div class="bk-gn-h"><span>Genel not</span><span class="hint" id="bkNoteState"></span></div>
+          <textarea class="bk-note" id="bkNote" placeholder="Kitap hakkında genel düşüncelerin…">${escHTML(b.note || "")}</textarea>
+        </div>
       </section>
       <button type="button" class="bk-del" id="bkDelete">Kitabı sil</button>`;
 
@@ -9565,6 +9616,8 @@ if (themeToggle) {
       await bkSave(b.id, { score: v }); bkRenderDetail();
     }));
     wdBind(b);
+    bkNowBind(b);
+    bkNotesBind(b);
     const fin = document.getElementById("bkFinish");
     if (fin) fin.addEventListener("click", async () => { await bkSave(b.id, { status: "done", endDate: today }); bkRenderDetail(); showAppToast(`Tebrikler! ${b.startDate ? bkDays(b.startDate, today) + " günde bitirdin." : ""} Puan verebilirsin.`); });
     const drop = document.getElementById("bkDrop");
@@ -9584,6 +9637,74 @@ if (themeToggle) {
       try { await deleteDoc(bkRef(b.id)); } catch (e) { console.error(e); }
       delete BK.books[b.id]; BK.cur = null; bkView("bkListView"); bkRenderList();
     });
+  }
+
+  // --- Şu an okuduğum sayfa ---
+  function bkNowHTML(b) {
+    const cur = parseInt(b.curPage) || 0, pages = parseInt(b.pages) || 0, today = todayLocalStr();
+    const log = b.pageLog || {}, prevDays = Object.keys(log).filter(d => d < today).sort();
+    const prev = prevDays.length ? parseInt(log[prevDays[prevDays.length - 1]]) || 0 : null;
+    const readToday = log[today] != null && prev != null ? (parseInt(log[today]) || 0) - prev : null;
+    const pct = pages && cur ? Math.min(100, Math.round(cur / pages * 100)) : null;
+    const left = pages && cur ? Math.max(0, pages - cur) : null;
+    return `<section class="card bk-now">
+      <div class="card-head"><div class="tag"><span class="dot" style="background:#3DDC97;"></span><h2>Şu an neredeyim</h2></div><span class="hint">${pct != null ? "%" + pct : "sayfa"}</span></div>
+      <div class="card-body">
+        <div class="bk-pg"><button type="button" data-pg="-1" aria-label="Bir sayfa geri">−</button><div class="bk-pg-in"><input type="number" id="bkCurPage" inputmode="numeric" min="0" value="${cur || ""}" placeholder="sayfa" aria-label="Şu anki sayfa">${pages ? `<span>/ ${pages}</span>` : ""}</div><button type="button" data-pg="1" aria-label="Bir sayfa ileri">+</button></div>
+        ${pct != null ? `<div class="st-bar" style="margin-top:12px;"><i style="width:${pct}%; background:#3DDC97;"></i></div>` : ""}
+        <p class="k14-hint" id="bkNowHint">${readToday != null && readToday > 0 ? `Bugün ${readToday} sayfa okudun.` : ""}${left != null ? ` ${left} sayfa kaldı.` : ""} Notlarına ve fotoğraflarına bu sayfa eklenir.</p>
+      </div>
+    </section>`;
+  }
+  function bkNowBind(b) {
+    const inp = document.getElementById("bkCurPage"); if (!inp) return;
+    const save = async (v) => {
+      const n = Math.max(0, parseInt(v) || 0), today = todayLocalStr();
+      const pages = parseInt(BK.books[b.id].pages) || 0, val = pages ? Math.min(n, pages) : n;
+      await bkSave(b.id, { curPage: val, pageLog: { ...(BK.books[b.id].pageLog || {}), [today]: val } });
+      const pg = document.getElementById("bkNewNotePg"); if (pg && !BK.noteEdit) pg.value = val || "";
+    };
+    inp.addEventListener("input", () => { clearTimeout(BK.pgTimer); BK.pgTimer = setTimeout(() => save(inp.value), 800); });
+    inp.addEventListener("change", () => { clearTimeout(BK.pgTimer); save(inp.value).then(bkRenderDetail); });
+    document.querySelectorAll("#bkDetail [data-pg]").forEach(btn => btn.addEventListener("click", async () => {
+      clearTimeout(BK.pgTimer);
+      await save((parseInt(inp.value) || 0) + parseInt(btn.dataset.pg)); bkRenderDetail();
+    }));
+  }
+  // --- Sayfalı notlar: her not yazıldığı andaki sayfayla saklanır ---
+  function bkNotesHTML(b) {
+    const ns = (b.notes || []).slice().sort((x, y) => (parseInt(x.page) || 1e9) - (parseInt(y.page) || 1e9) || x.at - y.at);
+    if (!ns.length) return `<p class="k14-hint" style="margin:10px 0 0;">Yazdığın her not, o an okuduğun sayfayla saklanır; sonra hangi sayfada ne düşündüğünü görürsün.</p>`;
+    return `<div class="bk-nlist">${ns.map(n => `<div class="bk-n" data-nid="${escHTML(n.id)}"><p>${escHTML(n.text).replace(/\n/g, "<br>")}${n.page ? ` <span class="pg">— s. ${escHTML(n.page)}</span>` : ""}</p><div class="bk-n-meta"><span>${new Date(n.at).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</span><button type="button" data-nact="edit">Düzenle</button><button type="button" data-nact="del">Sil</button></div></div>`).join("")}</div>`;
+  }
+  function bkNotesBind(b) {
+    const ta = document.getElementById("bkNewNote"), pg = document.getElementById("bkNewNotePg"), add = document.getElementById("bkNewNoteAdd"), cancel = document.getElementById("bkNewNoteCancel");
+    if (!ta) return;
+    BK.noteEdit = null;
+    add.addEventListener("click", async () => {
+      const text = ta.value.trim(); if (!text) { showAppToast("Önce notunu yaz"); ta.focus(); return; }
+      const page = parseInt(pg.value) ? String(parseInt(pg.value)) : "";
+      let notes = [...(BK.books[b.id].notes || [])];
+      if (BK.noteEdit) notes = notes.map(n => n.id === BK.noteEdit ? { ...n, text, page } : n);
+      else notes.push({ id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, page, at: Date.now() });
+      const data = { notes };
+      const cur = parseInt(BK.books[b.id].curPage) || 0;
+      if (!BK.noteEdit && parseInt(page) > cur && BK.books[b.id].status === "reading") { data.curPage = parseInt(page); data.pageLog = { ...(BK.books[b.id].pageLog || {}), [todayLocalStr()]: parseInt(page) }; }
+      const was = !!BK.noteEdit;
+      await bkSave(b.id, data); bkRenderDetail();
+      showAppToast(was ? "Not güncellendi" : page ? `Not eklendi · s. ${page}` : "Not eklendi");
+    });
+    cancel.addEventListener("click", () => bkRenderDetail());
+    document.querySelectorAll("#bkDetail [data-nact]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.closest(".bk-n").dataset.nid, n = (BK.books[b.id].notes || []).find(x => x.id === id); if (!n) return;
+      if (btn.dataset.nact === "del") {
+        if (!confirm("Bu not silinsin mi?")) return;
+        await bkSave(b.id, { notes: BK.books[b.id].notes.filter(x => x.id !== id) }); bkRenderDetail();
+      } else {
+        BK.noteEdit = id; ta.value = n.text; pg.value = n.page || ""; add.textContent = "Kaydet"; cancel.hidden = false;
+        ta.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus();
+      }
+    }));
   }
 
   // --- Kapak fotoğrafı ---
@@ -9613,7 +9734,7 @@ if (themeToggle) {
       if (txt) txt.textContent = `Yükleniyor ${i + 1}/${files.length}`;
       try {
         const url = await bkUpload(files[i], 1600);
-        const photos = [...(BK.books[b.id].photos || []), { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), url, page: "", caption: "", at: Date.now() }];
+        const photos = [...(BK.books[b.id].photos || []), { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), url, page: parseInt(BK.books[b.id].curPage) ? String(parseInt(BK.books[b.id].curPage)) : "", caption: "", at: Date.now() }];
         await bkSave(b.id, { photos });
         ok++;
       } catch (e) { console.error(e); fail++; }
@@ -11627,6 +11748,7 @@ if (themeToggle) {
           ${b.author ? `<div class="pp-sub">${prE(b.author)}</div>` : ""}
           <div class="pp-meta">${meta.map(prE).join(" · ")}${window.bkScore(b) ? ` <span class="pp-score">★ ${window.bkScoreFmt(window.bkScore(b))}/10</span>` : ""}</div>
           ${o.note && b.note ? `<div class="pp-note"><p>${prNote(b.note)}</p></div>` : ""}
+          ${o.note && (b.notes || []).length ? `<div class="pp-note pp-pnotes">${(b.notes || []).slice().sort((x, y) => (parseInt(x.page) || 1e9) - (parseInt(y.page) || 1e9) || x.at - y.at).map(n => `<p>${prNote(n.text)}${n.page ? ` <b>— s. ${prE(n.page)}</b>` : ""}</p>`).join("")}</div>` : ""}
         </div>
         ${o.words && (b.words || []).length ? `<div class="pp-words"><div class="pp-words-h">Kelimeler · ${(b.words || []).length}</div>${(b.words || []).map(x => `<div><b>${prE(x.w)}</b>${x.m ? ` <span>— ${prE(x.m)}</span>` : ""}</div>`).join("")}</div>` : ""}
         ${photos.length ? `<div class="pp-photos book">${photos.map(p => `<figure><img src="${prE(p.url)}" alt="">${p.page || p.caption ? `<figcaption>${p.page ? `<b>s. ${prE(p.page)}</b> ` : ""}${prE(p.caption || "")}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
@@ -12113,15 +12235,29 @@ if (themeToggle) {
   // ====== KOÇA SOR (gym koçuna sorulacaklar) ======
   // users/{uid}/records/coachQs -> { list: [{ id, type, text, status: open|asked|answered, answer, createdAt, askedAt, answeredAt }] }
   var KC = { list: [], loaded: false, type: "soru", editId: null, answering: null, showDone: false, ctx: true };
-  const KC_TYPES = { soru: "Soru", agri: "Ağrı / sakatlık", program: "Program", beslenme: "Beslenme" };
+  const KC_TYPES = { soru: "Soru", agri: "Ağrı / sakatlık", program: "Program", beslenme: "Beslenme", yenilik: "Yenilik" };
+  // Uygulamaya eklenen ve koçun verileri doğru okuması için bilmesi gerekenler (bir kez iletilir)
+  const KC_APP_NEWS = [
+    { id: "2026-12-03-koc", fdate: "2026-12-03", text: "Senin önerilerin uygulamaya eklendi: kas grubu başına haftalık set (yardımcı kas yarım set), kalori kaydında tam gün / kısmi gün işareti (kısmi günler bakım kalorisine ve ortalamalara girmiyor), hazır öğünler, tartı yeri (sabah ev / öğleden sonra salon; salon tartıları trend kiloda düzeltiliyor), aralıkta tartı yoksa son bilinen kilo, son 6 hafta e1RM gidişatı, mezurada sağ/sol kol, göğüs ve uyluk, antrenman başına ağrı kaydı (0–10), kas gruplarının en son çalışıldığı gün ve 14/28 günlük rapor. Bu tarihten önceki günlerde tam/kısmi işareti, tartı yeri, ağrı kaydı ve yeni mezura ölçüleri yok." },
+    { id: "2026-12-05-sayac", fdate: "2026-12-05", text: "Sayaç eklendi: duş aldığım günleri ve Ketoral'li duşları işaretliyorum. 5 Aralık'tan önce duş kaydı tutulmuyordu, o günlerde kayıt olmaması duş almadığım anlamına gelmez. İlk günlerde işaretlemeyi unuttuğum günler de olabilir." }
+  ];
   try { KC.ctx = localStorage.getItem("kcCtx") !== "0"; } catch (e) {}
   const kcRef = () => doc(db, "users", auth.currentUser.uid, "records", "coachQs");
   const kcDate = (ms) => new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
 
   async function kcLoad() {
     if (!auth.currentUser) return;
-    const apply = (s) => { KC.list = (s && s.exists() && Array.isArray(s.data().list)) ? s.data().list : []; KC.loaded = true; };
-    try { apply(await getDocFast(kcRef(), (fresh) => { apply(fresh); kcRender(); kcLinkSub(); })); } catch (e) { console.error(e); }
+    const apply = (s) => { KC.list = (s && s.exists() && Array.isArray(s.data().list)) ? s.data().list : []; KC.seeded = (s && s.exists() && Array.isArray(s.data().newsSeeded)) ? s.data().newsSeeded : []; KC.loaded = true; };
+    let snap0 = null;
+    try { snap0 = await getDocFast(kcRef(), (fresh) => { apply(fresh); kcRender(); kcLinkSub(); }); apply(snap0); } catch (e) { console.error(e); }
+    if (snap0 && !snap0.offlineMiss) {
+      const add = KC_APP_NEWS.filter(n => !KC.seeded.includes(n.id) && !KC.list.some(x => x.id === "n_" + n.id));
+      if (add.length) {
+        KC.list = [...KC.list, ...add.map(n => ({ id: "n_" + n.id, type: "yenilik", text: n.text, fdate: n.fdate, status: "open", answer: "", createdAt: Date.now() }))];
+        KC.seeded = [...KC.seeded, ...add.map(n => n.id)];
+        try { await setDoc(kcRef(), { list: KC.list, newsSeeded: KC.seeded }, { merge: true }); } catch (e) {}
+      }
+    }
     kcRender(); kcLinkSub();
   }
   async function kcSave() {
@@ -12129,9 +12265,9 @@ if (themeToggle) {
     kcRender(); kcLinkSub();
   }
   function kcLinkSub() {
-    const n = KC.list.filter(x => x.status === "open").length;
+    const n = KC.list.filter(x => x.status === "open" && x.type !== "yenilik").length, nn = KC.list.filter(x => x.status === "open" && x.type === "yenilik").length;
     const el = document.getElementById("coachLinkSub");
-    if (el) el.textContent = n ? `${n} soru sorulmayı bekliyor` : "gym koçuna sorulacaklar";
+    if (el) el.textContent = n || nn ? [n ? `${n} soru` : "", nn ? `${nn} yenilik` : ""].filter(Boolean).join(" · ") + " koça iletilmeyi bekliyor" : "gym koçuna sorulacaklar";
   }
   window.kcRefresh = () => { if (!KC.loaded) kcLoad(); };
 
@@ -12150,6 +12286,14 @@ if (themeToggle) {
   });
 
   function kcItem(x) {
+    if (x.type === "yenilik") {
+      const fd = x.fdate ? bkD(x.fdate).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) : kcDate(x.createdAt);
+      return `<article class="id-item kc-item ${x.status === "open" ? "open" : "asked"}" data-id="${x.id}">
+        <div class="id-top"><span class="id-type kc-yenilik">Yenilik · ${fd}</span><span class="id-date">${x.status === "open" ? "iletilecek" : `${kcDate(x.askedAt || x.createdAt)} iletildi`}</span></div>
+        <p class="id-text">${escHTML(x.text)}</p>
+        <div class="id-acts">${x.status === "open" ? `<button type="button" data-act="edit">Düzenle</button>` : `<button type="button" data-act="reopen">Tekrar ilet</button>`}<button type="button" data-act="del" class="del">Sil</button></div>
+      </article>`;
+    }
     const st = x.status === "asked" ? `${kcDate(x.askedAt || x.createdAt)} soruldu` : x.status === "answered" ? `${kcDate(x.answeredAt || x.createdAt)} cevaplandı` : kcDate(x.createdAt);
     const answering = KC.answering === x.id;
     return `<article class="id-item kc-item ${x.status}" data-id="${x.id}">
@@ -12168,8 +12312,10 @@ if (themeToggle) {
   }
   function kcRender() {
     const box = document.getElementById("kcLists"); if (!box) return;
-    const open = KC.list.filter(x => x.status === "open").sort((a, b) => a.createdAt - b.createdAt);
-    const asked = KC.list.filter(x => x.status === "asked").sort((a, b) => (b.askedAt || 0) - (a.askedAt || 0));
+    const openAll = KC.list.filter(x => x.status === "open").sort((a, b) => a.createdAt - b.createdAt);
+    const open = openAll.filter(x => x.type !== "yenilik"), openNews = openAll.filter(x => x.type === "yenilik").sort((a, b) => (a.fdate || "").localeCompare(b.fdate || ""));
+    const asked = KC.list.filter(x => x.status === "asked" && x.type !== "yenilik").sort((a, b) => (b.askedAt || 0) - (a.askedAt || 0));
+    const sentNews = KC.list.filter(x => x.status !== "open" && x.type === "yenilik").sort((a, b) => (b.askedAt || 0) - (a.askedAt || 0));
     const done = KC.list.filter(x => x.status === "answered").sort((a, b) => (b.answeredAt || 0) - (a.answeredAt || 0));
     document.getElementById("kcEyebrow").textContent = open.length ? `${open.length} soru bekliyor` : "Gym koçu";
     let html = open.length ? `<div class="bk-sec">Sorulacaklar · ${open.length}</div>${open.map(kcItem).join("")}`
@@ -12179,9 +12325,15 @@ if (themeToggle) {
       html += `<button type="button" class="ex-past-toggle" id="kcDoneToggle" aria-expanded="${KC.showDone}" style="margin-top:14px;">Cevaplananlar · ${done.length}<span>${KC.showDone ? "▴" : "▾"}</span></button>`;
       if (KC.showDone) html += done.map(kcItem).join("");
     }
+    if (openNews.length) html = `<div class="bk-sec">Koça bildirilecek yenilikler · ${openNews.length}</div><p class="id-hint">Bir kez gider: Koça gönder'e ya da "Claude için" rapora eklenir, sonra iletildi olur.</p>${openNews.map(kcItem).join("")}<div style="height:18px;"></div>` + html;
+    if (sentNews.length) {
+      html += `<button type="button" class="ex-past-toggle" id="kcNewsToggle" aria-expanded="${!!KC.showNews}" style="margin-top:14px;">İletilen yenilikler · ${sentNews.length}<span>${KC.showNews ? "▴" : "▾"}</span></button>`;
+      if (KC.showNews) html += sentNews.map(kcItem).join("");
+    }
     box.innerHTML = html;
-    document.getElementById("kcSendBar").hidden = !open.length;
-    document.getElementById("kcSendBtn").textContent = `Koça gönder (${open.length})`;
+    const nt = document.getElementById("kcNewsToggle"); if (nt) nt.addEventListener("click", () => { KC.showNews = !KC.showNews; kcRender(); });
+    document.getElementById("kcSendBar").hidden = !openAll.length;
+    document.getElementById("kcSendBtn").textContent = `Koça gönder (${openAll.length})`;
     document.getElementById("kcCtx").setAttribute("aria-pressed", String(KC.ctx));
     const t = document.getElementById("kcDoneToggle"); if (t) t.addEventListener("click", () => { KC.showDone = !KC.showDone; kcRender(); });
     const ai = document.getElementById("kcAnsIn"); if (ai) ai.focus();
@@ -12205,17 +12357,20 @@ if (themeToggle) {
   function kcSetType(t) {
     KC.type = t;
     document.querySelectorAll("#kcTypes [data-type]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === t)));
-    document.getElementById("kcText").placeholder = t === "agri" ? "Nerede, hangi harekette, nasıl bir ağrı?" : t === "program" ? "Programla ilgili ne sormak istiyorsun?" : t === "beslenme" ? "Beslenmeyle ilgili sorun…" : "Koçuna ne sormak istiyorsun?";
+    document.getElementById("kcNewsRow").hidden = t !== "yenilik"; document.getElementById("kcNewsHint").hidden = t !== "yenilik";
+    if (t === "yenilik" && !document.getElementById("kcNewsDate").value) document.getElementById("kcNewsDate").value = todayLocalStr();
+    document.getElementById("kcText").placeholder = t === "yenilik" ? "Ne eklendi, koç neyi bilmeli? (örn. Sayaç eklendi; öncesinde duş kaydı yok)" : t === "agri" ? "Nerede, hangi harekette, nasıl bir ağrı?" : t === "program" ? "Programla ilgili ne sormak istiyorsun?" : t === "beslenme" ? "Beslenmeyle ilgili sorun…" : "Koçuna ne sormak istiyorsun?";
   }
   function kcResetForm() {
     KC.editId = null;
     document.getElementById("kcText").value = "";
+    document.getElementById("kcNewsDate").value = todayLocalStr();
     document.getElementById("kcAddBtn").textContent = "Listeye ekle";
     document.getElementById("kcCancelEdit").hidden = true;
     kcSetType("soru");
   }
   function kcEdit(x) {
-    KC.editId = x.id; kcSetType(x.type || "soru");
+    KC.editId = x.id; if (x.fdate) document.getElementById("kcNewsDate").value = x.fdate; kcSetType(x.type || "soru");
     document.getElementById("kcText").value = x.text;
     document.getElementById("kcAddBtn").textContent = "Kaydet";
     document.getElementById("kcCancelEdit").hidden = false;
@@ -12227,8 +12382,9 @@ if (themeToggle) {
   document.getElementById("kcAddBtn").addEventListener("click", async () => {
     const text = document.getElementById("kcText").value.trim();
     if (!text) { showAppToast("Önce sorunu yaz"); document.getElementById("kcText").focus(); return; }
-    if (KC.editId) { const x = KC.list.find(i => i.id === KC.editId); if (x) { x.text = text; x.type = KC.type; } }
-    else KC.list = [...KC.list, { id: "k" + Date.now().toString(36), type: KC.type, text, status: "open", answer: "", createdAt: Date.now() }];
+    const fdate = KC.type === "yenilik" ? (document.getElementById("kcNewsDate").value || todayLocalStr()) : undefined;
+    if (KC.editId) { const x = KC.list.find(i => i.id === KC.editId); if (x) { x.text = text; x.type = KC.type; if (fdate) x.fdate = fdate; } }
+    else KC.list = [...KC.list, { id: "k" + Date.now().toString(36), type: KC.type, text, status: "open", answer: "", createdAt: Date.now(), ...(fdate ? { fdate } : {}) }];
     const was = !!KC.editId; kcResetForm(); await kcSave();
     showAppToast(was ? "Güncellendi" : "Listeye eklendi");
   });
@@ -12316,16 +12472,24 @@ if (themeToggle) {
 
   async function kcMessage(items) {
     const today = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-    let msg = `Koçum, sorularım var:\n\n${items.map((x, i) => `${i + 1}. [${KC_TYPES[x.type] || "Soru"}] ${x.text}`).join("\n\n")}`;
+    const qs = items.filter(x => x.type !== "yenilik"), news = items.filter(x => x.type === "yenilik");
+    let msg = qs.length ? `Koçum, sorularım var:\n\n${qs.map((x, i) => `${i + 1}. [${KC_TYPES[x.type] || "Soru"}] ${x.text}`).join("\n\n")}` : "Koçum, bilgin olsun:";
+    if (news.length) msg += `${qs.length ? "\n\n" : "\n"}${kcNewsBlock(news)}`;
     if (KC.ctx) { try { msg += "\n\n" + await kcContext(14); } catch (e) { console.error(e); } }
     return msg + `\n\n(Kamp Defteri'nden gönderildi · ${today})`;
   }
+  function kcNewsBlock(news) {
+    return `Uygulamadaki yenilikler (verileri doğru okuman için; bir kez söylüyorum):\n${news.map(x => `- ${x.fdate ? bkD(x.fdate).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : ""}: ${x.text}`).join("\n")}`;
+  }
+  window.kcNewsBlock = kcNewsBlock;
   async function kcMarkAsked(items) {
     const now = Date.now(), ids = new Set(items.map(x => x.id));
     KC.list.forEach(x => { if (ids.has(x.id)) { x.status = "asked"; x.askedAt = now; } });
     await kcSave();
   }
   const kcOpenItems = () => KC.list.filter(x => x.status === "open").sort((a, b) => a.createdAt - b.createdAt);
+  // Claude raporu yenilikleri ekleyince listeyi tazele
+  window.kcAfterNewsSent = (list) => { KC.list = list; kcRender(); kcLinkSub(); };
   document.getElementById("kcSendBtn").addEventListener("click", async function () {
     const items = kcOpenItems(); if (!items.length) return;
     this.disabled = true; const text = await kcMessage(items); this.disabled = false;
@@ -13057,7 +13221,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       if (done.length || reading.length) {
         P(`## Kitaplar`);
         done.forEach(b => P(`- Bitirdim: ${b.title}${b.author ? " – " + b.author : ""} (${b.endDate}${window.bkScore && window.bkScore(b) ? `, puanım ${window.bkScoreFmt(window.bkScore(b))}/10` : ""}${(b.words || []).length ? `, ${b.words.length} yeni kelime` : ""})`));
-        reading.forEach(b => P(`- Okuyorum: ${b.title}${b.author ? " – " + b.author : ""}`));
+        reading.forEach(b => P(`- Okuyorum: ${b.title}${b.author ? " – " + b.author : ""}${parseInt(b.curPage) ? ` (şu an ${parseInt(b.curPage)}${parseInt(b.pages) ? "/" + parseInt(b.pages) : ""}. sayfadayım)` : ""}`));
         P();
       }
     }
@@ -13403,8 +13567,20 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   async function k14ClCoach(P) {
     try {
       const s = await getDocFast(doc(db, "users", k14Uid(), "records", "coachQs"));
+      if (s.offlineMiss) return;
       const list = s.exists() && Array.isArray(s.data().list) ? s.data().list : [];
-      const open = list.filter(q => q.status !== "answered" && q.text);
+      const seeded = s.exists() && Array.isArray(s.data().newsSeeded) ? s.data().newsSeeded : [];
+      const addN = (typeof KC_APP_NEWS !== "undefined" ? KC_APP_NEWS : []).filter(n => !seeded.includes(n.id) && !list.some(x => x.id === "n_" + n.id));
+      addN.forEach(n => { list.push({ id: "n_" + n.id, type: "yenilik", text: n.text, fdate: n.fdate, status: "open", answer: "", createdAt: Date.now() }); seeded.push(n.id); });
+      const news = list.filter(q => q.type === "yenilik" && q.status === "open" && q.text);
+      if (news.length && window.kcNewsBlock) {
+        P(`## Uygulamadaki yenilikler (verileri doğru okuman için; bir kez bildiriyorum)`);
+        P(window.kcNewsBlock(news).split("\n").slice(1).join("\n"));
+        P();
+        const now = Date.now(); news.forEach(q => { q.status = "asked"; q.askedAt = now; });
+        try { await setDoc(doc(db, "users", k14Uid(), "records", "coachQs"), { list, newsSeeded: seeded }, { merge: true }); if (window.kcAfterNewsSent) window.kcAfterNewsSent(list); showAppToast(`${news.length} yenilik rapora eklendi, iletildi olarak işaretlendi`); } catch (e) {}
+      }
+      const open = list.filter(q => q.status !== "answered" && q.text && q.type !== "yenilik");
       if (!open.length) return;
       const TY = { soru: "Soru", agri: "Ağrı / sakatlık", program: "Program", beslenme: "Beslenme" };
       P(`## Koça sormak istediklerim (${open.length})`);
