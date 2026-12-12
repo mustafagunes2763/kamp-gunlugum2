@@ -1082,6 +1082,24 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.wd-box{ display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px; border-radius:20px; border:1px solid rgba(111,195,255,.35); background:var(--panel); color:var(--ink); text-align:left; cursor:pointer; font:inherit; }
+.wd-box:active{ transform:scale(.98); }
+.wd-box .ic{ flex:none; width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(111,195,255,.14); color:#6FC3FF; font-family:var(--font-display); font-weight:800; font-size:15px; }
+.wd-box .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.wd-box .tx b{ font-family:var(--font-display); font-size:16px; font-weight:700; }
+.wd-box .tx small{ font-size:12px; color:var(--ink-faint); }
+.wd-box .tx em{ font-style:normal; color:#FFB46B; }
+.wd-box .chev{ flex:none; font-size:24px; color:var(--ink-faint); }
+.wd-pop{ z-index:205 !important; align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
+.wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
+.wd-pop-count{ font-size:11.5px; color:var(--ink-faint); }
+.wd-pop-body{ overflow-y:auto; overscroll-behavior:contain; margin:0 -4px; padding:0 4px 10px; }
+.wd-pop-body .card{ background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
+.wd-pop-body .card-head{ display:none !important; }
+.wd-pop-body .card-body{ padding:0 !important; }
+.wd-pop-body .wd-list{ max-height:none !important; overflow:visible !important; }
+
 .sp-count{ text-align:center; font-family:var(--font-mono); font-size:15px; color:var(--ink-faint); margin:0 0 14px; }
 .sp-count b{ font-size:34px; color:var(--ink); }
 .sp-count span{ display:block; font-family:var(--font-display); font-size:12px; margin-top:2px; }
@@ -9637,7 +9655,7 @@ if (themeToggle) {
           ${photos.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Altını çizdiğin, sevdiğin sayfaların fotoğrafını ekle. Fotoğrafa dokunup sayfa numarası ve not yazabilirsin.</p>`}
         </div>
       </section>
-      ${wdCardHTML(b)}
+      ${wdBoxHTML(b)}
       <section class="card">
         <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint">${(b.notes || []).length ? `${b.notes.length} sayfalı not` : "sayfa numarasıyla"}</span></div>
         <div class="card-body">
@@ -9652,7 +9670,8 @@ if (themeToggle) {
 
     document.getElementById("bkHeroCover").addEventListener("click", () => { BK.coverFor = "detail"; document.getElementById("bkCoverInput").click(); });
     const scBtn = document.getElementById("bkScoreBtn"); if (scBtn) scBtn.addEventListener("click", () => bkScorePop(b.id));
-    wdBind(b);
+    const wdBoxEl = document.getElementById("wdBox"); if (wdBoxEl) wdBoxEl.addEventListener("click", () => wdPopOpen(b.id));
+    if (WD.popOpen) wdPopRender();
     const pgBox = document.getElementById("bkPgBox"); if (pgBox) pgBox.addEventListener("click", () => bkPgOpen(b.id));
     bkNotesBind(b);
     const fin = document.getElementById("bkFinish");
@@ -12006,6 +12025,44 @@ if (themeToggle) {
         : `<p class="wd-empty">Okurken bilmediğin kelimeleri ekle. Sonra hepsini kopyalayıp Claude'a at, gelen cevabı "Anlamları yapıştır"a koy; kelimeler karta dönüşür.</p>`}
       </div>
     </section>`;
+  }
+
+  // --- Kelimeler: kitap sayfasında tek kutu, dokununca pencere ---
+  function wdBoxHTML(b) {
+    const words = b.words || [], miss = words.filter(x => !x.m).length;
+    return `<button type="button" class="wd-box" id="wdBox" aria-label="Kelimeler: ${words.length}. Aç">
+      <span class="ic" aria-hidden="true">Aa</span>
+      <span class="tx"><b>Kelimeler${words.length ? ` · ${words.length}` : ""}</b><small>${words.length ? `${miss ? `<em>${miss} anlamsız</em> · ` : ""}dokun, ekle ya da çalış` : "Bilmediğin kelimeleri eklemek için dokun"}</small></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>`;
+  }
+  function wdPopRender() {
+    const b = BK.books[WD.popBook]; if (!b) return;
+    const words = b.words || [], miss = words.filter(x => !x.m).length;
+    document.getElementById("wdPopTitle").textContent = b.title || "Kelimeler";
+    document.getElementById("wdPopCount").textContent = words.length ? `${words.length} kelime${miss ? ` · ${miss} anlamsız` : ""}` : "";
+    document.getElementById("wdPopBody").innerHTML = wdCardHTML(b);
+    wdBind(b);
+  }
+  function wdPopOpen(id) {
+    WD.popBook = id; WD.popOpen = true; wdPopRender();
+    document.getElementById("wdPop").classList.add("is-active");
+    setTimeout(() => { const i = document.getElementById("wdInput"); if (i) i.focus(); }, 120);
+  }
+  function wdPopClose() {
+    WD.popOpen = false;
+    document.getElementById("wdPop").classList.remove("is-active");
+    if (document.activeElement) document.activeElement.blur();
+    if (BK.cur && !document.getElementById("bkDetailView").hidden) bkRenderDetail();
+  }
+  {
+    const m = document.createElement("div");
+    m.className = "bc-modal wd-pop"; m.id = "wdPop";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Kelimeler");
+    m.innerHTML = `<div class="wd-pop-sheet"><div class="bk-pg-head"><div><span class="bk-pg-eye">Kelimeler</span><b id="wdPopTitle"></b><span class="wd-pop-count" id="wdPopCount"></span></div><button type="button" class="drawer-close" id="wdPopClose" aria-label="Kapat">✕</button></div><div class="wd-pop-body" id="wdPopBody"></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) wdPopClose(); });
+    document.getElementById("wdPopClose").addEventListener("click", wdPopClose);
   }
 
   function wdBind(b) {
