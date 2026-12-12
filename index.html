@@ -1082,6 +1082,18 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.bk-pgbox{ position:relative; overflow:hidden; text-align:left; padding:12px 10px; border-radius:14px; background: var(--panel); border:1px solid rgba(61,220,151,.35); min-width:0; cursor:pointer; font:inherit; color:inherit; }
+.bk-pgbox:active{ transform:scale(.97); }
+.bk-pgbox .v small{ font-size:11px; color:var(--ink-faint); font-weight:500; margin-left:1px; }
+.bk-pgbox .v .add{ color:#3DDC97; font-size:13px; }
+.bk-pgbox i{ position:absolute; left:0; bottom:0; height:3px; background:#3DDC97; border-radius:0 3px 3px 0; }
+.bk-pg-modal{ align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); z-index:260; }
+.bk-pg-sheet{ width:calc(100% - 32px); max-width:400px; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 18px; transform:scale(.96); transition:transform .2s; }
+.bk-pg-modal.is-active .bk-pg-sheet{ transform:scale(1); }
+.bk-pg-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:16px; }
+.bk-pg-head > div{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.bk-pg-head b{ font-family:var(--font-display); font-size:17px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
 .kc-yenilik{ background:rgba(155,140,255,.16) !important; color:#B8ADFF !important; }
 .kc-news-row{ display:flex; align-items:center; gap:10px; margin-top:10px; }
 .kc-news-row[hidden]{ display:none; }
@@ -9576,11 +9588,10 @@ if (themeToggle) {
       </div>
       <div class="bk-stats">
         <div><div class="k">Başladım</div><div class="v">${bkShort(b.startDate)}</div></div>
-        <div><div class="k">${b.status === "dropped" ? "Bıraktım" : "Bitirdim"}</div><div class="v">${b.status === "reading" ? "—" : bkShort(b.endDate)}</div></div>
+        ${b.status === "reading" ? bkPgBoxHTML(b) : `<div><div class="k">${b.status === "dropped" ? "Bıraktım" : "Bitirdim"}</div><div class="v">${bkShort(b.endDate)}</div></div>`}
         <div><div class="k">Süre</div><div class="v">${days == null ? "—" : (b.status === "reading" ? `${days}. gün` : `${days} gün`)}</div></div>
       </div>
       ${pageLine ? `<div style="font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:-4px;">${pageLine}</div>` : ""}
-      ${b.status === "reading" ? bkNowHTML(b) : ""}
       ${b.status === "reading" ? `<div class="bk-actions"><button type="button" class="btn-save" id="bkFinish">Bitirdim</button><button type="button" class="bc-ghost" id="bkDrop">Yarım bıraktım</button></div>` : ""}
       ${b.status === "dropped" ? `<button type="button" class="bc-ghost" id="bkResume">Okumaya devam ediyorum</button>` : ""}
       ${b.status !== "reading" ? `<section class="card">
@@ -9616,7 +9627,7 @@ if (themeToggle) {
       await bkSave(b.id, { score: v }); bkRenderDetail();
     }));
     wdBind(b);
-    bkNowBind(b);
+    const pgBox = document.getElementById("bkPgBox"); if (pgBox) pgBox.addEventListener("click", () => bkPgOpen(b.id));
     bkNotesBind(b);
     const fin = document.getElementById("bkFinish");
     if (fin) fin.addEventListener("click", async () => { await bkSave(b.id, { status: "done", endDate: today }); bkRenderDetail(); showAppToast(`Tebrikler! ${b.startDate ? bkDays(b.startDate, today) + " günde bitirdin." : ""} Puan verebilirsin.`); });
@@ -9639,37 +9650,61 @@ if (themeToggle) {
     });
   }
 
-  // --- Şu an okuduğum sayfa ---
-  function bkNowHTML(b) {
+  // --- Şu an okuduğum sayfa: istatistik kutusu + bulanık arka planlı pencere ---
+  function bkPgInfo(b) {
     const cur = parseInt(b.curPage) || 0, pages = parseInt(b.pages) || 0, today = todayLocalStr();
     const log = b.pageLog || {}, prevDays = Object.keys(log).filter(d => d < today).sort();
     const prev = prevDays.length ? parseInt(log[prevDays[prevDays.length - 1]]) || 0 : null;
     const readToday = log[today] != null && prev != null ? (parseInt(log[today]) || 0) - prev : null;
     const pct = pages && cur ? Math.min(100, Math.round(cur / pages * 100)) : null;
-    const left = pages && cur ? Math.max(0, pages - cur) : null;
-    return `<section class="card bk-now">
-      <div class="card-head"><div class="tag"><span class="dot" style="background:#3DDC97;"></span><h2>Şu an neredeyim</h2></div><span class="hint">${pct != null ? "%" + pct : "sayfa"}</span></div>
-      <div class="card-body">
-        <div class="bk-pg"><button type="button" data-pg="-1" aria-label="Bir sayfa geri">−</button><div class="bk-pg-in"><input type="number" id="bkCurPage" inputmode="numeric" min="0" value="${cur || ""}" placeholder="sayfa" aria-label="Şu anki sayfa">${pages ? `<span>/ ${pages}</span>` : ""}</div><button type="button" data-pg="1" aria-label="Bir sayfa ileri">+</button></div>
-        ${pct != null ? `<div class="st-bar" style="margin-top:12px;"><i style="width:${pct}%; background:#3DDC97;"></i></div>` : ""}
-        <p class="k14-hint" id="bkNowHint">${readToday != null && readToday > 0 ? `Bugün ${readToday} sayfa okudun.` : ""}${left != null ? ` ${left} sayfa kaldı.` : ""} Notlarına ve fotoğraflarına bu sayfa eklenir.</p>
-      </div>
-    </section>`;
+    return { cur, pages, readToday, pct, left: pages && cur ? Math.max(0, pages - cur) : null };
   }
-  function bkNowBind(b) {
-    const inp = document.getElementById("bkCurPage"); if (!inp) return;
-    const save = async (v) => {
-      const n = Math.max(0, parseInt(v) || 0), today = todayLocalStr();
-      const pages = parseInt(BK.books[b.id].pages) || 0, val = pages ? Math.min(n, pages) : n;
-      await bkSave(b.id, { curPage: val, pageLog: { ...(BK.books[b.id].pageLog || {}), [today]: val } });
-      const pg = document.getElementById("bkNewNotePg"); if (pg && !BK.noteEdit) pg.value = val || "";
-    };
-    inp.addEventListener("input", () => { clearTimeout(BK.pgTimer); BK.pgTimer = setTimeout(() => save(inp.value), 800); });
-    inp.addEventListener("change", () => { clearTimeout(BK.pgTimer); save(inp.value).then(bkRenderDetail); });
-    document.querySelectorAll("#bkDetail [data-pg]").forEach(btn => btn.addEventListener("click", async () => {
-      clearTimeout(BK.pgTimer);
-      await save((parseInt(inp.value) || 0) + parseInt(btn.dataset.pg)); bkRenderDetail();
-    }));
+  function bkPgBoxHTML(b) {
+    const i = bkPgInfo(b);
+    return `<button type="button" class="bk-pgbox" id="bkPgBox" aria-label="Şu anki sayfa: ${i.cur || "yok"}. Değiştir"><div class="k">Sayfa</div><div class="v">${i.cur ? `${i.cur}${i.pages ? `<small>/${i.pages}</small>` : ""}` : `<span class="add">+ ekle</span>`}</div>${i.pct != null ? `<i style="width:${i.pct}%;"></i>` : ""}</button>`;
+  }
+  function bkPgRender() {
+    const b = BK.books[BK.pgFor]; if (!b) return;
+    const i = bkPgInfo(b);
+    document.getElementById("bkPgTitle").textContent = b.title;
+    document.getElementById("bkPgBody").innerHTML = `
+      <div class="bk-pg"><button type="button" data-pg="-1" aria-label="Bir sayfa geri">−</button><div class="bk-pg-in"><input type="number" id="bkCurPage" inputmode="numeric" min="0" value="${i.cur || ""}" placeholder="sayfa" aria-label="Şu anki sayfa">${i.pages ? `<span>/ ${i.pages}</span>` : ""}</div><button type="button" data-pg="1" aria-label="Bir sayfa ileri">+</button></div>
+      ${i.pct != null ? `<div class="st-bar" style="margin-top:14px;"><i style="width:${i.pct}%; background:#3DDC97;"></i></div>` : ""}
+      <p class="k14-hint" style="text-align:center;">${i.pct != null ? `%${i.pct}` : ""}${i.readToday != null && i.readToday > 0 ? ` · bugün ${i.readToday} sayfa` : ""}${i.left != null ? ` · ${i.left} sayfa kaldı` : ""}${i.pct == null ? "Okuduğun sayfayı yaz." : ""}<br>Notlarına ve fotoğraflarına bu sayfa eklenir.</p>`;
+    const inp = document.getElementById("bkCurPage");
+    inp.addEventListener("input", () => { clearTimeout(BK.pgTimer); BK.pgTimer = setTimeout(() => bkPgSave(inp.value, false), 800); });
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); bkPgClose(); } });
+    document.querySelectorAll("#bkPgBody [data-pg]").forEach(btn => btn.addEventListener("click", () => { clearTimeout(BK.pgTimer); bkPgSave((parseInt(inp.value) || 0) + parseInt(btn.dataset.pg), true); }));
+  }
+  async function bkPgSave(v, rerender) {
+    const b = BK.books[BK.pgFor]; if (!b) return;
+    const n = Math.max(0, parseInt(v) || 0), today = todayLocalStr(), pages = parseInt(b.pages) || 0, val = pages ? Math.min(n, pages) : n;
+    if (val === (parseInt(b.curPage) || 0) && !rerender) return;
+    const p = bkSave(b.id, { curPage: val, pageLog: { ...(b.pageLog || {}), [today]: val } });
+    if (rerender) bkPgRender();
+    await p;
+  }
+  function bkPgOpen(id) {
+    BK.pgFor = id; bkPgRender();
+    document.getElementById("bkPgModal").classList.add("is-active");
+  }
+  async function bkPgClose() {
+    clearTimeout(BK.pgTimer);
+    const inp = document.getElementById("bkCurPage");
+    if (inp && BK.pgFor) await bkPgSave(inp.value, false);
+    document.getElementById("bkPgModal").classList.remove("is-active");
+    if (document.activeElement) document.activeElement.blur();
+    if (BK.cur === BK.pgFor) bkRenderDetail();
+  }
+  {
+    const m = document.createElement("div");
+    m.className = "bc-modal bk-pg-modal"; m.id = "bkPgModal";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Şu an neredeyim");
+    m.innerHTML = `<div class="bk-pg-sheet"><div class="bk-pg-head"><div><span class="eyebrow">Şu an neredeyim</span><b id="bkPgTitle"></b></div><button type="button" class="drawer-close" id="bkPgClose" aria-label="Kapat">✕</button></div><div id="bkPgBody"></div><button type="button" class="btn-save" id="bkPgOk" style="margin-top:14px;">Tamam</button></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) bkPgClose(); });
+    document.getElementById("bkPgClose").addEventListener("click", bkPgClose);
+    document.getElementById("bkPgOk").addEventListener("click", bkPgClose);
   }
   // --- Sayfalı notlar: her not yazıldığı andaki sayfayla saklanır ---
   function bkNotesHTML(b) {
