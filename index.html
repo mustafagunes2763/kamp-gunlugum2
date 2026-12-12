@@ -1082,6 +1082,11 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.bk-year-row{ display:flex; gap:8px; }
+.bk-year-row input{ flex:1; min-width:0; }
+.bk-year-row .bc-ghost{ flex:none; padding:0 12px; font-size:12.5px; white-space:nowrap; }
+.bk-yr{ font-family:var(--font-mono); font-size:.92em; }
+
 .ph-box{ border-color:rgba(155,140,255,.35) !important; }
 .ph-box .ic{ background:rgba(155,140,255,.14) !important; color:#B8ADFF !important; }
 .ph-thumbs{ flex:none; display:flex; }
@@ -2502,6 +2507,10 @@ html{ color-scheme: dark; }
         </div>
         <div><label for="bkfTitle">Kitabın adı</label><input type="text" id="bkfTitle" autocomplete="off"></div>
         <div><label for="bkfAuthor">Yazar</label><input type="text" id="bkfAuthor" autocomplete="off"></div>
+        <div><label for="bkfYear">Yazıldığı yıl</label>
+          <div class="bk-year-row"><input type="text" id="bkfYear" inputmode="numeric" maxlength="12" placeholder="Örn. 1920" autocomplete="off"><button type="button" class="bc-ghost" id="bkfYearFind">İnternetten bul</button></div>
+          <div class="fm-imdb-msg" id="bkYearMsg" role="status"></div>
+        </div>
         <div class="row">
           <div><label for="bkfPages">Sayfa sayısı</label><input type="number" id="bkfPages" inputmode="numeric" min="1"></div>
           <div><label for="bkfStart">Başladığım gün</label><input type="date" id="bkfStart"></div>
@@ -9592,7 +9601,7 @@ if (themeToggle) {
           ${bkCoverHTML(b)}
           <span style="min-width:0;">
             <div class="t">${escHTML(b.title)}</div>
-            ${b.author ? `<div class="a">${escHTML(b.author)}</div>` : ""}
+            ${b.author || b.year ? `<div class="a">${escHTML([b.author, b.year].filter(Boolean).join(" · "))}</div>` : ""}
             <div class="m">${b.startDate ? `${bkDays(b.startDate, todayLocalStr())}. gün` : "Okunuyor"}${(b.photos || []).length ? ` · ${(b.photos || []).length} sayfa fotoğrafı` : ""}</div>
           </span>
         </button>`).join("")}</div>`;
@@ -9638,7 +9647,7 @@ if (themeToggle) {
         <button type="button" id="bkHeroCover" style="border:none; background:none; padding:0; cursor:pointer;" aria-label="Kapağı değiştir">${bkCoverHTML(b)}</button>
         <div style="min-width:0; flex:1;">
           <h2>${escHTML(b.title)}</h2>
-          ${b.author ? `<div class="au">${escHTML(b.author)}</div>` : ""}
+          ${b.author || b.year ? `<div class="au">${escHTML(b.author || "")}${b.year ? `<span class="bk-yr">${b.author ? " · " : ""}${escHTML(b.year)}</span>` : ""}</div>` : ""}
           <span class="bk-status ${b.status || "reading"}">${statusTxt}</span>
           ${b.status !== "reading" ? `<button type="button" class="bk-score kdp-tap${bkScore(b) ? "" : " none"}" id="bkScoreBtn" aria-label="Puanım: ${bkScore(b) ? bkScoreFmt(bkScore(b)) + " / 10" : "yok"}. Değiştir">${bkScore(b) ? `<span class="star">★</span>${bkScoreFmt(bkScore(b))}<small>/10</small>` : "★ Puan ver"}</button>` : ""}
         </div>
@@ -9939,6 +9948,8 @@ if (themeToggle) {
     document.getElementById("bkFormCover").innerHTML = b.cover ? `<img src="${escHTML(b.cover)}" alt="">` : BK_ICON;
     document.getElementById("bkfTitle").value = b.title || "";
     document.getElementById("bkfAuthor").value = b.author || "";
+    document.getElementById("bkfYear").value = b.year || "";
+    document.getElementById("bkYearMsg").textContent = "";
     document.getElementById("bkfPages").value = b.pages || "";
     document.getElementById("bkfStart").value = b.startDate || todayLocalStr();
     document.getElementById("bkfEnd").value = b.endDate || "";
@@ -9958,6 +9969,7 @@ if (themeToggle) {
     const id = BK.editId || ("b" + Date.now().toString(36));
     const data = {
       title, author: document.getElementById("bkfAuthor").value.trim(),
+      year: document.getElementById("bkfYear").value.trim(),
       pages: document.getElementById("bkfPages").value ? String(parseInt(document.getElementById("bkfPages").value)) : "",
       startDate: start, endDate: end, status: BK.status
     };
@@ -11868,7 +11880,7 @@ if (themeToggle) {
         ${o.cover ? `<div class="pp-cover book">${b.cover ? `<img src="${prE(b.cover)}" alt="">` : `<span>${prE(b.title)}</span>`}</div>` : ""}
         <div class="pp-main">
           <h3>${prE(b.title)}</h3>
-          ${b.author ? `<div class="pp-sub">${prE(b.author)}</div>` : ""}
+          ${b.author || b.year ? `<div class="pp-sub">${prE([b.author, b.year].filter(Boolean).join(" · "))}</div>` : ""}
           <div class="pp-meta">${meta.map(prE).join(" · ")}${window.bkScore(b) ? ` <span class="pp-score">★ ${window.bkScoreFmt(window.bkScore(b))}/10</span>` : ""}</div>
           ${o.note && b.note ? `<div class="pp-note"><p>${prNote(b.note)}</p></div>` : ""}
           ${o.note && (b.notes || []).length ? `<div class="pp-note pp-pnotes">${(b.notes || []).slice().sort((x, y) => (parseInt(x.page) || 1e9) - (parseInt(y.page) || 1e9) || x.at - y.at).map(n => `<p>${prNote(n.text)}${n.page ? ` <b>— s. ${prE(n.page)}</b>` : ""}</p>`).join("")}</div>` : ""}
@@ -12138,7 +12150,7 @@ if (themeToggle) {
   async function wdCopy(b) {
     const words = (b.words || []).filter(x => !x.m);
     const list = words.length ? words : (b.words || []);
-    const text = `"${b.title}"${b.author ? ` (${b.author})` : ""} kitabında bilmediğim kelimeler:\n\n${list.map(x => x.w).join("\n")}\n\nBunları Kamp Defteri uygulamama yapıştıracağım. Her kelime için bir satır, tam olarak şu biçimde yaz:\nkelime | anlamı | kısa örnek cümle\nAnlamı kitaptaki kullanımına uygun, kısa ve Türkçe olsun. Bu satırların dışında hiçbir şey yazma.`;
+    const text = `"${b.title}"${b.author || b.year ? ` (${[b.author, b.year].filter(Boolean).join(", ")})` : ""} kitabında bilmediğim kelimeler:\n\n${list.map(x => x.w).join("\n")}\n\nBunları Kamp Defteri uygulamama yapıştıracağım. Her kelime için bir satır, tam olarak şu biçimde yaz:\nkelime | anlamı | kısa örnek cümle\nAnlamı kitaptaki kullanımına uygun, kısa ve Türkçe olsun. Bu satırların dışında hiçbir şey yazma.`;
     try { await navigator.clipboard.writeText(text); showAppToast(`${list.length} kelime kopyalandı, Claude'a yapıştır`); }
     catch (e) {
       if (navigator.share) { try { await navigator.share({ text }); } catch (er) {} }
@@ -12376,6 +12388,26 @@ if (themeToggle) {
     } catch (e) { console.warn("Open Library", e); }
     return null;
   }
+  async function isFirstYear(q) {
+    try {
+      const r = await fetch(`https://openlibrary.org/search.json?${q}&fields=first_publish_year,title&limit=5`);
+      const j = await r.json();
+      const ys = (j.docs || []).map(d => parseInt(d.first_publish_year)).filter(y => y > 0);
+      return ys.length ? String(Math.min(...ys)) : "";
+    } catch (e) { console.warn("Open Library yıl", e); return ""; }
+  }
+  document.getElementById("bkfYearFind").addEventListener("click", async function () {
+    const t = document.getElementById("bkfTitle").value.trim(), a = document.getElementById("bkfAuthor").value.trim();
+    const msg = document.getElementById("bkYearMsg");
+    if (!t) { msg.className = "fm-imdb-msg err"; msg.textContent = "Önce kitabın adını yaz."; return; }
+    if (!navigator.onLine) { msg.className = "fm-imdb-msg err"; msg.textContent = "İnternet yok."; return; }
+    this.disabled = true; msg.className = "fm-imdb-msg"; msg.textContent = "Aranıyor…";
+    let y = await isFirstYear(`title=${encodeURIComponent(t)}${a ? `&author=${encodeURIComponent(a)}` : ""}`);
+    if (!y && a) y = await isFirstYear(`q=${encodeURIComponent(t + " " + a)}`);
+    this.disabled = false;
+    if (y) { document.getElementById("bkfYear").value = y; msg.className = "fm-imdb-msg ok"; msg.textContent = `İlk yayın yılı ${y} bulundu. Yanlışsa düzelt.`; }
+    else { msg.className = "fm-imdb-msg err"; msg.textContent = "Bulunamadı. Türkçe adla çıkmıyorsa kitabın orijinal adını yazıp dene ya da yılı kendin yaz."; }
+  });
   async function isFill(code) {
     if (!/^97[89]/.test(code)) isMsg("Bu barkod ISBN'e benzemiyor (978 ya da 979 ile başlamalı). Yine de aranıyor…");
     else isMsg("Kitap aranıyor…");
@@ -12386,6 +12418,7 @@ if (themeToggle) {
     if (b.author) document.getElementById("bkfAuthor").value = b.author;
     if (b.pages) document.getElementById("bkfPages").value = parseInt(b.pages) || "";
     IS.coverUrl = b.cover || null;
+    if (!document.getElementById("bkfYear").value) isFirstYear(`isbn=${code}`).then(y => { if (y && !document.getElementById("bkfYear").value) { document.getElementById("bkfYear").value = y; const m = document.getElementById("bkYearMsg"); m.className = "fm-imdb-msg ok"; m.textContent = `Yazıldığı yıl: ${y} (Open Library). Yanlışsa düzelt.`; } });
     if (IS.coverUrl && !BK.coverFile) document.getElementById("bkFormCover").innerHTML = `<img src="${escHTML(IS.coverUrl)}" alt="">`;
     isMsg(`Bulundu${b.cover ? "" : " (kapak fotoğrafı yok, kendin çekebilirsin)"}. Kontrol edip Kaydet'e bas.`, "ok");
   }
@@ -13381,8 +13414,8 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const done = bs.filter(b => b.status === "done" && b.endDate && inR(b.endDate)), reading = bs.filter(b => b.status === "reading");
       if (done.length || reading.length) {
         P(`## Kitaplar`);
-        done.forEach(b => P(`- Bitirdim: ${b.title}${b.author ? " – " + b.author : ""} (${b.endDate}${window.bkScore && window.bkScore(b) ? `, puanım ${window.bkScoreFmt(window.bkScore(b))}/10` : ""}${(b.words || []).length ? `, ${b.words.length} yeni kelime` : ""})`));
-        reading.forEach(b => P(`- Okuyorum: ${b.title}${b.author ? " – " + b.author : ""}${parseInt(b.curPage) ? ` (şu an ${parseInt(b.curPage)}${parseInt(b.pages) ? "/" + parseInt(b.pages) : ""}. sayfadayım)` : ""}`));
+        done.forEach(b => P(`- Bitirdim: ${b.title}${b.author ? " – " + b.author : ""}${b.year ? ` (${b.year})` : ""} (${b.endDate}${window.bkScore && window.bkScore(b) ? `, puanım ${window.bkScoreFmt(window.bkScore(b))}/10` : ""}${(b.words || []).length ? `, ${b.words.length} yeni kelime` : ""})`));
+        reading.forEach(b => P(`- Okuyorum: ${b.title}${b.author ? " – " + b.author : ""}${b.year ? ` (${b.year})` : ""}${parseInt(b.curPage) ? ` (şu an ${parseInt(b.curPage)}${parseInt(b.pages) ? "/" + parseInt(b.pages) : ""}. sayfadayım)` : ""}`));
         P();
       }
     }
