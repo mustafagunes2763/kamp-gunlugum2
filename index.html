@@ -1350,7 +1350,9 @@ html{ color-scheme: dark; }
 .pp-note{ margin-top:7px; font-size:9.5pt; line-height:1.5; color:#2A2E3A; border-left:2px solid #0E9A61; padding-left:9px; }
 .pp-note p{ margin:0 0 4px; }
 .pp-photos{ grid-column: 1 / -1; display:grid; gap:5px; margin-top:8px; }
-.pp-photos.book{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pp-photos.book{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap:4mm; align-items:start; margin-top:4mm; }
+.pp-photos.book img{ aspect-ratio:auto; height:auto; max-height:125mm; object-fit:contain; background:none; border:0.3mm solid #E3E6EC; }
+.pp-photos.book figcaption{ font-size:8.5pt; }
 .pp-photos.film{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pp-photos figure{ margin:0; break-inside: avoid; }
 .pp-photos img{ width:100%; aspect-ratio: 3 / 4; object-fit:cover; border-radius:4px; display:block; background:#EEF0F4; }
