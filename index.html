@@ -1082,6 +1082,23 @@ html{ color-scheme: dark; }
 .k14-mform{ display:grid; grid-template-columns:minmax(0,1fr) 76px 76px; gap:6px; margin-top:12px; }
 .k14-mform .input-shell input{ padding:11px 10px; }
 .k14-mform[hidden]{ display:none; }
+.fm-lab{ display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 8px; }
+.fm-oneline-wrap{ position:relative; }
+.fm-oneline{ display:block; resize:none; line-height:1.45; min-height:64px; width:100%; box-sizing:border-box; padding:12px 36px 12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-family:var(--font-display); font-size:15px; font-style:italic; outline:none; }
+.fm-oneline:focus{ border-color:rgba(255,214,107,.5); }
+.fm-ol-state{ position:absolute; right:14px; top:12px; font-size:12px; color:#3DDC97; }
+.fm-nn{ margin-top:18px; padding-top:16px; border-top:1px solid var(--line-soft); }
+.fm-ntype{ margin-bottom:8px; }
+.fm-nlist{ margin-top:12px; border-top:1px solid var(--line-soft); }
+.fm-n{ display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--line-soft); }
+.fm-n-t{ flex:none; min-width:46px; padding-top:2px; font-family:var(--font-mono); font-size:12px; font-weight:700; color:#FFB46B; }
+.fm-n-b{ flex:1; min-width:0; }
+.fm-n-b p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink); }
+.fm-n.q .fm-n-b p{ font-style:italic; color:#FFE3A6; border-left:2px solid #FFD66B; padding-left:10px; }
+.pp-oneline{ margin-top:6px; font-size:10.5pt; font-style:italic; color:#2A2E3A; }
+.pp-fnotes p{ margin:0 0 4px; }
+.pp-ft{ font-family:"JetBrains Mono", monospace; font-size:8.5pt; color:#B07D00; }
+
 .bk-year-row{ display:flex; gap:8px; }
 .bk-year-row input{ flex:1; min-width:0; }
 .bk-year-row .bc-ghost{ flex:none; padding:0 12px; font-size:12.5px; white-space:nowrap; }
@@ -11404,10 +11421,7 @@ if (themeToggle) {
           ${frames.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Sevdiğin sahnelerin ekran görüntülerini ekle. Bir kareye dokunup sahnenin zamanını ve not yazabilirsin.</p>`}
         </div>
       </section>
-      <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint" id="fmNoteState"></span></div>
-        <div class="card-body"><textarea class="bk-note" id="fmNote" placeholder="Film hakkında düşüncelerin, sevdiğin replikler…">${escHTML(f.note || "")}</textarea></div>
-      </section>
+      ${fmNotesCardHTML(f)}
       <button type="button" class="bk-del" id="fmDelete">Filmi sil</button>`;
 
     document.getElementById("fmHeroPoster").addEventListener("click", () => { FM.posterFor = "detail"; document.getElementById("fmPosterInput").click(); });
@@ -11420,11 +11434,97 @@ if (themeToggle) {
       clearTimeout(FM.noteTimer);
       FM.noteTimer = setTimeout(async () => { await fmSave(f.id, { note: note.value }); const st = document.getElementById("fmNoteState"); if (st) st.textContent = "kaydedildi"; }, 900);
     });
+    fmNotesBind(f);
     document.getElementById("fmDelete").addEventListener("click", async () => {
       if (!confirm(`"${f.title}" ve kareleri silinsin mi?`)) return;
       try { await deleteDoc(fmRef(f.id)); } catch (e) { console.error(e); }
       delete FM.films[f.id]; FM.cur = null; fmView("fmListView"); fmRenderList();
     });
+  }
+
+  // --- Film notları: tek cümlelik yorum + zamanlı notlar ve replikler + genel düşünceler ---
+  // "84" = 84. dakika, "1:24" = 1 saat 24 dk, "1:24:10" = sa:dk:sn
+  function fmTimeSec(t) {
+    const p = String(t || "").trim().split(/[:.]/).map(x => parseInt(x)).filter(x => !isNaN(x));
+    if (!p.length) return 1e9;
+    if (p.length === 1) return p[0] * 60;
+    if (p.length === 2) return p[0] <= 4 ? p[0] * 3600 + p[1] * 60 : p[0] * 60 + p[1];
+    return p[0] * 3600 + p[1] * 60 + p[2];
+  }
+  function fmTimeFmt(t) {
+    const raw = String(t || "").trim(); if (!raw) return "";
+    if (/^\d+$/.test(raw)) { const m = parseInt(raw); return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}` : `${m}. dk`; }
+    return raw;
+  }
+  const fmNotesSorted = (f) => (f.notes || []).slice().sort((a, b) => fmTimeSec(a.t) - fmTimeSec(b.t) || a.at - b.at);
+  function fmNotesCardHTML(f) {
+    const ns = fmNotesSorted(f), nq = ns.filter(n => n.q).length, nn = ns.length - nq;
+    const type = FM.noteType || "note";
+    return `<section class="card fm-notes">
+      <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint">${ns.length ? [nn ? `${nn} not` : "", nq ? `${nq} replik` : ""].filter(Boolean).join(" · ") : "zamanlı notlar"}</span></div>
+      <div class="card-body">
+        <label class="fm-lab" for="fmOneLine">Tek cümleyle</label>
+        <div class="fm-oneline-wrap"><textarea id="fmOneLine" class="fm-oneline" rows="2" maxlength="160" placeholder="Bu filmi tek cümleyle anlat…">${escHTML(f.oneLine || "")}</textarea><span class="fm-ol-state" id="fmOneLineState"></span></div>
+
+        <div class="fm-nn">
+          <div class="pr-seg fm-ntype" id="fmNType" role="group" aria-label="Not türü"><button type="button" data-nt="note" aria-pressed="${type === "note"}">Not</button><button type="button" data-nt="quote" aria-pressed="${type === "quote"}">Replik</button></div>
+          <textarea class="bk-note bk-nn" id="fmNewNote" placeholder="${type === "quote" ? "Repliği yaz… (kim söyledi istersen sonuna ekle)" : "Bu sahnede ne düşündün?"}"></textarea>
+          <div class="bk-nn-row"><label for="fmNewNoteT">Zaman</label><input type="text" id="fmNewNoteT" inputmode="numeric" maxlength="8" placeholder="1:24" style="width:78px;"><button type="button" class="bc-ghost" id="fmNewNoteCancel" hidden>Vazgeç</button><button type="button" class="k-pill" id="fmNewNoteAdd">${type === "quote" ? "Repliği ekle" : "Not ekle"}</button></div>
+        </div>
+
+        ${ns.length ? `<div class="fm-nlist">${ns.map(n => `<div class="fm-n${n.q ? " q" : ""}" data-fnid="${escHTML(n.id)}">
+            <span class="fm-n-t">${n.t ? escHTML(fmTimeFmt(n.t)) : "—"}</span>
+            <div class="fm-n-b"><p>${n.q ? "“" : ""}${escHTML(n.text).replace(/\n/g, "<br>")}${n.q ? "”" : ""}</p>
+              <div class="bk-n-meta"><span>${n.q ? "replik · " : ""}${new Date(n.at).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</span><button type="button" data-fnact="edit">Düzenle</button><button type="button" data-fnact="del">Sil</button></div></div>
+          </div>`).join("")}</div>` : `<p class="k14-hint" style="margin:10px 0 0;">Zaman yazarsan notlar filmin akışına göre sıralanır. Sadece dakika da yazabilirsin, "84" gibi.</p>`}
+
+        <div class="bk-gn-h"><span>Genel düşünceler</span><span class="hint" id="fmNoteState"></span></div>
+        <textarea class="bk-note" id="fmNote" placeholder="Film bittikten sonra aklında kalanlar…">${escHTML(f.note || "")}</textarea>
+      </div>
+    </section>`;
+  }
+  function fmNotesBind(f) {
+    const ol = document.getElementById("fmOneLine");
+    ol.addEventListener("input", () => {
+      document.getElementById("fmOneLineState").textContent = "…";
+      clearTimeout(FM.olTimer);
+      FM.olTimer = setTimeout(async () => { await fmSave(f.id, { oneLine: ol.value.trim() }); const st = document.getElementById("fmOneLineState"); if (st) st.textContent = "✓"; }, 800);
+    });
+    document.querySelectorAll("#fmNType [data-nt]").forEach(b => b.addEventListener("click", () => {
+      FM.noteType = b.dataset.nt;
+      const ta = document.getElementById("fmNewNote"), keep = ta.value, kt = document.getElementById("fmNewNoteT").value, edit = FM.noteEdit;
+      fmRenderDetail();
+      document.getElementById("fmNewNote").value = keep; document.getElementById("fmNewNoteT").value = kt;
+      if (edit) { FM.noteEdit = edit; document.getElementById("fmNewNoteAdd").textContent = "Kaydet"; document.getElementById("fmNewNoteCancel").hidden = false; }
+      document.getElementById("fmNewNote").focus();
+    }));
+    const ta = document.getElementById("fmNewNote"), tm = document.getElementById("fmNewNoteT"), add = document.getElementById("fmNewNoteAdd"), cancel = document.getElementById("fmNewNoteCancel");
+    if (!FM.keepEdit) FM.noteEdit = null; FM.keepEdit = false;
+    add.addEventListener("click", async () => {
+      const text = ta.value.trim(); if (!text) { showAppToast("Önce yaz"); ta.focus(); return; }
+      const t = tm.value.trim(), q = (FM.noteType || "note") === "quote";
+      let notes = [...(FM.films[f.id].notes || [])];
+      const was = !!FM.noteEdit;
+      if (was) notes = notes.map(n => n.id === FM.noteEdit ? { ...n, text, t, q } : n);
+      else notes.push({ id: "fn" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, t, q, at: Date.now() });
+      FM.noteEdit = null;
+      await fmSave(f.id, { notes }); fmRenderDetail();
+      showAppToast(was ? "Güncellendi" : q ? "Replik eklendi" : "Not eklendi");
+    });
+    cancel.addEventListener("click", () => { FM.noteEdit = null; fmRenderDetail(); });
+    document.querySelectorAll("#fmDetail [data-fnact]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.closest(".fm-n").dataset.fnid, n = (FM.films[f.id].notes || []).find(x => x.id === id); if (!n) return;
+      if (btn.dataset.fnact === "del") {
+        if (!confirm(n.q ? "Bu replik silinsin mi?" : "Bu not silinsin mi?")) return;
+        await fmSave(f.id, { notes: FM.films[f.id].notes.filter(x => x.id !== id) }); fmRenderDetail();
+      } else {
+        FM.noteType = n.q ? "quote" : "note"; FM.keepEdit = true; FM.noteEdit = id; fmRenderDetail();
+        const t2 = document.getElementById("fmNewNote");
+        t2.value = n.text; document.getElementById("fmNewNoteT").value = n.t || "";
+        document.getElementById("fmNewNoteAdd").textContent = "Kaydet"; document.getElementById("fmNewNoteCancel").hidden = false;
+        t2.scrollIntoView({ block: "center", behavior: "smooth" }); t2.focus();
+      }
+    }));
   }
 
   // --- Afiş ---
@@ -11916,6 +12016,8 @@ if (themeToggle) {
           <div class="pp-meta">İzledim: ${prE(prDate(f.date) || "—")}${(f.frames || []).length ? ` · ${(f.frames || []).length} kare` : ""}</div>
           ${o.info && (f.director || f.genre) ? `<div class="pp-meta">${[f.director ? "Yönetmen: " + f.director : "", f.genre, f.runtime, f.imdbRating ? "IMDb " + f.imdbRating : ""].filter(Boolean).map(prE).join(" · ")}</div>` : ""}
           ${o.info && f.plot ? `<div class="pp-plot">${prE(f.plot)}</div>` : ""}
+          ${o.note && f.oneLine ? `<div class="pp-oneline">“${prE(f.oneLine)}”</div>` : ""}
+          ${o.note && (f.notes || []).length ? `<div class="pp-note pp-fnotes">${fmNotesSorted(f).map(n => `<p>${n.t ? `<b class="pp-ft">${prE(fmTimeFmt(n.t))}</b> ` : ""}${n.q ? `<i>“${prNote(n.text)}”</i>` : prNote(n.text)}</p>`).join("")}</div>` : ""}
           ${o.note && f.note ? `<div class="pp-note"><p>${prNote(f.note)}</p></div>` : ""}
         </div>
         ${fr.length ? `<div class="pp-photos film">${fr.map(p => `<figure><img src="${prE(p.url)}" alt="">${p.time || p.caption ? `<figcaption>${p.time ? `<b>${prE(p.time)}</b> ` : ""}${prE(p.caption || "")}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
@@ -13423,7 +13525,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     }
     if (S.film && fmS) {
       const fs = []; fmS.forEach(d => { const f = d.data(); if (f.date && inR(f.date)) fs.push(f); });
-      if (fs.length) { P(`## Filmler`); fs.sort((a, b) => a.date.localeCompare(b.date)).forEach(f => P(`- ${f.date}: ${f.title}${f.year ? " (" + f.year + ")" : ""}${f.rating ? `, puanım ${f.rating}/10` : ""}`)); P(); }
+      if (fs.length) { P(`## Filmler`); fs.sort((a, b) => a.date.localeCompare(b.date)).forEach(f => P(`- ${f.date}: ${f.title}${f.year ? " (" + f.year + ")" : ""}${f.rating ? `, puanım ${f.rating}/10` : ""}${f.oneLine ? ` · tek cümleyle: "${f.oneLine}"` : ""}`)); P(); }
     }
     if (S.sayac) await ctClReport(P, start, end);
     await k14ClCoach(P);
