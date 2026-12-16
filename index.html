@@ -1121,6 +1121,20 @@ html{ color-scheme: dark; }
 .wd-pop{ z-index:205 !important; align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 .wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
 .wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
+.fn-card{ padding:16px !important; }
+.fn-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.fn-head h2{ margin:0; font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--ink); }
+.fn-write{ border:1px solid rgba(61,220,151,.45); background:rgba(61,220,151,.08); color:#3DDC97; border-radius:999px; padding:6px 12px; font:500 12.5px var(--font-display); cursor:pointer; }
+.fn-text{ margin-top:12px; padding-left:13px; border-left:2px solid #FFD66B; font-family:Georgia,'Times New Roman',serif; font-size:15.5px; line-height:1.7; color:#DCE2EA; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; outline:none; }
+.fn-empty{ display:block; width:100%; margin-top:12px; text-align:left; border:1px dashed #2E3442; background:none; border-radius:14px; padding:16px 14px; color:var(--ink-faint); font:italic 14.5px/1.5 Georgia,'Times New Roman',serif; cursor:pointer; }
+.fn-empty span{ display:block; margin-top:6px; font:500 11.5px var(--font-display); font-style:normal; color:#3DDC97; }
+.fn-meta{ display:flex; justify-content:space-between; margin-top:12px; font-size:11.5px; color:var(--ink-faint); }
+.fn-pop{ align-items:flex-start !important; }
+.fn-sheet{ max-height:none !important; padding-bottom:12px !important; }
+.fn-area{ flex:1; min-height:0; width:100%; box-sizing:border-box; resize:none; border:1px solid #262A36; border-radius:16px; background:var(--panel); color:var(--ink); padding:14px; font-family:Georgia,'Times New Roman',serif; font-size:16px; line-height:1.65; outline:none; }
+.fn-area:focus{ border-color:rgba(61,220,151,.5); }
+.fn-foot{ display:flex; justify-content:space-between; margin-top:8px; font-size:11.5px; color:var(--ink-faint); }
+.fn-foot .ok{ color:#3DDC97; }
 .wd-pop-count{ font-size:11.5px; color:var(--ink-faint); }
 .wd-pop-body{ overflow-y:auto; overscroll-behavior:contain; margin:0 -4px; padding:0 4px 10px; }
 .wd-pop-body .card{ background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
@@ -11426,28 +11440,94 @@ if (themeToggle) {
           ${frames.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Sevdiğin sahnelerin ekran görüntülerini ekle. Bir kareye dokunup sahnenin zamanını ve not yazabilirsin.</p>`}
         </div>
       </section>
-      <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Notlarım</h2></div><span class="hint" id="fmNoteState"></span></div>
-        <div class="card-body"><textarea class="bk-note" id="fmNote" placeholder="Film hakkında düşüncelerin, sevdiğin replikler…">${escHTML(f.note || "")}</textarea></div>
-      </section>
+      <section class="card fn-card" id="fmNoteCard">${fnCardInner(f)}</section>
       <button type="button" class="bk-del" id="fmDelete">Filmi sil</button>`;
 
     document.getElementById("fmHeroPoster").addEventListener("click", () => { FM.posterFor = "detail"; document.getElementById("fmPosterInput").click(); });
     document.getElementById("fmRateBtn").addEventListener("click", () => fmRatePop(f.id));
     document.getElementById("fmAddFrame").addEventListener("click", () => document.getElementById("fmFrameInput").click());
     document.querySelectorAll("[data-fr]").forEach(t => t.addEventListener("click", () => fmViewerOpen(parseInt(t.dataset.fr))));
-    const note = document.getElementById("fmNote");
-    note.addEventListener("input", () => {
-      document.getElementById("fmNoteState").textContent = "yazılıyor…";
-      clearTimeout(FM.noteTimer);
-      FM.noteTimer = setTimeout(async () => { await fmSave(f.id, { note: note.value }); const st = document.getElementById("fmNoteState"); if (st) st.textContent = "kaydedildi"; }, 900);
-    });
+    fnBindCard(f.id);
 
     document.getElementById("fmDelete").addEventListener("click", async () => {
       if (!confirm(`"${f.title}" ve kareleri silinsin mi?`)) return;
       try { await deleteDoc(fmRef(f.id)); } catch (e) { console.error(e); }
       delete FM.films[f.id]; FM.cur = null; fmView("fmListView"); fmRenderList();
     });
+  }
+
+  // --- Film notları: okuma görünümü + tam ekran yazma penceresi ---
+  const fnWords = (t) => (String(t || "").trim().match(/\S+/g) || []).length;
+  function fnCardInner(f) {
+    const t = String(f.note || "").trim(), w = fnWords(t);
+    return `<div class="fn-head"><h2>Notlarım</h2><button type="button" class="fn-write" id="fmNoteWrite">✎ ${t ? "Düzenle" : "Yaz"}</button></div>
+      ${t ? `<div class="fn-text" id="fmNoteText" role="button" tabindex="0" aria-label="Notu düzenle">${escHTML(t)}</div>`
+          : `<button type="button" class="fn-empty" id="fmNoteText">Film hakkında düşüncelerin, sevdiğin replikler… <span>Yazmak için dokun</span></button>`}
+      ${t ? `<div class="fn-meta"><span>${w} kelime</span><span>${f.noteAt ? bkLong(new Date(f.noteAt - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)) : ""}</span></div>` : ""}`;
+  }
+  function fnBindCard(id) {
+    const card = document.getElementById("fmNoteCard"); if (!card) return;
+    const open = () => fnOpen(id);
+    card.querySelector("#fmNoteWrite").addEventListener("click", open);
+    const tx = card.querySelector("#fmNoteText"); tx.addEventListener("click", open);
+    tx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  }
+  function fnRefreshCard(id) {
+    const card = document.getElementById("fmNoteCard"), f = FM.films[id];
+    if (!card || !f || FM.cur !== id) return;
+    card.innerHTML = fnCardInner(f); fnBindCard(id);
+  }
+  const FN = { id: null, timer: null, last: "" };
+  function fnFit() {
+    const sh = document.querySelector("#fnPop .fn-sheet"); if (!sh) return;
+    const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
+    sh.style.height = Math.max(220, h - 24) + "px"; sh.style.marginTop = (top + 12) + "px";
+  }
+  function fnEnsure() {
+    if (document.getElementById("fnPop")) return;
+    const m = document.createElement("div");
+    m.className = "bc-modal wd-pop fn-pop"; m.id = "fnPop";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Film notu yaz");
+    m.innerHTML = `<div class="wd-pop-sheet fn-sheet"><div class="bk-pg-head"><div><span class="bk-pg-eye" id="fnPopEye"></span><b>Notlarım</b></div><button type="button" class="drawer-close" id="fnPopClose" aria-label="Kapat">✕</button></div>
+      <textarea id="fnArea" class="fn-area" placeholder="Film hakkında düşüncelerin, sevdiğin replikler…"></textarea>
+      <div class="fn-foot"><span id="fnCount"></span><span id="fnState"></span></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) fnClose(); });
+    document.getElementById("fnPopClose").addEventListener("click", fnClose);
+    const ar = document.getElementById("fnArea");
+    ar.addEventListener("input", () => {
+      document.getElementById("fnCount").textContent = fnWords(ar.value) + " kelime";
+      const st = document.getElementById("fnState"); st.textContent = "yazılıyor…"; st.className = "";
+      clearTimeout(FN.timer); FN.timer = setTimeout(fnFlush, 900);
+    });
+    if (window.visualViewport) { visualViewport.addEventListener("resize", fnFit); visualViewport.addEventListener("scroll", fnFit); }
+  }
+  async function fnFlush() {
+    clearTimeout(FN.timer); FN.timer = null;
+    const id = FN.id, ar = document.getElementById("fnArea"); if (!id || !ar) return;
+    const v = ar.value; if (v === FN.last) return;
+    FN.last = v; const at = Date.now();
+    if (FM.films[id]) { FM.films[id].note = v; FM.films[id].noteAt = at; }
+    await fmSave(id, { note: v, noteAt: at });
+    const st = document.getElementById("fnState");
+    if (st && FN.id === id && ar.value === v) { st.textContent = "✓ kaydedildi"; st.className = "ok"; }
+  }
+  function fnOpen(id) {
+    const f = FM.films[id]; if (!f) return;
+    fnEnsure(); FN.id = id; FN.last = f.note || "";
+    const ar = document.getElementById("fnArea"); ar.value = f.note || "";
+    document.getElementById("fnPopEye").textContent = f.title || "Film";
+    document.getElementById("fnCount").textContent = fnWords(ar.value) + " kelime";
+    const st = document.getElementById("fnState"); st.textContent = ""; st.className = "";
+    document.getElementById("fnPop").classList.add("is-active"); fnFit();
+    setTimeout(() => { ar.focus(); ar.setSelectionRange(ar.value.length, ar.value.length); ar.scrollTop = ar.scrollHeight; }, 60);
+  }
+  function fnClose() {
+    const m = document.getElementById("fnPop"); if (!m || !m.classList.contains("is-active")) return;
+    const id = FN.id; m.classList.remove("is-active");
+    if (document.activeElement) document.activeElement.blur();
+    fnFlush().finally(() => fnRefreshCard(id));
+    fnRefreshCard(id);
   }
 
   // --- Film notları: tek cümlelik yorum + zamanlı notlar ve replikler + genel düşünceler ---
