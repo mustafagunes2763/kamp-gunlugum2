@@ -1136,6 +1136,88 @@ html{ color-scheme: dark; }
 .wd-pop{ z-index:205 !important; align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 .wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
 .wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
+/* --- Diziler --- */
+.fm-kind{ grid-template-columns:1fr 1fr !important; }
+.fm-kind button small{ font-family:var(--font-mono); font-size:11px; font-weight:500; opacity:.65; margin-left:6px; }
+.fm-kind button small:empty{ display:none; }
+.sr-row{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:10px; border-radius:16px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-family:var(--font-display); cursor:pointer; }
+.sr-row + .sr-row{ margin-top:8px; }
+.sr-row:active{ transform:scale(.985); }
+.sr-row .bk-cover{ width:46px; border-radius:8px; }
+.sr-row.dropped{ opacity:.6; }
+.sr-row-b{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.sr-row-t{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.sr-row-t b{ font-size:14.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-rt{ flex:none; font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:#FFD66B; }
+.sr-row-s{ font-size:12px; color:var(--ink-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-bar{ display:block; height:4px; border-radius:4px; background:#1B2030; overflow:hidden; margin-top:4px; }
+.sr-bar i{ display:block; height:100%; background:#3DDC97; border-radius:4px; }
+.sr-row.done .sr-bar i{ background:#8C7CFF; }
+.sr-bar.big{ height:6px; margin:0 6px; }
+.sr-st{ display:inline-flex; gap:6px; align-items:center; margin-top:10px; padding:6px 10px; border-radius:9px; font:600 12px var(--font-display); border:none; cursor:pointer; }
+.sr-st span{ font-size:9px; opacity:.8; }
+.sr-st.watching{ background:var(--accent-soft); color:var(--accent-text); }
+.sr-st.waiting{ background:rgba(255,180,107,.13); color:#FFB46B; }
+.sr-st.done{ background:#1F1A3A; color:#C2B8FF; }
+.sr-st.dropped{ background:#1A1D26; color:var(--ink-dim); }
+.sr-rbox{ border-color:rgba(255,214,107,.35) !important; }
+.sr-refresh{ border:none; background:none; color:var(--accent-text); font:600 12px var(--font-display); cursor:pointer; padding:2px 0; }
+.sr-refresh:disabled{ color:var(--ink-faint); }
+.sr-sc-row{ display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+.sr-sc-row::-webkit-scrollbar{ display:none; }
+.sr-sc{ flex:none; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:56px; padding:7px 10px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-dim); font:600 13px var(--font-display); cursor:pointer; }
+.sr-sc small{ font-family:var(--font-mono); font-size:10px; font-weight:500; color:var(--ink-faint); }
+.sr-sc.d{ color:#3DDC97; }
+.sr-sc.d small{ color:rgba(61,220,151,.75); }
+.sr-sc.on{ border-color:#FFD66B; color:#FFD66B; background:rgba(255,214,107,.08); }
+.sr-sc.on small{ color:rgba(255,214,107,.8); }
+.sr-smeta{ display:flex; justify-content:space-between; gap:8px; align-items:center; margin:12px 2px 2px; font-size:11.5px; color:var(--ink-faint); }
+.sr-smeta b{ font-family:var(--font-mono); font-weight:700; }
+.sr-smeta .im{ color:#F5C518; } .sr-smeta .me{ color:#3DDC97; }
+.sr-smeta button{ border:none; background:none; color:var(--accent-text); font:600 12px var(--font-display); cursor:pointer; padding:4px 0; flex:none; }
+.sr-ep{ display:flex; align-items:center; gap:10px; border-top:1px solid var(--line-soft); }
+.sr-ck{ flex:none; width:30px; height:30px; border-radius:50%; border:1.5px solid #3A4050; background:none; color:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.sr-ep.w .sr-ck{ background:#3DDC97; border-color:#3DDC97; color:#06140D; }
+.sr-ep.nx .sr-ck{ border-color:#3DDC97; box-shadow:0 0 0 3px rgba(61,220,151,.15); }
+.sr-ep-b{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:11px 0; border:none; background:none; color:var(--ink); text-align:left; cursor:pointer; font-family:var(--font-display); }
+.sr-ep-b .n{ flex:none; width:20px; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); }
+.sr-ep-b .t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sr-ep-b .t b{ font-size:13.5px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sr-ep-b .t small{ font-size:11px; color:var(--ink-faint); }
+.sr-ep.w .sr-ep-b .t b{ color:var(--ink-dim); }
+.sr-ep.fut{ opacity:.5; }
+.sr-ep-b .r{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px; font-family:var(--font-mono); font-size:12px; font-weight:700; }
+.sr-ep-b .r .im{ color:#F5C518; }
+.sr-ep-b .r .im::before{ content:"IMDb "; font-size:9px; font-weight:600; opacity:.7; }
+.sr-ep-b .r .me{ color:#3DDC97; font-size:11px; }
+.sr-epm{ font-size:12.5px; color:var(--ink-dim); text-align:center; margin:-6px 0 14px; line-height:1.6; }
+.sr-epm .im{ color:#F5C518; font-weight:700; font-family:var(--font-mono); }
+.sr-epm a{ color:var(--accent-text); text-decoration:none; white-space:nowrap; }
+.sr-wbtn{ width:100%; height:46px; border-radius:14px; border:1px solid rgba(61,220,151,.4); background:rgba(61,220,151,.08); color:#3DDC97; font:600 14px var(--font-display); cursor:pointer; }
+.sr-wbtn.on{ background:#3DDC97; color:#06140D; border-color:#3DDC97; }
+.sr-epnote{ display:block; width:100%; box-sizing:border-box; min-height:78px; margin-top:6px; border-radius:14px; border:1px solid #262A36; background:var(--panel); color:var(--ink); font:14px/1.5 var(--font-display); padding:10px 12px; outline:none; resize:vertical; }
+.sr-epnote:focus{ border-color:rgba(61,220,151,.5); }
+.sr-lab{ display:flex; justify-content:space-between; align-items:baseline; margin:16px 2px 6px; font-size:12px; color:var(--ink-dim); }
+.sr-lab span{ font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); }
+.sr-pos-t{ text-align:center; margin:-8px 0 12px; font-size:13px; color:var(--ink-dim); }
+.sr-next{ text-align:center; font-size:12px; color:var(--ink-faint); margin:6px 0 0; }
+.sr-jump{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft); }
+.sr-jump-row{ display:flex; gap:8px; margin-top:8px; }
+.sr-jump-row select{ flex:1; min-width:0; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font:14px var(--font-display); padding:0 8px; }
+.sr-jump-row .k-pill{ flex:none; padding:0 14px; }
+.sr-undo{ display:block; margin:12px auto 0; border:none; background:none; color:var(--ink-faint); font:12px var(--font-display); text-decoration:underline; cursor:pointer; }
+.sr-stopt{ display:block; width:100%; text-align:left; padding:13px 14px; margin-bottom:6px; border-radius:14px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:600 14px var(--font-display); cursor:pointer; }
+.sr-stopt[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent-text); }
+.sr-stseg{ grid-template-columns:1fr 1fr !important; }
+.sr-stseg button{ font-size:12.5px; }
+.sr-results{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.sr-results:empty{ display:none; }
+.sr-res{ display:flex; gap:10px; align-items:center; padding:8px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-align:left; cursor:pointer; font-family:var(--font-display); width:100%; }
+.sr-res img, .sr-res .ph{ width:34px; height:50px; border-radius:6px; object-fit:cover; background:#1A1D26; flex:none; }
+.sr-res b{ font-size:13.5px; font-weight:600; display:block; }
+.sr-res small{ font-size:11.5px; color:var(--ink-faint); }
+.sr-counts{ display:flex; gap:8px; margin-top:10px; }
+.sr-counts input{ flex:1; min-width:0; }
 .fn-card{ padding:16px !important; }
 .fn-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .fn-head h2{ margin:0; font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--ink); }
@@ -1780,7 +1862,7 @@ html{ color-scheme: dark; }
       </a>
       <a href="#" class="drawer-link" id="filmsLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span>
-        <span class="link-text"><span class="link-title">Filmler</span><span class="link-sub">izlediklerim, puan ve kareler</span></span>
+        <span class="link-text"><span class="link-title">Film & Dizi</span><span class="link-sub">izlediklerim, bölümler, puan ve kareler</span></span>
       </a>
       <a href="#" class="drawer-link" id="prayerLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
@@ -2604,6 +2686,7 @@ html{ color-scheme: dark; }
         <div class="panel-head-acts"><button type="button" class="st-pdf-btn" id="fmPdfBtn" aria-label="Filmlerimi PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="filmsCloseBtn" type="button" aria-label="Kapat">✕</button></div>
       </div>
       <div class="stack" style="gap: 14px;">
+        <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
         <div class="bk-summary" id="fmSummary" hidden></div>
         <button type="button" class="btn-save" id="fmAddBtn">Film ekle</button>
         <div class="bk-seg fm-sort" id="fmSort" hidden>
@@ -2656,9 +2739,72 @@ html{ color-scheme: dark; }
         <button type="button" class="btn-save" id="fmFormSave">Kaydet</button>
       </div>
     </div>
+
+    <div id="srListView" hidden>
+      <div class="panel-head">
+        <div><span class="eyebrow" id="srEyebrow">Diziler</span><span class="panel-title">Diziler</span></div>
+        <div class="panel-head-acts"><button class="drawer-close" id="srCloseBtn" type="button" aria-label="Kapat">✕</button></div>
+      </div>
+      <div class="stack" style="gap: 14px;">
+        <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
+        <div class="bk-summary" id="srSummary" hidden></div>
+        <button type="button" class="btn-save" id="srAddBtn">Dizi ekle</button>
+        <div id="srLists"></div>
+      </div>
+    </div>
+
+    <div id="srDetailView" hidden>
+      <div class="panel-head">
+        <button type="button" class="bk-back" id="srBack"><span style="font-size:20px; line-height:1;">‹</span> Diziler</button>
+        <button type="button" class="bk-back" id="srEditBtn" style="padding:0 12px;">Düzenle</button>
+      </div>
+      <div class="stack" style="gap: 14px;" id="srDetail"></div>
+    </div>
+
+    <div id="srFormView" hidden>
+      <div class="panel-head">
+        <button type="button" class="bk-back" id="srFormBack"><span style="font-size:20px; line-height:1;">‹</span> Vazgeç</button>
+        <span></span>
+      </div>
+      <div class="bk-form">
+        <h2 id="srFormTitle" style="font-size:22px; font-weight:700; color: var(--ink); margin:0;">Dizi ekle</h2>
+        <div class="fm-imdb">
+          <label for="srfFind">Diziyi bul <span>· adını yaz ya da IMDb bağlantısını yapıştır</span></label>
+          <div class="fm-imdb-row"><input type="text" id="srfFind" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="örn. Dark"><button type="button" class="k-pill" id="srFindGo">Ara</button></div>
+          <div class="fm-imdb-msg" id="srFindMsg" role="status"></div>
+          <div class="sr-results" id="srResults"></div>
+          <div class="fm-keybox" id="srKeyBox" hidden>
+            Bilgileri getirmek için bir kereye mahsus ücretsiz bir <b>OMDb anahtarı</b> gerekiyor (filmlerdekiyle aynı anahtar):
+            <ol>
+              <li><a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com/apikey.aspx</a> sayfasında <b>FREE</b>'yi seç, adını ve e-postanı yaz.</li>
+              <li>Gelen e-postadaki onay bağlantısına bas.</li>
+              <li>E-postadaki anahtarı buraya yapıştır.</li>
+            </ol>
+            <div class="fm-imdb-row"><input type="text" id="srKeyInput" autocomplete="off" autocapitalize="none" placeholder="örn. a1b2c3d4" aria-label="OMDb anahtarı"><button type="button" class="k-pill" id="srKeySave">Kaydet</button></div>
+          </div>
+        </div>
+        <div class="bk-cover-pick">
+          <button type="button" id="srFormPosterBtn" style="border:none; background:none; padding:0; cursor:pointer;" aria-label="Afiş seç"><span class="bk-cover" id="srFormPoster"></span></button>
+          <div style="font-size:13px; color: var(--ink-dim); line-height:1.5;">Afişe dokunup bir fotoğraf seç.<br><span style="color: var(--ink-faint); font-size:12px;">Diziyi yukarıdan bulursan afişi kendi gelir.</span></div>
+        </div>
+        <div><label for="srfTitle">Dizinin adı</label><input type="text" id="srfTitle" autocomplete="off"></div>
+        <div class="row">
+          <div><label for="srfYear">Yayın yılları <span style="color: var(--ink-faint);">· isteğe bağlı</span></label><input type="text" id="srfYear" placeholder="2017–2020" autocomplete="off"></div>
+          <div><label for="srfStart">Başladığım gün</label><input type="date" id="srfStart"></div>
+        </div>
+        <div><label>Durum</label><div class="bk-seg sr-stseg" id="srfStatus">
+          <button type="button" data-st="watching">İzliyorum</button><button type="button" data-st="waiting">Yeni sezonu bekliyorum</button>
+          <button type="button" data-st="done">Bitti</button><button type="button" data-st="dropped">Yarıda bıraktım</button>
+        </div></div>
+        <div id="srfCountsWrap"><label for="srfCounts">Sezonların bölüm sayıları <span style="color: var(--ink-faint);">· dizi IMDb'den gelmediyse</span></label><input type="text" id="srfCounts" placeholder="örn. 10, 8, 8 (3 sezon)" autocomplete="off"></div>
+        <button type="button" class="btn-save" id="srFormSave">Kaydet</button>
+      </div>
+    </div>
   </div>
 </section>
 <input type="file" id="fmPosterInput" accept="image/*" hidden>
+<input type="file" id="srPosterInput" accept="image/*" hidden>
+<input type="file" id="srFrameInput" accept="image/*" multiple hidden>
 <input type="file" id="fmFrameInput" accept="image/*" multiple hidden>
 <div class="bk-viewer" id="fmViewer" role="dialog" aria-modal="true" aria-label="Filmden kare">
   <div class="top"><span class="cnt" id="fmvCount"></span><button type="button" id="fmvClose" aria-label="Kapat">✕</button></div>
@@ -7116,8 +7262,8 @@ mainPPBtn.addEventListener("click", () => {
 mainPPBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mainPPBtn.click(); } });
 
 // --- YEDEKLEME MOTORU ---
-const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "fruits", "coffee"];
-const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", fruits: "meyve günü", coffee: "kahve günü" };
+const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "series", "counters", "fruits", "coffee"];
+const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", series: "dizi", counters: "sayaç günü", fruits: "meyve günü", coffee: "kahve günü" };
 
 function backupAgeText() {
   let at = 0;
@@ -11388,7 +11534,7 @@ if (themeToggle) {
   try { FM.sort = localStorage.getItem("fmSort") || "date"; } catch (e) {}
   const FM_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>';
   const fmRef = (id) => doc(db, "users", auth.currentUser.uid, "films", id);
-  const fmView = (name) => ["fmListView", "fmDetailView", "fmFormView"].forEach(id => { document.getElementById(id).hidden = id !== name; });
+  const fmView = (name) => ["fmListView", "fmDetailView", "fmFormView", "srListView", "srDetailView", "srFormView"].forEach(id => { document.getElementById(id).hidden = id !== name; });
   const fmPosterSrc = (f) => f && (f.poster || ((f.frames || [])[0] || {}).url || "");
   const fmPosterInner = (f) => { const src = fmPosterSrc(f); return src ? `<img src="${escHTML(src)}" alt="" loading="lazy">` : (f && f.title ? `<span class="bk-ph">${escHTML(f.title)}</span>` : FM_ICON); };
   const fmPosterHTML = (f) => `<span class="bk-cover fm-poster">${fmPosterInner(f)}</span>`;
@@ -11410,17 +11556,21 @@ if (themeToggle) {
     closeAllPanels();
     document.getElementById("filmsPanel").classList.add("is-active");
     document.body.style.overflow = "hidden";
-    fmView("fmListView");
+    fmView(FMK === "series" ? "srListView" : "fmListView");
+    if (FMK === "series") srRenderList();
+    srLoad();
     const col = collection(db, "users", auth.currentUser.uid, "films");
     const take = (snap) => { const o = {}; snap.forEach(d => { o[d.id] = { id: d.id, ...d.data() }; }); return o; };
     let shown = false;
     try { const c = await getDocsFromCache(col); if (c.size) { FM.films = take(c); fmRenderList(); shown = true; } } catch (err) {}
     if (!shown) document.getElementById("fmLists").innerHTML = `<p style="text-align:center; color: var(--ink-faint); font-size:13px;">Yükleniyor…</p>`;
+    fmKindRender();
     try {
       const fresh = take(await getDocs(col));
       const changed = JSON.stringify(fresh) !== JSON.stringify(FM.films);
       FM.films = fresh;
       if (!document.getElementById("fmListView").hidden && (changed || !shown)) fmRenderList();
+      fmKindRender();
     } catch (err) { console.error("Filmler yüklenemedi", err); if (!shown) fmRenderList(); }
   }
   document.getElementById("filmsLink").addEventListener("click", openFilms);
@@ -11431,6 +11581,7 @@ if (themeToggle) {
 
   // --- Film listesi ---
   function fmRenderList() {
+    fmKindRender();
     const all = Object.values(FM.films);
     const year = String(new Date().getFullYear());
     const thisYear = all.filter(f => (f.date || "").startsWith(year));
@@ -11514,14 +11665,14 @@ if (themeToggle) {
           ${frames.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Sevdiğin sahnelerin ekran görüntülerini ekle. Bir kareye dokunup sahnenin zamanını ve not yazabilirsin.</p>`}
         </div>
       </section>
-      <section class="card fn-card" id="fmNoteCard">${fnCardInner(f)}</section>
+      <section class="card fn-card" id="fmNoteCard">${fnCardInner(f, "film")}</section>
       <button type="button" class="bk-del" id="fmDelete">Filmi sil</button>`;
 
     document.getElementById("fmHeroPoster").addEventListener("click", () => { FM.posterFor = "detail"; document.getElementById("fmPosterInput").click(); });
     document.getElementById("fmRateBtn").addEventListener("click", () => fmRatePop(f.id));
     document.getElementById("fmAddFrame").addEventListener("click", () => document.getElementById("fmFrameInput").click());
     document.querySelectorAll("[data-fr]").forEach(t => t.addEventListener("click", () => fmViewerOpen(parseInt(t.dataset.fr))));
-    fnBindCard(f.id);
+    fnBindCard(f.id, "film");
 
     document.getElementById("fmDelete").addEventListener("click", async () => {
       if (!confirm(`"${f.title}" ve kareleri silinsin mi?`)) return;
@@ -11532,26 +11683,31 @@ if (themeToggle) {
 
   // --- Film notları: okuma görünümü + tam ekran yazma penceresi ---
   const fnWords = (t) => (String(t || "").trim().match(/\S+/g) || []).length;
-  function fnCardInner(f) {
-    const t = String(f.note || "").trim(), w = fnWords(t);
-    return `<div class="fn-head"><h2>Notlarım</h2><button type="button" class="fn-write" id="fmNoteWrite">✎ ${t ? "Düzenle" : "Yaz"}</button></div>
-      ${t ? `<div class="fn-text" id="fmNoteText" role="button" tabindex="0" aria-label="Notu düzenle">${escHTML(t)}</div>`
-          : `<button type="button" class="fn-empty" id="fmNoteText">Film hakkında düşüncelerin, sevdiğin replikler… <span>Yazmak için dokun</span></button>`}
+  // Notlar hem filmlerde hem dizilerde: kind = "film" | "series"
+  const fnPre = (kind) => kind === "series" ? "sr" : "fm";
+  const fnGet = (kind, id) => kind === "series" ? SR.list[id] : FM.films[id];
+  const fnCurOf = (kind) => kind === "series" ? SR.cur : FM.cur;
+  const fnPh = (kind) => kind === "series" ? "Dizi hakkında düşüncelerin, sevdiğin sahneler, replikler…" : "Film hakkında düşüncelerin, sevdiğin replikler…";
+  function fnCardInner(f, kind) {
+    const t = String(f.note || "").trim(), w = fnWords(t), pre = fnPre(kind);
+    return `<div class="fn-head"><h2>Notlarım</h2><button type="button" class="fn-write" id="${pre}NoteWrite">✎ ${t ? "Düzenle" : "Yaz"}</button></div>
+      ${t ? `<div class="fn-text" id="${pre}NoteText" role="button" tabindex="0" aria-label="Notu düzenle">${escHTML(t)}</div>`
+          : `<button type="button" class="fn-empty" id="${pre}NoteText">${fnPh(kind)} <span>Yazmak için dokun</span></button>`}
       ${t ? `<div class="fn-meta"><span>${w} kelime</span><span>${f.noteAt ? bkLong(new Date(f.noteAt - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)) : ""}</span></div>` : ""}`;
   }
-  function fnBindCard(id) {
-    const card = document.getElementById("fmNoteCard"); if (!card) return;
-    const open = () => fnOpen(id);
-    card.querySelector("#fmNoteWrite").addEventListener("click", open);
-    const tx = card.querySelector("#fmNoteText"); tx.addEventListener("click", open);
+  function fnBindCard(id, kind) {
+    const pre = fnPre(kind), card = document.getElementById(pre + "NoteCard"); if (!card) return;
+    const open = () => fnOpen(id, kind);
+    card.querySelector("#" + pre + "NoteWrite").addEventListener("click", open);
+    const tx = card.querySelector("#" + pre + "NoteText"); tx.addEventListener("click", open);
     tx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   }
-  function fnRefreshCard(id) {
-    const card = document.getElementById("fmNoteCard"), f = FM.films[id];
-    if (!card || !f || FM.cur !== id) return;
-    card.innerHTML = fnCardInner(f); fnBindCard(id);
+  function fnRefreshCard(id, kind) {
+    const card = document.getElementById(fnPre(kind) + "NoteCard"), f = fnGet(kind, id);
+    if (!card || !f || fnCurOf(kind) !== id) return;
+    card.innerHTML = fnCardInner(f, kind); fnBindCard(id, kind);
   }
-  const FN = { id: null, timer: null, last: "" };
+  const FN = { id: null, kind: "film", timer: null, last: "" };
   function fnFit() {
     const sh = document.querySelector("#fnPop .fn-sheet"); if (!sh) return;
     const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
@@ -11578,19 +11734,21 @@ if (themeToggle) {
   }
   async function fnFlush() {
     clearTimeout(FN.timer); FN.timer = null;
-    const id = FN.id, ar = document.getElementById("fnArea"); if (!id || !ar) return;
+    const id = FN.id, kind = FN.kind, ar = document.getElementById("fnArea"); if (!id || !ar) return;
     const v = ar.value; if (v === FN.last) return;
     FN.last = v; const at = Date.now();
-    if (FM.films[id]) { FM.films[id].note = v; FM.films[id].noteAt = at; }
-    await fmSave(id, { note: v, noteAt: at });
+    const o = fnGet(kind, id); if (o) { o.note = v; o.noteAt = at; }
+    await (kind === "series" ? srSave(id, { note: v, noteAt: at }) : fmSave(id, { note: v, noteAt: at }));
     const st = document.getElementById("fnState");
     if (st && FN.id === id && ar.value === v) { st.textContent = "✓ kaydedildi"; st.className = "ok"; }
   }
-  function fnOpen(id) {
-    const f = FM.films[id]; if (!f) return;
-    fnEnsure(); FN.id = id; FN.last = f.note || "";
-    const ar = document.getElementById("fnArea"); ar.value = f.note || "";
-    document.getElementById("fnPopEye").textContent = f.title || "Film";
+  function fnOpen(id, kind) {
+    kind = kind === "series" ? "series" : "film";
+    const f = fnGet(kind, id); if (!f) return;
+    fnEnsure(); FN.id = id; FN.kind = kind; FN.last = f.note || "";
+    const ar = document.getElementById("fnArea"); ar.value = f.note || ""; ar.placeholder = fnPh(kind);
+    document.getElementById("fnPop").setAttribute("aria-label", kind === "series" ? "Dizi notu yaz" : "Film notu yaz");
+    document.getElementById("fnPopEye").textContent = f.title || (kind === "series" ? "Dizi" : "Film");
     document.getElementById("fnCount").textContent = fnWords(ar.value) + " kelime";
     const st = document.getElementById("fnState"); st.textContent = ""; st.className = "";
     document.getElementById("fnPop").classList.add("is-active"); fnFit();
@@ -11598,10 +11756,10 @@ if (themeToggle) {
   }
   function fnClose() {
     const m = document.getElementById("fnPop"); if (!m || !m.classList.contains("is-active")) return;
-    const id = FN.id; m.classList.remove("is-active");
+    const id = FN.id, kind = FN.kind; m.classList.remove("is-active");
     if (document.activeElement) document.activeElement.blur();
-    fnFlush().finally(() => fnRefreshCard(id));
-    fnRefreshCard(id);
+    fnFlush().finally(() => fnRefreshCard(id, kind));
+    fnRefreshCard(id, kind);
   }
 
   // --- Film notları: tek cümlelik yorum + zamanlı notlar ve replikler + genel düşünceler ---
@@ -11727,10 +11885,22 @@ if (themeToggle) {
 
   // --- Tam ekran görüntüleyici ---
   const fmViewer = document.getElementById("fmViewer");
-  function fmViewerOpen(i) { FM.vi = i; fmViewer.classList.add("is-active"); fmViewer.classList.remove("editing"); fmViewerRender(); }
+  // Görüntüleyici hem filmlerde hem dizilerde kullanılır
+  const FV = { kind: "film" };
+  const fvItem = () => FV.kind === "series" ? SR.list[SR.cur] : FM.films[FM.cur];
+  const fvSave = (data) => FV.kind === "series" ? srSave(SR.cur, data) : fmSave(FM.cur, data);
+  const fvRedraw = () => FV.kind === "series" ? srRenderDetail() : fmRenderDetail();
+  function fmViewerOpen(i, kind) {
+    FV.kind = kind === "series" ? "series" : "film";
+    const ser = FV.kind === "series";
+    fmViewer.setAttribute("aria-label", ser ? "Diziden kare" : "Filmden kare");
+    document.getElementById("fmvEdit").textContent = ser ? "Bölüm / not" : "Zaman / not";
+    document.getElementById("fmvTime").placeholder = ser ? "Bölüm (örn. S1B3)" : "Sahne zamanı (örn. 1:24:10)";
+    FM.vi = i; fmViewer.classList.add("is-active"); fmViewer.classList.remove("editing"); fmViewerRender();
+  }
   function fmViewerClose() { fmViewer.classList.remove("is-active", "editing"); }
   function fmViewerRender() {
-    const frames = (FM.films[FM.cur] || {}).frames || [];
+    const frames = (fvItem() || {}).frames || [];
     if (!frames.length) { fmViewerClose(); return; }
     FM.vi = Math.max(0, Math.min(FM.vi, frames.length - 1));
     const p = frames[FM.vi];
@@ -11738,14 +11908,14 @@ if (themeToggle) {
     document.getElementById("fmvCount").textContent = `${FM.vi + 1} / ${frames.length}`;
     const cap = document.getElementById("fmvCap");
     cap.className = "cap" + (p.time || p.caption ? "" : " empty");
-    cap.innerHTML = p.time || p.caption ? `${p.time ? `<span class="pgn">${escHTML(p.time)}</span>` : ""}${escHTML(p.caption || "")}` : "Sahne zamanı veya not yok";
+    cap.innerHTML = p.time || p.caption ? `${p.time ? `<span class="pgn">${escHTML(p.time)}</span>` : ""}${escHTML(p.caption || "")}` : (FV.kind === "series" ? "Bölüm veya not yok" : "Sahne zamanı veya not yok");
     document.getElementById("fmvPrev").hidden = FM.vi === 0;
     document.getElementById("fmvNext").hidden = FM.vi === frames.length - 1;
-    const isPoster = (FM.films[FM.cur] || {}).poster === p.url;
+    const isPoster = (fvItem() || {}).poster === p.url;
     document.getElementById("fmvPoster").textContent = isPoster ? "Afiş bu" : "Afiş yap";
     document.getElementById("fmvPoster").disabled = isPoster;
   }
-  const fmStep = (d) => { const n = ((FM.films[FM.cur] || {}).frames || []).length; const i = FM.vi + d; if (i >= 0 && i < n) { FM.vi = i; fmViewerRender(); } };
+  const fmStep = (d) => { const n = ((fvItem() || {}).frames || []).length; const i = FM.vi + d; if (i >= 0 && i < n) { FM.vi = i; fmViewerRender(); } };
   document.getElementById("fmvClose").addEventListener("click", fmViewerClose);
   document.getElementById("fmvPrev").addEventListener("click", () => fmStep(-1));
   document.getElementById("fmvNext").addEventListener("click", () => fmStep(1));
@@ -11758,7 +11928,7 @@ if (themeToggle) {
   fmStage.addEventListener("touchstart", (e) => { fmTouchX = e.touches[0].clientX; }, { passive: true });
   fmStage.addEventListener("touchend", (e) => { if (fmTouchX == null) return; const dx = e.changedTouches[0].clientX - fmTouchX; fmTouchX = null; if (Math.abs(dx) > 50) fmStep(dx < 0 ? 1 : -1); });
   document.getElementById("fmvEdit").addEventListener("click", () => {
-    const p = FM.films[FM.cur].frames[FM.vi];
+    const p = fvItem().frames[FM.vi];
     document.getElementById("fmvTime").value = p.time || "";
     document.getElementById("fmvText").value = p.caption || "";
     fmViewer.classList.add("editing");
@@ -11766,25 +11936,25 @@ if (themeToggle) {
   });
   document.getElementById("fmvCancel").addEventListener("click", () => fmViewer.classList.remove("editing"));
   document.getElementById("fmvSave").addEventListener("click", async () => {
-    const f = FM.films[FM.cur];
+    const f = fvItem();
     const frames = f.frames.map((p, i) => i === FM.vi ? { ...p, time: document.getElementById("fmvTime").value.trim(), caption: document.getElementById("fmvText").value.trim() } : p);
-    await fmSave(f.id, { frames });
-    fmViewer.classList.remove("editing"); fmViewerRender(); fmRenderDetail();
+    await fvSave({ frames });
+    fmViewer.classList.remove("editing"); fmViewerRender(); fvRedraw();
   });
   document.getElementById("fmvPoster").addEventListener("click", async () => {
-    const f = FM.films[FM.cur]; const p = f.frames[FM.vi];
-    await fmSave(f.id, { poster: p.url });
-    fmViewerRender(); fmRenderDetail(); showAppToast("Afiş olarak ayarlandı");
+    const f = fvItem(); const p = f.frames[FM.vi];
+    await fvSave({ poster: p.url });
+    fmViewerRender(); fvRedraw(); showAppToast("Afiş olarak ayarlandı");
   });
   document.getElementById("fmvDelete").addEventListener("click", async () => {
     if (!confirm("Bu kare silinsin mi?")) return;
-    const f = FM.films[FM.cur];
+    const f = fvItem();
     const gone = f.frames[FM.vi];
     const frames = f.frames.filter((_, i) => i !== FM.vi);
     const data = { frames };
     if (gone && f.poster === gone.url) data.poster = "";
-    await fmSave(f.id, data);
-    fmRenderDetail();
+    await fvSave(data);
+    fvRedraw();
     if (!frames.length) fmViewerClose(); else fmViewerRender();
   });
 
@@ -11838,6 +12008,621 @@ if (themeToggle) {
     this.disabled = false; this.textContent = "Kaydet";
     FM.posterFile = null;
     fmOpen(id);
+  });
+
+  // ====== DİZİLER (Filmler panelinin "Diziler" sekmesi) ======
+  // users/{uid}/series/{id} -> { id, title, year ("2017–2020" / "2019–"), poster, status: watching|waiting|done|dropped,
+  //   startDate, endDate, rating (1–10), imdbId, genre, plot, actors, writer, runtime, imdbRating, totalSeasons,
+  //   seasons: { "1": [{ e, t (bölüm adı), d (yayın günü), r (IMDb puanı), id (bölümün IMDb kodu) }] }, epsAt,
+  //   eps: { "1-3": { w (izlediğim gün | "x" = tarihi bilinmiyor | "" = izlenmedi), r (puanım), n (bölüm notu) } },
+  //   note, noteAt, frames: [{ id, url, time ("S1B3"), caption, at }], createdAt, updatedAt }
+  const SR = { list: {}, cur: null, editId: null, posterFile: null, posterFor: null, season: null, loaded: false, form: null, fStatus: "watching", fetching: null, epTimer: null };
+  const SR_ST = { watching: "İzliyorum", waiting: "Yeni sezonu bekliyorum", done: "Bitti", dropped: "Yarıda bıraktım" };
+  const SR_ORDER = ["watching", "waiting", "done", "dropped"];
+  const SR_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>';
+  const SR_CK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let FMK = "film"; try { FMK = localStorage.getItem("fmKind") === "series" ? "series" : "film"; } catch (e) {}
+  const srRef = (id) => doc(db, "users", auth.currentUser.uid, "series", id);
+  const srK = (s, e) => s + "-" + e;
+  const srIsDate = (w) => /^\d{4}-\d{2}-\d{2}$/.test(w || "");
+  const srDate = (ds) => srIsDate(ds) ? new Date(ds + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const srNum = (r) => { const n = parseFloat(r); return isNaN(n) ? "" : n.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+  const srAvg = (a) => a.length ? sum(a) / a.length : 0;
+  const srPosterSrc = (x) => x && (x.poster || ((x.frames || [])[0] || {}).url || "");
+  const srPosterInner = (x) => { const src = srPosterSrc(x); return src ? `<img src="${escHTML(src)}" alt="" loading="lazy">` : (x && x.title ? `<span class="bk-ph">${escHTML(x.title)}</span>` : SR_ICON); };
+  const srSeasonKeys = (x) => Object.keys(x.seasons || {}).map(Number).filter(n => n > 0).sort((a, b) => a - b);
+  const srW = (x, k) => !!(((x.eps || {})[k] || {}).w);
+  // Bütün bölümler sırayla
+  function srEpList(x) {
+    const out = [];
+    srSeasonKeys(x).forEach(s => (x.seasons[s] || []).slice().sort((a, b) => a.e - b.e).forEach(ep => out.push({ ...ep, s, k: srK(s, ep.e) })));
+    return out;
+  }
+  // Neredeyim: en son izlenen bölüm ve sıradaki
+  function srProg(x) {
+    const eps = srEpList(x); let last = -1, n = 0;
+    eps.forEach((ep, i) => { if (srW(x, ep.k)) { last = i; n++; } });
+    const next = eps.slice(last + 1).find(ep => !srW(x, ep.k)) || null;
+    return { eps, total: eps.length, n, last: last >= 0 ? eps[last] : null, next, pct: eps.length ? Math.round(n / eps.length * 100) : 0 };
+  }
+  const srOngoing = (x) => /[–-]\s*$/.test(String(x.year || "").trim());
+
+  async function srSave(id, data) {
+    const now = Date.now(), cur = SR.list[id] || { id };
+    const mem = { ...cur, ...data, id, updatedAt: now };
+    if (data.eps) { mem.eps = { ...(cur.eps || {}) }; Object.keys(data.eps).forEach(k => { mem.eps[k] = { ...(mem.eps[k] || {}), ...data.eps[k] }; }); }
+    if (data.seasons) mem.seasons = { ...(cur.seasons || {}), ...data.seasons };
+    SR.list[id] = mem;
+    await setDoc(srRef(id), { ...data, id, updatedAt: now }, { merge: true });
+  }
+
+  async function srLoad() {
+    if (!auth.currentUser) return;
+    const col = collection(db, "users", auth.currentUser.uid, "series");
+    const take = (snap) => { const o = {}; snap.forEach(d => { o[d.id] = { id: d.id, ...d.data() }; }); return o; };
+    const listOpen = () => !document.getElementById("srListView").hidden;
+    if (!SR.loaded) { try { const c = await getDocsFromCache(col); if (c.size && !SR.loaded) { SR.list = take(c); if (listOpen()) srRenderList(); fmKindRender(); } } catch (e) {} }
+    try {
+      const fresh = take(await getDocs(col));
+      const changed = JSON.stringify(fresh) !== JSON.stringify(SR.list);
+      SR.list = fresh; SR.loaded = true;
+      if (listOpen() && changed) srRenderList();
+      fmKindRender();
+    } catch (e) { console.error("Diziler yüklenemedi", e); SR.loaded = true; if (listOpen()) srRenderList(); }
+  }
+
+  // --- Filmler | Diziler geçişi ---
+  function fmKindRender() {
+    document.querySelectorAll(".fm-kind [data-kind]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.kind === FMK));
+      const n = b.dataset.kind === "series" ? Object.keys(SR.list).length : Object.keys(FM.films).length;
+      b.querySelector("small").textContent = n ? String(n) : "";
+    });
+  }
+  function fmKindSet(k) {
+    FMK = k === "series" ? "series" : "film";
+    try { localStorage.setItem("fmKind", FMK); } catch (e) {}
+    if (FMK === "series") { fmView("srListView"); srRenderList(); } else { fmView("fmListView"); fmRenderList(); }
+    document.getElementById("filmsPanel").scrollTop = 0;
+  }
+  document.querySelectorAll(".fm-kind [data-kind]").forEach(b => b.addEventListener("click", () => fmKindSet(b.dataset.kind)));
+  document.getElementById("srCloseBtn").addEventListener("click", () => document.getElementById("filmsCloseBtn").click());
+
+  // --- Dizi listesi ---
+  function srRenderList() {
+    fmKindRender();
+    const all = Object.values(SR.list);
+    const st = (x) => SR_ST[x.status] ? x.status : "watching";
+    const P = {}; all.forEach(x => { P[x.id] = srProg(x); });
+    const nW = all.filter(x => st(x) === "watching").length;
+    document.getElementById("srEyebrow").textContent = all.length ? (nW ? `${nW} dizi izleniyor` : `${all.length} dizi`) : "Diziler";
+    const sumBox = document.getElementById("srSummary");
+    sumBox.hidden = !all.length;
+    sumBox.innerHTML = `<div><div class="v">${nW}</div><div class="k">izliyorum</div></div>
+      <div><div class="v">${all.filter(x => st(x) === "done").length}</div><div class="k">bitti</div></div>
+      <div><div class="v">${sum(all.map(x => P[x.id].n))}</div><div class="k">izlenen bölüm</div></div>`;
+    const box = document.getElementById("srLists");
+    if (!all.length) {
+      box.innerHTML = SR.loaded || !auth.currentUser ? `<div class="bk-empty">Henüz dizi yok.<br>Diziyi ekle; bölümler IMDb puanlarıyla gelsin, izledikçe işaretle.</div>`
+        : `<p style="text-align:center; color: var(--ink-faint); font-size:13px;">Yükleniyor…</p>`;
+      return;
+    }
+    const lastW = (x) => Object.values(x.eps || {}).map(e => srIsDate(e.w) ? e.w : "").sort().pop() || "";
+    const sub = (x) => {
+      const p = P[x.id], s = st(x);
+      if (!p.total) return s === "done" ? "Bitti" : "Bölüm listesi yok";
+      if (s === "done") return `Bitti · ${p.total} bölüm${x.endDate ? " · " + x.endDate.slice(0, 4) : ""}`;
+      if (s === "waiting") return `${p.last ? `S${p.last.s} · B${p.last.e} izlendi` : "Başlanmadı"} · yeni sezon bekleniyor`;
+      if (s === "dropped") return p.last ? `S${p.last.s} · B${p.last.e}'de bıraktın` : "Bırakıldı";
+      return p.last ? `S${p.last.s} · B${p.last.e} · ${p.n}/${p.total} bölüm` : `Başlamadın · ${p.total} bölüm`;
+    };
+    const row = (x) => `
+      <button type="button" class="sr-row ${st(x)}" data-sr="${x.id}">
+        <span class="bk-cover fm-poster">${srPosterInner(x)}</span>
+        <span class="sr-row-b">
+          <span class="sr-row-t"><b>${escHTML(x.title)}</b>${x.rating ? `<span class="sr-rt">★ ${x.rating}</span>` : ""}</span>
+          <span class="sr-row-s">${escHTML(sub(x))}</span>
+          ${P[x.id].total ? `<span class="sr-bar"><i style="width:${P[x.id].pct}%"></i></span>` : ""}
+        </span>
+      </button>`;
+    const label = { watching: "İzliyorum", waiting: "Yeni sezon bekleniyor", done: "Bitti", dropped: "Yarıda bıraktım" };
+    box.innerHTML = SR_ORDER.map(s => {
+      const list = all.filter(x => st(x) === s).sort((a, b) => (s === "done" ? (b.endDate || "").localeCompare(a.endDate || "") : lastW(b).localeCompare(lastW(a))) || (b.updatedAt || 0) - (a.updatedAt || 0));
+      return list.length ? `<div class="bk-sec" style="margin:18px 2px 8px;">${label[s]} · ${list.length}</div>${list.map(row).join("")}` : "";
+    }).join("").replace('style="margin:18px', 'style="margin:2px');
+    box.querySelectorAll("[data-sr]").forEach(b => b.addEventListener("click", () => srOpen(b.dataset.sr)));
+  }
+  document.getElementById("srAddBtn").addEventListener("click", () => srOpenForm(null));
+
+  // --- Dizi sayfası ---
+  function srOpen(id, noAuto) {
+    SR.cur = id; SR.season = null;
+    fmView("srDetailView");
+    srRenderDetail();
+    document.getElementById("filmsPanel").scrollTop = 0;
+    const x = SR.list[id];
+    // Devam eden dizilerde yeni bölümler gelmiş mi? (3 günde bir, sessizce)
+    if (!noAuto && x && x.imdbId && navigator.onLine && x.status !== "done" && x.status !== "dropped" && (!x.epsAt || Date.now() - x.epsAt > 3 * 86400000)) srFetchEps(id, false);
+  }
+  document.getElementById("srBack").addEventListener("click", () => { SR.cur = null; fmView("srListView"); srRenderList(); });
+  document.getElementById("srEditBtn").addEventListener("click", () => srOpenForm(SR.cur));
+
+  function srInfoHTML(x) {
+    if (!x.writer && !x.genre && !x.plot && !x.imdbId && !x.actors) return "";
+    const line = [x.genre, x.runtime ? "bölüm " + x.runtime.replace("min", "dk") : ""].filter(Boolean).join(" · ");
+    return `<section class="card fm-info"><div class="card-body" style="padding-top:14px;">
+      ${x.writer ? `<div class="fm-info-row"><span>Yaratıcı</span><b>${escHTML(x.writer)}</b></div>` : ""}
+      ${x.actors ? `<div class="fm-info-row"><span>Oyuncular</span><b>${escHTML(x.actors)}</b></div>` : ""}
+      ${line ? `<div class="fm-info-row"><span>Tür</span><b>${escHTML(line)}</b></div>` : ""}
+      ${x.plot ? `<p class="fm-plot">${escHTML(x.plot)}</p>` : ""}
+      ${x.imdbId ? `<a class="fm-imdb-link" href="https://www.imdb.com/title/${escHTML(x.imdbId)}/" target="_blank" rel="noopener">${x.imdbRating ? `<b>IMDb ${escHTML(x.imdbRating)}</b> · ` : ""}IMDb'de aç ↗</a>` : ""}
+    </div></section>`;
+  }
+
+  function srSeasonsHTML(x, p) {
+    const keys = srSeasonKeys(x), today = todayLocalStr();
+    const head = `<div class="card-head"><div class="tag"><span class="dot" style="background:#FFD66B;"></span><h2>Sezonlar ve bölümler</h2></div>${x.imdbId ? `<button type="button" class="sr-refresh" id="srEpsRefresh"${SR.fetching === x.id ? " disabled" : ""}>${SR.fetching === x.id ? "Getiriliyor…" : "↻ IMDb'den güncelle"}</button>` : ""}</div>`;
+    if (!keys.length) {
+      return `<section class="card">${head}<div class="card-body">
+        ${x.imdbId ? `<p class="k14-hint" style="margin:0 0 10px;">${SR.fetching === x.id ? "Bölümler IMDb'den getiriliyor…" : "Bölüm listesi henüz gelmedi. Yukarıdaki düğmeyle getir ya da bölüm sayılarını kendin yaz."}</p>` : `<p class="k14-hint" style="margin:0;">Bu dizi IMDb'ye bağlı değil. Sezonların bölüm sayılarını yaz, bölümler oluşsun.</p>`}
+        <div class="sr-counts"><input type="text" id="srCounts" placeholder="örn. 10, 8, 8" autocomplete="off" aria-label="Sezonların bölüm sayıları"><button type="button" class="k-pill" id="srCountsSave">Oluştur</button></div>
+      </div></section>`;
+    }
+    if (!keys.includes(SR.season)) SR.season = p.next ? p.next.s : (p.last ? p.last.s : keys[0]);
+    const s = SR.season, eps = (x.seasons[s] || []).slice().sort((a, b) => a.e - b.e);
+    const wN = eps.filter(ep => srW(x, srK(s, ep.e))).length;
+    const imA = srAvg(eps.map(ep => parseFloat(ep.r)).filter(n => !isNaN(n)));
+    const meA = srAvg(eps.map(ep => ((x.eps || {})[srK(s, ep.e)] || {}).r || 0).filter(n => n > 0));
+    const chips = keys.map(k => {
+      const l = x.seasons[k] || [], w = l.filter(ep => srW(x, srK(k, ep.e))).length;
+      return `<button type="button" class="sr-sc${l.length && w === l.length ? " d" : ""}${k === s ? " on" : ""}" data-ss="${k}" aria-pressed="${k === s}">S${k}<small>${w}/${l.length}</small></button>`;
+    }).join("");
+    const rows = eps.map(ep => {
+      const k = srK(s, ep.e), me = (x.eps || {})[k] || {}, w = !!me.w, fut = ep.d && ep.d > today;
+      return `<div class="sr-ep${w ? " w" : ""}${fut ? " fut" : ""}${p.next && p.next.k === k ? " nx" : ""}">
+        <button type="button" class="sr-ck" data-ck="${k}" aria-pressed="${w}" aria-label="${s}. sezon ${ep.e}. bölüm: ${w ? "izlendi, geri al" : "izledim"}">${SR_CK}</button>
+        <button type="button" class="sr-ep-b" data-epo="${k}">
+          <span class="n">${ep.e}</span>
+          <span class="t"><b>${escHTML(ep.t || ep.e + ". bölüm")}</b><small>${[ep.d ? srDate(ep.d) : "", fut ? "yayınlanmadı" : "", me.n ? "✎ not var" : ""].filter(Boolean).join(" · ") || "&nbsp;"}</small></span>
+          <span class="r">${ep.r && srNum(ep.r) ? `<span class="im">${srNum(ep.r)}</span>` : ""}${me.r ? `<span class="me">★ ${me.r}</span>` : ""}</span>
+        </button>
+      </div>`;
+    }).join("");
+    return `<section class="card" id="srSeasonsCard">${head}<div class="card-body">
+      <div class="sr-sc-row" role="group" aria-label="Sezon seç">${chips}</div>
+      <div class="sr-smeta"><span>${s}. sezon · ${wN}/${eps.length} izlendi${imA ? ` · IMDb ort. <b class="im">${srNum(imA)}</b>` : ""}${meA ? ` · benim <b class="me">${srNum(meA)}</b>` : ""}</span>${eps.length && wN < eps.length ? `<button type="button" id="srSeasonAll">Hepsini izledim</button>` : ""}</div>
+      <div class="sr-eps">${rows || `<p class="k14-hint">Bu sezonun bölümleri yok.</p>`}</div>
+    </div></section>`;
+  }
+
+  function srRenderDetail() {
+    const x = SR.list[SR.cur]; if (!x) return;
+    const p = srProg(x), st = SR_ST[x.status] ? x.status : "watching";
+    const nS = srSeasonKeys(x).length || (parseInt(x.totalSeasons) || 0);
+    const frames = x.frames || [];
+    const dates = [x.startDate ? `Başladım: ${bkLong(x.startDate)}` : "", x.endDate && st === "done" ? `Bitirdim: ${bkLong(x.endDate)}` : ""].filter(Boolean).join("<br>");
+    document.getElementById("srDetail").innerHTML = `
+      <div class="bk-hero">
+        <button type="button" id="srHeroPoster" style="border:none; background:none; padding:0; cursor:pointer;" aria-label="Afişi değiştir"><span class="bk-cover fm-poster">${srPosterInner(x)}</span></button>
+        <div style="min-width:0; flex:1;">
+          <h2>${escHTML(x.title)}</h2>
+          <div class="au">${escHTML([x.year, nS ? nS + " sezon" : "", p.total ? p.total + " bölüm" : ""].filter(Boolean).join(" · "))}</div>
+          <button type="button" class="sr-st ${st}" id="srStatusBtn" aria-label="Durum: ${SR_ST[st]}. Değiştir">${SR_ST[st]} <span>▼</span></button>
+          ${dates ? `<div class="fm-watched">${dates}</div>` : ""}
+        </div>
+      </div>
+      <div class="bk-stats">
+        <button type="button" class="bk-pgbox" id="srPosBtn" aria-label="Neredeyim: ${p.last ? `${p.last.s}. sezon ${p.last.e}. bölüm` : "başlamadın"}. Değiştir"><div class="k">Neredeyim</div><div class="v">${p.last ? `S${p.last.s}<small>·</small>B${p.last.e}` : `<span class="add">${p.total ? "Başla" : "—"}</span>`}</div>${p.total ? `<i style="width:${p.pct}%"></i>` : ""}</button>
+        <button type="button" class="bk-pgbox sr-rbox" id="srRateBtn" aria-label="Puanım: ${x.rating ? x.rating + " / 10" : "yok"}. Değiştir"><div class="k">Puanım</div><div class="v">${x.rating ? `<span style="color:#FFD66B;">★</span> ${x.rating}<small>/10</small>` : `<span class="add" style="color:#FFD66B;">Puan ver</span>`}</div></button>
+        <div><div class="k">İzlenen</div><div class="v">${p.n}<small style="font-size:11px; color:var(--ink-faint); font-weight:500;">/${p.total || "?"}</small></div></div>
+      </div>
+      ${srInfoHTML(x)}
+      ${srSeasonsHTML(x, p)}
+      <section class="card">
+        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Diziden kareler</h2></div><span class="hint">${frames.length}</span></div>
+        <div class="card-body">
+          <div class="fm-frames">
+            <button type="button" class="bk-add-photo" id="srAddFrame"><span style="font-size:22px; line-height:1;">+</span><span id="srAddFrameTxt">Kare ekle</span></button>
+            ${frames.map((f, i) => `<button type="button" data-srfr="${i}" aria-label="Kare ${i + 1}${f.time ? ", " + escHTML(f.time) : ""}"><img src="${escHTML(f.url)}" alt="" loading="lazy">${f.time ? `<span class="pg">${escHTML(f.time)}</span>` : ""}${f.caption ? `<span class="note-dot"></span>` : ""}</button>`).join("")}
+          </div>
+          ${frames.length ? "" : `<p style="margin:10px 0 0; font-size:12px; color: var(--ink-faint);">Sevdiğin sahnelerin ekran görüntülerini ekle. Eklediğin kare, en son izlediğin bölümle etiketlenir.</p>`}
+        </div>
+      </section>
+      <section class="card fn-card" id="srNoteCard">${fnCardInner(x, "series")}</section>
+      <button type="button" class="bk-del" id="srDelete">Diziyi sil</button>`;
+
+    const $ = (id) => document.getElementById(id);
+    $("srHeroPoster").addEventListener("click", () => { SR.posterFor = "detail"; $("srPosterInput").click(); });
+    $("srStatusBtn").addEventListener("click", () => srStatusPop(x.id));
+    $("srPosBtn").addEventListener("click", () => srPosPop(x.id));
+    $("srRateBtn").addEventListener("click", () => srRatePop(x.id));
+    $("srAddFrame").addEventListener("click", () => $("srFrameInput").click());
+    document.querySelectorAll("#srDetail [data-srfr]").forEach(t => t.addEventListener("click", () => fmViewerOpen(parseInt(t.dataset.srfr), "series")));
+    const rf = $("srEpsRefresh"); if (rf) rf.addEventListener("click", () => srFetchEps(x.id, true));
+    const cs = $("srCountsSave"); if (cs) cs.addEventListener("click", async () => {
+      const seasons = srParseCounts($("srCounts").value);
+      if (!seasons) { showAppToast("Bölüm sayılarını virgülle yaz, örn. 10, 8, 8"); $("srCounts").focus(); return; }
+      await srSave(x.id, { seasons }); srRenderDetail();
+    });
+    document.querySelectorAll("#srDetail [data-ss]").forEach(b => b.addEventListener("click", () => { SR.season = parseInt(b.dataset.ss); srRefreshSeasons(); }));
+    srBindEps(x.id);
+    fnBindCard(x.id, "series");
+    $("srDelete").addEventListener("click", async () => {
+      if (!confirm(`"${x.title}" ve kareleri silinsin mi?`)) return;
+      try { await deleteDoc(srRef(x.id)); } catch (e) { console.error(e); }
+      delete SR.list[x.id]; SR.cur = null; fmView("srListView"); srRenderList();
+    });
+  }
+  // Sadece sezon kartını yenile (sayfa kaymasın)
+  function srRefreshSeasons() {
+    const x = SR.list[SR.cur], card = document.getElementById("srSeasonsCard");
+    if (!x || !card) { srRenderDetail(); return; }
+    const sc = card.querySelector(".sr-sc-row"), left = sc ? sc.scrollLeft : 0;
+    card.outerHTML = srSeasonsHTML(x, srProg(x));
+    const sc2 = document.querySelector("#srSeasonsCard .sr-sc-row"); if (sc2) sc2.scrollLeft = left;
+    document.querySelectorAll("#srDetail [data-ss]").forEach(b => b.addEventListener("click", () => { SR.season = parseInt(b.dataset.ss); srRefreshSeasons(); }));
+    const rf = document.getElementById("srEpsRefresh"); if (rf) rf.addEventListener("click", () => srFetchEps(x.id, true));
+    srBindEps(x.id);
+    srRefreshTop();
+  }
+  // Üstteki kutuları güncelle (Neredeyim, İzlenen)
+  function srRefreshTop() {
+    const x = SR.list[SR.cur]; if (!x) return;
+    const p = srProg(x), pos = document.getElementById("srPosBtn");
+    if (pos) {
+      pos.querySelector(".v").innerHTML = p.last ? `S${p.last.s}<small>·</small>B${p.last.e}` : `<span class="add">${p.total ? "Başla" : "—"}</span>`;
+      const bar = pos.querySelector("i"); if (bar) bar.style.width = p.pct + "%";
+      const n = pos.parentElement.lastElementChild.querySelector(".v"); if (n) n.innerHTML = `${p.n}<small style="font-size:11px; color:var(--ink-faint); font-weight:500;">/${p.total || "?"}</small>`;
+    }
+    const sb = document.getElementById("srStatusBtn"), st = SR_ST[x.status] ? x.status : "watching";
+    if (sb) { sb.className = "sr-st " + st; sb.innerHTML = `${SR_ST[st]} <span>▼</span>`; }
+  }
+  function srBindEps(id) {
+    document.querySelectorAll("#srDetail [data-ck]").forEach(b => b.addEventListener("click", async () => {
+      const k = b.dataset.ck, x = SR.list[id]; if (!x) return;
+      const p = srMark(id, [k], srW(x, k) ? "" : todayLocalStr());
+      srRefreshSeasons(); await p;
+    }));
+    document.querySelectorAll("#srDetail [data-epo]").forEach(b => b.addEventListener("click", () => srEpPop(id, b.dataset.epo)));
+    const all = document.getElementById("srSeasonAll");
+    if (all) all.addEventListener("click", async () => {
+      const x = SR.list[id], s = SR.season;
+      const keys = (x.seasons[s] || []).map(ep => srK(s, ep.e)).filter(k => !srW(x, k));
+      const p = srMark(id, keys, "x"); srRefreshSeasons(); await p;
+    });
+  }
+  function srParseCounts(v) {
+    const n = String(v || "").split(/[,;\s]+/).map(t => parseInt(t)).filter(t => t > 0 && t < 1000);
+    if (!n.length || n.length > 60) return null;
+    const seasons = {};
+    n.forEach((c, i) => { seasons[i + 1] = Array.from({ length: c }, (_, j) => ({ e: j + 1, t: "", d: "", r: "", id: "" })); });
+    return seasons;
+  }
+
+  // İzledim işaretleri: w = gün ("2026-12-17"), "x" (tarihi bilinmiyor) ya da "" (geri al)
+  function srMark(id, keys, w) {
+    const x = SR.list[id]; if (!x || !keys.length) return Promise.resolve();
+    const eps = {}; keys.forEach(k => { eps[k] = { w }; });
+    const data = { eps }, today = todayLocalStr(), st = SR_ST[x.status] ? x.status : "watching";
+    let msg = "";
+    if (w) {
+      const after = { ...x, eps: { ...(x.eps || {}) } };
+      keys.forEach(k => { after.eps[k] = { ...(after.eps[k] || {}), w }; });
+      const p = srProg(after);
+      if (!x.startDate) data.startDate = today;
+      const aired = p.eps.filter(ep => !ep.d || ep.d <= today);
+      const allAired = aired.length && aired.every(ep => srW(after, ep.k));
+      if (allAired && p.n === p.total && !srOngoing(x)) {
+        if (st !== "done") { data.status = "done"; data.endDate = today; msg = `${x.title} bitti! Puan vermeyi unutma`; }
+      } else if (allAired) {
+        if (st !== "waiting") { data.status = "waiting"; msg = "Yayınlanan bütün bölümleri izledin. Yeni bölümler gelince haber veririm"; }
+      } else if (st !== "watching") data.status = "watching";
+    }
+    const pr = srSave(id, data);
+    if (msg) showAppToast(msg);
+    return pr;
+  }
+
+  // --- Açılır pencereler ---
+  function srStatusPop(id) {
+    const render = (box) => {
+      const x = SR.list[id]; if (!x) return;
+      const cur = SR_ST[x.status] ? x.status : "watching";
+      box.innerHTML = SR_ORDER.map(s => `<button type="button" class="sr-stopt" data-st="${s}" aria-pressed="${s === cur}">${SR_ST[s]}</button>`).join("");
+      box.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", async () => {
+        const s = b.dataset.st, data = { status: s }, today = todayLocalStr();
+        if (s === "done" && !x.endDate) data.endDate = today;
+        if (s !== "done" && x.endDate) data.endDate = "";
+        if (s === "watching" && !x.startDate) data.startDate = today;
+        const p = srSave(id, data); render(box); await p;
+      }));
+    };
+    kdPopOpen({ eyebrow: "Durum", title: (SR.list[id] || {}).title, render, onClose: () => { if (SR.cur === id) srRenderDetail(); } });
+  }
+  function srRatePop(id) {
+    const render = (box) => {
+      const x = SR.list[id]; if (!x) return;
+      box.innerHTML = `<div class="kdp-big${x.rating ? "" : " none"}">${x.rating ? `<span class="star">★</span>${x.rating}<small>/10</small>` : "Puan yok"}</div>${fmStarRow("srPopRate", x.rating || 0)}<p class="k14-hint" style="text-align:center;">Dizinin geneline verdiğin puan. Bölümlere ayrıca puan verebilirsin. Aynı puana tekrar dokunursan silinir.</p>`;
+      box.querySelectorAll("#srPopRate [data-rate]").forEach(s => s.addEventListener("click", async () => {
+        const n = parseInt(s.dataset.rate), r = SR.list[id].rating === n ? 0 : n;
+        const p = srSave(id, { rating: r }); render(box); await p;
+      }));
+    };
+    kdPopOpen({ eyebrow: "Puanım", title: (SR.list[id] || {}).title, render, onClose: () => { if (SR.cur === id) srRenderDetail(); } });
+  }
+  function srPosPop(id) {
+    const render = (box) => {
+      const x = SR.list[id]; if (!x) return;
+      const p = srProg(x), today = todayLocalStr();
+      if (!p.total) { box.innerHTML = `<p class="k14-hint" style="text-align:center; font-size:13px;">Önce bölüm listesi gerekiyor. Sayfadaki "Sezonlar ve bölümler" kartından IMDb'den getir ya da bölüm sayılarını yaz.</p>`; return; }
+      const nx = p.next, keys = srSeasonKeys(x);
+      const js = nx ? nx.s : (p.last ? p.last.s : keys[0]);
+      box.innerHTML = `
+        <div class="kdp-big${p.last ? "" : " none"}">${p.last ? `S${p.last.s}<small style="margin:0 2px;">·</small>B${p.last.e}` : "Henüz başlamadın"}</div>
+        ${p.last && p.last.t ? `<p class="sr-pos-t">${escHTML(p.last.t)}</p>` : ""}
+        <div class="sr-bar big"><i style="width:${p.pct}%"></i></div>
+        <p class="k14-hint" style="text-align:center; margin-bottom:14px;">${p.n}/${p.total} bölüm izlendi</p>
+        ${nx ? `<button type="button" class="btn-save" id="srPlus">+1 · S${nx.s}B${nx.e}'i izledim</button>
+          <p class="sr-next">${escHTML(nx.t || "")}${nx.d && nx.d > today ? " · yayınlanmadı" : nx.r && srNum(nx.r) ? ` · IMDb ${srNum(nx.r)}` : ""}</p>`
+          : `<p class="k14-hint" style="text-align:center;">Bütün bölümleri izledin.</p>`}
+        <div class="sr-jump"><div class="sr-lab" style="margin:0;">Buraya kadar izledim<span>öncekiler de işaretlenir</span></div>
+          <div class="sr-jump-row">
+            <select id="srJS" aria-label="Sezon">${keys.map(s => `<option value="${s}"${s === js ? " selected" : ""}>${s}. sezon</option>`).join("")}</select>
+            <select id="srJE" aria-label="Bölüm"></select>
+            <button type="button" class="k-pill" id="srJGo">Tamam</button>
+          </div></div>
+        ${p.last ? `<button type="button" class="sr-undo" id="srUndo">Son işareti geri al (S${p.last.s}B${p.last.e})</button>` : ""}`;
+      const fillE = () => {
+        const s = parseInt(box.querySelector("#srJS").value), l = (x.seasons[s] || []).slice().sort((a, b) => a.e - b.e);
+        const sel = nx && nx.s === s ? nx.e : (p.last && p.last.s === s ? p.last.e : (l[0] || {}).e);
+        box.querySelector("#srJE").innerHTML = l.map(ep => `<option value="${ep.e}"${ep.e === sel ? " selected" : ""}>${ep.e}. bölüm</option>`).join("");
+      };
+      fillE();
+      box.querySelector("#srJS").addEventListener("change", fillE);
+      const plus = box.querySelector("#srPlus");
+      if (plus) plus.addEventListener("click", async () => { const pr = srMark(id, [nx.k], today); render(box); await pr; });
+      box.querySelector("#srJGo").addEventListener("click", async () => {
+        const s = parseInt(box.querySelector("#srJS").value), e = parseInt(box.querySelector("#srJE").value);
+        const upto = p.eps.findIndex(ep => ep.s === s && ep.e === e); if (upto < 0) return;
+        const ks = p.eps.slice(0, upto + 1).filter(ep => !srW(x, ep.k)).map(ep => ep.k);
+        if (!ks.length) { showAppToast("Bu bölüme kadar hepsi zaten işaretli"); return; }
+        const pr = srMark(id, ks, ks.length === 1 ? today : "x"); render(box); await pr;
+      });
+      const undo = box.querySelector("#srUndo");
+      if (undo) undo.addEventListener("click", async () => { const pr = srMark(id, [p.last.k], ""); render(box); await pr; });
+    };
+    kdPopOpen({ eyebrow: "Neredeyim", title: (SR.list[id] || {}).title, render, onClose: () => { if (SR.cur === id) { SR.season = null; srRenderDetail(); } } });
+  }
+  // Bölüm penceresi: IMDb bilgisi, izledim, puanım, bölüm notu
+  function srEpPop(id, k) {
+    const [s, e] = k.split("-").map(Number);
+    const x0 = SR.list[id]; if (!x0) return;
+    const ep0 = ((x0.seasons || {})[s] || []).find(q => q.e === e) || { e };
+    const noteFlush = () => {
+      clearTimeout(SR.epTimer); SR.epTimer = null;
+      const ta = document.querySelector("#kdPopBody #srEpNote"); const x = SR.list[id]; if (!ta || !x) return Promise.resolve();
+      const v = ta.value.trim(); if (v === ((((x.eps || {})[k]) || {}).n || "")) return Promise.resolve();
+      return srSave(id, { eps: { [k]: { n: v } } });
+    };
+    const render = (box) => {
+      const x = SR.list[id]; if (!x) return;
+      const ep = ((x.seasons || {})[s] || []).find(q => q.e === e) || { e }, me = (x.eps || {})[k] || {}, today = todayLocalStr();
+      const meta = [ep.d ? srDate(ep.d) + (ep.d > today ? " · yayınlanmadı" : "") : "", ep.r && srNum(ep.r) ? `<span class="im">IMDb ${srNum(ep.r)}</span>` : ""].filter(Boolean).join(" · ");
+      box.innerHTML = `
+        ${meta || ep.id ? `<div class="sr-epm">${meta}${ep.id ? `${meta ? "<br>" : ""}<a href="https://www.imdb.com/title/${escHTML(ep.id)}/" target="_blank" rel="noopener">Bölümü IMDb'de aç ↗</a>` : ""}</div>` : ""}
+        <button type="button" class="sr-wbtn${me.w ? " on" : ""}" id="srEpW">${me.w ? `✓ İzledim${srIsDate(me.w) ? " · " + srDate(me.w) : ""}` : "İzledim olarak işaretle"}</button>
+        <div class="sr-lab"><span style="font-family:var(--font-display); font-size:12px; color:var(--ink-dim);">Puanım</span><span>${me.r ? me.r + "/10" : "isteğe bağlı"}</span></div>
+        ${fmStarRow("srEpRate", me.r || 0)}
+        <div class="sr-lab"><label for="srEpNote" style="margin:0;">Bölüm notu</label><span id="srEpNoteSt"></span></div>
+        <textarea id="srEpNote" class="sr-epnote" placeholder="Bu bölümde aklında kalan…">${escHTML(me.n || "")}</textarea>`;
+      box.querySelector("#srEpW").addEventListener("click", async () => {
+        await noteFlush();
+        const pr = srMark(id, [k], srW(SR.list[id], k) ? "" : today); render(box); await pr;
+      });
+      box.querySelectorAll("#srEpRate [data-rate]").forEach(b => b.addEventListener("click", async () => {
+        await noteFlush();
+        const n = parseInt(b.dataset.rate), cur = ((SR.list[id].eps || {})[k] || {}).r || 0;
+        const data = { eps: { [k]: { r: cur === n ? 0 : n } } };
+        // Puan verdiysen izlemişsindir
+        if (!srW(SR.list[id], k) && cur !== n) { const pr0 = srMark(id, [k], today); await pr0; }
+        const pr = srSave(id, data); render(box); await pr;
+      }));
+      const ta = box.querySelector("#srEpNote");
+      ta.addEventListener("input", () => {
+        const stEl = box.querySelector("#srEpNoteSt"); if (stEl) stEl.textContent = "yazılıyor…";
+        clearTimeout(SR.epTimer);
+        SR.epTimer = setTimeout(async () => { await noteFlush(); const s2 = document.querySelector("#kdPopBody #srEpNoteSt"); if (s2) s2.textContent = "✓ kaydedildi"; }, 800);
+      });
+    };
+    kdPopOpen({ eyebrow: `${s}. sezon · ${e}. bölüm`, title: ep0.t || `${e}. bölüm`, render,
+      onClose: () => { noteFlush().finally(() => { if (SR.cur === id && !document.getElementById("srDetailView").hidden) srRefreshSeasons(); }); } });
+  }
+
+  // --- IMDb'den bölümler (OMDb) ---
+  async function srOmdb(params) {
+    const key = await imLoadKey(); if (!key) throw new Error("nokey");
+    const r = await fetch(`https://www.omdbapi.com/?${params}&apikey=${encodeURIComponent(key)}`);
+    const j = await r.json();
+    if (j.Response !== "True" && /api key/i.test(j.Error || "")) throw new Error("badkey");
+    return j;
+  }
+  const srV = (x) => (x && x !== "N/A") ? x : "";
+  async function srFetchEps(id, loud) {
+    const x = SR.list[id]; if (!x || !x.imdbId || SR.fetching) return;
+    if (!navigator.onLine) { if (loud) showAppToast("İnternet yok"); return; }
+    SR.fetching = id;
+    if (SR.cur === id && document.getElementById("srSeasonsCard")) srRefreshSeasons(); else if (SR.cur === id) srRenderDetail();
+    const before = srProg(x).total;
+    try {
+      let total = parseInt(x.totalSeasons) || 0;
+      if (!total) { const j = await srOmdb(`i=${x.imdbId}`); total = parseInt(j.totalSeasons) || 0; }
+      const seasons = {};
+      for (let s = 1; s <= Math.min(total, 60); s++) {
+        const j = await srOmdb(`i=${x.imdbId}&Season=${s}`);
+        if (j.Response !== "True") continue;
+        const t2 = parseInt(j.totalSeasons) || 0; if (t2 > total) total = Math.min(t2, 60);
+        const l = (j.Episodes || []).map(ep => ({ e: parseInt(ep.Episode) || 0, t: srV(ep.Title), d: srIsDate(ep.Released) ? ep.Released : "", r: srV(ep.imdbRating), id: srV(ep.imdbID) })).filter(ep => ep.e > 0);
+        if (l.length) seasons[s] = l;
+      }
+      if (!Object.keys(seasons).length) throw new Error("empty");
+      await srSave(id, { seasons, totalSeasons: total, epsAt: Date.now() });
+      const after = srProg(SR.list[id]).total;
+      if (before && after > before) {
+        showAppToast(`${x.title}: ${after - before} yeni bölüm geldi`);
+        if (SR.list[id].status === "waiting") await srSave(id, { status: "watching" });
+      } else if (loud) showAppToast(`${after} bölüm IMDb puanlarıyla geldi`);
+    } catch (e) {
+      console.error("Bölümler getirilemedi", e);
+      if (loud) showAppToast(e.message === "nokey" || e.message === "badkey" ? "OMDb anahtarı gerekli: Dizi ekle formundan kaydet" : "Bölümler getirilemedi, sonra tekrar dene");
+      else if (x.imdbId) await srSave(id, { epsAt: Date.now() }).catch(() => {}); // sessiz denemeyi 3 gün erteler
+    } finally {
+      SR.fetching = null;
+      if (SR.cur === id && !document.getElementById("srDetailView").hidden) srRenderDetail();
+      else if (!document.getElementById("srListView").hidden) srRenderList();
+    }
+  }
+
+  // --- Afiş ve kareler ---
+  document.getElementById("srPosterInput").addEventListener("change", async function () {
+    const file = this.files[0]; this.value = "";
+    if (!file) return;
+    if (SR.posterFor === "form") { SR.posterFile = file; document.getElementById("srFormPoster").innerHTML = `<img src="${URL.createObjectURL(file)}" alt="">`; return; }
+    const x = SR.list[SR.cur]; if (!x) return;
+    showAppToast("Afiş yükleniyor…");
+    try { const url = await bkUpload(file, 1000); await srSave(x.id, { poster: url }); srRenderDetail(); showAppToast("Afiş güncellendi"); }
+    catch (e) { console.error(e); showAppToast(e.message === "offline" ? "İnternet yok, afiş yüklenemedi" : "Afiş yüklenemedi"); }
+  });
+  document.getElementById("srFrameInput").addEventListener("change", async function () {
+    const files = [...this.files]; this.value = "";
+    const x = SR.list[SR.cur]; if (!x || !files.length) return;
+    if (!navigator.onLine) { showAppToast("Kare yüklemek için internet gerekli"); return; }
+    const btn = document.getElementById("srAddFrame"), txt = document.getElementById("srAddFrameTxt");
+    if (btn) btn.disabled = true;
+    const last = srProg(x).last, tag = last ? `S${last.s}B${last.e}` : "";
+    let ok = 0, fail = 0;
+    for (let i = 0; i < files.length; i++) {
+      if (txt) txt.textContent = `Yükleniyor ${i + 1}/${files.length}`;
+      try {
+        const url = await bkUpload(files[i], 1600);
+        const frames = [...(SR.list[x.id].frames || []), { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), url, time: tag, caption: "", at: Date.now() }];
+        await srSave(x.id, { frames }); ok++;
+      } catch (e) { console.error(e); fail++; }
+    }
+    if (SR.cur === x.id) srRenderDetail();
+    showAppToast(fail ? `${ok} kare eklendi, ${fail} tanesi yüklenemedi` : `${ok} kare eklendi`);
+  });
+
+  // --- Ekle / düzenle formu ---
+  const srMsg = (t, cls) => { const el = document.getElementById("srFindMsg"); el.className = "fm-imdb-msg" + (cls ? " " + cls : ""); el.textContent = t || ""; };
+  function srSetFormStatus(s) {
+    SR.fStatus = SR_ST[s] ? s : "watching";
+    document.querySelectorAll("#srfStatus [data-st]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.st === SR.fStatus)));
+  }
+  document.querySelectorAll("#srfStatus [data-st]").forEach(b => b.addEventListener("click", () => srSetFormStatus(b.dataset.st)));
+  function srOpenForm(id) {
+    SR.editId = id; SR.posterFile = null; SR.form = null;
+    const x = id ? SR.list[id] : {};
+    document.getElementById("srFormTitle").textContent = id ? "Diziyi düzenle" : "Dizi ekle";
+    const src = srPosterSrc(x);
+    document.getElementById("srFormPoster").innerHTML = src ? `<img src="${escHTML(src)}" alt="">` : SR_ICON;
+    document.getElementById("srfFind").value = x.imdbId ? `https://www.imdb.com/title/${x.imdbId}/` : "";
+    document.getElementById("srResults").innerHTML = ""; srMsg("");
+    document.getElementById("srKeyBox").hidden = true;
+    document.getElementById("srfTitle").value = x.title || "";
+    document.getElementById("srfYear").value = x.year || "";
+    document.getElementById("srfStart").value = x.startDate || (id ? "" : todayLocalStr());
+    document.getElementById("srfCounts").value = "";
+    document.getElementById("srfCountsWrap").hidden = !!(x.imdbId || srSeasonKeys(x).length);
+    srSetFormStatus(x.status || "watching");
+    imLoadKey();
+    fmView("srFormView");
+    document.getElementById("filmsPanel").scrollTop = 0;
+  }
+  document.getElementById("srFormPosterBtn").addEventListener("click", () => { SR.posterFor = "form"; document.getElementById("srPosterInput").click(); });
+  document.getElementById("srFormBack").addEventListener("click", () => { if (SR.editId) srOpen(SR.editId); else { fmView("srListView"); srRenderList(); } });
+
+  async function srFind() {
+    const q = document.getElementById("srfFind").value.trim();
+    if (!q) { srMsg("Dizinin adını yaz.", "err"); return; }
+    const key = await imLoadKey();
+    if (!key) { document.getElementById("srKeyBox").hidden = false; srMsg(""); document.getElementById("srKeyInput").focus(); return; }
+    if (!navigator.onLine) { srMsg("İnternet yok.", "err"); return; }
+    const tt = imId(q); if (tt) return srPick(tt);
+    const btn = document.getElementById("srFindGo"); btn.disabled = true; btn.textContent = "…";
+    srMsg("Aranıyor…"); document.getElementById("srResults").innerHTML = "";
+    try {
+      const j = await srOmdb(`s=${encodeURIComponent(q)}&type=series`);
+      if (j.Response !== "True" || !(j.Search || []).length) { srMsg("Bulunamadı. Dizinin İngilizce ya da orijinal adıyla dene.", "err"); return; }
+      srMsg("Hangisi?");
+      const res = document.getElementById("srResults");
+      res.innerHTML = j.Search.slice(0, 8).map(r => `<button type="button" class="sr-res" data-tt="${escHTML(r.imdbID)}">${srV(r.Poster) ? `<img src="${escHTML(r.Poster)}" alt="" loading="lazy">` : `<span class="ph"></span>`}<span><b>${escHTML(r.Title)}</b><small>${escHTML(srV(r.Year))}</small></span></button>`).join("");
+      res.querySelectorAll("[data-tt]").forEach(b => b.addEventListener("click", () => srPick(b.dataset.tt)));
+    } catch (e) {
+      console.error(e);
+      if (e.message === "badkey") { document.getElementById("srKeyBox").hidden = false; srMsg("Anahtar çalışmadı. E-postadaki onay bağlantısına bastın mı?", "err"); }
+      else srMsg("Arama yapılamadı. İnterneti kontrol edip tekrar dene.", "err");
+    } finally { btn.disabled = false; btn.textContent = "Ara"; }
+  }
+  async function srPick(tt) {
+    srMsg("Bilgiler getiriliyor…"); document.getElementById("srResults").innerHTML = "";
+    try {
+      const j = await srOmdb(`i=${tt}&plot=short`);
+      if (j.Response !== "True") { srMsg("Dizi bulunamadı.", "err"); return; }
+      if (j.Type && j.Type !== "series") { srMsg("Bu bir dizi değil, film gibi görünüyor. Filmler sekmesinden ekleyebilirsin.", "err"); return; }
+      SR.form = { imdbId: tt, genre: srV(j.Genre), plot: srV(j.Plot), actors: srV(j.Actors), writer: srV(j.Writer), runtime: srV(j.Runtime), imdbRating: srV(j.imdbRating), totalSeasons: parseInt(j.totalSeasons) || 0, posterUrl: srV(j.Poster) };
+      document.getElementById("srfTitle").value = srV(j.Title) || document.getElementById("srfTitle").value;
+      document.getElementById("srfYear").value = srV(j.Year).replace(/-/g, "–");
+      document.getElementById("srfFind").value = `https://www.imdb.com/title/${tt}/`;
+      if (SR.form.posterUrl && !SR.posterFile) document.getElementById("srFormPoster").innerHTML = `<img src="${escHTML(SR.form.posterUrl)}" alt="">`;
+      document.getElementById("srfCountsWrap").hidden = true;
+      srMsg(`${srV(j.Title)} (${srV(j.Year)})${SR.form.totalSeasons ? ` · ${SR.form.totalSeasons} sezon` : ""}${SR.form.imdbRating ? ` · IMDb ${SR.form.imdbRating}` : ""}. Kaydet'e bas, bölümler IMDb puanlarıyla gelsin.`, "ok");
+    } catch (e) {
+      console.error(e);
+      if (e.message === "badkey") { document.getElementById("srKeyBox").hidden = false; srMsg("Anahtar çalışmadı.", "err"); }
+      else srMsg("Bilgiler alınamadı. İnterneti kontrol edip tekrar dene.", "err");
+    }
+  }
+  document.getElementById("srFindGo").addEventListener("click", srFind);
+  document.getElementById("srfFind").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); srFind(); } });
+  document.getElementById("srfFind").addEventListener("paste", () => setTimeout(() => { if (imId(document.getElementById("srfFind").value)) srFind(); }, 50));
+  document.getElementById("srKeySave").addEventListener("click", async () => {
+    const k = document.getElementById("srKeyInput").value.trim();
+    if (!/^[a-z0-9]{6,12}$/i.test(k)) { showAppToast("Anahtar 8 karakter gibi olmalı (örn. a1b2c3d4)"); return; }
+    IM.key = k; IM.keyLoaded = true;
+    try { await setDoc(imRef(), { omdbKey: k }, { merge: true }); } catch (e) { console.error(e); }
+    document.getElementById("srKeyBox").hidden = true;
+    if (document.getElementById("srfFind").value.trim()) srFind(); else srMsg("Anahtar kaydedildi.", "ok");
+  });
+
+  document.getElementById("srFormSave").addEventListener("click", async function () {
+    const title = document.getElementById("srfTitle").value.trim();
+    if (!title) { showAppToast("Dizinin adını yaz"); document.getElementById("srfTitle").focus(); return; }
+    const id = SR.editId || ("s" + Date.now().toString(36));
+    const old = SR.editId ? (SR.list[SR.editId] || {}) : {};
+    const data = { title, year: document.getElementById("srfYear").value.trim(), startDate: document.getElementById("srfStart").value || "", status: SR.fStatus };
+    if (data.status === "done" && !old.endDate) data.endDate = todayLocalStr();
+    if (data.status !== "done" && old.endDate) data.endDate = "";
+    if (!SR.editId) Object.assign(data, { createdAt: Date.now(), frames: [], poster: "", note: "", rating: 0, eps: {} });
+    const im = SR.form, newImdb = !!(im && im.imdbId !== old.imdbId);
+    if (im) {
+      Object.assign(data, { imdbId: im.imdbId, genre: im.genre, plot: im.plot, actors: im.actors, writer: im.writer, runtime: im.runtime, imdbRating: im.imdbRating, totalSeasons: im.totalSeasons });
+      if (im.posterUrl && !SR.posterFile && !old.poster) data.poster = im.posterUrl;
+    } else if (!srSeasonKeys(old).length) {
+      const seasons = srParseCounts(document.getElementById("srfCounts").value);
+      if (seasons) data.seasons = seasons;
+    }
+    this.disabled = true;
+    if (SR.posterFile) {
+      this.textContent = "Afiş yükleniyor…";
+      try { data.poster = await bkUpload(SR.posterFile, 1000); }
+      catch (e) { console.error(e); showAppToast(e.message === "offline" ? "İnternet yok; afişi sonra dizinin sayfasından ekleyebilirsin" : "Afiş yüklenemedi; sonra tekrar deneyebilirsin"); }
+    }
+    this.textContent = "Kaydediliyor…";
+    try { await srSave(id, data); } catch (e) { console.error(e); }
+    this.disabled = false; this.textContent = "Kaydet";
+    SR.posterFile = null; SR.form = null;
+    srOpen(id, newImdb);
+    if (newImdb) srFetchEps(id, true);
   });
 
   // ====== CLAUDE'A İLET (uygulama için fikirler, hatalar, değişiklikler) ======
@@ -14431,7 +15216,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   }
 
   // ====== DEPOLAMA: Firebase kotası, bugünkü okuma/yazma, senkron durumu ======
-  const SG_COLS = [["logs", "Günlük kayıtlar"], ["hypertrophy", "Antrenmanlar"], ["cardio", "Kardiyo"], ["study", "Ders çalışma"], ["matches", "Halı saha"], ["measurements", "Mezura"], ["books", "Kitaplar"], ["films", "Filmler"], ["counters", "Sayaçlar"], ["fruits", "Meyve"], ["coffee", "Kahve"], ["records", "Ayarlar ve listeler"]];
+  const SG_COLS = [["logs", "Günlük kayıtlar"], ["hypertrophy", "Antrenmanlar"], ["cardio", "Kardiyo"], ["study", "Ders çalışma"], ["matches", "Halı saha"], ["measurements", "Mezura"], ["books", "Kitaplar"], ["films", "Filmler"], ["series", "Diziler"], ["counters", "Sayaçlar"], ["fruits", "Meyve"], ["coffee", "Kahve"], ["records", "Ayarlar ve listeler"]];
   const SG_QUOTA = 1024 * 1024 * 1024; // Spark planı: 1 GiB
   const sgEnc = new TextEncoder();
   const sgStr = (s) => sgEnc.encode(String(s)).length + 1;
