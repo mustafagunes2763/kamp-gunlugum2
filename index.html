@@ -18,7 +18,22 @@
   // Daha önce giriş yapıldıysa giriş ekranını hiç gösterme; uygulama hemen açılsın
   try { if (localStorage.getItem("kampUser")) document.documentElement.classList.add("signed-in"); } catch (e) {}
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  // Grafik kütüphanesi açılışta değil, ilk grafik gerektiğinde yüklenir (açılış hızlanır)
+  (function () {
+    var p = null;
+    window.loadChartLib = function () {
+      if (typeof Chart !== "undefined") return Promise.resolve();
+      if (!p) p = new Promise(function (res, rej) {
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+        s.onload = res; s.onerror = function () { p = null; rej(new Error("Grafik kütüphanesi yüklenemedi")); };
+        document.head.appendChild(s);
+      });
+      return p;
+    };
+  })();
+</script>
 <style>
   /* TEMA: nötr koyu zemin + tek vurgu rengi (Yeşil / Turuncu / Mor) */
 :root {
@@ -3538,7 +3553,7 @@ html{ color-scheme: dark; }
   }
   const rwSleep = (ms) => new Promise(r => setTimeout(() => r(null), ms));
   // Sorgu: önce sunucu; 4 sn'de gelmezse telefondaki kopya; o da boşsa en fazla 12 sn bekle
-  async function getDocs(q) {
+  async function getDocsNet(q) {
     const net = fsGetDocs(q).then(snap => { if (!(snap.metadata && snap.metadata.fromCache)) opsBump("r", Math.max(1, snap.size)); return { snap }; }, err => ({ err }));
     const fromCache = async () => { try { return await getDocsFromCache(q); } catch (e) { return null; } };
     if (!navigator.onLine) { const c = await fromCache(); if (c) return c; }
@@ -3548,6 +3563,44 @@ html{ color-scheme: dark; }
     const c = await fromCache(); if (c) { noteSlowNet(); return c; }
     if (r && r.err) throw r.err;
     throw new Error("unavailable: bağlantı zaman aşımı");
+  }
+  // --- OKUMA TASARRUFU ---
+  // Uygulamanın birçok bölümü aynı koleksiyonu (günlükler, antrenmanlar…) ayrı ayrı istiyor.
+  // Bir koleksiyon sunucudan tam okunduktan sonra QFRESH_MS boyunca tekrar sunucuya gidilmez:
+  // aynı oturumda bellekteki sonuç, sonraki açılışlarda telefondaki kopya kullanılır.
+  // Bu telefonda yapılan kayıtlar telefondaki kopyaya anında yazıldığı için sonuçlar hep günceldir.
+  const QFRESH_MS = 30 * 60000;
+  const QM = new Map(), QVER = new Map(), DFRESH = new Map();
+  let QF = {}; try { QF = JSON.parse(localStorage.getItem("kampQFresh") || "{}") || {}; } catch (e) {}
+  const qfSave = () => { try { localStorage.setItem("kampQFresh", JSON.stringify(QF)); } catch (e) {} };
+  const colKey = (q) => (q && q.type === "collection" && typeof q.path === "string") ? q.path : null;
+  const parentKey = (ref) => { const p = String((ref && ref.path) || ""); const i = p.lastIndexOf("/"); return i > 0 ? p.slice(0, i) : null; };
+  const memoSnap = (s) => ({ docs: s.docs, size: s.size, empty: s.empty, query: s.query, forEach: (f, t) => s.forEach(f, t), docChanges: (...a) => s.docChanges(...a), metadata: { fromCache: false, hasPendingWrites: !!(s.metadata && s.metadata.hasPendingWrites), fromMemo: true } });
+  function qTouch(ref, deleted) {
+    const k = parentKey(ref); if (!k) return;
+    QVER.set(k, (QVER.get(k) || 0) + 1);
+    if (deleted && QF[k]) { QF[k][1] = Math.max(0, QF[k][1] - 1); qfSave(); }
+  }
+  async function getDocs(q) {
+    const key = colKey(q);
+    if (!key) return getDocsNet(q);
+    const ver = QVER.get(key) || 0, m = QM.get(key);
+    if (m && m.p && m.ver === ver && Date.now() - m.t < 3000) return m.p; // aynı anda gelen istekler tek okumaya bağlanır
+    const f = QF[key];
+    if (f && Date.now() - f[0] < QFRESH_MS) {
+      if (m && m.snap && m.ver === ver) return m.snap;
+      try {
+        const c = await getDocsFromCache(q);
+        if (c && c.size >= f[1]) { const ms = memoSnap(c); QM.set(key, { snap: ms, ver }); return ms; }
+      } catch (e) { /* telefondaki kopya eksik: sunucudan al */ }
+    }
+    const p = getDocsNet(q).then(s => {
+      if (s && !(s.metadata && s.metadata.fromCache)) { QF[key] = [Date.now(), s.size]; qfSave(); QM.set(key, { snap: s, ver }); }
+      else if (QM.get(key) && QM.get(key).p === p) QM.delete(key);
+      return s;
+    }, e => { if (QM.get(key) && QM.get(key).p === p) QM.delete(key); throw e; });
+    QM.set(key, { p, ver, t: Date.now() });
+    return p;
   }
   function trackedWrite(p) {
     opsBump("w", 1);
@@ -3563,15 +3616,26 @@ html{ color-scheme: dark; }
     ]).finally(() => { answered = true; });
   }
   const setDoc = (...args) => {
-    const p = trackedWrite(fsSetDoc(...args));
+    const p = trackedWrite(fsSetDoc(...args)); qTouch(args[0]);
+    const dk = args[0] && args[0].path, de = dk && DFRESH.get(dk); if (de) de.ex = true;
     if (!String((args[0] && args[0].path) || "").endsWith("records/badges")) window.scheduleBadgeCheck && window.scheduleBadgeCheck();
     return p;
   };
-  const deleteDoc = (...args) => trackedWrite(fsDeleteDoc(...args));
+  const deleteDoc = (...args) => { const p = trackedWrite(fsDeleteDoc(...args)); qTouch(args[0], true); return p; };
 
   // Telefonda kopyası olmayan bir belge internetsizken istenirse hata yerine
   // "yok" döner; offlineMiss bayrağı sayesinde varsayılanlar üstüne yazılmaz.
   async function getDoc(ref) {
+    const pth = ref && ref.path, fr = pth && DFRESH.get(pth);
+    if (fr && Date.now() - fr.at < QFRESH_MS) {
+      try { return await getDocFromCache(ref); }
+      catch (e) { if (!fr.ex) return { id: ref.id, ref, exists: () => false, data: () => undefined, metadata: { fromCache: true } }; }
+    }
+    const s = await getDocNet(ref);
+    if (pth && s && !s.offlineMiss && !(s.metadata && s.metadata.fromCache)) DFRESH.set(pth, { at: Date.now(), ex: s.exists() });
+    return s;
+  }
+  async function getDocNet(ref) {
     const miss = () => ({ id: ref.id, ref, offlineMiss: true, exists: () => false, data: () => undefined, metadata: { fromCache: true } });
     const net = fsGetDoc(ref).then(snap => { if (!(snap.metadata && snap.metadata.fromCache)) opsBump("r", 1); return { snap }; }, err => ({ err }));
     const fromCache = async () => { try { return await getDocFromCache(ref); } catch (e) { return null; } };
@@ -3970,7 +4034,7 @@ html{ color-scheme: dark; }
     if(!auth.currentUser) return;
     const mySeq = ++dayLoadSeq; // hızlı gün değiştirmede geç gelen eski cevap ekrana yazılmasın
     clearFields();
-    document.getElementById("displayDate").innerText = "Yükleniyor...";
+    document.getElementById("displayDate").textContent = "Yükleniyor...";
     
     const [year, month, day] = dateStr.split('-');
     const selectedDate = new Date(year, month - 1, day);
@@ -4437,7 +4501,7 @@ saveBtn.addEventListener("click", async () => {
   // --- 2. VERİYİ HAZIRLA ---
   const payload = {
     date: logDateInput.value, 
-    campDay: campDayNumber.innerText.replace(/<[^>]*>?/gm, ''),
+    campDay: campDayNumber.textContent.replace(/<[^>]*>?/gm, ''),
     weight: document.getElementById("weightValue").value || "",
     bodyFat: document.getElementById("bodyFatValue").value || "",
     photoUrl: finalPhotoUrl || "",
@@ -4556,7 +4620,11 @@ saveBtn.addEventListener("click", async () => {
   function stDestroy() { ST.charts.forEach(c => { try { c.destroy(); } catch (e) {} }); ST.charts = []; }
   function stChart(id, cfg) {
     const el = document.getElementById(id);
-    if (!el || typeof Chart === "undefined") return null;
+    if (!el) return null;
+    if (typeof Chart === "undefined") {
+      if (!ST.chartWait) { ST.chartWait = true; window.loadChartLib().then(() => { ST.chartWait = false; if (ST.all) stRender(); }, () => { ST.chartWait = false; }); }
+      return null;
+    }
     const c = new Chart(el, cfg);
     ST.charts.push(c);
     return c;
@@ -4628,7 +4696,9 @@ saveBtn.addEventListener("click", async () => {
     status.textContent = "Veriler yükleniyor...";
     try {
       ST.loading = stFetchAll();
+      const chartLib = window.loadChartLib().catch(() => {});
       ST.all = await ST.loading;
+      await chartLib;
       if (ST.range === "all") stSetRange("all"); // ilk kayıt tarihine göre
       status.textContent = "";
       stRender();
@@ -5435,7 +5505,7 @@ saveBtn.addEventListener("click", async () => {
     if(!auth.currentUser) return;
     const container = document.getElementById("prayerListContainer");
     const hint = document.getElementById("prayerLogDateHint");
-    if (hint) hint.innerText = document.getElementById("displayDate").innerText;
+    if (hint) hint.innerText = document.getElementById("displayDate").textContent;
     container.innerHTML = "<p style='color: var(--ink-faint); font-size: 12px; text-align: center;'>Yükleniyor...</p>";
 
     try {
@@ -5494,7 +5564,7 @@ saveBtn.addEventListener("click", async () => {
     const wh = document.getElementById("prayerWeekHint"); if (wh) wh.textContent = `${weekTotal} / 35`;
     const done = PRAYER_TIMES.filter(p => dailyCheckedPrayers.includes(p.id)).length;
     const eb = document.getElementById("prayerEyebrow");
-    if (eb) eb.textContent = `${selDate === todayLocalStr() ? "Bugün" : document.getElementById("displayDate").innerText} · ${done}/5`;
+    if (eb) eb.textContent = `${selDate === todayLocalStr() ? "Bugün" : document.getElementById("displayDate").textContent} · ${done}/5`;
   }
 
   window.togglePrayerState = function(id) {
@@ -6190,6 +6260,8 @@ saveBtn.addEventListener("click", async () => {
       const weightData = points.map(p => p.weight);
       const repsData = points.map(p => p.reps);
 
+      await window.loadChartLib().catch(() => {});
+      if (typeof Chart === "undefined") return;
       if (window.prExChart) window.prExChart.destroy();
       window.prExChart = new Chart(document.getElementById('prExerciseChart'), {
         type: 'line',
@@ -6226,7 +6298,7 @@ saveBtn.addEventListener("click", async () => {
     document.getElementById("toggleEditBtn").style.color = "var(--ink-dim)";
     document.getElementById("toggleEditBtn").style.borderColor = "var(--line-soft)";
     const container = document.getElementById("todaysWorkoutLog");
-    document.getElementById("hypLogDateHint").innerText = document.getElementById("displayDate").innerText;
+    document.getElementById("hypLogDateHint").innerText = document.getElementById("displayDate").textContent;
     container.innerHTML = "<p style='color: var(--ink-faint); font-size: 12px; text-align: center;'>Veriler Çekiliyor...</p>";
 
     try {
@@ -6258,7 +6330,7 @@ saveBtn.addEventListener("click", async () => {
       document.getElementById("hypSumSets").textContent = setCount;
       document.getElementById("hypSumEx").textContent = exs.length;
       const eb = document.getElementById("hypEyebrow");
-      if (eb) eb.textContent = (document.getElementById("dayEyebrow").textContent || "").split("·")[0].trim() + " · " + document.getElementById("displayDate").innerText;
+      if (eb) eb.textContent = (document.getElementById("dayEyebrow").textContent || "").split("·")[0].trim() + " · " + document.getElementById("displayDate").textContent;
       if(exs.length > 0) {
         let html = "";
         exs.forEach((ex, index) => {
@@ -6383,7 +6455,7 @@ saveBtn.addEventListener("click", async () => {
     if(!auth.currentUser) return;
     const container = document.getElementById("todaysCardioLog");
     const hint = document.getElementById("cardioLogDateHint");
-    if (hint) hint.innerText = document.getElementById("displayDate").innerText;
+    if (hint) hint.innerText = document.getElementById("displayDate").textContent;
     container.innerHTML = "<p style='color: var(--ink-faint); font-size: 12px; text-align: center;'>Yükleniyor...</p>";
 
     try {
@@ -6818,6 +6890,8 @@ saveBtn.addEventListener("click", async () => {
       }
 
       // Grafiği Ateşle
+      await window.loadChartLib().catch(() => {});
+      if (typeof Chart === "undefined") return;
       if(window.msrChart) window.msrChart.destroy();
       window.msrChart = new Chart(document.getElementById('measureChart'), {
         type: 'line',
@@ -6869,7 +6943,7 @@ function renderPPEverywhere() {
   const main = ppState.active[0] || "";
   // Menüdeki ana foto + etrafındakiler
   mainPPBtn.style.backgroundImage = main ? `url('${main}')` : "none";
-  mainPPBtn.textContent = main ? "" : ((document.getElementById("topUsername").innerText || "?").charAt(0));
+  mainPPBtn.textContent = main ? "" : ((document.getElementById("topUsername").textContent || "?").charAt(0));
   ppContainer.querySelectorAll(".sub-pp").forEach(el => el.remove());
   ppState.active.slice(1, PP_MAX_ACTIVE).forEach(url => {
     const sub = document.createElement("div");
@@ -7416,8 +7490,8 @@ const escHTML = (t) => String(t || "").replace(/[&<>"']/g, c => ({ "&": "&amp;",
 async function loadStudyData() {
   if (!auth.currentUser) return;
   const sel = logDateInput.value;
-  document.getElementById("studyEyebrow").textContent = (document.getElementById("dayEyebrow").textContent || "").split("·")[0].trim() + " · " + displayDate.innerText;
-  document.getElementById("studyManualHint").textContent = displayDate.innerText;
+  document.getElementById("studyEyebrow").textContent = (document.getElementById("dayEyebrow").textContent || "").split("·")[0].trim() + " · " + displayDate.textContent;
+  document.getElementById("studyManualHint").textContent = displayDate.textContent;
   try {
     const days = await fetchStudyWeek(sel);
     if (sel !== logDateInput.value) return;
@@ -8198,7 +8272,7 @@ async function calculateEfficiency() {
   const bestExercise = document.getElementById("bestExercise");
   const totalVolume = document.getElementById("totalVolume");
 
-  efficiencyDate.textContent = document.getElementById("displayDate").innerText;
+  efficiencyDate.textContent = document.getElementById("displayDate").textContent;
 
   try {
     // 1. BUGÜNÜN ANTRENMANINI ÇEK
@@ -8937,7 +9011,7 @@ if (themeToggle) {
     bcAlt = null;
     document.getElementById("bcTitle").textContent = "Barkod okut";
     const ds = logDateInput.value;
-    document.getElementById("bcEyebrow").textContent = ds === todayLocalStr() ? "Bugüne eklenecek" : `${document.getElementById("displayDate").innerText} gününe eklenecek`;
+    document.getElementById("bcEyebrow").textContent = ds === todayLocalStr() ? "Bugüne eklenecek" : `${document.getElementById("displayDate").textContent} gününe eklenecek`;
     bcModal.classList.add("is-active");
     document.body.style.overflow = "hidden";
     document.getElementById("bcManual").value = "";
