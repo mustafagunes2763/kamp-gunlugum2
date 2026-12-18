@@ -1521,7 +1521,7 @@ html{ color-scheme: dark; }
 .bk-hero .bk-cover{ box-shadow:0 12px 30px rgba(0,0,0,.45); }
 @media (prefers-reduced-motion: reduce){ .sg-pill{ transition:opacity .2s; } .skl{ animation:none; } .kd-bd{ transition:none; } }
 /* --- Takvim (kitap / film & dizi) --- */
-.ac-mode{ display:grid; grid-template-columns:1fr 1fr; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:12px; }
+.ac-mode{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:12px; }
 .ac-mode button{ border:none; background:none; color:var(--ink-dim); font:600 13px var(--font-display); padding:8px 0; border-radius:9px; cursor:pointer; }
 .ac-mode button[aria-pressed="true"]{ background:#1F2533; color:var(--ink); }
 .ac-btn{ gap:6px; }
@@ -1568,6 +1568,19 @@ html{ color-scheme: dark; }
 .ac-bar .cap{ position:absolute; top:0; bottom:0; background:var(--c); }
 .ac-bar em{ position:relative; box-sizing:border-box; max-width:100%; padding-right:4px; font:600 11px var(--font-display); font-style:normal; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ac-bar.drop{ opacity:.45; }
+.ac-sw{ touch-action:pan-y; will-change:auto; }
+.ac-yr{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px 10px; margin-top:2px; }
+.ac-ym{ display:flex; flex-direction:column; gap:5px; min-width:0; padding:6px; margin:-6px; border:0; border-radius:10px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ac-ym:active:not(:disabled){ background:var(--panel-2); }
+.ac-ym:disabled{ opacity:.45; cursor:default; }
+.ac-ymh{ display:flex; justify-content:space-between; align-items:baseline; gap:4px; font-size:11.5px; font-weight:600; color:var(--ink-dim); }
+.ac-ymh small{ font:600 10px var(--font-mono); color:var(--ink-faint); }
+.ac-ym.cur .ac-ymh{ color:var(--ink); }
+.ac-yg{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:2px; }
+.ac-yg i{ aspect-ratio:1; border-radius:2.5px; background:var(--panel-2); }
+.ac-yg i.e{ background:none; }
+.ac-yg i.f{ opacity:.4; }
+.ac-yg i.t{ box-shadow:0 0 0 1.5px var(--ink); }
 /* --- Diziler --- */
 .fm-kind{ grid-template-columns:1fr 1fr !important; }
 .fm-kind button small{ font-family:var(--font-mono); font-size:11px; font-weight:500; opacity:.65; margin-left:6px; }
@@ -13326,7 +13339,8 @@ if (themeToggle) {
 
   // ====== TAKVİM: Kitaplar (okuma bantları) ve Film & Dizi (izleme kareleri), haftalık / aylık ======
   const AC = { mode: { bk: "week", fm: "week" }, ref: { bk: null, fm: null }, sel: { bk: null, fm: null }, pop: null };
-  try { const m = JSON.parse(localStorage.getItem("acMode") || "{}"); ["bk", "fm"].forEach(k => { if (m[k] === "month" || m[k] === "week") AC.mode[k] = m[k]; }); } catch (e) {}
+  try { const m = JSON.parse(localStorage.getItem("acMode") || "{}"); ["bk", "fm"].forEach(k => { if (["week", "month", "year"].includes(m[k])) AC.mode[k] = m[k]; }); } catch (e) {}
+  const AC_MS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   const AC_FILM = "#B9A8FF", AC_SER = "#3DDC97";
   const AC_BK = ["#6BA8FF", "#FFB46B", "#FF8FA3", "#5BD6E6", "#FFD66B", "#9B8CFF"];
   const AC_WD = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
@@ -13336,6 +13350,10 @@ if (themeToggle) {
   const acMin = (r) => { const m = String(r || "").match(/(\d+)\s*min/i); return m ? parseInt(m[1]) : 0; };
   function acPeriod(kind) {
     const t = todayLocalStr(), ref = AC.ref[kind] || t;
+    if (AC.mode[kind] === "year") {
+      const y = ref.slice(0, 4);
+      return { a: y + "-01-01", b: y + "-12-31", from: y + "-01-01", to: y + "-12-31", lbl: y, sub: y === t.slice(0, 4) ? "Bu yıl" : "" };
+    }
     if (AC.mode[kind] === "week") {
       const a = acMon(ref), b = shiftDateStr(a, 6);
       const lbl = acMon(t) === a ? "Bu hafta" : (a.slice(5, 7) === b.slice(5, 7) ? `${parseInt(a.slice(8))}–${acDM(b)}` : `${acDM(a)} – ${acDM(b)}`);
@@ -13390,6 +13408,67 @@ if (themeToggle) {
     document.body.appendChild(m);
     m.addEventListener("click", (e) => { if (e.target === m) acClose(); });
     document.getElementById("acPopClose").addEventListener("click", acClose);
+    // Sağa / sola kaydırma: parmağı takip eder, yeterince kayınca önceki / sonraki döneme geçer
+    const body = document.getElementById("acPopBody");
+    let S = null;
+    body.addEventListener("pointerdown", (e) => {
+      const sw = e.target.closest(".ac-sw");
+      if (!sw || !AC.pop || AC.busy || (e.pointerType === "mouse" && e.button !== 0)) return;
+      S = { x: e.clientX, y: e.clientY, id: e.pointerId, sw, dx: 0, lock: null, w: sw.offsetWidth || 300, t0: performance.now() };
+    });
+    body.addEventListener("pointermove", (e) => {
+      if (!S || e.pointerId !== S.id) return;
+      const dx = e.clientX - S.x, dy = e.clientY - S.y;
+      if (!S.lock) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        S.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+        if (S.lock === "x") { try { S.sw.setPointerCapture(e.pointerId); } catch (_) {} S.sw.style.transition = "none"; }
+      }
+      if (S.lock !== "x") return;
+      const v = dx < 0 && !acCanNext(AC.pop) ? dx / 4 : dx; // ileride dönem yoksa direnç
+      S.dx = dx;
+      S.sw.style.transform = `translateX(${v}px)`;
+      S.sw.style.opacity = String(1 - Math.min(Math.abs(v) / S.w, 1) * 0.55);
+    });
+    const end = (e) => {
+      if (!S || e.pointerId !== S.id) return;
+      const st = S; S = null;
+      if (st.lock !== "x") return;
+      AC.swipeAt = Date.now();
+      const dir = st.dx < 0 ? 1 : -1, fast = performance.now() - st.t0 < 280 && Math.abs(st.dx) > 35;
+      if (e.type === "pointerup" && (Math.abs(st.dx) > Math.min(70, st.w * 0.22) || fast) && (dir < 0 || acCanNext(AC.pop))) acGo(AC.pop, dir, st.dx < 0 && !acCanNext(AC.pop) ? st.dx / 4 : st.dx);
+      else { st.sw.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s"; st.sw.style.transform = ""; st.sw.style.opacity = ""; }
+    };
+    body.addEventListener("pointerup", end);
+    body.addEventListener("pointercancel", end);
+    // Kaydırmanın sonundaki dokunuş bir güne tıklama sayılmasın
+    body.addEventListener("click", (e) => { if (AC.swipeAt && Date.now() - AC.swipeAt < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+  // Önceki / sonraki dönem (düğmeler ve kaydırma aynı yolu kullanır)
+  function acCanNext(kind) { return !!kind && acPeriod(kind).b < todayLocalStr(); }
+  function acShift(kind, dir) {
+    const p = acPeriod(kind), m = AC.mode[kind];
+    if (dir > 0 && !acCanNext(kind)) return false;
+    AC.ref[kind] = m === "week" ? shiftDateStr(p.a, 7 * dir)
+      : m === "year" ? `${parseInt(p.a.slice(0, 4)) + dir}-06-15`
+      : (dir > 0 ? shiftDateStr(p.b, 1) : shiftDateStr(p.a, -1)).slice(0, 8) + "15";
+    AC.sel[kind] = null;
+    return true;
+  }
+  function acGo(kind, dir, fromX) {
+    const box = document.getElementById("acPopBody"), sw = box && box.querySelector(".ac-sw");
+    if (AC.busy) { acShift(kind, dir); return; } // geçiş sürerken ikinci kaydırma: bitince en sonuncusu çizilir
+    if (!acShift(kind, dir)) return;
+    if (!sw || !sw.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { acRender(kind); return; }
+    const W = sw.offsetWidth || 300;
+    AC.busy = true;
+    const out = sw.animate([{ transform: `translateX(${fromX || 0}px)`, opacity: parseFloat(sw.style.opacity || 1) }, { transform: `translateX(${-dir * W * 0.7}px)`, opacity: 0 }], { duration: 140, easing: "ease-in", fill: "forwards" });
+    out.onfinish = () => {
+      AC.busy = false;
+      acRender(kind);
+      const n = box.querySelector(".ac-sw");
+      if (n) n.animate([{ transform: `translateX(${dir * W * 0.35}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" });
+    };
   }
   function acOpen(kind) {
     acEnsure(); AC.pop = kind; AC.sel[kind] = null; AC.ref[kind] = null;
@@ -13409,7 +13488,7 @@ if (themeToggle) {
     const pop = document.getElementById("acPop");
     if (!pop || AC.pop !== kind) return;
     const boxes = [document.getElementById("acPopBody")];
-    const html = kind === "bk" ? acBkHTML() : acFmHTML();
+    const html = acHead(kind) + `<div class="ac-sw">${AC.mode[kind] === "year" ? acYearHTML(kind) : kind === "bk" ? acBkHTML() : acFmHTML()}</div>`;
     boxes.forEach(box => {
       box.innerHTML = html;
       box.querySelectorAll("[data-acm]").forEach(b => b.addEventListener("click", () => {
@@ -13419,9 +13498,14 @@ if (themeToggle) {
       }));
       box.querySelectorAll("[data-acnav]").forEach(b => b.addEventListener("click", () => {
         if (b.disabled) return;
-        const p = acPeriod(kind), dir = parseInt(b.dataset.acnav);
-        AC.ref[kind] = AC.mode[kind] === "week" ? shiftDateStr(p.a, 7 * dir) : (dir > 0 ? shiftDateStr(p.b, 1) : shiftDateStr(p.a, -1)).slice(0, 8) + "15";
-        AC.sel[kind] = null; acRender(kind);
+        acGo(kind, parseInt(b.dataset.acnav));
+      }));
+      // Yıllık görünümde bir aya dokununca o ay açılır
+      box.querySelectorAll("[data-acym]").forEach(b => b.addEventListener("click", () => {
+        AC.mode[kind] = "month"; AC.ref[kind] = b.dataset.acym + "-15"; AC.sel[kind] = null;
+        acRender(kind);
+        const n = box.querySelector(".ac-sw");
+        if (n && n.animate) n.animate([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" });
       }));
       box.querySelectorAll("[data-acd]").forEach(b => b.addEventListener("click", () => {
         const d = b.dataset.acd; AC.sel[kind] = AC.sel[kind] === d ? null : d; acRender(kind);
@@ -13431,13 +13515,84 @@ if (themeToggle) {
       box.querySelectorAll("[data-acsr]").forEach(b => b.addEventListener("click", () => { acClose(); srOpen(b.dataset.acsr); }));
     });
   }
-  function acHead(kind, title, color) {
+  function acHead(kind) {
     const p = acPeriod(kind), t = todayLocalStr(), m = AC.mode[kind];
-    return `<div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Haftalık</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Aylık</button></div>
-      <div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${m === "week" ? "hafta" : "ay"}">‹</button>
+    const unit = m === "week" ? "hafta" : m === "year" ? "yıl" : "ay";
+    return `<div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Haftalık</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Aylık</button><button type="button" data-acm="year" aria-pressed="${m === "year"}">Yıllık</button></div>
+      <div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${unit}">‹</button>
         <div><b>${p.lbl}</b>${p.sub ? `<span>${p.sub}</span>` : ""}</div>
-        <button type="button" data-acnav="1" aria-label="Sonraki ${m === "week" ? "hafta" : "ay"}"${p.b >= t ? " disabled" : ""}>›</button></div>
-      <div class="ac-wd">${AC_WD.map(w => `<span>${w}</span>`).join("")}</div>`;
+        <button type="button" data-acnav="1" aria-label="Sonraki ${unit}"${p.b >= t ? " disabled" : ""}>›</button></div>`;
+  }
+  const acWdRow = () => `<div class="ac-wd">${AC_WD.map(w => `<span>${w}</span>`).join("")}</div>`;
+
+  // --- 12 aylık görünüm: her ay küçük bir takvim; aya dokununca o ay açılır ---
+  function acYearHTML(kind) {
+    const p = acPeriod(kind), t = todayLocalStr(), y = p.a.slice(0, 4);
+    const fm = kind === "fm";
+    const W = fm ? acWatch(p.a, p.b) : null;
+    const R = fm ? [] : acBooks(p.a, p.b);
+    if (!fm) { const le = []; R.forEach(r => { let l = le.findIndex(e => e < r.s); if (l < 0) { l = le.length; le.push(""); } le[l] = r.e; r.lane = l; }); }
+    const PG = {}; R.forEach(r => { PG[r.x.id] = acPages(r.x); });
+    const cellBg = (d) => {
+      if (fm) {
+        const w = W[d]; if (!w) return "";
+        const nf = w.f.length, ne = w.e.length, ga = Math.round(180 + 75 * Math.min(ne, 4) / 4).toString(16).padStart(2, "0");
+        return nf && ne ? `linear-gradient(135deg, ${AC_FILM} 0 50%, ${AC_SER}${ga} 50% 100%)` : nf ? AC_FILM : `${AC_SER}${ga}`;
+      }
+      const act = R.filter(r => r.s <= d && r.e >= d).sort((a, b) => a.lane - b.lane).slice(0, 3);
+      if (!act.length) return "";
+      const seg = act.map(r => { const c = acColor(r.x); return d === r.s || (r.fin && d === r.e) ? c : c + (r.drop ? "40" : "70"); });
+      return seg.length === 1 ? seg[0] : `linear-gradient(180deg, ${seg.map((c, i) => `${c} ${(i * 100 / seg.length).toFixed(1)}% ${((i + 1) * 100 / seg.length).toFixed(1)}%`).join(", ")})`;
+    };
+    const months = [];
+    for (let mo = 1; mo <= 12; mo++) {
+      const ym = `${y}-${String(mo).padStart(2, "0")}`, first = ym + "-01", nd = new Date(+y, mo, 0).getDate();
+      const lead = (bkD(first).getDay() + 6) % 7, fut = first > t;
+      let cells = "<i class=\"e\"></i>".repeat(lead), cnt = 0;
+      for (let d = 1; d <= nd; d++) {
+        const ds = `${ym}-${String(d).padStart(2, "0")}`, bg = ds > t ? "" : cellBg(ds);
+        if (fm && W[ds] && ds <= t) cnt += W[ds].f.length + W[ds].e.length;
+        cells += `<i class="${ds > t ? "f" : ""}${ds === t ? " t" : ""}"${bg ? ` style="background:${bg}"` : ""}></i>`;
+      }
+      if (!fm) cnt = R.filter(r => r.fin && !r.drop && r.e.slice(0, 7) === ym).length;
+      const badge = cnt ? (fm ? `<small>${cnt}</small>` : `<small>✓${cnt}</small>`) : "";
+      months.push(`<button type="button" class="ac-ym${fut ? " fut" : ""}${ym === t.slice(0, 7) ? " cur" : ""}" data-acym="${ym}"${fut ? " disabled" : ""} aria-label="${AC_MS[mo - 1]} ${y}${cnt ? (fm ? `, ${cnt} film ya da bölüm` : `, ${cnt} kitap bitti`) : ""}"><span class="ac-ymh">${AC_MS[mo - 1]}${badge}</span><span class="ac-yg">${cells}</span></button>`);
+    }
+    const inY = (d) => d >= p.a && d <= p.b && d <= t;
+    const rows = [];
+    let det = "";
+    if (fm) {
+      const ds = Object.keys(W).filter(inY);
+      const nf = sum(ds.map(d => W[d].f.length)), ne = sum(ds.map(d => W[d].e.length));
+      const bySer = {}; ds.forEach(d => W[d].e.forEach(o => { (bySer[o.x.id] = bySer[o.x.id] || { x: o.x, n: 0 }).n++; }));
+      const mins = sum(ds.flatMap(d => [...W[d].f.map(f => acMin(f.runtime)), ...W[d].e.map(o => acMin(o.x.runtime))]));
+      rows.push([y, nf || ne ? [nf ? `${nf} film` : "", ne ? `${ne} bölüm · ${Object.keys(bySer).length} dizi` : ""].filter(Boolean).join(" · ") : "henüz yok"]);
+      if (mins >= 60) rows.push(["İzleme süresi", `yaklaşık ${Math.round(mins / 60).toLocaleString("tr-TR")} saat`]);
+      if (ds.length) rows.push(["İzlediğin gün", `${ds.length} gün`]);
+      const pm = {}; ds.forEach(d => { const k = +d.slice(5, 7); pm[k] = (pm[k] || 0) + W[d].f.length + W[d].e.length; });
+      const best = Object.entries(pm).sort((a, b) => b[1] - a[1])[0];
+      if (best && Object.keys(pm).length > 1) rows.push(["En çok izlediğin ay", `${bkD(`${y}-${String(best[0]).padStart(2, "0")}-01`).toLocaleDateString("tr-TR", { month: "long" })} · ${best[1]}`]);
+      const top = Object.values(bySer).sort((a, b) => b.n - a.n).slice(0, 5);
+      if (top.length) det = `<div class="ac-det"><div class="ac-dh">En çok izlediğin diziler</div>${top.map(o => `<button type="button" class="ac-it" data-acsr="${o.x.id}"><i style="background:${AC_SER};"></i><span><b>${escHTML(o.x.title)}</b><small>${o.n} bölüm</small></span></button>`).join("")}</div>`;
+    } else {
+      const all = Object.values(BK.books || {});
+      const fin = all.filter(x => x.status === "done" && x.endDate && inY(x.endDate)).length;
+      const beg = all.filter(x => x.startDate && inY(x.startDate)).length;
+      const pm = {}; let pages = 0; const rd = new Set();
+      Object.values(PG).forEach(o => Object.entries(o).forEach(([d, v]) => { if (inY(d)) { pages += v; rd.add(d); const k = +d.slice(5, 7); pm[k] = (pm[k] || 0) + v; } }));
+      rows.push([y, [fin ? `${fin} kitap bitti` : "", beg ? `${beg} kitaba başladın` : ""].filter(Boolean).join(" · ") || (R.length ? "okuma sürüyor" : "kitap yok")]);
+      if (pages) rows.push(["Okunan sayfa", `${pages.toLocaleString("tr-TR")} sayfa · ${rd.size} gün`]);
+      const best = Object.entries(pm).sort((a, b) => b[1] - a[1])[0];
+      if (best && Object.keys(pm).length > 1) rows.push(["En çok okuduğun ay", `${bkD(`${y}-${String(best[0]).padStart(2, "0")}-01`).toLocaleDateString("tr-TR", { month: "long" })} · ${best[1].toLocaleString("tr-TR")} sayfa`]);
+      if (R.length) det = `<div class="ac-det"><div class="ac-dh">Kitaplar</div>${R.map(r => {
+        const ev = r.fin ? `${acDM(r.s)} – ${acDM(r.e)}${r.drop ? " · bıraktın" : ""}` : `${acDM(r.s)} başladın · sürüyor`;
+        return `<button type="button" class="ac-it" data-acbk="${r.x.id}"><i style="background:${acColor(r.x)};"></i><span><b>${escHTML(r.x.title)}</b><small>${ev}</small></span></button>`;
+      }).join("")}</div>`;
+    }
+    const lg = fm
+      ? `<span><i style="background:${AC_FILM};"></i>film</span><span><i style="background:${AC_SER};"></i>dizi bölümü</span><span><i style="background:linear-gradient(135deg, ${AC_FILM} 50%, ${AC_SER} 50%);"></i>ikisi</span>`
+      : `<span><i style="background:${AC_BK[0]};"></i>başladığın / bitirdiğin gün</span><span><i style="background:${AC_BK[0]}70;"></i>okuduğun günler · her renk bir kitap</span>`;
+    return `<div class="ac-yr">${months.join("")}</div><div class="ac-lg">${lg}</div><p class="k14-hint" style="margin:8px 2px 0;">Bir aya dokun, o ay açılsın.</p>${acKV(rows)}${det}`;
   }
   const acKV = (rows) => rows.length ? `<div class="ct-kv ac-kv">${rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}</div>` : "";
 
@@ -13475,7 +13630,7 @@ if (themeToggle) {
     if (mins >= 30) rows.push(["İzleme süresi", `yaklaşık ${mins >= 90 ? Math.round(mins / 60) + " saat" : mins + " dk"}`]);
     const days2 = inP.filter(d => W[d].f.length || W[d].e.length).length;
     if (days2) rows.push(["İzlediğin gün", `${days2} gün`]);
-    return acHead(kind, "İzleme takvimi", AC_SER) + `<div class="ac-grid${wk ? " wk" : ""}">${cells}</div>
+    return acWdRow() + `<div class="ac-grid${wk ? " wk" : ""}">${cells}</div>
       <div class="ac-lg"><span><i style="background:${AC_FILM};"></i>film</span><span><i style="background:${AC_SER};"></i>dizi bölümü</span><span><i style="background:linear-gradient(135deg, ${AC_FILM} 50%, ${AC_SER} 50%);"></i>ikisi</span></div>
       ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün ne izlediğin çıksın.</p>` : ""}${acKV(rows)}`;
   }
@@ -13528,7 +13683,7 @@ if (themeToggle) {
     const rows = [];
     rows.push([wk ? "Bu hafta" : p.lbl.split(" ")[0], [fin ? `${fin} kitap bitti` : "", beg ? `${beg} kitaba başladın` : ""].filter(Boolean).join(" · ") || (R.length ? "okuma sürüyor" : "kitap yok")]);
     if (pages) rows.push(["Okunan sayfa", `${pages.toLocaleString("tr-TR")} sayfa · ${rdays} gün`]);
-    return acHead(kind, "Okuma takvimi", AC_BK[0]) + `<div class="ac-wkrows">${rowsHTML.join("")}</div>
+    return acWdRow() + `<div class="ac-wkrows">${rowsHTML.join("")}</div>
       ${laneEnd.length > maxL ? `<p class="k14-hint" style="margin:6px 2px 0;">Aynı anda ${laneEnd.length} kitap var, ilk ${maxL} tanesi çizildi.</p>` : ""}
       <div class="ac-lg"><span><i style="background:${AC_BK[0]};"></i>başladığın / bitirdiğin gün</span><span><i style="background:${AC_BK[0]}55;"></i>okuduğun günler</span></div>
       ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün hangi kitapları okuduğun çıksın.</p>` : ""}${acKV(rows)}`;
