@@ -1136,6 +1136,29 @@ html{ color-scheme: dark; }
 .wd-pop{ z-index:205 !important; align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 .wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
 .wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
+/* --- Halı saha: form ve seriler --- */
+.mf-form{ display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:4px; align-items:start; }
+.mf-c{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; animation:wsPop .4s cubic-bezier(.34,1.56,.64,1) both; animation-delay:calc(var(--i) * 45ms); }
+.mf-r{ width:100%; max-width:30px; aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font:700 12px var(--font-display); color:#0A0C14; }
+.mf-r.G{ background:#3DDC97; } .mf-r.B{ background:#FFD66B; } .mf-r.M{ background:#FF6B81; }
+.mf-c.now .mf-r{ box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+.mf-s{ font:600 9px var(--font-mono); color:var(--ink-faint); white-space:nowrap; }
+.mf-ga{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px; min-height:5px; }
+.mf-ga i, .mf-lg i{ display:inline-block; width:5px; height:5px; border-radius:50%; background:#FFD66B; }
+.mf-ga i.a, .mf-lg i.a{ background:none; box-shadow:inset 0 0 0 1.3px #B9A8FF; }
+.mf-lg{ grid-column:1 / -1; display:flex; justify-content:flex-end; gap:10px; font-size:10.5px; color:var(--ink-faint); margin-top:2px; }
+.mf-lg i{ margin-right:4px; vertical-align:1px; }
+.mf-streaks{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.mf-t{ padding:12px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; animation:wsUp .45s .35s both; }
+.mf-t b{ font:800 26px var(--font-display); line-height:1; display:flex; align-items:center; gap:4px; }
+.mf-t span{ font-size:12px; color:var(--ink-dim); }
+.mf-t small{ font-size:11px; color:var(--ink-faint); margin-top:2px; }
+.mf-t.ok b, .mf-t.hot b{ color:#3DDC97; } .mf-t.mid b{ color:#FFD66B; } .mf-t.bad b{ color:#FF8FA3; }
+.mf-t.hot{ border-color:rgba(255,140,60,.45); background:linear-gradient(160deg, rgba(255,120,40,.12), var(--panel-2) 60%); }
+.mf-fire{ font-size:18px; display:inline-block; transform-origin:50% 90%; animation:mfFire 1.4s ease-in-out 4; }
+@keyframes mfFire{ 0%,100%{ transform:scale(1) rotate(-3deg); } 50%{ transform:scale(1.15, 1.22) rotate(3deg); } }
+.mf-rec{ margin-top:12px; }
+@media (prefers-reduced-motion: reduce){ .mf-c, .mf-t, .mf-fire{ animation:none; } }
 /* --- Kas haritası --- */
 .kd-mm{ display:flex; justify-content:center; gap:26px; }
 .kd-mm > div{ display:flex; flex-direction:column; align-items:center; gap:4px; }
@@ -3874,6 +3897,12 @@ html{ color-scheme: dark; }
           </div>
         </section>
 
+        <!-- FORM VE SERİLER -->
+        <section class="card" id="mfCard" hidden>
+          <div class="card-head"><div class="tag"><span class="dot" style="background:#FFD66B;"></span><h2>Form ve seriler</h2></div><span class="hint" id="mfHint">son 10 maç</span></div>
+          <div class="card-body"><div class="mf-form" id="mfForm"></div><div class="mf-streaks" id="mfStreaks"></div><div class="ct-kv mf-rec" id="mfRec"></div></div>
+        </section>
+
         <!-- MAÇ GİRİŞİ -->
         <section class="card">
           <div class="card-head">
@@ -6437,6 +6466,58 @@ saveBtn.addEventListener("click", async () => {
     set("mSeasonGoals", goals); set("mSeasonAst", assists);
     set("mSeasonGA", t ? ((goals + assists) / t).toFixed(1) : "—");
     set("matchEyebrow", t ? `${t} maç · %${Math.round(w / t * 100)} galibiyet` : "Maçlar");
+    mfRender(allMatches);
+  }
+
+  // --- FORM VE SERİLER: sadece girilen verilerden (skor, gol, asist) ---
+  function mfRender(allMatches) {
+    const card = document.getElementById("mfCard"); if (!card) return;
+    const n0 = (v) => parseInt(v) || 0;
+    const M = allMatches.filter(m => m.played !== false && m.date)
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || "") || (a.loggedAt || 0) - (b.loggedAt || 0))
+      .map(m => { const su = n0(m.scoreUs), sr = n0(m.scoreRival); return { m, su, sr, r: su > sr ? "G" : su < sr ? "M" : "B", g: n0(m.myGoals), a: n0(m.myAssists) }; });
+    card.hidden = M.length < 2;
+    if (M.length < 2) return;
+    const dd = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    // Form şeridi: son 10 maç (eskiden yeniye)
+    const last = M.slice(-10);
+    document.getElementById("mfHint").textContent = `son ${last.length} maç`;
+    document.getElementById("mfForm").innerHTML = last.map((x, i) => `<div class="mf-c${i === last.length - 1 ? " now" : ""}" style="--i:${i}" title="${dd(x.m.date)} · ${x.su}–${x.sr}${x.g ? ` · ${x.g} gol` : ""}${x.a ? ` · ${x.a} asist` : ""}">
+        <span class="mf-r ${x.r}">${x.r}</span><span class="mf-s">${x.su}–${x.sr}</span>
+        <span class="mf-ga">${"<i></i>".repeat(Math.min(4, x.g))}${"<i class=\"a\"></i>".repeat(Math.min(3, x.a))}</span></div>`).join("")
+      + `<div class="mf-lg"><span><i></i>gol</span><span><i class="a"></i>asist</span></div>`;
+    // Süren seriler (son maçtan geriye)
+    const run = (pred) => { let k = 0; for (let i = M.length - 1; i >= 0 && pred(M[i]); i--) k++; return k; };
+    const since = (pred) => { for (let i = M.length - 1, k = 0; i >= 0; i--, k++) if (pred(M[i])) return k; return null; };
+    const lr = M[M.length - 1].r, win = run(x => x.r === "G"), unb = run(x => x.r !== "M"), winless = run(x => x.r !== "G");
+    const gol = run(x => x.g > 0), ga = run(x => x.g + x.a > 0), sg = since(x => x.g > 0);
+    const tile = (v, k, sub, cls) => `<div class="mf-t ${cls || ""}"><b>${v}${cls === "hot" ? `<span class="mf-fire" aria-hidden="true">🔥</span>` : ""}</b><span>${k}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    const T = [];
+    if (lr === "G") T.push(tile(win, win > 1 ? "maçtır kazanıyorsun" : "son maçı kazandın", unb > win ? `${unb} maçtır yenilmiyorsun` : "", win >= 3 ? "hot" : "ok"));
+    else if (lr === "B") T.push(tile(unb, unb > 1 ? "maçtır yenilmiyorsun" : "son maç berabere", winless > 1 ? `${winless} maçtır kazanamıyorsun` : "", "mid"));
+    else T.push(tile(winless, winless > 1 ? "maçtır kazanamıyorsun" : "son maçı kaybettin", "", "bad"));
+    if (gol) T.push(tile(gol, gol > 1 ? "maçtır gol atıyorsun" : "son maçta gol attın", ga > gol ? `${ga} maçtır gol ya da asist` : "", gol >= 3 ? "hot" : "ok"));
+    else if (ga) T.push(tile(ga, ga > 1 ? "maçtır gol ya da asist" : "son maçta asist yaptın", sg != null ? `son golün ${sg} maç önce` : "", ga >= 3 ? "hot" : "ok"));
+    else T.push(tile(sg == null ? "—" : sg, sg == null ? "henüz gol yok" : "maçtır gol yok", "", "mid"));
+    document.getElementById("mfStreaks").innerHTML = T.join("");
+    // Rekorlar ve içgörü
+    let best = 0, cur = 0, bestEnd = -1;
+    M.forEach((x, i) => { cur = x.r === "G" ? cur + 1 : 0; if (cur > best) { best = cur; bestEnd = i; } });
+    const mostG = M.reduce((b, x) => x.g > b.g || (x.g === b.g && x.m.date > b.m.date) ? x : b, M[0]);
+    const mostA = M.reduce((b, x) => x.a > b.a || (x.a === b.a && x.m.date > b.m.date) ? x : b, M[0]);
+    const hat = M.filter(x => x.g >= 3).length;
+    const wins = M.filter(x => x.r === "G"), bigW = wins.length ? wins.reduce((b, x) => (x.su - x.sr) > (b.su - b.sr) ? x : b, wins[0]) : null;
+    const rows = [];
+    if (best >= 2) rows.push(["En uzun galibiyet serisi", `${best} maç · ${dd(M[bestEnd - best + 1].m.date)} – ${dd(M[bestEnd].m.date)}`]);
+    if (mostG.g) rows.push(["Tek maçta en çok gol", `${mostG.g} gol · ${dd(mostG.m.date)} (${mostG.su}–${mostG.sr})`]);
+    if (hat) rows.push(["Hat-trick", `${hat} kez`]);
+    if (mostA.a >= 2) rows.push(["Tek maçta en çok asist", `${mostA.a} asist · ${dd(mostA.m.date)}`]);
+    if (bigW) rows.push(["En farklı galibiyet", `${bigW.su}–${bigW.sr} · ${dd(bigW.m.date)}`]);
+    const withG = M.filter(x => x.g > 0), noG = M.filter(x => x.g === 0);
+    const pct = (L) => Math.round(L.filter(x => x.r === "G").length / L.length * 100);
+    if (withG.length >= 3 && noG.length >= 3) rows.push(["Gol attığında / atmadığında", `%${pct(withG)} / %${pct(noG)} galibiyet`]);
+    const tg = sum(M.map(x => x.su)); if (tg) rows.push(["Takım golündeki payın", `%${Math.round(sum(M.map(x => x.g + x.a)) / tg * 100)} (gol + asist)`]);
+    document.getElementById("mfRec").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
   }
 
   // Gol / asist −/+ butonları
