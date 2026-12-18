@@ -1722,6 +1722,17 @@ html{ color-scheme: dark; }
 .bk-pg-modal{ align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); z-index:260; }
 .bk-pg-sheet{ width:calc(100% - 32px); max-width:400px; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 18px; transform:scale(.96); transition:transform .2s; }
 .bk-pg-modal.is-active .bk-pg-sheet{ transform:scale(1); }
+/* Bulanık pencereler: karartma ve bulanıklık ayrı bir katmanda solar, pencerenin kendisi hemen opak gelir.
+   Eskiden bütün pencere birlikte saydamdan opağa geçtiği için açılırken alttaki sayfa (ör. film afişleri,
+   "Film ekle" düğmesi) pencerenin içinden net görünüp iki ekran bir an birbirine karışıyordu. */
+.wd-pop, .bk-pg-modal{ opacity:1; visibility:hidden; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; transition:visibility 0s linear .22s; }
+.wd-pop.is-active, .bk-pg-modal.is-active{ visibility:visible; transition:none; }
+.wd-pop::before, .bk-pg-modal::before{ content:""; position:absolute; inset:0; z-index:-1; background:rgba(4,5,8,.5); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); opacity:0; transition:opacity .22s ease; }
+.wd-pop.is-active::before, .bk-pg-modal.is-active::before{ opacity:1; }
+.wd-pop .wd-pop-sheet, .bk-pg-modal .bk-pg-sheet{ opacity:0; transform:translateY(6px) scale(.97); transition:transform .18s ease-in, opacity .12s linear; }
+/* Açılırken pencere hemen opak gelir (soluklaşmaz), sadece yerine oturur */
+.wd-pop.is-active .wd-pop-sheet, .bk-pg-modal.is-active .bk-pg-sheet{ opacity:1; transform:none; transition:transform .26s cubic-bezier(.2,.9,.3,1.12), opacity 0s; }
+@media (prefers-reduced-motion: reduce){ .wd-pop .wd-pop-sheet, .bk-pg-modal .bk-pg-sheet{ transform:none; } }
 .bk-pg-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:16px; }
 .bk-pg-head > div{ display:flex; flex-direction:column; gap:3px; min-width:0; }
 .bk-pg-head b{ font-family:var(--font-display); font-size:17px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -13518,7 +13529,7 @@ if (themeToggle) {
   function acHead(kind) {
     const p = acPeriod(kind), t = todayLocalStr(), m = AC.mode[kind];
     const unit = m === "week" ? "hafta" : m === "year" ? "yıl" : "ay";
-    return `<div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Haftalık</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Aylık</button><button type="button" data-acm="year" aria-pressed="${m === "year"}">Yıllık</button></div>
+    return `<div class="ac-mode" data-sg="ac-${kind}" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Haftalık</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Aylık</button><button type="button" data-acm="year" aria-pressed="${m === "year"}">Yıllık</button></div>
       <div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${unit}">‹</button>
         <div><b>${p.lbl}</b>${p.sub ? `<span>${p.sub}</span>` : ""}</div>
         <button type="button" data-acnav="1" aria-label="Sonraki ${unit}"${p.b >= t ? " disabled" : ""}>›</button></div>`;
