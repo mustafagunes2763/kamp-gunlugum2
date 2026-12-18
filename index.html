@@ -1137,10 +1137,11 @@ html{ color-scheme: dark; }
 .wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
 .wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
 /* --- Takvim (kitap / film & dizi) --- */
-.ac-mode{ display:flex; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:2px; }
-.ac-mode button{ border:none; background:none; color:var(--ink-dim); font:600 12px var(--font-display); padding:5px 11px; border-radius:8px; cursor:pointer; }
+.ac-mode{ display:grid; grid-template-columns:1fr 1fr; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:12px; }
+.ac-mode button{ border:none; background:none; color:var(--ink-dim); font:600 13px var(--font-display); padding:8px 0; border-radius:9px; cursor:pointer; }
 .ac-mode button[aria-pressed="true"]{ background:#1F2533; color:var(--ink); }
-.ac-body{ padding-top:12px !important; }
+.ac-btn{ gap:6px; }
+.ac-pop .wd-pop-sheet{ padding-bottom:10px; }
 .ac-nav{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
 .ac-nav > div{ flex:1; text-align:center; display:flex; flex-direction:column; gap:1px; }
 .ac-nav b{ font-size:14px; font-weight:600; color:var(--ink); }
@@ -2652,11 +2653,10 @@ html{ color-scheme: dark; }
     <div id="bkListView">
       <div class="panel-head">
         <div><span class="eyebrow" id="bkEyebrow">Kitaplık</span><span class="panel-title">Kitaplar</span></div>
-        <div class="panel-head-acts"><button type="button" class="st-pdf-btn" id="bkPdfBtn" aria-label="Kitaplarımı PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="booksCloseBtn" type="button" aria-label="Kapat">✕</button></div>
+        <div class="panel-head-acts"><button type="button" class="st-pdf-btn ac-btn" data-acopen="bk" aria-label="Okuma istatistiği"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button><button type="button" class="st-pdf-btn" id="bkPdfBtn" aria-label="Kitaplarımı PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="booksCloseBtn" type="button" aria-label="Kapat">✕</button></div>
       </div>
       <div class="stack" style="gap: 14px;">
         <div class="bk-summary" id="bkSummary" hidden></div>
-        <section class="card ac-card" id="bkCal" hidden></section>
         <button type="button" class="btn-save" id="bkAddBtn">Kitap ekle</button>
         <div id="bkLists"></div>
       </div>
@@ -2734,12 +2734,11 @@ html{ color-scheme: dark; }
     <div id="fmListView">
       <div class="panel-head">
         <div><span class="eyebrow" id="fmEyebrow">Sinema</span><span class="panel-title">Filmler</span></div>
-        <div class="panel-head-acts"><button type="button" class="st-pdf-btn" id="fmPdfBtn" aria-label="Filmlerimi PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="filmsCloseBtn" type="button" aria-label="Kapat">✕</button></div>
+        <div class="panel-head-acts"><button type="button" class="st-pdf-btn ac-btn" data-acopen="fm" aria-label="İzleme istatistiği"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button><button type="button" class="st-pdf-btn" id="fmPdfBtn" aria-label="Filmlerimi PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="filmsCloseBtn" type="button" aria-label="Kapat">✕</button></div>
       </div>
       <div class="stack" style="gap: 14px;">
         <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
         <div class="bk-summary" id="fmSummary" hidden></div>
-        <section class="card ac-card" id="fmCal" hidden></section>
         <button type="button" class="btn-save" id="fmAddBtn">Film ekle</button>
         <div class="bk-seg fm-sort" id="fmSort" hidden>
           <button type="button" data-sort="date" aria-pressed="true">Son izlediklerim</button>
@@ -2795,12 +2794,11 @@ html{ color-scheme: dark; }
     <div id="srListView" hidden>
       <div class="panel-head">
         <div><span class="eyebrow" id="srEyebrow">Diziler</span><span class="panel-title">Diziler</span></div>
-        <div class="panel-head-acts"><button class="drawer-close" id="srCloseBtn" type="button" aria-label="Kapat">✕</button></div>
+        <div class="panel-head-acts"><button type="button" class="st-pdf-btn ac-btn" data-acopen="fm" aria-label="İzleme istatistiği"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button><button class="drawer-close" id="srCloseBtn" type="button" aria-label="Kapat">✕</button></div>
       </div>
       <div class="stack" style="gap: 14px;">
         <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
         <div class="bk-summary" id="srSummary" hidden></div>
-        <section class="card ac-card" id="srCal" hidden></section>
         <button type="button" class="btn-save" id="srAddBtn">Dizi ekle</button>
         <div id="srLists"></div>
       </div>
@@ -12692,7 +12690,7 @@ if (themeToggle) {
   });
 
   // ====== TAKVİM: Kitaplar (okuma bantları) ve Film & Dizi (izleme kareleri), haftalık / aylık ======
-  const AC = { mode: { bk: "week", fm: "week" }, ref: { bk: null, fm: null }, sel: { bk: null, fm: null } };
+  const AC = { mode: { bk: "week", fm: "week" }, ref: { bk: null, fm: null }, sel: { bk: null, fm: null }, pop: null };
   try { const m = JSON.parse(localStorage.getItem("acMode") || "{}"); ["bk", "fm"].forEach(k => { if (m[k] === "month" || m[k] === "week") AC.mode[k] = m[k]; }); } catch (e) {}
   const AC_FILM = "#B9A8FF", AC_SER = "#3DDC97";
   const AC_BK = ["#6BA8FF", "#FFB46B", "#FF8FA3", "#5BD6E6", "#FFD66B", "#9B8CFF"];
@@ -12747,13 +12745,35 @@ if (themeToggle) {
   }
   const acColor = (x) => { const ids = Object.keys(BK.books || {}).sort(); return AC_BK[Math.max(0, ids.indexOf(x.id)) % AC_BK.length]; };
 
+  // Takvim, "İstatistik" düğmesiyle açılan bulanık arka planlı pencerede
+  function acEnsure() {
+    if (document.getElementById("acPop")) return;
+    const m = document.createElement("div");
+    m.className = "bc-modal wd-pop ac-pop"; m.id = "acPop";
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = `<div class="wd-pop-sheet"><div class="bk-pg-head"><div><span class="bk-pg-eye">İstatistik</span><b id="acPopTitle"></b></div><button type="button" class="drawer-close" id="acPopClose" aria-label="Kapat">✕</button></div><div class="wd-pop-body" id="acPopBody"></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", (e) => { if (e.target === m) acClose(); });
+    document.getElementById("acPopClose").addEventListener("click", acClose);
+  }
+  function acOpen(kind) {
+    acEnsure(); AC.pop = kind; AC.sel[kind] = null; AC.ref[kind] = null;
+    const t = kind === "bk" ? "Okuma takvimi" : "İzleme takvimi";
+    document.getElementById("acPopTitle").textContent = t;
+    document.getElementById("acPop").setAttribute("aria-label", t);
+    acRender(kind);
+    document.getElementById("acPopBody").scrollTop = 0;
+    document.getElementById("acPop").classList.add("is-active");
+  }
+  function acClose() {
+    const m = document.getElementById("acPop"); if (!m || !m.classList.contains("is-active")) return;
+    m.classList.remove("is-active"); AC.pop = null;
+  }
+  document.querySelectorAll("[data-acopen]").forEach(b => b.addEventListener("click", () => acOpen(b.dataset.acopen)));
   function acRender(kind) {
-    const ids = kind === "bk" ? ["bkCal"] : ["fmCal", "srCal"];
-    const boxes = ids.map(id => document.getElementById(id)).filter(Boolean);
-    if (!boxes.length) return;
-    const has = kind === "bk" ? Object.values(BK.books || {}).some(x => x.startDate) : (Object.keys(FM.films || {}).length || Object.keys(SR.list || {}).length);
-    boxes.forEach(b => { b.hidden = !has; });
-    if (!has) return;
+    const pop = document.getElementById("acPop");
+    if (!pop || AC.pop !== kind) return;
+    const boxes = [document.getElementById("acPopBody")];
     const html = kind === "bk" ? acBkHTML() : acFmHTML();
     boxes.forEach(box => {
       box.innerHTML = html;
@@ -12771,16 +12791,15 @@ if (themeToggle) {
       box.querySelectorAll("[data-acd]").forEach(b => b.addEventListener("click", () => {
         const d = b.dataset.acd; AC.sel[kind] = AC.sel[kind] === d ? null : d; acRender(kind);
       }));
-      box.querySelectorAll("[data-acbk]").forEach(b => b.addEventListener("click", () => bkOpen(b.dataset.acbk)));
-      box.querySelectorAll("[data-acfm]").forEach(b => b.addEventListener("click", () => fmOpen(b.dataset.acfm)));
-      box.querySelectorAll("[data-acsr]").forEach(b => b.addEventListener("click", () => srOpen(b.dataset.acsr)));
+      box.querySelectorAll("[data-acbk]").forEach(b => b.addEventListener("click", () => { acClose(); bkOpen(b.dataset.acbk); }));
+      box.querySelectorAll("[data-acfm]").forEach(b => b.addEventListener("click", () => { acClose(); fmOpen(b.dataset.acfm); }));
+      box.querySelectorAll("[data-acsr]").forEach(b => b.addEventListener("click", () => { acClose(); srOpen(b.dataset.acsr); }));
     });
   }
   function acHead(kind, title, color) {
     const p = acPeriod(kind), t = todayLocalStr(), m = AC.mode[kind];
-    return `<div class="card-head"><div class="tag"><span class="dot" style="background:${color};"></span><h2>${title}</h2></div>
-        <div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Hafta</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Ay</button></div></div>
-      <div class="card-body ac-body"><div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${m === "week" ? "hafta" : "ay"}">‹</button>
+    return `<div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Haftalık</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Aylık</button></div>
+      <div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${m === "week" ? "hafta" : "ay"}">‹</button>
         <div><b>${p.lbl}</b>${p.sub ? `<span>${p.sub}</span>` : ""}</div>
         <button type="button" data-acnav="1" aria-label="Sonraki ${m === "week" ? "hafta" : "ay"}"${p.b >= t ? " disabled" : ""}>›</button></div>
       <div class="ac-wd">${AC_WD.map(w => `<span>${w}</span>`).join("")}</div>`;
@@ -12823,7 +12842,7 @@ if (themeToggle) {
     if (days2) rows.push(["İzlediğin gün", `${days2} gün`]);
     return acHead(kind, "İzleme takvimi", AC_SER) + `<div class="ac-grid${wk ? " wk" : ""}">${cells}</div>
       <div class="ac-lg"><span><i style="background:${AC_FILM};"></i>film</span><span><i style="background:${AC_SER};"></i>dizi bölümü</span><span><i style="background:linear-gradient(135deg, ${AC_FILM} 50%, ${AC_SER} 50%);"></i>ikisi</span></div>
-      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün ne izlediğin çıksın.</p>` : ""}${acKV(rows)}</div>`;
+      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün ne izlediğin çıksın.</p>` : ""}${acKV(rows)}`;
   }
 
   // --- Kitaplar: başladığın ve bitirdiğin gün koyu, arası dolu bant ---
@@ -12877,7 +12896,7 @@ if (themeToggle) {
     return acHead(kind, "Okuma takvimi", AC_BK[0]) + `<div class="ac-wkrows">${rowsHTML.join("")}</div>
       ${laneEnd.length > maxL ? `<p class="k14-hint" style="margin:6px 2px 0;">Aynı anda ${laneEnd.length} kitap var, ilk ${maxL} tanesi çizildi.</p>` : ""}
       <div class="ac-lg"><span><i style="background:${AC_BK[0]};"></i>başladığın / bitirdiğin gün</span><span><i style="background:${AC_BK[0]}55;"></i>okuduğun günler</span></div>
-      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün hangi kitapları okuduğun çıksın.</p>` : ""}${acKV(rows)}</div>`;
+      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün hangi kitapları okuduğun çıksın.</p>` : ""}${acKV(rows)}`;
   }
 
   // ====== CLAUDE'A İLET (uygulama için fikirler, hatalar, değişiklikler) ======
