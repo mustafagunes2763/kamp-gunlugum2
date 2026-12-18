@@ -1158,6 +1158,111 @@ html{ color-scheme: dark; }
 .mf-fire{ font-size:18px; display:inline-block; transform-origin:50% 90%; animation:mfFire 1.4s ease-in-out 4; }
 @keyframes mfFire{ 0%,100%{ transform:scale(1) rotate(-3deg); } 50%{ transform:scale(1.15, 1.22) rotate(3deg); } }
 .mf-rec{ margin-top:12px; }
+/* ===== Halı saha: saha desenli üst kart, skor kartları, maç penceresi ===== */
+.mh-hero{ position:relative; overflow:hidden; isolation:isolate; border-radius:22px; padding:16px; color:#fff; background:linear-gradient(160deg,#0F4029 0%,#0A2C1D 55%,#07180F 100%); border:1px solid rgba(61,220,151,.2); }
+.mh-hero::before{ content:""; position:absolute; inset:0; z-index:-2; background:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 30px, transparent 30px 60px); }
+.mh-pitch{ position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
+.mh-top{ display:flex; align-items:center; gap:14px; }
+.mh-ring{ position:relative; width:92px; height:92px; flex:none; }
+.mh-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.mh-ring circle{ fill:none; stroke-width:9; }
+.mh-ring .bg{ stroke:rgba(255,255,255,.12); }
+.mh-ring .fg{ stroke:#3DDC97; stroke-linecap:round; stroke-dasharray:238.8; stroke-dashoffset:238.8; transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1); filter:drop-shadow(0 0 6px rgba(61,220,151,.45)); }
+.mh-ring > div{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.mh-ring b{ font:800 22px var(--font-display); line-height:1; letter-spacing:-.02em; }
+.mh-ring small{ font-size:10px; color:rgba(255,255,255,.66); margin-top:3px; }
+.mh-side{ flex:1; min-width:0; }
+.mh-lbl{ font-size:11.5px; color:rgba(255,255,255,.72); margin:0 0 7px 2px; }
+.mh-wdl{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.mh-wdl > div{ padding:8px 2px 7px; border-radius:12px; background:rgba(0,0,0,.26); text-align:center; min-width:0; }
+.mh-wdl b{ display:block; font:800 21px var(--font-display); line-height:1.05; }
+.mh-wdl span{ font-size:10px; color:rgba(255,255,255,.66); }
+.mh-wdl .w b{ color:#3DDC97; } .mh-wdl .d b{ color:#FFD66B; } .mh-wdl .l b{ color:#FF8FA3; }
+.mh-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:12px; }
+.mh-stats > div{ padding:9px 10px; border-radius:12px; background:rgba(0,0,0,.28); min-width:0; }
+.mh-stats b{ display:flex; align-items:center; gap:6px; font:800 19px var(--font-display); line-height:1.1; }
+.mh-stats svg{ width:17px; height:17px; flex:none; }
+.mh-stats span{ font-size:10.5px; color:rgba(255,255,255,.66); }
+.mh-stats b span{ font-size:inherit; color:#fff; }
+.mh-stats .g svg{ color:#FFD66B; } .mh-stats .a svg{ color:#B9A8FF; } .mh-stats .x svg{ color:#7FE7FF; }
+.mh-team{ margin-top:10px; font-size:11.5px; color:rgba(255,255,255,.66); text-align:center; }
+.mh-team[hidden]{ display:none; }
+.mh-add{ width:100%; height:50px; margin-top:12px; border:0; border-radius:15px; background:#3DDC97; color:#05140C; font:700 15px var(--font-display); display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; box-shadow:0 6px 18px rgba(61,220,151,.25); transition:transform .15s; }
+.mh-add:active{ transform:scale(.98); }
+.mh-list{ display:flex; flex-direction:column; gap:8px; }
+.mh-group{ display:flex; flex-direction:column; gap:8px; content-visibility:auto; contain-intrinsic-size:auto 320px; }
+.mh-mon{ display:flex; justify-content:space-between; align-items:baseline; margin:10px 4px 0; }
+.mh-mon b{ font:600 11px var(--font-mono); letter-spacing:.12em; color:var(--ink-dim); }
+.mh-mon span{ font-size:11.5px; color:var(--ink-faint); }
+.mh-mon i{ font-style:normal; font-weight:700; } .mh-mon i.G{ color:#3DDC97; } .mh-mon i.B{ color:#FFD66B; } .mh-mon i.M{ color:#FF8FA3; }
+.mh-card{ --c:#3DDC97; position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; width:100%; padding:12px 12px 10px 17px; border-radius:16px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); font:inherit; text-align:left; cursor:pointer; animation:wsUp .35s both; animation-delay:calc(var(--i, 0) * 30ms); -webkit-tap-highlight-color:transparent; transition:transform .12s, border-color .2s; }
+.mh-card:active{ transform:scale(.985); }
+.mh-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); }
+.mh-card.B{ --c:#FFD66B; } .mh-card.M{ --c:#FF6B81; }
+.mh-card.absent{ opacity:.55; }
+.mh-card.absent::before{ background:repeating-linear-gradient(180deg, var(--c) 0 5px, transparent 5px 9px); }
+.mh-tn{ font:700 14px var(--font-display); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mh-tn.r{ text-align:right; color:var(--ink-dim); font-weight:600; }
+.mh-sc{ display:flex; align-items:center; gap:2px; padding:4px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font:800 21px var(--font-mono); letter-spacing:.02em; }
+.mh-sc i{ font-style:normal; color:var(--ink-faint); font-weight:400; margin:0 3px; }
+.mh-sc .lo{ color:var(--ink-faint); }
+.mh-meta{ grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px; font-size:11px; color:var(--ink-faint); min-height:20px; }
+.mh-meta > span:first-child{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mh-chips{ display:flex; gap:5px; flex:none; }
+.mh-chip{ display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font:700 11.5px var(--font-display); }
+.mh-chip svg{ width:13px; height:13px; }
+.mh-chip.g{ background:rgba(255,214,107,.14); color:#FFD66B; }
+.mh-chip.g.hat{ background:rgba(255,214,107,.24); box-shadow:inset 0 0 0 1px rgba(255,214,107,.5); }
+.mh-chip.a{ background:rgba(185,168,255,.14); color:#B9A8FF; }
+.mh-chip.no{ background:var(--panel); color:var(--ink-faint); font-weight:600; }
+.mh-card.fresh{ animation:mhFresh 1.6s ease-out 1; }
+@keyframes mhFresh{ 0%{ box-shadow:0 0 0 0 rgba(61,220,151,.7); border-color:var(--c); } 60%{ box-shadow:0 0 0 8px rgba(61,220,151,0); border-color:var(--c); } 100%{ box-shadow:none; } }
+.mh-empty{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:26px 12px; text-align:center; border:1px dashed var(--line); border-radius:18px; color:var(--ink-faint); font-size:12.5px; }
+.mh-empty b{ color:var(--ink); font-size:14px; }
+.mh-empty svg{ width:34px; height:34px; color:var(--ink-faint); margin-bottom:4px; }
+/* Maç penceresi */
+.mt-sheet{ max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:12px; }
+.mt-sheet .bk-pg-head{ margin-bottom:0; }
+.mt-when{ display:grid; grid-template-columns:1.5fr 1fr; gap:8px; }
+.mt-chip{ position:relative; display:flex; align-items:center; gap:8px; height:44px; padding:0 12px; border-radius:13px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); font-size:13.5px; font-weight:600; min-width:0; cursor:pointer; }
+.mt-chip svg{ width:17px; height:17px; flex:none; color:var(--ink-dim); }
+.mt-chip span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mt-chip span.ph{ color:var(--ink-faint); font-weight:500; }
+.mt-chip input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; padding:0; margin:0; cursor:pointer; color-scheme:dark; }
+.mt-played{ grid-template-columns:1fr 1fr; }
+.mt-played button{ height:42px; }
+.mt-played button[data-played="0"][aria-pressed="true"]{ color:#FF9DB7; }
+.mt-played:has(> [data-played="0"][aria-pressed="true"]) > .sg-pill{ border-color:rgba(255,143,163,.55); background:rgba(255,143,163,.1); }
+.mt-board{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; padding:12px 10px; border-radius:18px; background:radial-gradient(120% 90% at 50% 0%, #10241A, var(--bg) 70%); border:1px solid var(--line); }
+.mt-board.err{ border-color:#FF6B81; animation:mtShake .4s 1; }
+@keyframes mtShake{ 20%,60%{ transform:translateX(-5px); } 40%,80%{ transform:translateX(5px); } }
+.mt-side{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.mt-name{ width:100%; height:32px; border-radius:9px; border:1px solid transparent; background:var(--panel-2); color:var(--ink); text-align:center; font:600 13px var(--font-display); padding:0 8px; outline:none; }
+.mt-name:focus{ border-color:var(--accent); }
+.mt-name::placeholder{ color:var(--ink-dim); }
+.mt-big{ width:100%; border:0; background:transparent; text-align:center; color:#FFD66B; font:800 44px var(--font-mono); line-height:1.1; padding:0; outline:none; -moz-appearance:textfield; appearance:textfield; }
+.mt-big::placeholder{ color:#3A4050; }
+.mt-big::-webkit-outer-spin-button, .mt-big::-webkit-inner-spin-button, .mt-st input::-webkit-outer-spin-button, .mt-st input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.mt-big.bump, .mt-st input.bump{ animation:mtBump .22s 1; }
+@keyframes mtBump{ 40%{ transform:scale(1.18); } }
+.mt-colon{ font:700 26px var(--font-mono); color:#3A4050; padding-bottom:8px; }
+.mt-pm{ display:flex; gap:6px; }
+.mt-pm button, .mt-st button{ width:44px; height:38px; border-radius:11px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.mt-pm button.plus, .mt-st button.plus{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:700; }
+.mt-pm button:active, .mt-st button:active{ transform:scale(.94); }
+.mt-mine{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.mt-mine[hidden]{ display:none; }
+.mt-st{ padding:9px 10px 10px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); min-width:0; }
+.mt-sl{ display:block; font-size:12px; font-weight:600; color:var(--ink-dim); text-align:center; }
+.mt-st.g .mt-sl{ color:#FFD66B; } .mt-st.a .mt-sl{ color:#B9A8FF; }
+.mt-st .row{ display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:6px; }
+.mt-st button{ width:36px; height:36px; flex:none; }
+.mt-st input{ width:100%; min-width:0; border:0; background:transparent; text-align:center; color:var(--ink); font:800 24px var(--font-mono); outline:none; -moz-appearance:textfield; appearance:textfield; }
+.mt-msg{ margin:-4px 0 -4px; min-height:0; font-size:12.5px; color:#FF8FA3; text-align:center; }
+.mt-msg:empty{ display:none; }
+.mt-del{ height:40px; border:0; background:none; color:#FF8FA3; font:600 13.5px var(--font-display); cursor:pointer; margin-top:-4px; }
+.mt-del[hidden]{ display:none; }
+
 @media (prefers-reduced-motion: reduce){ .mf-c, .mf-t, .mf-fire{ animation:none; } }
 /* --- Kas haritası --- */
 .kd-mm{ display:flex; justify-content:center; gap:26px; }
@@ -3882,19 +3987,23 @@ html{ color-scheme: dark; }
 
       <div class="stack" style="gap: 14px;">
 
-        <!-- SEZON -->
-        <section class="card">
-          <div class="card-body" style="padding-top: 16px;">
-            <div class="mt-sumlbl" id="matchSumLbl" hidden>Oynadığım maçlar</div>
-            <div class="res-bar" id="matchResBar"></div>
-            <div class="season-grid">
-              <div><div class="v" id="mSeasonRes" style="color: var(--accent-text);">0G</div><div class="k" id="mSeasonResSub">0B · 0M</div></div>
-              <div><div class="v" id="mSeasonGoals">0</div><div class="k">gol</div></div>
-              <div><div class="v" id="mSeasonAst">0</div><div class="k">asist</div></div>
-              <div><div class="v" id="mSeasonGA">—</div><div class="k">G+A / maç</div></div>
+        <!-- SEZON: saha desenli üst kart -->
+        <section class="mh-hero" id="mhHero">
+          <svg class="mh-pitch" viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.6"><rect x="10" y="10" width="340" height="240" rx="6"/><line x1="180" y1="10" x2="180" y2="250"/><circle cx="180" cy="130" r="40"/><rect x="10" y="80" width="46" height="100"/><rect x="304" y="80" width="46" height="100"/><rect x="10" y="108" width="16" height="44"/><rect x="334" y="108" width="16" height="44"/></g></svg>
+          <div class="mh-top">
+            <div class="mh-ring"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" class="bg"/><circle cx="46" cy="46" r="38" class="fg" id="mhRingFg"/></svg><div><b id="mhPct">—</b><small>galibiyet</small></div></div>
+            <div class="mh-side">
+              <div class="mh-lbl" id="mhLbl">Henüz maç yok</div>
+              <div class="mh-wdl"><div class="w"><b id="mhW">0</b><span>galibiyet</span></div><div class="d"><b id="mhD">0</b><span>beraberlik</span></div><div class="l"><b id="mhL">0</b><span>mağlubiyet</span></div></div>
             </div>
-            <div class="mt-team" id="matchTeamLine" hidden></div>
           </div>
+          <div class="mh-stats">
+            <div class="g"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.6l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/><path d="M12 7.6V3M15.3 10l4.2-1.4M14 13.9l2.6 3.6M10 13.9l-2.6 3.6M8.7 10L4.5 8.6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span id="mhGoals">0</span></b><span>gol</span></div>
+            <div class="a"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-7 8-10 14-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3.5L18.5 7 14 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19" r="2" fill="currentColor"/></svg><span id="mhAst">0</span></b><span>asist</span></div>
+            <div class="x"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l8-11.5h-6z" fill="currentColor"/></svg><span id="mhGA">—</span></b><span>G+A / maç</span></div>
+          </div>
+          <div class="mh-team" id="matchTeamLine" hidden></div>
+          <button type="button" class="mh-add" id="matchAddBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Maç ekle</button>
         </section>
 
         <!-- FORM VE SERİLER -->
@@ -3903,54 +4012,50 @@ html{ color-scheme: dark; }
           <div class="card-body"><div class="mf-form" id="mfForm"></div><div class="mf-streaks" id="mfStreaks"></div><div class="ct-kv mf-rec" id="mfRec"></div></div>
         </section>
 
-        <!-- MAÇ GİRİŞİ -->
-        <section class="card">
-          <div class="card-head">
-            <div class="tag"><span class="dot" style="background: var(--coral);"></span><h2>Maç ekle</h2></div>
-          </div>
-          <div class="card-body" style="display:flex; flex-direction:column; gap: 14px;">
-            <div class="field-grid">
-              <div class="field"><label for="matchDate">Tarih</label><div class="input-shell"><input type="date" id="matchDate"></div></div>
-              <div class="field"><label for="matchTime">Saat</label><div class="input-shell"><input type="time" id="matchTime"></div></div>
-            </div>
-            <div class="mt-played" id="matchPlayedSeg" role="group" aria-label="Bu maçta oynadın mı?">
-              <button type="button" data-played="1" aria-pressed="true">Ben de oynadım</button>
-              <button type="button" data-played="0" aria-pressed="false">Oynamadım, takımım oynadı</button>
-            </div>
-            <div class="field">
-              <label>Takımlar ve skor</label>
-              <div class="score-row">
-                <div class="input-shell team"><input type="text" id="matchTeamUs" placeholder="Biz" aria-label="Bizim takım"></div>
-                <div class="input-shell"><input type="number" id="matchScoreUs" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Bizim skor"></div>
-                <span style="text-align:center; color: var(--ink-faint);">–</span>
-                <div class="input-shell"><input type="number" id="matchScoreRival" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Rakip skor"></div>
-                <div class="input-shell team rival"><input type="text" id="matchTeamRival" placeholder="Rakip" aria-label="Rakip takım"></div>
-              </div>
-            </div>
-            <div class="field-grid">
-              <div class="stepper mt-mine"><div class="lbl">Golüm</div><div class="row"><button type="button" data-step="matchMyGoals" data-d="-1" aria-label="Gol azalt">−</button><input type="number" id="matchMyGoals" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Golüm"><button type="button" class="plus" data-step="matchMyGoals" data-d="1" aria-label="Gol artır">+</button></div></div>
-              <div class="stepper mt-mine"><div class="lbl">Asistim</div><div class="row"><button type="button" data-step="matchMyAssists" data-d="-1" aria-label="Asist azalt">−</button><input type="number" id="matchMyAssists" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Asistim"><button type="button" class="plus" data-step="matchMyAssists" data-d="1" aria-label="Asist artır">+</button></div></div>
-            </div>
-            <button type="button" id="saveMatchBtn" class="btn-save">Maçı kaydet</button>
-          </div>
-        </section>
-
-        <!-- GEÇMİŞ MAÇLAR -->
-        <section class="card">
-          <div class="card-head">
-            <div class="tag"><span class="dot" style="background: var(--coral);"></span><h2>Son maçlar</h2></div>
-            <span class="hint" id="matchStatsHint">— G · — B · — M</span>
-          </div>
-          <div class="card-body">
-            <div id="matchHistoryContainer" class="stack" style="gap: 8px;">
-              <div class="skl-wrap" role="status" aria-label="Yükleniyor"><div class="skl-row sm"><span class="skl skl-dot"></span><span class="skl-col"><span class="skl skl-l" style="width:58%;height:12px;"></span><span class="skl skl-l" style="width:30%;"></span></span></div><div class="skl-row sm"><span class="skl skl-dot"></span><span class="skl-col"><span class="skl skl-l" style="width:46%;height:12px;"></span><span class="skl skl-l" style="width:38%;"></span></span></div></div>
-            </div>
-          </div>
-        </section>
+        <!-- MAÇLAR: aylara bölünmüş skor kartları -->
+        <div id="matchHistoryContainer" class="mh-list">
+          <div class="skl-wrap" role="status" aria-label="Yükleniyor"><div class="skl-row sm"><span class="skl skl-dot"></span><span class="skl-col"><span class="skl skl-l" style="width:58%;height:12px;"></span><span class="skl skl-l" style="width:30%;"></span></span></div><div class="skl-row sm"><span class="skl skl-dot"></span><span class="skl-col"><span class="skl skl-l" style="width:46%;height:12px;"></span><span class="skl skl-l" style="width:38%;"></span></span></div></div>
+        </div>
 
       </div>
     </div>
   </section>
+
+
+  <!-- MAÇ EKLE / DÜZENLE PENCERESİ -->
+  <div class="bc-modal bk-pg-modal mt-pop" id="mtPop" role="dialog" aria-modal="true" aria-labelledby="mtPopTitle">
+    <div class="bk-pg-sheet mt-sheet">
+      <div class="bk-pg-head"><div><span class="bk-pg-eye">Halı saha</span><b id="mtPopTitle">Maç ekle</b></div><button type="button" class="drawer-close" id="mtPopClose" aria-label="Kapat">✕</button></div>
+      <div class="mt-when">
+        <label class="mt-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="matchDateTxt">Bugün</span><input type="date" id="matchDate" aria-label="Tarih"></label>
+        <label class="mt-chip t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="matchTimeTxt">Saat</span><input type="time" id="matchTime" aria-label="Saat"></label>
+      </div>
+      <div class="bk-seg mt-played" id="matchPlayedSeg" role="group" aria-label="Bu maçta oynadın mı?">
+        <button type="button" data-played="1" aria-pressed="true">Ben de oynadım</button>
+        <button type="button" data-played="0" aria-pressed="false">Oynamadım</button>
+      </div>
+      <div class="mt-board" id="mtBoard">
+        <div class="mt-side">
+          <input type="text" class="mt-name" id="matchTeamUs" placeholder="Biz" aria-label="Bizim takım" maxlength="24" autocomplete="off">
+          <input type="number" class="mt-big" id="matchScoreUs" placeholder="–" min="0" step="1" inputmode="numeric" aria-label="Bizim skor">
+          <div class="mt-pm"><button type="button" data-step="matchScoreUs" data-d="-1" aria-label="Bizim skoru azalt">−</button><button type="button" class="plus" data-step="matchScoreUs" data-d="1" aria-label="Bizim skoru artır">+</button></div>
+        </div>
+        <span class="mt-colon" aria-hidden="true">:</span>
+        <div class="mt-side">
+          <input type="text" class="mt-name" id="matchTeamRival" placeholder="Rakip" aria-label="Rakip takım" maxlength="24" autocomplete="off">
+          <input type="number" class="mt-big" id="matchScoreRival" placeholder="–" min="0" step="1" inputmode="numeric" aria-label="Rakip skor">
+          <div class="mt-pm"><button type="button" data-step="matchScoreRival" data-d="-1" aria-label="Rakip skoru azalt">−</button><button type="button" class="plus" data-step="matchScoreRival" data-d="1" aria-label="Rakip skoru artır">+</button></div>
+        </div>
+      </div>
+      <div class="mt-mine" id="mtMine">
+        <div class="mt-st g"><span class="mt-sl">Golüm</span><div class="row"><button type="button" data-step="matchMyGoals" data-d="-1" aria-label="Gol azalt">−</button><input type="number" id="matchMyGoals" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Golüm"><button type="button" class="plus" data-step="matchMyGoals" data-d="1" aria-label="Gol artır">+</button></div></div>
+        <div class="mt-st a"><span class="mt-sl">Asistim</span><div class="row"><button type="button" data-step="matchMyAssists" data-d="-1" aria-label="Asist azalt">−</button><input type="number" id="matchMyAssists" placeholder="0" min="0" step="1" inputmode="numeric" aria-label="Asistim"><button type="button" class="plus" data-step="matchMyAssists" data-d="1" aria-label="Asist artır">+</button></div></div>
+      </div>
+      <p class="mt-msg" id="mtMsg" role="alert"></p>
+      <button type="button" id="saveMatchBtn" class="btn-save">Maçı kaydet</button>
+      <button type="button" id="mtDelBtn" class="mt-del" hidden>Maçı sil</button>
+    </div>
+  </div>
 
   <!-- CSV YÜKLEME PANELİ -->
 <section class="full-panel" id="csvPanel">
@@ -6366,12 +6471,10 @@ saveBtn.addEventListener("click", async () => {
     document.getElementById('menuBtn').classList.remove('is-open');
     document.getElementById('footballPanel').classList.add('is-active');
     document.body.style.overflow = 'hidden';
-
-    const today = new Date();
-    const tzOffset = today.getTimezoneOffset() * 60000;
-    const localISOTime = (new Date(Date.now() - tzOffset)).toISOString().split('T')[0];
-    document.getElementById("matchDate").value = localISOTime;
-
+    // Halka her açılışta boştan dolsun
+    const fg = document.getElementById("mhRingFg");
+    if (fg) { fg.style.transition = "none"; fg.style.strokeDashoffset = "238.8"; fg.getBoundingClientRect(); fg.style.transition = ""; }
+    if (MT.list.length) mtRenderAll();
     loadMatchHistory();
   });
 
@@ -6380,94 +6483,203 @@ saveBtn.addEventListener("click", async () => {
     document.body.style.overflow = "";
   });
 
-  document.getElementById("saveMatchBtn").addEventListener("click", async () => {
+  // ===== Maç ekle / düzenle penceresi =====
+  // MT.list: ekrandaki maçlar (yeniden eskiye). MT.pend: sunucuya henüz ulaşmamış ekleme/silmeler,
+  // böylece yavaş internette liste hemen güncellenir ve geç gelen eski veri onu ezmez.
+  const MT = { list: [], edit: null, fresh: null, pend: new Map() };
+  const mtN = (v) => parseInt(v) || 0;
+  const mtRes = (m) => { const a = mtN(m.scoreUs), b = mtN(m.scoreRival); return a > b ? "G" : a < b ? "M" : "B"; };
+  const mtSort = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.time || "").localeCompare(a.time || "") || (b.loggedAt || 0) - (a.loggedAt || 0);
+  const mt$ = (id) => document.getElementById(id);
+  const MT_BALL = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2l3.8 2.8-1.45 4.45h-4.7L8.2 10z" fill="currentColor"/><path d="M12 7.2V2.6M15.8 10l4.4-1.5M14.35 14.45l2.7 3.8M9.65 14.45l-2.7 3.8M8.2 10L3.8 8.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>`;
+  const MT_AST = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-7 8-10 14-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3.5L18.5 7 14 10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  function mtDateTxt(ds) {
+    if (!ds) return "Tarih seç";
+    const t = todayLocalStr(), d = new Date(); d.setDate(d.getDate() - 1);
+    if (ds === t) return "Bugün";
+    if (ds === d.toLocaleDateString("sv-SE")) return "Dün";
+    const [y, mo, dd] = ds.split("-").map(Number);
+    const x = new Date(y, mo - 1, dd);
+    return x.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", ...(y !== new Date().getFullYear() ? { year: "numeric" } : {}) });
+  }
+  function mtWhen() {
+    const dt = mt$("matchDateTxt"), tt = mt$("matchTimeTxt"), tv = mt$("matchTime").value;
+    dt.textContent = mtDateTxt(mt$("matchDate").value);
+    tt.textContent = tv || "Saat"; tt.classList.toggle("ph", !tv);
+  }
+  ["matchDate", "matchTime"].forEach(id => {
+    const el = mt$(id);
+    el.addEventListener("input", mtWhen); el.addEventListener("change", mtWhen);
+    // Masaüstünde görünmez kutuya tıklayınca seçici açılsın (telefonda zaten kendisi açar)
+    el.addEventListener("click", () => { if (!matchMedia("(pointer:coarse)").matches) { try { el.showPicker(); } catch (e) {} } });
+  });
+  function mtSetPlayed(on) {
+    document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.played === "1") === on)));
+    mt$("mtMine").hidden = !on;
+  }
+  document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(b => b.addEventListener("click", () => mtSetPlayed(b.dataset.played === "1")));
+
+  function mtOpen(id) {
+    const m = id ? MT.list.find(x => x._id === id) : null;
+    const last = MT.list[0];
+    MT.edit = m ? m._id : null;
+    const nm = (v) => (v && v !== "Biz" && v !== "Rakip") ? v : "";
+    mt$("mtPopTitle").textContent = m ? "Maçı düzenle" : "Maç ekle";
+    mt$("matchDate").value = m ? (m.date || "") : todayLocalStr();
+    mt$("matchTime").value = m ? (m.time || "") : ((last && last.time) || "");
+    mt$("matchTeamUs").value = nm(m ? m.teamUs : last && last.teamUs);
+    mt$("matchTeamRival").value = nm(m ? m.teamRival : last && last.teamRival);
+    mt$("matchScoreUs").value = m ? mtN(m.scoreUs) : "";
+    mt$("matchScoreRival").value = m ? mtN(m.scoreRival) : "";
+    mt$("matchMyGoals").value = m && mtN(m.myGoals) ? mtN(m.myGoals) : "";
+    mt$("matchMyAssists").value = m && mtN(m.myAssists) ? mtN(m.myAssists) : "";
+    mtSetPlayed(m ? m.played !== false : true);
+    mt$("mtDelBtn").hidden = !m;
+    mt$("saveMatchBtn").textContent = m ? "Değişiklikleri kaydet" : "Maçı kaydet";
+    mt$("mtMsg").textContent = ""; mt$("mtBoard").classList.remove("err");
+    mtWhen();
+    mt$("mtPop").classList.add("is-active");
+  }
+  function mtClose() {
+    const p = mt$("mtPop"); if (!p.classList.contains("is-active")) return;
+    p.classList.remove("is-active"); MT.edit = null;
+    if (document.activeElement) document.activeElement.blur();
+  }
+  mt$("matchAddBtn").addEventListener("click", () => mtOpen(null));
+  mt$("mtPopClose").addEventListener("click", mtClose);
+  mt$("mtPop").addEventListener("click", (e) => { if (e.target === e.currentTarget) mtClose(); });
+  mt$("matchHistoryContainer").addEventListener("click", (e) => { const c = e.target.closest("[data-mid]"); if (c) mtOpen(c.dataset.mid); });
+
+  // Sunucuya yazma arka planda; ekran beklemez. Hata olursa listeyi sunucudan yeniden çek.
+  function mtPush(id, entry) {
+    MT.pend.set(id, entry);
+    const ref = doc(db, "users", auth.currentUser.uid, "matches", id);
+    const p = entry ? setDoc(ref, entry, { merge: true }) : deleteDoc(ref);
+    p.then(() => { if (MT.pend.get(id) === entry) MT.pend.delete(id); })
+     .catch((e) => { console.error(e); MT.pend.delete(id); alert(entry ? "Maç kaydedilemedi kanka, tekrar dene." : "Silinemedi kanka, tekrar dene."); loadMatchHistory(); });
+  }
+  function mtApplyPend(L) {
+    MT.pend.forEach((v, id) => { L = L.filter(x => x._id !== id); if (v) L.push({ ...v, _id: id }); });
+    return L.sort(mtSort);
+  }
+
+  mt$("saveMatchBtn").addEventListener("click", () => {
     if (!auth.currentUser) return;
-    const dateStr = document.getElementById("matchDate").value;
-    const time = document.getElementById("matchTime").value;
-    const teamUs = document.getElementById("matchTeamUs").value.trim();
-    const teamRival = document.getElementById("matchTeamRival").value.trim();
-    const scoreUs = document.getElementById("matchScoreUs").value;
-    const scoreRival = document.getElementById("matchScoreRival").value;
-    const myGoals = document.getElementById("matchMyGoals").value;
-    const myAssists = document.getElementById("matchMyAssists").value;
-
-    if (!dateStr) { alert("Kanka önce bir tarih seçmelisin!"); return; }
-    if (scoreUs === "" || scoreRival === "") { alert("Skoru girmeyi unuttun kanka!"); return; }
-
-    const btn = document.getElementById("saveMatchBtn");
-    btn.innerText = "Kaydediliyor...";
-
-    const played = document.querySelector('#matchPlayedSeg [aria-pressed="true"]').dataset.played === "1";
+    const dateStr = mt$("matchDate").value;
+    const su = mt$("matchScoreUs").value, sr = mt$("matchScoreRival").value;
+    const msg = mt$("mtMsg"), board = mt$("mtBoard");
+    board.classList.remove("err");
+    if (!dateStr) { msg.textContent = "Kanka önce bir tarih seçmelisin."; return; }
+    if (su === "" || sr === "") { msg.textContent = "Skoru girmeyi unuttun kanka."; void board.offsetWidth; board.classList.add("err"); return; }
+    msg.textContent = "";
+    const played = mt$("mtMine").hidden === false;
+    const old = MT.edit ? MT.list.find(x => x._id === MT.edit) : null;
+    const id = old ? old._id : "match_" + Date.now();
     const entry = {
-      played,
-      id: "match_" + Date.now(),
-      date: dateStr,
-      time: time || "",
-      teamUs: teamUs || "Biz",
-      teamRival: teamRival || "Rakip",
-      scoreUs: parseInt(scoreUs) || 0,
-      scoreRival: parseInt(scoreRival) || 0,
-      myGoals: played ? (parseInt(myGoals) || 0) : 0,
-      myAssists: played ? (parseInt(myAssists) || 0) : 0,
-      loggedAt: Date.now()
+      played, id, date: dateStr,
+      time: mt$("matchTime").value || "",
+      teamUs: mt$("matchTeamUs").value.trim() || "Biz",
+      teamRival: mt$("matchTeamRival").value.trim() || "Rakip",
+      scoreUs: Math.max(0, mtN(su)), scoreRival: Math.max(0, mtN(sr)),
+      myGoals: played ? Math.max(0, mtN(mt$("matchMyGoals").value)) : 0,
+      myAssists: played ? Math.max(0, mtN(mt$("matchMyAssists").value)) : 0,
+      loggedAt: old ? (old.loggedAt || Date.now()) : Date.now()
     };
-
-    try {
-      const matchRef = doc(db, "users", auth.currentUser.uid, "matches", entry.id);
-      await setDoc(matchRef, entry);
-
-      document.getElementById("matchTime").value = "";
-      document.getElementById("matchTeamUs").value = "";
-      document.getElementById("matchTeamRival").value = "";
-      document.getElementById("matchScoreUs").value = "";
-      document.getElementById("matchScoreRival").value = "";
-      document.getElementById("matchMyGoals").value = "";
-      document.getElementById("matchMyAssists").value = "";
-
-      loadMatchHistory();
-      btn.innerText = "✅ Kaydedildi";
-      setTimeout(() => { btn.innerText = "Maçı kaydet"; }, 2000);
-    } catch (e) {
-      console.error(e);
-      btn.innerText = "❌ Hata";
-      setTimeout(() => { btn.innerText = "Maçı kaydet"; }, 2000);
-    }
+    if (old) entry.editedAt = Date.now();
+    MT.list = MT.list.filter(x => x._id !== id).concat([{ ...(old || {}), ...entry, _id: id }]).sort(mtSort);
+    MT.fresh = id;
+    mtClose();
+    mtRenderAll();
+    try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
+    mtPush(id, entry);
+  });
+  mt$("mtDelBtn").addEventListener("click", () => {
+    const id = MT.edit; if (!id || !auth.currentUser) return;
+    if (!confirm("Bu maç kaydını silmek istediğine emin misin kanka?")) return;
+    MT.list = MT.list.filter(x => x._id !== id);
+    mtClose();
+    mtRenderAll();
+    mtPush(id, null);
   });
 
-  // Oynadım / oynamadım seçimi
-  document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#matchPlayedSeg [data-played]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll(".mt-mine").forEach(x => { x.style.display = b.dataset.played === "1" ? "" : "none"; });
-  }));
-
-  // Sezon özeti: sonuç çubuğu + gol/asist sayıları (sadece oynadığım maçlar); takımın tüm maçları ayrı satırda
+  // Sezon özeti (üst kart): sadece oynadığım maçlar; takımın tüm maçları alt satırda
   function renderMatchSeason(allMatches) {
     const matches = allMatches.filter(m => m.played !== false);
     const absent = allMatches.length - matches.length;
-    const tl = document.getElementById("matchTeamLine");
-    document.getElementById("matchSumLbl").hidden = !absent;
+    const tl = mt$("matchTeamLine");
     if (absent) {
       let tw = 0, td = 0, tlo = 0;
-      allMatches.forEach(m => { const a = parseInt(m.scoreUs) || 0, b = parseInt(m.scoreRival) || 0; if (a > b) tw++; else if (a < b) tlo++; else td++; });
+      allMatches.forEach(m => { const r = mtRes(m); if (r === "G") tw++; else if (r === "M") tlo++; else td++; });
       tl.hidden = false;
-      tl.innerHTML = `<span>Takımın tüm maçları</span><b>${allMatches.length} maç · ${tw}G ${td}B ${tlo}M</b><small>sen ${matches.length} maçta oynadın · %${Math.round(tw / allMatches.length * 100)} galibiyet</small>`;
+      tl.textContent = `Takımın tüm maçları: ${allMatches.length} maç · ${tw}G ${td}B ${tlo}M · %${Math.round(tw / allMatches.length * 100)}`;
     } else tl.hidden = true;
     let w = 0, dr = 0, l = 0, goals = 0, assists = 0;
     matches.forEach(m => {
-      const su = parseInt(m.scoreUs) || 0, sr = parseInt(m.scoreRival) || 0;
-      if (su > sr) w++; else if (su < sr) l++; else dr++;
-      goals += parseInt(m.myGoals) || 0; assists += parseInt(m.myAssists) || 0;
+      const r = mtRes(m);
+      if (r === "G") w++; else if (r === "M") l++; else dr++;
+      goals += mtN(m.myGoals); assists += mtN(m.myAssists);
     });
     const t = matches.length;
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    const bar = document.getElementById("matchResBar");
-    if (bar) bar.innerHTML = t ? `<div style="width:${w / t * 100}%; background: var(--accent);"></div><div style="width:${dr / t * 100}%; background: #4A4F66;"></div><div style="width:${l / t * 100}%; background: var(--coral);"></div>` : "";
-    set("mSeasonRes", `${w}G`); set("mSeasonResSub", `${dr}B · ${l}M`);
-    set("mSeasonGoals", goals); set("mSeasonAst", assists);
-    set("mSeasonGA", t ? ((goals + assists) / t).toFixed(1) : "—");
+    const set = (id, v) => { const el = mt$(id); if (el) el.textContent = v; };
+    set("mhW", w); set("mhD", dr); set("mhL", l);
+    set("mhGoals", goals); set("mhAst", assists);
+    set("mhGA", t ? ((goals + assists) / t).toFixed(1).replace(".", ",") : "—");
+    set("mhPct", t ? `%${Math.round(w / t * 100)}` : "—");
+    set("mhLbl", t ? `${t} maç oynadın` : (allMatches.length ? "Henüz oynadığın maç yok" : "Henüz maç yok"));
+    const fg = mt$("mhRingFg");
+    if (fg) requestAnimationFrame(() => { fg.style.strokeDashoffset = String(238.8 * (1 - (t ? w / t : 0))); });
     set("matchEyebrow", t ? `${t} maç · %${Math.round(w / t * 100)} galibiyet` : "Maçlar");
     mfRender(allMatches);
   }
+
+  // Maç listesi: aylara bölünmüş skor kartları
+  function mtRenderList() {
+    const box = mt$("matchHistoryContainer");
+    const L = MT.list;
+    if (!L.length) {
+      box.innerHTML = `<div class="mh-empty">${MT_BALL}<b>Henüz maç yok</b><span>İlk maçını yukarıdaki “Maç ekle” ile kaydet.</span></div>`;
+      return;
+    }
+    const groups = [];
+    L.forEach(m => {
+      const k = (m.date || "").slice(0, 7);
+      let g = groups[groups.length - 1];
+      if (!g || g.k !== k) groups.push(g = { k, items: [] });
+      g.items.push(m);
+    });
+    let i = 0, html = "";
+    groups.forEach(g => {
+      const [y, mo] = g.k.split("-").map(Number);
+      const title = y && mo ? new Date(y, mo - 1, 1).toLocaleDateString("tr-TR", { month: "long", year: "numeric" }).toLocaleUpperCase("tr-TR") : "TARİHSİZ";
+      const c = { G: 0, B: 0, M: 0 }; g.items.forEach(m => c[mtRes(m)]++);
+      const sum = ["G", "B", "M"].filter(r => c[r]).map(r => `<i class="${r}">${c[r]}${r}</i>`).join(" ");
+      html += `<section class="mh-group"><div class="mh-mon"><b>${title}</b><span>${g.items.length} maç · ${sum}</span></div>`;
+      g.items.forEach(m => {
+        const su = mtN(m.scoreUs), sr = mtN(m.scoreRival), r = mtRes(m), g2 = mtN(m.myGoals), a = mtN(m.myAssists);
+        const absent = m.played === false;
+        const [yy, mm, dd] = (m.date || "").split("-").map(Number);
+        const when = yy && mm && dd ? new Date(yy, mm - 1, dd).toLocaleDateString("tr-TR", { day: "numeric", month: "short", weekday: "long" }) : "";
+        const chips = absent ? `<span class="mh-chip no">oynamadım</span>`
+          : (g2 ? `<span class="mh-chip g${g2 >= 3 ? " hat" : ""}" title="${g2} gol">${MT_BALL}${g2}</span>` : "") + (a ? `<span class="mh-chip a" title="${a} asist">${MT_AST}${a}</span>` : "");
+        const id = escHTML(m._id);
+        html += `<button type="button" class="mh-card ${r}${absent ? " absent" : ""}" data-mid="${id}" style="--i:${Math.min(i++, 10)}" aria-label="${escHTML(`${m.teamUs || "Biz"} ${su} – ${sr} ${m.teamRival || "Rakip"}, ${when}. Düzenlemek için dokun`)}">
+            <span class="mh-tn">${escHTML(m.teamUs || "Biz")}</span>
+            <span class="mh-sc"><b class="${su < sr ? "lo" : ""}">${su}</b><i>–</i><b class="${sr < su ? "lo" : ""}">${sr}</b></span>
+            <span class="mh-tn r">${escHTML(m.teamRival || "Rakip")}</span>
+            <span class="mh-meta"><span>${when}${m.time ? " · " + escHTML(m.time) : ""}</span><span class="mh-chips">${chips}</span></span>
+          </button>`;
+      });
+      html += `</section>`;
+    });
+    box.innerHTML = html;
+    if (MT.fresh) {
+      const el = box.querySelector(`[data-mid="${CSS.escape(MT.fresh)}"]`);
+      MT.fresh = null;
+      if (el) { el.classList.add("fresh"); setTimeout(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); }
+    }
+  }
+  function mtRenderAll() { renderMatchSeason(MT.list); mtRenderList(); }
 
   // --- FORM VE SERİLER: sadece girilen verilerden (skor, gol, asist) ---
   function mfRender(allMatches) {
@@ -6520,74 +6732,34 @@ saveBtn.addEventListener("click", async () => {
     document.getElementById("mfRec").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
   }
 
-  // Gol / asist −/+ butonları
+  // Gol / asist / skor −/+ butonları
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-step]");
     if (!b) return;
     const inp = document.getElementById(b.dataset.step);
     if (!inp) return;
     inp.value = Math.max(0, (parseInt(inp.value) || 0) + parseInt(b.dataset.d));
+    if (inp.closest("#mtPop")) {
+      inp.classList.remove("bump"); void inp.offsetWidth; inp.classList.add("bump");
+      if (inp.id === "matchScoreUs" || inp.id === "matchScoreRival") { mt$("mtBoard").classList.remove("err"); mt$("mtMsg").textContent = ""; }
+    }
   });
 
   async function loadMatchHistory() {
     if (!auth.currentUser) return;
-    const container = document.getElementById("matchHistoryContainer");
-    const hint = document.getElementById("matchStatsHint");
-    container.innerHTML = kdSkel("rows", 3);
-
+    const container = mt$("matchHistoryContainer");
+    if (!MT.list.length) container.innerHTML = kdSkel("rows", 3);
     try {
       const snap = await getDocs(collection(db, "users", auth.currentUser.uid, "matches"));
-      let matches = [];
-      snap.forEach(d => matches.push(d.data()));
-      matches.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-      if (matches.length === 0) {
-        container.innerHTML = "<p style='color: var(--ink-faint); font-size: 12px; text-align: center;'>Henüz maç kaydedilmedi kanka. Sahaya çık!</p>";
-        hint.innerText = "0 G · 0 B · 0 M";
-        renderMatchSeason([]);
-        return;
-      }
-
-      let wins = 0, draws = 0, losses = 0;
-      let html = "";
-      matches.forEach(m => {
-        const su = parseInt(m.scoreUs) || 0, sr = parseInt(m.scoreRival) || 0;
-        const res = su > sr ? "G" : (su < sr ? "M" : "B");
-        if (res === "G") wins++; else if (res === "M") losses++; else draws++;
-        const g = parseInt(m.myGoals) || 0, a = parseInt(m.myAssists) || 0;
-        const [y, mo, d] = (m.date || "").split("-").map(Number);
-        const when = (y && mo && d) ? new Date(y, mo - 1, d).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" }) : "";
-        const absent = m.played === false;
-        const extra = absent ? "oynamadım" : [g ? `${g} gol` : "", a ? `${a} asist` : ""].filter(Boolean).join(" · ");
-        html += `<div class="match-row${absent ? " absent" : ""}">
-            <span class="badge ${res}">${res}</span>
-            <div style="flex:1; min-width:0;">
-              <div style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHTML(m.teamUs || "Biz")}<span style="font-family: var(--font-mono); color: var(--ink-dim); margin: 0 8px;">${su}–${sr}</span>${escHTML(m.teamRival || "Rakip")}</div>
-              <div style="font-family: var(--font-mono); font-size:11px; color: var(--ink-faint); margin-top:3px;">${when}${m.time ? " · " + m.time : ""}${extra ? " · " + extra : ""}</div>
-            </div>
-            <button type="button" class="icon-del" aria-label="Maçı sil" onclick="deleteMatch('${m.id}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
-          </div>`;
-      });
-      renderMatchSeason(matches);
-
-      container.innerHTML = html;
-      hint.innerText = `${wins} G · ${draws} B · ${losses} M`;
+      const L = [];
+      snap.forEach(d => L.push({ ...d.data(), _id: d.id }));
+      MT.list = mtApplyPend(L);
+      mtRenderAll();
     } catch (e) {
       console.error(e);
-      container.innerHTML = "<p style='color: var(--coral); font-size: 12px; text-align: center;'>Maçlar yüklenemedi.</p>";
+      if (!MT.list.length) container.innerHTML = "<p style='color: var(--coral); font-size: 12px; text-align: center;'>Maçlar yüklenemedi.</p>";
     }
   }
-
-  window.deleteMatch = async function(matchId) {
-    if (!confirm("Bu maç kaydını silmek istediğine emin misin kanka?")) return;
-    try {
-      await deleteDoc(doc(db, "users", auth.currentUser.uid, "matches", matchId));
-      loadMatchHistory();
-    } catch (e) {
-      console.error(e);
-      alert("Silinemedi kanka, tekrar dene.");
-    }
-  };
 
   // --- REKORLAR ODASINI AÇMA VE VERİLERİ ÇEKME MOTORU ---
   document.getElementById("prLink").addEventListener("click", (e) => {
