@@ -341,6 +341,34 @@
   .pp-tile .pp-act { position:absolute; bottom:6px; width: 32px; height: 32px; border-radius: 10px; border: none; background: rgba(7,8,11,0.78); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .pp-tile .pp-act.del { right:6px; color: #FF9DB7; }
   .pp-tile .pp-act.star { left:6px; color: #FFD66B; }
+  .pp-tile .pp-act.crop { top:6px; right:6px; bottom:auto; color:#fff; }
+  .pp-tile .pp-act.crop.on { color: var(--accent); }
+  .pp-tile .pp-badge.soft { background: rgba(7,8,11,0.78); color: var(--ink); }
+  .pp-rot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:16px; background: var(--panel); border:1px solid var(--line); }
+  .pp-rot > div { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .pp-rot b { font-size:14px; color: var(--ink); }
+  .pp-rot span { font-size:12px; color: var(--ink-dim); }
+  .pp-sw { flex:none; position:relative; width:48px; height:28px; border-radius:14px; border:1px solid var(--line); background: var(--panel-2); cursor:pointer; padding:0; transition: background .2s, border-color .2s; }
+  .pp-sw i { position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background: var(--ink-dim); transition: transform .25s cubic-bezier(.34,1.4,.64,1), background .2s; }
+  .pp-sw[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+  .pp-sw[aria-checked="true"] i { transform: translateX(20px); background: var(--accent-ink); }
+  .ppc-sheet { max-height: calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; }
+  .ppc-stage { position:relative; width:100%; max-width:300px; aspect-ratio:1; margin:0 auto; border-radius:18px; overflow:hidden; background:#000; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+  .ppc-stage:active { cursor:grabbing; }
+  .ppc-stage img { position:absolute; left:0; top:0; max-width:none; transform-origin:0 0; pointer-events:none; -webkit-user-drag:none; transition: opacity .2s; }
+  .ppc-stage.loading img { opacity:0; }
+  .ppc-ring { position:absolute; inset:0; border-radius:50%; box-shadow: 0 0 0 999px rgba(4,5,8,.62); outline:2px solid rgba(255,255,255,.85); outline-offset:-2px; pointer-events:none; }
+  .ppc-hint { margin:8px 0 0; text-align:center; font-size:12px; color: var(--ink-faint); }
+  .ppc-zoom { display:flex; align-items:center; gap:10px; margin:10px 4px 0; color: var(--ink-dim); }
+  .ppc-zoom svg { width:18px; height:18px; flex:none; }
+  .ppc-zoom input { flex:1; accent-color: var(--accent); }
+  .ppc-prev { display:flex; align-items:center; gap:10px; margin:14px 2px 0; padding:10px 12px; border-radius:14px; background: var(--panel-2); border:1px solid var(--line); }
+  .ppc-p { flex:none; border-radius:50%; background:#000 center/cover no-repeat; border:2px solid var(--accent); }
+  .ppc-p.s1 { width:50px; height:50px; } .ppc-p.s2 { width:44px; height:44px; } .ppc-p.s3 { width:35px; height:35px; border-color: var(--panel); }
+  .ppc-prev small { font-size:11.5px; color: var(--ink-faint); line-height:1.35; }
+  .ppc-btns { display:grid; grid-template-columns: 1fr 2fr; gap:8px; margin-top:14px; }
+  .ppc-btns .btn-save { margin:0; }
+  .ppc-reset { height:52px; border-radius:14px; border:1px solid var(--line); background: var(--panel-2); color: var(--ink); font: 600 14px var(--font-display); cursor:pointer; }
   .sub-pp {
     position: absolute; 
     width: 35px; 
@@ -3792,11 +3820,27 @@ html{ color-scheme: dark; }
           <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--ink-faint);">GALERİ</span>
           <span id="ppCount" style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint);"></span>
         </div>
-        <p style="font-size: 12px; color: var(--ink-dim); line-height: 1.5; padding: 0 4px;">Dokunarak menüde gösterilecekleri seç (en fazla 9). <b style="color: var(--accent);">1</b> numaralı ana fotoğraf olur; yıldızla istediğini ana yapabilirsin.</p>
+        <div class="pp-rot">
+          <div><b>Her gün başka fotoğraf</b><span>Seçtiklerin sırayla her gün ana fotoğraf olur</span></div>
+          <button type="button" class="pp-sw" id="ppRotBtn" role="switch" aria-checked="false" aria-label="Her gün başka fotoğraf"><i></i></button>
+        </div>
+        <p id="ppHelp" style="font-size: 12px; color: var(--ink-dim); line-height: 1.5; padding: 0 4px;">Dokunarak menüde gösterilecekleri seç (en fazla 9). <b style="color: var(--accent);">1</b> numaralı ana fotoğraf olur; yıldızla istediğini ana yaparsın, makasla yüzünü ortalarsın.</p>
         <div class="pp-grid" id="ppGrid"></div>
       </div>
     </div>
   </section>
+
+  <!-- PROFİL FOTOĞRAFI: KIRP VE ORTALA -->
+  <div class="bc-modal bk-pg-modal" id="ppCropPop" role="dialog" aria-modal="true" aria-labelledby="ppCropTitle">
+    <div class="bk-pg-sheet ppc-sheet">
+      <div class="bk-pg-head"><div><span class="bk-pg-eye">Profil fotoğrafı</span><b id="ppCropTitle">Kırp ve ortala</b></div><button type="button" class="drawer-close" id="ppCropClose" aria-label="Kapat">✕</button></div>
+      <div class="ppc-stage" id="ppcStage"><img id="ppcImg" alt="" draggable="false"><div class="ppc-ring" aria-hidden="true"></div></div>
+      <p class="ppc-hint">Sürükleyerek kaydır, iki parmakla yakınlaştır.</p>
+      <div class="ppc-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h6M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="range" id="ppcZoom" min="1" max="4" step="0.01" value="1" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h6M11 8v6M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="ppc-prev"><span class="ppc-p s1"></span><span class="ppc-p s2"></span><span class="ppc-p s3"></span><small>Menüde ve üst barda böyle görünecek</small></div>
+      <div class="ppc-btns"><button type="button" class="ppc-reset" id="ppcReset">Ortala</button><button type="button" class="btn-save" id="ppcSave">Kaydet</button></div>
+    </div>
+  </div>
 
   <div id="netBanner" class="net-banner" role="status" aria-live="polite"></div>
   <div id="prToast" class="toast-notification">🏆 YENİ PR!</div>
@@ -4342,7 +4386,9 @@ html{ color-scheme: dark; }
     try { return (await photoStore("readonly", st => st.getAll())) || []; } catch (e) { return []; }
   }
 
-  async function uploadToImgBB(file) {
+  // Telefonun çektiği fotoğraf (çoğu birkaç MB) olduğu gibi gitmesin: en uzun kenar `max` pikseli geçmesin, JPEG olarak sıkıştırılsın
+  async function uploadToImgBB(file, max = 1600) {
+    file = await bkShrink(file, max);
     const formData = new FormData();
     formData.append("image", file);
     const ctrl = new AbortController(), tmo = setTimeout(() => ctrl.abort(), 40000);
@@ -7692,23 +7738,65 @@ const PP_SEED = [
 ];
 const ppContainer = document.getElementById("ppContainer");
 const mainPPBtn = document.getElementById("mainPPBtn");
-let ppState = { gallery: [], active: [] };
-
+// Veri ayrıca: crops: [{u, x, y, z, a}] (yüzü ortalama: odak noktası, yakınlaştırma, en/boy oranı),
+// rotate: her gün sıradaki fotoğraf ana olur, rotOff: sıranın hangi fotoğraftan başlayacağı
+let ppState = { gallery: [], active: [], crop: {}, rotate: false, rotOff: 0 };
+function ppNorm(v) {
+  const crop = {};
+  if (v && Array.isArray(v.crops)) v.crops.forEach(c => { if (c && c.u) crop[c.u] = { x: +c.x || .5, y: +c.y || .5, z: Math.max(1, +c.z || 1), a: +c.a || 1 }; });
+  else if (v && v.crop && typeof v.crop === "object") Object.assign(crop, v.crop);
+  return {
+    gallery: Array.isArray(v && v.gallery) ? v.gallery : [],
+    active: Array.isArray(v && v.active) ? v.active.slice(0, PP_MAX_ACTIVE) : [],
+    crop, rotate: !!(v && v.rotate), rotOff: parseInt(v && v.rotOff) || 0
+  };
+}
 function ppCacheWrite() { try { localStorage.setItem('ppCache', JSON.stringify(ppState)); } catch (e) {} }
-function ppCacheRead() { try { const v = JSON.parse(localStorage.getItem('ppCache') || 'null'); if (v && Array.isArray(v.gallery)) return v; } catch (e) {} return null; }
+function ppCacheRead() { try { const v = JSON.parse(localStorage.getItem('ppCache') || 'null'); if (v && Array.isArray(v.gallery)) return ppNorm(v); } catch (e) {} return null; }
+
+// --- Kırpma: yuvarlak (kare) kutuda fotoğrafın hangi noktası ortada, ne kadar yakın ---
+// Yüzde değerleriyle çalışır; 35, 44, 50 piksellik yuvarlaklarda ve galeri karelerinde aynı sonucu verir.
+function ppBgOf(c) {
+  if (!c) return { size: "cover", pos: "50% 50%" };
+  const a = c.a || 1, z = Math.max(1, c.z || 1);
+  const iw = (a >= 1 ? a : 1) * z, ih = (a >= 1 ? 1 : 1 / a) * z;
+  const p = (f, I) => I - 1 < 1e-4 ? 50 : Math.max(0, Math.min(100, (0.5 - f * I) / (1 - I) * 100));
+  return { size: a >= 1 ? `auto ${(z * 100).toFixed(2)}%` : `${(z * 100).toFixed(2)}% auto`, pos: `${p(c.x, iw).toFixed(2)}% ${p(c.y, ih).toFixed(2)}%` };
+}
+function ppSetBg(el, url, c) {
+  if (!el) return;
+  if (!url) { el.style.backgroundImage = ""; el.style.backgroundSize = ""; el.style.backgroundPosition = ""; return; }
+  const g = ppBgOf(c === undefined ? ppState.crop[url] : c);
+  el.style.backgroundImage = `url('${url}')`; el.style.backgroundSize = g.size; el.style.backgroundPosition = g.pos; el.style.backgroundRepeat = "no-repeat";
+}
+
+// --- Her gün başka fotoğraf ---
+const ppDayIdx = () => { const t = todayLocalStr(); return Math.round(Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)) / 86400000); };
+const ppMod = (v, n) => ((v % n) + n) % n;
+function ppTodayIdx() { const n = ppState.active.length; return ppState.rotate && n > 1 ? ppMod(ppDayIdx() + (ppState.rotOff || 0), n) : 0; }
+function ppOrdered() { const A = ppState.active, i = ppTodayIdx(); return [...A.slice(i), ...A.slice(0, i)]; }
+function ppSetToday(url) { const n = ppState.active.length, i = ppState.active.indexOf(url); if (i > -1 && n) ppState.rotOff = ppMod(i - ppDayIdx(), n); }
+// Seçim değişince bugünkü fotoğraf yerinde kalsın
+function ppKeepToday(fn) {
+  const keep = ppState.rotate ? ppOrdered()[0] : null;
+  fn();
+  if (keep && ppState.active.includes(keep)) ppSetToday(keep);
+}
+let ppShownDay = "";
 
 function renderPPEverywhere() {
-  const main = ppState.active[0] || "";
+  const O = ppOrdered(), main = O[0] || "";
+  ppShownDay = todayLocalStr();
   // Menüdeki ana foto + etrafındakiler
-  mainPPBtn.style.backgroundImage = main ? `url('${main}')` : "none";
+  ppSetBg(mainPPBtn, main);
   mainPPBtn.textContent = main ? "" : ((document.getElementById("topUsername").textContent || "?").charAt(0));
   ppContainer.querySelectorAll(".sub-pp").forEach(el => el.remove());
-  ppState.active.slice(1, PP_MAX_ACTIVE).forEach(url => {
+  O.slice(1, PP_MAX_ACTIVE).forEach(url => {
     const sub = document.createElement("div");
     sub.className = "sub-pp";
     sub.setAttribute("role", "button");
-    sub.setAttribute("aria-label", "Bu fotoğrafı ana yap");
-    sub.style.backgroundImage = `url('${url}')`;
+    sub.setAttribute("aria-label", ppState.rotate ? "Bugün bu fotoğraf olsun" : "Bu fotoğrafı ana yap");
+    ppSetBg(sub, url);
     sub.addEventListener("click", (e) => { e.stopPropagation(); makeMainPP(url); ppContainer.classList.remove("active"); });
     ppContainer.appendChild(sub);
   });
@@ -7716,44 +7804,63 @@ function renderPPEverywhere() {
   const av = document.getElementById("topAvatar");
   if (av) {
     av.classList.toggle("has-photo", !!main);
-    av.style.backgroundImage = main ? `url('${main}')` : "";
+    if (main) ppSetBg(av, main); else ppSetBg(av, "");
   }
   renderPPGrid();
 }
+// Gün değişince (uygulama ertesi gün açılınca) sıradaki fotoğrafa geç
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ppState.rotate && ppShownDay && ppShownDay !== todayLocalStr()) renderPPEverywhere(); });
+setInterval(() => { if (ppState.rotate && ppShownDay && ppShownDay !== todayLocalStr()) renderPPEverywhere(); }, 10 * 60 * 1000);
 
+const PP_IC_CROP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>';
 function renderPPGrid() {
   const grid = document.getElementById("ppGrid");
   if (!grid) return;
   const count = document.getElementById("ppCount");
   if (count) count.textContent = `${ppState.gallery.length} fotoğraf · ${ppState.active.length}/${PP_MAX_ACTIVE} seçili`;
+  const rb = document.getElementById("ppRotBtn");
+  if (rb) rb.setAttribute("aria-checked", String(ppState.rotate));
+  const help = document.getElementById("ppHelp");
+  if (help) help.innerHTML = ppState.rotate
+    ? `Dokunarak menüde gösterilecekleri seç (en fazla 9). Her gün sıradaki ana fotoğraf olur: <b style="color: var(--accent);">BUGÜN</b>, YARIN, +2… Yıldızla bugünkünü değiştirirsin, makasla yüzünü ortalarsın.`
+    : `Dokunarak menüde gösterilecekleri seç (en fazla 9). <b style="color: var(--accent);">1</b> numaralı ana fotoğraf olur; yıldızla istediğini ana yaparsın, makasla yüzünü ortalarsın.`;
   if (ppState.gallery.length === 0) {
     grid.innerHTML = "<p style='grid-column: 1 / -1; color: var(--ink-faint); font-size: 12px; text-align:center; padding: 20px 0;'>Henüz fotoğraf yok. Yukarıdan yükle.</p>";
     return;
   }
   grid.innerHTML = "";
+  const n = ppState.active.length, ti = ppTodayIdx(), rot = ppState.rotate && n > 1;
   ppState.gallery.slice().reverse().forEach(url => {
     const idx = ppState.active.indexOf(url);
     const tile = document.createElement("div");
     tile.className = "pp-tile" + (idx > -1 ? " is-on" : "");
     const pick = document.createElement("button");
     pick.type = "button"; pick.className = "pp-pick";
-    pick.style.backgroundImage = `url('${url}')`;
+    ppSetBg(pick, url);
     pick.setAttribute("aria-label", idx > -1 ? "Seçimi kaldır" : "Menüde göster");
     pick.setAttribute("aria-pressed", idx > -1 ? "true" : "false");
     pick.addEventListener("click", () => togglePP(url));
     tile.appendChild(pick);
     if (idx > -1) {
+      const k = rot ? ppMod(idx - ti, n) : idx;
       const badge = document.createElement("span");
-      badge.className = "pp-badge"; badge.textContent = idx === 0 ? "ANA" : String(idx + 1);
+      badge.className = "pp-badge" + (rot && k > 0 ? " soft" : "");
+      badge.textContent = rot ? (k === 0 ? "BUGÜN" : k === 1 ? "YARIN" : "+" + k) : (idx === 0 ? "ANA" : String(idx + 1));
+      if (rot && k > 1) badge.title = `${k} gün sonra`;
       tile.appendChild(badge);
-      if (idx > 0) {
+      if (k > 0) {
         const star = document.createElement("button");
-        star.type = "button"; star.className = "pp-act star"; star.setAttribute("aria-label", "Ana fotoğraf yap");
+        star.type = "button"; star.className = "pp-act star"; star.setAttribute("aria-label", rot ? "Bugün bu olsun" : "Ana fotoğraf yap");
         star.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
         star.addEventListener("click", (e) => { e.stopPropagation(); makeMainPP(url); });
         tile.appendChild(star);
       }
     }
+    const crop = document.createElement("button");
+    crop.type = "button"; crop.className = "pp-act crop" + (ppState.crop[url] ? " on" : ""); crop.setAttribute("aria-label", "Kırp ve ortala");
+    crop.innerHTML = PP_IC_CROP;
+    crop.addEventListener("click", (e) => { e.stopPropagation(); ppCropOpen(url); });
+    tile.appendChild(crop);
     const del = document.createElement("button");
     del.type = "button"; del.className = "pp-act del"; del.setAttribute("aria-label", "Galeriden sil");
     del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
@@ -7768,27 +7875,29 @@ async function savePP() {
   renderPPEverywhere();
   if (!auth.currentUser) return;
   try {
-    await setDoc(doc(db, "users", auth.currentUser.uid, "records", "profilePhotos"), { gallery: ppState.gallery, active: ppState.active });
+    const crops = ppState.gallery.filter(u => ppState.crop[u]).map(u => ({ u, ...ppState.crop[u] }));
+    await setDoc(doc(db, "users", auth.currentUser.uid, "records", "profilePhotos"), { gallery: ppState.gallery, active: ppState.active, crops, rotate: !!ppState.rotate, rotOff: ppState.rotOff || 0 });
   } catch (e) { console.error("Profil fotoğrafları kaydedilemedi:", e); showAppToast("❌ Profil fotoğrafları kaydedilemedi"); }
 }
 
 function togglePP(url) {
   const i = ppState.active.indexOf(url);
-  if (i > -1) ppState.active.splice(i, 1);
-  else {
-    if (ppState.active.length >= PP_MAX_ACTIVE) { showAppToast(`En fazla ${PP_MAX_ACTIVE} fotoğraf seçebilirsin`); return; }
-    ppState.active.push(url);
-  }
+  if (i < 0 && ppState.active.length >= PP_MAX_ACTIVE) { showAppToast(`En fazla ${PP_MAX_ACTIVE} fotoğraf seçebilirsin`); return; }
+  ppKeepToday(() => { if (i > -1) ppState.active.splice(i, 1); else ppState.active.push(url); });
   savePP();
 }
 function makeMainPP(url) {
-  ppState.active = [url, ...ppState.active.filter(u => u !== url)].slice(0, PP_MAX_ACTIVE);
+  if (ppState.rotate && ppState.active.length > 1) ppSetToday(url);
+  else ppState.active = [url, ...ppState.active.filter(u => u !== url)].slice(0, PP_MAX_ACTIVE);
   savePP();
 }
 function deletePP(url) {
   if (!confirm("Bu fotoğraf galeriden silinsin mi?")) return;
-  ppState.gallery = ppState.gallery.filter(u => u !== url);
-  ppState.active = ppState.active.filter(u => u !== url);
+  ppKeepToday(() => {
+    ppState.gallery = ppState.gallery.filter(u => u !== url);
+    ppState.active = ppState.active.filter(u => u !== url);
+    delete ppState.crop[url];
+  });
   savePP();
 }
 
@@ -7800,8 +7909,7 @@ async function loadProfilePhotos() {
     const snap = await getDoc(doc(db, "users", auth.currentUser.uid, "records", "profilePhotos"));
     if (snap.offlineMiss) { if (!cached) renderPPEverywhere(); return; }
     if (snap.exists()) {
-      const d = snap.data();
-      ppState = { gallery: Array.isArray(d.gallery) ? d.gallery : [], active: Array.isArray(d.active) ? d.active.slice(0, PP_MAX_ACTIVE) : [] };
+      ppState = ppNorm(snap.data());
       ppCacheWrite();
       renderPPEverywhere();
     } else {
@@ -7811,7 +7919,7 @@ async function loadProfilePhotos() {
         const m = (localStorage.getItem('selectedPP') || '').match(/url\(["']?(.*?)["']?\)/);
         if (m && m[1]) active = [m[1], ...active.filter(u => u !== m[1])];
       } catch (e) {}
-      ppState = { gallery: PP_SEED.slice(), active: active.slice(0, PP_MAX_ACTIVE) };
+      ppState = { gallery: PP_SEED.slice(), active: active.slice(0, PP_MAX_ACTIVE), crop: {}, rotate: false, rotOff: 0 };
       await savePP();
     }
   } catch (e) {
@@ -7819,6 +7927,71 @@ async function loadProfilePhotos() {
     if (!cached) renderPPEverywhere();
   }
 }
+
+// Her gün başka fotoğraf: aç / kapa
+document.getElementById("ppRotBtn").addEventListener("click", () => {
+  const on = !ppState.rotate;
+  if (on) { const main = ppState.active[0]; ppState.rotate = true; if (main) ppSetToday(main); } // bugün şu anki ana fotoğrafla başlar
+  else { const today = ppOrdered()[0]; ppState.rotate = false; if (today) ppState.active = [today, ...ppState.active.filter(u => u !== today)]; } // kapatınca bugünkü ana kalır
+  savePP();
+  showAppToast(on ? "Her gün sıradaki fotoğraf ana fotoğraf olacak" : "Ana fotoğraf artık sabit");
+});
+
+// --- Kırp ve ortala penceresi ---
+const PC = { url: null, x: .5, y: .5, z: 1, a: 1, ptr: new Map(), pinch: null };
+const ppcStage = document.getElementById("ppcStage"), ppcImg = document.getElementById("ppcImg"), ppcZoom = document.getElementById("ppcZoom");
+const ppcDims = () => { const S = ppcStage.clientWidth || 280; return { S, iw: (PC.a >= 1 ? PC.a : 1) * PC.z * S, ih: (PC.a >= 1 ? 1 : 1 / PC.a) * PC.z * S }; };
+function ppcDraw() {
+  PC.z = Math.max(1, Math.min(4, PC.z));
+  const { S, iw, ih } = ppcDims(), hx = S / 2 / iw, hy = S / 2 / ih;
+  PC.x = Math.min(1 - hx, Math.max(hx, PC.x)); PC.y = Math.min(1 - hy, Math.max(hy, PC.y));
+  ppcImg.style.width = iw + "px"; ppcImg.style.height = ih + "px";
+  ppcImg.style.transform = `translate(${S / 2 - PC.x * iw}px, ${S / 2 - PC.y * ih}px)`;
+  if (document.activeElement !== ppcZoom) ppcZoom.value = String(PC.z);
+  const c = { x: PC.x, y: PC.y, z: PC.z, a: PC.a };
+  document.querySelectorAll("#ppCropPop .ppc-p").forEach(el => ppSetBg(el, PC.url, c));
+}
+function ppCropOpen(url) {
+  const c = ppState.crop[url];
+  Object.assign(PC, { url, x: c ? c.x : .5, y: c ? c.y : .5, z: c ? c.z : 1, a: c && c.a ? c.a : 1 });
+  PC.ptr.clear(); PC.pinch = null;
+  ppcStage.classList.add("loading");
+  const ready = () => { if (ppcImg.naturalWidth) PC.a = ppcImg.naturalWidth / ppcImg.naturalHeight; ppcStage.classList.remove("loading"); ppcDraw(); };
+  ppcImg.onload = ready; ppcImg.onerror = () => { ppcStage.classList.remove("loading"); };
+  ppcImg.removeAttribute("src"); ppcImg.src = url;
+  if (ppcImg.complete && ppcImg.naturalWidth) ready();
+  document.getElementById("ppCropPop").classList.add("is-active");
+  requestAnimationFrame(ppcDraw);
+}
+function ppCropClose() { document.getElementById("ppCropPop").classList.remove("is-active"); PC.ptr.clear(); PC.pinch = null; }
+ppcStage.addEventListener("pointerdown", (e) => {
+  try { ppcStage.setPointerCapture(e.pointerId); } catch (_) {}
+  PC.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (PC.ptr.size === 2) { const [p1, p2] = [...PC.ptr.values()]; PC.pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1, z: PC.z }; }
+});
+ppcStage.addEventListener("pointermove", (e) => {
+  const prev = PC.ptr.get(e.pointerId); if (!prev) return;
+  const cur = { x: e.clientX, y: e.clientY }; PC.ptr.set(e.pointerId, cur);
+  if (PC.ptr.size >= 2 && PC.pinch) { const [p1, p2] = [...PC.ptr.values()]; PC.z = PC.pinch.z * Math.hypot(p1.x - p2.x, p1.y - p2.y) / PC.pinch.d; }
+  else if (PC.ptr.size === 1) { const { iw, ih } = ppcDims(); PC.x -= (cur.x - prev.x) / iw; PC.y -= (cur.y - prev.y) / ih; }
+  ppcDraw();
+});
+const ppcUp = (e) => { PC.ptr.delete(e.pointerId); if (PC.ptr.size < 2) PC.pinch = null; };
+ppcStage.addEventListener("pointerup", ppcUp); ppcStage.addEventListener("pointercancel", ppcUp);
+ppcStage.addEventListener("wheel", (e) => { e.preventDefault(); PC.z *= e.deltaY < 0 ? 1.08 : 1 / 1.08; ppcDraw(); }, { passive: false });
+ppcZoom.addEventListener("input", () => { PC.z = parseFloat(ppcZoom.value) || 1; ppcDraw(); });
+document.getElementById("ppcReset").addEventListener("click", () => { PC.x = .5; PC.y = .5; PC.z = 1; ppcDraw(); });
+document.getElementById("ppCropClose").addEventListener("click", ppCropClose);
+document.getElementById("ppCropPop").addEventListener("click", (e) => { if (e.target === e.currentTarget) ppCropClose(); });
+document.getElementById("ppcSave").addEventListener("click", () => {
+  const u = PC.url; if (!u) return;
+  const plain = Math.abs(PC.x - .5) < .004 && Math.abs(PC.y - .5) < .004 && PC.z < 1.01;
+  if (plain) delete ppState.crop[u];
+  else ppState.crop[u] = { x: +PC.x.toFixed(4), y: +PC.y.toFixed(4), z: +PC.z.toFixed(3), a: +PC.a.toFixed(4) };
+  ppCropClose();
+  savePP();
+  showAppToast("Fotoğraf ortalandı");
+});
 
 // Yükleme (birden fazla fotoğraf seçilebilir)
 document.getElementById("ppUploadBtn").addEventListener("click", () => {
@@ -7832,13 +8005,13 @@ document.getElementById("ppFileInput").addEventListener("change", async (e) => {
   const status = document.getElementById("ppStatus");
   const btn = document.getElementById("ppUploadBtn");
   btn.disabled = true; btn.style.opacity = "0.6";
-  let ok = 0;
+  let ok = 0, lastUrl = "";
   for (let i = 0; i < files.length; i++) {
     status.textContent = `Yükleniyor ${i + 1} / ${files.length}...`;
     try {
-      const url = await uploadToImgBB(files[i]);
-      ppState.gallery.push(url);
-      if (ppState.active.length < PP_MAX_ACTIVE) ppState.active.push(url);
+      const url = await uploadToImgBB(files[i], 1280);
+      ppKeepToday(() => { ppState.gallery.push(url); if (ppState.active.length < PP_MAX_ACTIVE) ppState.active.push(url); });
+      lastUrl = url;
       ok++;
     } catch (err) {
       console.error("Profil fotoğrafı yüklenemedi:", err);
@@ -7847,6 +8020,7 @@ document.getElementById("ppFileInput").addEventListener("change", async (e) => {
   }
   if (ok) await savePP();
   status.textContent = ok ? `✅ ${ok} fotoğraf eklendi` : "";
+  if (ok === 1 && files.length === 1 && lastUrl) ppCropOpen(lastUrl); // tek fotoğrafsa hemen yüzünü ortala
   btn.disabled = false; btn.style.opacity = "";
   setTimeout(() => { if (status.textContent.startsWith("✅")) status.textContent = ""; }, 4000);
 });
@@ -10397,19 +10571,26 @@ if (themeToggle) {
   // Telefonda çekilen büyük fotoğrafı yüklemeden önce küçült (yazı okunur kalır)
   async function bkShrink(file, max, q = 0.85) {
     try {
-      const bmp = await createImageBitmap(file);
+      if (!file || !/^image\//.test(file.type || "image/") || /gif|svg/.test(file.type || "")) return file; // hareketli GIF bozulmasın
+      // Telefon fotoğraflarındaki yan/dik bilgisi (EXIF) uygulansın, yoksa fotoğraf yan yatabilir
+      let bmp;
+      try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { bmp = await createImageBitmap(file); }
       const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
-      if (s === 1 && file.size < 900000) return file;
+      if (s === 1 && file.size < 900000) { bmp.close && bmp.close(); return file; }
       const c = document.createElement("canvas");
       c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const g = c.getContext("2d");
+      if (/png|webp/.test(file.type || "")) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); } // saydam alan siyah olmasın
+      g.imageSmoothingQuality = "high";
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close && bmp.close();
       const blob = await new Promise(r => c.toBlob(r, "image/jpeg", q));
       return blob && blob.size < file.size ? blob : file;
     } catch (e) { return file; }
   }
   async function bkUpload(file, max) {
     if (!navigator.onLine) throw new Error("offline");
-    return uploadToImgBB(await bkShrink(file, max));
+    return uploadToImgBB(file, max);
   }
   async function bkSave(id, data) {
     const now = Date.now();
