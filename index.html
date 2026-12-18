@@ -1136,6 +1136,53 @@ html{ color-scheme: dark; }
 .wd-pop{ z-index:205 !important; align-items:center; background:rgba(4,5,8,.42); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 .wd-pop-sheet{ width:calc(100% - 24px); max-width:440px; max-height:calc(100dvh - 48px); display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:24px; padding:16px 16px 6px; transform:scale(.96); transition:transform .2s; }
 .wd-pop.is-active .wd-pop-sheet{ transform:scale(1); }
+/* --- Takvim (kitap / film & dizi) --- */
+.ac-mode{ display:flex; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:2px; }
+.ac-mode button{ border:none; background:none; color:var(--ink-dim); font:600 12px var(--font-display); padding:5px 11px; border-radius:8px; cursor:pointer; }
+.ac-mode button[aria-pressed="true"]{ background:#1F2533; color:var(--ink); }
+.ac-body{ padding-top:12px !important; }
+.ac-nav{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.ac-nav > div{ flex:1; text-align:center; display:flex; flex-direction:column; gap:1px; }
+.ac-nav b{ font-size:14px; font-weight:600; color:var(--ink); }
+.ac-nav span{ font-size:11px; color:var(--ink-faint); }
+.ac-nav button{ width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+.ac-nav button:disabled{ opacity:.3; cursor:default; }
+.ac-wd{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin-bottom:4px; }
+.ac-wd span{ text-align:center; font-size:10px; color:var(--ink-faint); letter-spacing:.04em; }
+.ac-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.ac-c{ position:relative; aspect-ratio:1; min-width:0; padding:0; border-radius:8px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-faint); font:600 11px var(--font-mono); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; }
+.ac-c.on{ border-color:transparent; color:#0A0C14; }
+.ac-c.today:not(.on){ border-color:var(--ink-dim); color:var(--ink); }
+.ac-c.out{ opacity:.28; }
+.ac-c:disabled{ opacity:.25; cursor:default; }
+.ac-c.sel{ outline:2px solid var(--ink); outline-offset:1px; }
+.ac-grid.wk .ac-c{ aspect-ratio:auto; height:60px; border-radius:10px; font-size:13px; }
+.ac-c small{ font:700 9px var(--font-display); opacity:.8; white-space:nowrap; }
+.ac-lg{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:11px; color:var(--ink-faint); }
+.ac-lg i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.ac-det{ margin-top:12px; padding:2px 12px 6px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line-soft); }
+.ac-dh{ font-size:11.5px; font-weight:600; color:var(--ink-dim); margin:10px 0 2px; }
+.ac-it{ display:flex; align-items:center; gap:10px; width:100%; padding:7px 0; border:none; background:none; text-align:left; color:var(--ink); cursor:pointer; font-family:var(--font-display); }
+.ac-it i{ flex:none; width:10px; height:10px; border-radius:3px; }
+.ac-it span{ min-width:0; display:flex; flex-direction:column; gap:1px; }
+.ac-it b{ font-size:13.5px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ac-it small{ font-size:11.5px; color:var(--ink-faint); }
+.ac-kv{ margin-top:10px; }
+.ac-wkrows{ display:flex; flex-direction:column; gap:4px; }
+.ac-wkrow{ position:relative; }
+.ac-dns{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.ac-dn{ min-width:0; padding:4px 0 0; border-radius:8px; border:1px solid var(--line-soft); background:var(--panel-2); display:flex; justify-content:center; align-items:flex-start; color:var(--ink-faint); font:600 11px var(--font-mono); cursor:pointer; }
+.ac-dn.out{ opacity:.3; }
+.ac-dn:disabled{ opacity:.3; cursor:default; }
+.ac-dn.today{ border-color:var(--ink-dim); color:var(--ink); }
+.ac-dn.sel{ outline:2px solid var(--ink); outline-offset:1px; }
+.ac-wkrow.wk .ac-dn{ font-size:13px; padding-top:7px; }
+.ac-bar{ position:absolute; pointer-events:none; background:var(--cl); overflow:hidden; display:flex; align-items:center; }
+.ac-bar.st{ border-top-left-radius:6px; border-bottom-left-radius:6px; }
+.ac-bar.en{ border-top-right-radius:6px; border-bottom-right-radius:6px; }
+.ac-bar .cap{ position:absolute; top:0; bottom:0; background:var(--c); }
+.ac-bar em{ position:relative; box-sizing:border-box; max-width:100%; padding-right:4px; font:600 11px var(--font-display); font-style:normal; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ac-bar.drop{ opacity:.45; }
 /* --- Diziler --- */
 .fm-kind{ grid-template-columns:1fr 1fr !important; }
 .fm-kind button small{ font-family:var(--font-mono); font-size:11px; font-weight:500; opacity:.65; margin-left:6px; }
@@ -2609,6 +2656,7 @@ html{ color-scheme: dark; }
       </div>
       <div class="stack" style="gap: 14px;">
         <div class="bk-summary" id="bkSummary" hidden></div>
+        <section class="card ac-card" id="bkCal" hidden></section>
         <button type="button" class="btn-save" id="bkAddBtn">Kitap ekle</button>
         <div id="bkLists"></div>
       </div>
@@ -2691,6 +2739,7 @@ html{ color-scheme: dark; }
       <div class="stack" style="gap: 14px;">
         <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
         <div class="bk-summary" id="fmSummary" hidden></div>
+        <section class="card ac-card" id="fmCal" hidden></section>
         <button type="button" class="btn-save" id="fmAddBtn">Film ekle</button>
         <div class="bk-seg fm-sort" id="fmSort" hidden>
           <button type="button" data-sort="date" aria-pressed="true">Son izlediklerim</button>
@@ -2751,6 +2800,7 @@ html{ color-scheme: dark; }
       <div class="stack" style="gap: 14px;">
         <div class="bk-seg fm-kind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
         <div class="bk-summary" id="srSummary" hidden></div>
+        <section class="card ac-card" id="srCal" hidden></section>
         <button type="button" class="btn-save" id="srAddBtn">Dizi ekle</button>
         <div id="srLists"></div>
       </div>
@@ -9843,6 +9893,7 @@ if (themeToggle) {
 
   // --- Kitaplık ---
   function bkRenderList() {
+    acRender("bk");
     const all = Object.values(BK.books);
     const year = String(new Date().getFullYear());
     const reading = all.filter(b => b.status === "reading").sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
@@ -12087,6 +12138,7 @@ if (themeToggle) {
 
   // --- Filmler | Diziler geçişi ---
   function fmKindRender() {
+    acRender("fm");
     document.querySelectorAll(".fm-kind [data-kind]").forEach(b => {
       b.setAttribute("aria-pressed", String(b.dataset.kind === FMK));
       const n = b.dataset.kind === "series" ? Object.keys(SR.list).length : Object.keys(FM.films).length;
@@ -12638,6 +12690,195 @@ if (themeToggle) {
     srOpen(id, newImdb);
     if (newImdb) srFetchEps(id, true);
   });
+
+  // ====== TAKVİM: Kitaplar (okuma bantları) ve Film & Dizi (izleme kareleri), haftalık / aylık ======
+  const AC = { mode: { bk: "week", fm: "week" }, ref: { bk: null, fm: null }, sel: { bk: null, fm: null } };
+  try { const m = JSON.parse(localStorage.getItem("acMode") || "{}"); ["bk", "fm"].forEach(k => { if (m[k] === "month" || m[k] === "week") AC.mode[k] = m[k]; }); } catch (e) {}
+  const AC_FILM = "#B9A8FF", AC_SER = "#3DDC97";
+  const AC_BK = ["#6BA8FF", "#FFB46B", "#FF8FA3", "#5BD6E6", "#FFD66B", "#9B8CFF"];
+  const AC_WD = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+  const acMon = (ds) => shiftDateStr(ds, -((bkD(ds).getDay() + 6) % 7));
+  const acDM = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+  const acDayName = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+  const acMin = (r) => { const m = String(r || "").match(/(\d+)\s*min/i); return m ? parseInt(m[1]) : 0; };
+  function acPeriod(kind) {
+    const t = todayLocalStr(), ref = AC.ref[kind] || t;
+    if (AC.mode[kind] === "week") {
+      const a = acMon(ref), b = shiftDateStr(a, 6);
+      const lbl = acMon(t) === a ? "Bu hafta" : (a.slice(5, 7) === b.slice(5, 7) ? `${parseInt(a.slice(8))}–${acDM(b)}` : `${acDM(a)} – ${acDM(b)}`);
+      return { a, b, from: a, to: b, lbl, sub: acMon(t) === a ? `${acDM(a)} – ${acDM(b)}` : "" };
+    }
+    const a = ref.slice(0, 8) + "01", nd = new Date(+ref.slice(0, 4), +ref.slice(5, 7), 0).getDate(), b = ref.slice(0, 8) + String(nd).padStart(2, "0");
+    const lbl = bkD(a).toLocaleDateString("tr-TR", { month: "long", year: "numeric" });
+    return { a, b, from: acMon(a), to: shiftDateStr(acMon(b), 6), lbl: lbl.charAt(0).toLocaleUpperCase("tr-TR") + lbl.slice(1), sub: "" };
+  }
+  const acDays = (from, to) => { const o = []; for (let d = from; d <= to && o.length < 50; d = shiftDateStr(d, 1)) o.push(d); return o; };
+
+  // --- Veri: izleme ---
+  function acWatch(a, b) {
+    const byDay = {};
+    const add = (d, k, x) => { if (d >= a && d <= b) (byDay[d] = byDay[d] || { f: [], e: [] })[k].push(x); };
+    Object.values(FM.films || {}).forEach(f => { if (f.date) add(f.date, "f", f); });
+    Object.values(SR.list || {}).forEach(x => Object.entries(x.eps || {}).forEach(([k, v]) => {
+      if (!srIsDate(v && v.w)) return;
+      const [s, e] = k.split("-").map(Number), ep = ((x.seasons || {})[s] || []).find(q => q.e === e) || {};
+      add(v.w, "e", { x, s, e, t: ep.t || "" });
+    }));
+    return byDay;
+  }
+  // --- Veri: okuma ---
+  function acBooks(a, b) {
+    const t = todayLocalStr();
+    return Object.values(BK.books || {}).filter(x => x.startDate).map(x => {
+      const fin = (x.status === "done" || x.status === "dropped") && x.endDate;
+      const e = fin ? x.endDate : (x.status === "reading" ? t : (x.endDate || x.startDate));
+      return { x, s: x.startDate, e: e < x.startDate ? x.startDate : e, fin: !!fin, drop: x.status === "dropped" };
+    }).filter(r => r.s <= b && r.e >= a).sort((p, q) => p.s.localeCompare(q.s) || (p.x.createdAt || 0) - (q.x.createdAt || 0));
+  }
+  // O gün okunan sayfa: kayıtlı sayfa değerlerinin farkı (ilk kayıt başlangıç günündeyse 0'dan sayılır)
+  function acPages(x) {
+    const log = x.pageLog || {}, ds = Object.keys(log).sort(), out = {};
+    ds.forEach((d, i) => {
+      const prev = i ? parseInt(log[ds[i - 1]]) || 0 : (d === x.startDate ? 0 : null);
+      const v = parseInt(log[d]) || 0;
+      if (prev != null && v > prev) out[d] = v - prev;
+    });
+    return out;
+  }
+  const acColor = (x) => { const ids = Object.keys(BK.books || {}).sort(); return AC_BK[Math.max(0, ids.indexOf(x.id)) % AC_BK.length]; };
+
+  function acRender(kind) {
+    const ids = kind === "bk" ? ["bkCal"] : ["fmCal", "srCal"];
+    const boxes = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!boxes.length) return;
+    const has = kind === "bk" ? Object.values(BK.books || {}).some(x => x.startDate) : (Object.keys(FM.films || {}).length || Object.keys(SR.list || {}).length);
+    boxes.forEach(b => { b.hidden = !has; });
+    if (!has) return;
+    const html = kind === "bk" ? acBkHTML() : acFmHTML();
+    boxes.forEach(box => {
+      box.innerHTML = html;
+      box.querySelectorAll("[data-acm]").forEach(b => b.addEventListener("click", () => {
+        AC.mode[kind] = b.dataset.acm; AC.sel[kind] = null;
+        try { localStorage.setItem("acMode", JSON.stringify(AC.mode)); } catch (e) {}
+        acRender(kind);
+      }));
+      box.querySelectorAll("[data-acnav]").forEach(b => b.addEventListener("click", () => {
+        if (b.disabled) return;
+        const p = acPeriod(kind), dir = parseInt(b.dataset.acnav);
+        AC.ref[kind] = AC.mode[kind] === "week" ? shiftDateStr(p.a, 7 * dir) : (dir > 0 ? shiftDateStr(p.b, 1) : shiftDateStr(p.a, -1)).slice(0, 8) + "15";
+        AC.sel[kind] = null; acRender(kind);
+      }));
+      box.querySelectorAll("[data-acd]").forEach(b => b.addEventListener("click", () => {
+        const d = b.dataset.acd; AC.sel[kind] = AC.sel[kind] === d ? null : d; acRender(kind);
+      }));
+      box.querySelectorAll("[data-acbk]").forEach(b => b.addEventListener("click", () => bkOpen(b.dataset.acbk)));
+      box.querySelectorAll("[data-acfm]").forEach(b => b.addEventListener("click", () => fmOpen(b.dataset.acfm)));
+      box.querySelectorAll("[data-acsr]").forEach(b => b.addEventListener("click", () => srOpen(b.dataset.acsr)));
+    });
+  }
+  function acHead(kind, title, color) {
+    const p = acPeriod(kind), t = todayLocalStr(), m = AC.mode[kind];
+    return `<div class="card-head"><div class="tag"><span class="dot" style="background:${color};"></span><h2>${title}</h2></div>
+        <div class="ac-mode" role="group" aria-label="Görünüm"><button type="button" data-acm="week" aria-pressed="${m === "week"}">Hafta</button><button type="button" data-acm="month" aria-pressed="${m === "month"}">Ay</button></div></div>
+      <div class="card-body ac-body"><div class="ac-nav"><button type="button" data-acnav="-1" aria-label="Önceki ${m === "week" ? "hafta" : "ay"}">‹</button>
+        <div><b>${p.lbl}</b>${p.sub ? `<span>${p.sub}</span>` : ""}</div>
+        <button type="button" data-acnav="1" aria-label="Sonraki ${m === "week" ? "hafta" : "ay"}"${p.b >= t ? " disabled" : ""}>›</button></div>
+      <div class="ac-wd">${AC_WD.map(w => `<span>${w}</span>`).join("")}</div>`;
+  }
+  const acKV = (rows) => rows.length ? `<div class="ct-kv ac-kv">${rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}</div>` : "";
+
+  // --- Film & Dizi ---
+  function acFmHTML() {
+    const kind = "fm", p = acPeriod(kind), t = todayLocalStr(), wk = AC.mode[kind] === "week";
+    const W = acWatch(p.from, p.to), sel = AC.sel[kind];
+    const days = acDays(p.from, p.to);
+    const cells = days.map(d => {
+      const w = W[d], nf = w ? w.f.length : 0, ne = w ? w.e.length : 0, out = d < p.a || d > p.b, fut = d > t;
+      const ga = Math.round(180 + 75 * Math.min(ne, 4) / 4).toString(16).padStart(2, "0");
+      const bg = nf && ne ? `background:linear-gradient(135deg, ${AC_FILM} 0 50%, ${AC_SER}${ga} 50% 100%);` : nf ? `background:${AC_FILM};` : ne ? `background:${AC_SER}${ga};` : "";
+      const lab = [nf ? `${nf} film` : "", ne ? `${ne} bölüm` : ""].filter(Boolean).join(", ") || "yok";
+      return `<button type="button" class="ac-c${nf || ne ? " on" : ""}${out ? " out" : ""}${d === t ? " today" : ""}${d === sel ? " sel" : ""}" data-acd="${d}" style="${bg}"${fut ? " disabled" : ""} aria-label="${acDayName(d)}: ${lab}"><span>${parseInt(d.slice(8))}</span>${wk && (nf || ne) ? `<small>${nf && ne ? `film+${ne}` : nf ? (nf > 1 ? nf + " film" : "film") : ne + " bl"}</small>` : ""}</button>`;
+    }).join("");
+    // ayrıntı: seçili gün ya da (hafta görünümünde) bütün hafta
+    const dayList = (d) => {
+      const w = W[d]; if (!w) return "";
+      const bySer = {}; w.e.forEach(o => { (bySer[o.x.id] = bySer[o.x.id] || { x: o.x, l: [] }).l.push(o); });
+      return [
+        ...w.f.map(f => `<button type="button" class="ac-it" data-acfm="${f.id}"><i style="background:${AC_FILM};"></i><span><b>${escHTML(f.title)}</b><small>film${f.rating ? ` · ★ ${f.rating}` : ""}</small></span></button>`),
+        ...Object.values(bySer).map(o => `<button type="button" class="ac-it" data-acsr="${o.x.id}"><i style="background:${AC_SER};"></i><span><b>${escHTML(o.x.title)}</b><small>${o.l.sort((a, b) => a.s - b.s || a.e - b.e).map(q => `S${q.s}B${q.e}`).join(", ")}${o.l.length === 1 && o.l[0].t ? " · " + escHTML(o.l[0].t) : ""}</small></span></button>`)
+      ].join("");
+    };
+    let det = "";
+    if (sel && sel >= p.from && sel <= p.to) det = `<div class="ac-det"><div class="ac-dh">${acDayName(sel)}</div>${dayList(sel) || `<p class="k14-hint" style="margin:4px 0 0;">Bu gün film ya da bölüm yok.</p>`}</div>`;
+    else if (wk) { const ds = days.filter(d => W[d]); det = ds.length ? `<div class="ac-det">${ds.map(d => `<div class="ac-dh">${acDayName(d)}</div>${dayList(d)}`).join("")}</div>` : ""; }
+    // istatistik: dönem
+    const inP = Object.keys(W).filter(d => d >= p.a && d <= p.b);
+    const nf = sum(inP.map(d => W[d].f.length)), ne = sum(inP.map(d => W[d].e.length));
+    const nser = new Set(inP.flatMap(d => W[d].e.map(o => o.x.id))).size;
+    const mins = sum(inP.flatMap(d => [...W[d].f.map(f => acMin(f.runtime)), ...W[d].e.map(o => acMin(o.x.runtime))]));
+    const rows = [];
+    rows.push([wk ? "Bu hafta" : p.lbl.split(" ")[0], nf || ne ? [nf ? `${nf} film` : "", ne ? `${ne} bölüm${nser > 1 ? ` · ${nser} dizi` : ""}` : ""].filter(Boolean).join(" · ") : "henüz yok"]);
+    if (mins >= 30) rows.push(["İzleme süresi", `yaklaşık ${mins >= 90 ? Math.round(mins / 60) + " saat" : mins + " dk"}`]);
+    const days2 = inP.filter(d => W[d].f.length || W[d].e.length).length;
+    if (days2) rows.push(["İzlediğin gün", `${days2} gün`]);
+    return acHead(kind, "İzleme takvimi", AC_SER) + `<div class="ac-grid${wk ? " wk" : ""}">${cells}</div>
+      <div class="ac-lg"><span><i style="background:${AC_FILM};"></i>film</span><span><i style="background:${AC_SER};"></i>dizi bölümü</span><span><i style="background:linear-gradient(135deg, ${AC_FILM} 50%, ${AC_SER} 50%);"></i>ikisi</span></div>
+      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün ne izlediğin çıksın.</p>` : ""}${acKV(rows)}</div>`;
+  }
+
+  // --- Kitaplar: başladığın ve bitirdiğin gün koyu, arası dolu bant ---
+  function acBkHTML() {
+    const kind = "bk", p = acPeriod(kind), t = todayLocalStr(), wk = AC.mode[kind] === "week", sel = AC.sel[kind];
+    const R = acBooks(p.from, p.to);
+    // her kitaba dönem boyunca sabit bir şerit (lane)
+    const laneEnd = []; R.forEach(r => { let l = laneEnd.findIndex(e => e < r.s); if (l < 0) { l = laneEnd.length; laneEnd.push(""); } laneEnd[l] = r.e; r.lane = l; });
+    const maxL = Math.min(laneEnd.length, wk ? 5 : 4);
+    const top = wk ? 30 : 24, bh = wk ? 20 : 7, gap = wk ? 5 : 3;
+    const rowsHTML = [];
+    for (let w0 = p.from; w0 <= p.to; w0 = shiftDateStr(w0, 7)) {
+      const w1 = shiftDateStr(w0, 6), wd = acDays(w0, w1);
+      const used = R.filter(r => r.lane < maxL && r.s <= w1 && r.e >= w0);
+      const lanes = Math.max(wk ? 1 : 0, maxL);
+      const h = top + lanes * (bh + gap) + (wk ? 4 : 2);
+      const cells = wd.map(d => `<button type="button" class="ac-dn${d < p.a || d > p.b ? " out" : ""}${d === t ? " today" : ""}${d === sel ? " sel" : ""}" data-acd="${d}"${d > t ? " disabled" : ""} aria-label="${acDayName(d)}"><span>${parseInt(d.slice(8))}</span></button>`).join("");
+      const bars = used.map(r => {
+        const s = r.s < w0 ? w0 : r.s, e = r.e > w1 ? w1 : r.e;
+        const cs = Math.round((bkD(s) - bkD(w0)) / 86400000), ce = Math.round((bkD(e) - bkD(w0)) / 86400000), n = ce - cs + 1;
+        const st = r.s >= w0, en = r.fin && r.e <= w1, c = acColor(r.x), cw = (100 / n).toFixed(3);
+        return `<span class="ac-bar${st ? " st" : ""}${en ? " en" : ""}${r.drop ? " drop" : ""}" style="--c:${c}; --cl:${c}55; left:calc(${cs} * 100% / 7 + 2px); width:calc(${n} * 100% / 7 - 4px); top:${top + r.lane * (bh + gap)}px; height:${bh}px;">
+          ${st ? `<i class="cap" style="left:0; width:calc(${cw}% );"></i>` : ""}${en ? `<i class="cap" style="right:0; width:calc(${cw}% );"></i>` : ""}
+          ${wk ? `<em style="padding-left:${st ? `calc(${cw}% + 5px)` : "6px"};">${escHTML(r.x.title)}</em>` : ""}</span>`;
+      }).join("");
+      rowsHTML.push(`<div class="ac-wkrow${wk ? " wk" : ""}" style="height:${h}px;"><div class="ac-dns">${cells}</div>${bars}</div>`);
+    }
+    // ayrıntı
+    const PG = {}; R.forEach(r => { PG[r.x.id] = acPages(r.x); });
+    const dayInfo = (d) => R.filter(r => r.s <= d && r.e >= d).map(r => {
+      const pg = PG[r.x.id][d] || 0, ev = d === r.s ? "başladın" : (r.fin && d === r.e ? (r.drop ? "bıraktın" : "bitirdin") : "okuyorsun");
+      return `<button type="button" class="ac-it" data-acbk="${r.x.id}"><i style="background:${acColor(r.x)};"></i><span><b>${escHTML(r.x.title)}</b><small>${ev}${pg ? ` · ${pg} sayfa` : ""}</small></span></button>`;
+    }).join("");
+    const inP = (d) => d >= p.a && d <= p.b;
+    let det = "";
+    if (sel && sel >= p.from && sel <= p.to) det = `<div class="ac-det"><div class="ac-dh">${acDayName(sel)}</div>${dayInfo(sel) || `<p class="k14-hint" style="margin:4px 0 0;">Bu gün okunan kitap yok.</p>`}</div>`;
+    else if (wk && R.length) det = `<div class="ac-det">${R.filter(r => r.s <= p.b && r.e >= p.a).map(r => {
+      const pg = sum(Object.entries(PG[r.x.id]).filter(([d]) => inP(d)).map(([, v]) => v));
+      const ev = [inP(r.s) ? `${acDM(r.s)} başladın` : "", r.fin && inP(r.e) ? `${acDM(r.e)} ${r.drop ? "bıraktın" : "bitirdin"}` : "", !r.fin ? "okuyorsun" : ""].filter(Boolean).join(" · ");
+      return `<button type="button" class="ac-it" data-acbk="${r.x.id}"><i style="background:${acColor(r.x)};"></i><span><b>${escHTML(r.x.title)}</b><small>${ev || "okudun"}${pg ? ` · bu hafta ${pg} sayfa` : ""}</small></span></button>`;
+    }).join("")}</div>`;
+    // istatistik
+    const all = Object.values(BK.books || {});
+    const fin = all.filter(x => x.status === "done" && x.endDate && inP(x.endDate)).length;
+    const beg = all.filter(x => x.startDate && inP(x.startDate)).length;
+    const pages = sum(Object.values(PG).flatMap(o => Object.entries(o).filter(([d]) => inP(d)).map(([, v]) => v)));
+    const rdays = new Set(Object.values(PG).flatMap(o => Object.keys(o).filter(inP))).size;
+    const rows = [];
+    rows.push([wk ? "Bu hafta" : p.lbl.split(" ")[0], [fin ? `${fin} kitap bitti` : "", beg ? `${beg} kitaba başladın` : ""].filter(Boolean).join(" · ") || (R.length ? "okuma sürüyor" : "kitap yok")]);
+    if (pages) rows.push(["Okunan sayfa", `${pages.toLocaleString("tr-TR")} sayfa · ${rdays} gün`]);
+    return acHead(kind, "Okuma takvimi", AC_BK[0]) + `<div class="ac-wkrows">${rowsHTML.join("")}</div>
+      ${laneEnd.length > maxL ? `<p class="k14-hint" style="margin:6px 2px 0;">Aynı anda ${laneEnd.length} kitap var, ilk ${maxL} tanesi çizildi.</p>` : ""}
+      <div class="ac-lg"><span><i style="background:${AC_BK[0]};"></i>başladığın / bitirdiğin gün</span><span><i style="background:${AC_BK[0]}55;"></i>okuduğun günler</span></div>
+      ${det}${!det && !wk ? `<p class="k14-hint" style="margin:10px 2px 0;">Bir güne dokun, o gün hangi kitapları okuduğun çıksın.</p>` : ""}${acKV(rows)}</div>`;
+  }
 
   // ====== CLAUDE'A İLET (uygulama için fikirler, hatalar, değişiklikler) ======
   // users/{uid}/records/ideas -> { list: [{ id, type: feature|bug|change, text, photo, status: open|sent|done, createdAt, sentAt, doneAt }] }
