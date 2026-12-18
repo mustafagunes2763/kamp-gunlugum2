@@ -1343,6 +1343,9 @@ html{ color-scheme: dark; }
 .ct-strip{ display:grid; grid-template-columns:repeat(14, minmax(0,1fr)); gap:4px; }
 .ct-cell{ position:relative; aspect-ratio:1; min-height:0; padding:0; border-radius:7px; border:1px solid var(--line); background:var(--panel-2); cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .ct-cell.on{ border-color:transparent; }
+.ct-cell.off{ cursor:default; border-color:transparent; background:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 3px, transparent 3px 7px); opacity:.55; }
+.ct-before{ margin:0; padding:12px 14px; border-radius:14px; border:1px dashed var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-faint); }
+.ct-daynav button:disabled{ opacity:.3; cursor:default; }
 .ct-cell.sel{ outline:2px solid var(--ink); outline-offset:1px; }
 .ct-cell b{ font-family:var(--font-mono); font-size:10px; color:#0A0C14; }
 .ct-cell i{ position:absolute; width:42%; height:42%; border-radius:50%; left:29%; top:29%; }
@@ -5393,7 +5396,9 @@ saveBtn.addEventListener("click", async () => {
       let prList = computePRsFromHistory(hypBeforeSnap);
 
       // 1. Günlük Antrenmanı Kaydet (arrayUnion: internetsizken de diğer kayıtları ezmeden ekler)
-      await setDoc(docRef, { exercises: arrayUnion({ name: exName, sets: setsData, loggedAt: Date.now() }) }, { merge: true });
+      // Kayıt telefona anında yazılır; sunucunun cevabı beklenmez (salonda internet yavaşken düğme takılmasın).
+      // Gönderilemezse kayıt telefonda bekler ve internet gelince kendiliğinden gider.
+      setDoc(docRef, { exercises: arrayUnion({ name: exName, sets: setsData, loggedAt: Date.now() }) }, { merge: true }).catch(() => {});
       if (window.rcRefresh) setTimeout(() => window.rcRefresh(true), 500);
 
       // 2. PR KONTROLÜ VE KAYDI
@@ -5417,7 +5422,7 @@ saveBtn.addEventListener("click", async () => {
         }
         // Kasayı her kayıtta geçmişle birebir eşitle (eski hatalı değerler de temizlenir).
         // İnternetsizken telefondaki geçmiş eksik olabilir; kasa internet gelince Rekorlar Odası'nda eşitlenir.
-        if (navigator.onLine && !(hypBeforeSnap.metadata && hypBeforeSnap.metadata.fromCache)) await setDoc(prRef, prList);
+        if (navigator.onLine && !(hypBeforeSnap.metadata && hypBeforeSnap.metadata.fromCache)) setDoc(prRef, prList).catch(() => {});
         // İnternet yok/yavaşsa bütün kasayı ezme; sadece bu hareketin rekorunu ekle (internet gelince Rekorlar'da eşitlenir)
         else if (isNewPR) setDoc(prRef, { [exKey]: prList[exKey] }, { merge: true }).catch(() => {});
 
@@ -5436,30 +5441,39 @@ saveBtn.addEventListener("click", async () => {
       setsContainer.innerHTML = "";
       createSetRow(); 
       loadHypertrophyData(dateStr); 
+      exNamesSet([exName], false); // yeni hareket hemen önerilerde (internet olmasa da)
       loadExerciseSuggestions(); // Yeni hareket kaydedilince listeyi güncelle
       document.getElementById("saveExerciseBtn").innerText = "Hareketi kaydet";
     } catch(e) { document.getElementById("saveExerciseBtn").innerText = "❌ Hata"; }
   });
 
   // --- OTOMATİK HAREKET İSMİ ÖNERİ MOTORU ---
+  // Liste telefonda da saklanır: spor salonunda internet yavaş/yoksa öneriler yine hemen çıkar.
+  const EXN_KEY = "kampExNames";
+  const exNamesGet = () => { try { const a = JSON.parse(localStorage.getItem(EXN_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  function exNamesRender(names) {
+    const dl = document.getElementById("exerciseSuggestions"); if (!dl) return;
+    const sig = names.join("\n"); if (dl.dataset.sig === sig) return; // değişmediyse dokunma (yazarken öneriler kapanmasın)
+    dl.dataset.sig = sig;
+    dl.textContent = "";
+    names.forEach(n => { const o = document.createElement("option"); o.value = n; dl.appendChild(o); });
+  }
+  // replace: Rekorlar listesi okunabildiyse liste ondan kurulur (silinen hareketler de düşer)
+  function exNamesSet(list, replace) {
+    const m = new Map();
+    (replace ? [] : exNamesGet()).concat(list).forEach(n => { n = String(n || "").trim(); if (n) m.set(n.toUpperCase(), n); });
+    const names = [...m.values()].sort((a, b) => a.localeCompare(b, "tr"));
+    try { localStorage.setItem(EXN_KEY, JSON.stringify(names)); } catch (e) {}
+    exNamesRender(names);
+  }
+  exNamesRender(exNamesGet());
   async function loadExerciseSuggestions() {
+    exNamesRender(exNamesGet()); // internet beklemeden
     if(!auth.currentUser) return;
     try {
-      // Rekorlar kasasındaki hareket isimlerini okuyoruz (Çünkü tüm benzersiz isimler orada var)
+      // Rekorlar kasasındaki hareket isimleri (tüm benzersiz isimler orada var)
       const prSnap = await getDoc(doc(db, "users", auth.currentUser.uid, "records", "prList"));
-      if(prSnap.exists()) {
-        const prData = prSnap.data();
-        const datalist = document.getElementById("exerciseSuggestions");
-        datalist.innerHTML = ""; // Önce içini temizle
-        
-        // İsimleri A'dan Z'ye sıralayıp listeye ekle
-        const keys = Object.keys(prData).sort();
-        keys.forEach(key => {
-          const option = document.createElement("option");
-          option.value = prData[key].originalName; // Örn: Incline dumbbell bench press
-          datalist.appendChild(option);
-        });
-      }
+      if (prSnap.exists()) exNamesSet(Object.values(prSnap.data() || {}).map(v => v && v.originalName), true);
     } catch(e) { console.error("Öneri motoru hatası:", e); }
   }
 
@@ -14914,6 +14928,15 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   // hedefin saydığı günler (ana ya da ek işaret)
   const ctHit = (tr, ds) => tr.goal && tr.goal.on === "tag" && tr.tag ? ctTag(tr.id, ds) : ctVal(tr.id, ds) > 0;
   const ctGoalName = (tr) => tr.goal && tr.goal.on === "tag" && tr.tag ? tr.tag : tr.name;
+  // Sayacın başladığı gün: elle seçilen, yoksa eklendiği gün (kimliğinde saklı), yoksa ilk kaydı. Daha önce kayıt varsa o.
+  function ctStart(tr) {
+    let s = tr.start || "";
+    if (!s && /^c[0-9a-z]+$/.test(tr.id || "")) { const ms = parseInt(tr.id.slice(1), 36); if (ms > 1.6e12 && ms < 4e12) s = new Date(ms).toLocaleDateString("sv-SE"); }
+    let first = null;
+    for (const d of Object.keys(CT.days)) if ((!first || d < first) && (ctVal(tr.id, d) > 0 || ctTag(tr.id, d))) first = d;
+    if (first && (!s || first < s)) s = first;
+    return s || todayLocalStr();
+  }
   function ctLastHit(tr, upTo, pred) {
     const p = pred || ((ds) => ctHit(tr, ds));
     const ds = Object.keys(CT.days).filter(d => d <= upTo && p(d)).sort();
@@ -14996,33 +15019,38 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     const t = todayLocalStr(), sel = CT.sel, st = ctStatus(tr, t), c = tr.color || CT_COLORS[0], tc = ctTagColor(c);
     const days = Array.from({ length: 14 }, (_, i) => shiftDateStr(t, i - 13));
     const maxV = Math.max(1, ...days.map(d => ctVal(tr.id, d)));
+    const st0 = ctStart(tr);
     const cells = days.map(d => {
+      if (d < st0) return `<button type="button" class="ct-cell off" disabled aria-label="${ctDd(d)}: sayaç henüz başlamamıştı"></button>`;
       const v = ctVal(tr.id, d), tg = ctTag(tr.id, d), on = v > 0;
       const bg = !on ? "" : tr.type === "count" ? `background:${c}${Math.round(40 + 215 * v / maxV).toString(16).padStart(2, "0")};` : `background:${c};`;
       return `<button type="button" class="ct-cell${d === sel ? " sel" : ""}${on ? " on" : ""}" data-day="${d}" style="${bg}" aria-label="${ctDd(d)}${on ? (tr.type === "count" ? `: ${v}` : ": var") : ": yok"}${tg ? `, ${ctEsc(tr.tag)}` : ""}">${tr.type === "count" && on ? `<b>${v > 99 ? "99+" : ctFmt(v)}</b>` : ""}${tg ? `<i style="background:${tc};"></i>` : ""}</button>`;
     }).join("");
     let act;
-    if (tr.type === "count") {
+    if (sel < st0) {
+      act = `<p class="ct-before">Bu sayaç ${bkLong(st0)} günü başladı. Daha önceki günleri işaretlemek istersen Düzenle'den başlangıç gününü değiştir.</p>`;
+    } else if (tr.type === "count") {
       const v = ctVal(tr.id, sel);
       act = `<div class="ct-cnt"><button type="button" class="ct-pm" data-act="minus" aria-label="Azalt">−</button><span class="ct-num">${ctFmt(v)}<small>${ctEsc(tr.unit || "")}</small></span><button type="button" class="ct-pm" data-act="plus" aria-label="Artır">+</button></div>`;
     } else {
       const v = ctVal(tr.id, sel) > 0, tg = ctTag(tr.id, sel);
       act = `<div class="ct-acts"><button type="button" class="ct-b" data-act="main" aria-pressed="${v}" style="${v ? `background:${c};border-color:${c};color:#0A0C14;` : ""}">${v ? "✓ " : ""}${ctEsc(tr.name)}</button>${tr.tag ? `<button type="button" class="ct-b" data-act="tag" aria-pressed="${tg}" style="${tg ? `background:${tc};border-color:${tc};color:#0A0C14;` : ""}">${tg ? "✓ " : "+ "}${ctEsc(tr.tag)}</button>` : ""}</div>`;
     }
-    // istatistik: son 30 gün
-    const d30 = Array.from({ length: 30 }, (_, i) => shiftDateStr(t, i - 29));
+    // istatistik: son 30 gün (sayaç daha yeni başladıysa başladığı günden beri)
+    const d30 = Array.from({ length: 30 }, (_, i) => shiftDateStr(t, i - 29)).filter(d => d >= st0);
+    const d7 = d30.slice(-7), lab = (n) => d30.length < n ? `${d30.length} gündür` : `Son ${n} gün`;
     const kv = [];
     if (tr.type === "count") {
-      const tot = d30.reduce((a, d) => a + ctVal(tr.id, d), 0), d7 = d30.slice(-7).reduce((a, d) => a + ctVal(tr.id, d), 0);
-      kv.push(["Son 7 gün", `${ctFmt(d7)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · günde ${ctFmt(d7 / 7)}`]);
-      kv.push(["Son 30 gün", `${ctFmt(tot)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · ${d30.filter(d => ctVal(tr.id, d) > 0).length} gün`]);
+      const tot = d30.reduce((a, d) => a + ctVal(tr.id, d), 0), s7 = d7.reduce((a, d) => a + ctVal(tr.id, d), 0);
+      kv.push([lab(7), `${ctFmt(s7)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · günde ${ctFmt(s7 / Math.max(1, d7.length))}`]);
+      if (d30.length > 7) kv.push([lab(30), `${ctFmt(tot)}${tr.unit ? " " + ctEsc(tr.unit) : ""} · ${d30.filter(d => ctVal(tr.id, d) > 0).length} gün`]);
     } else {
       const n = d30.filter(d => ctVal(tr.id, d) > 0).length, nt = tr.tag ? d30.filter(d => ctTag(tr.id, d)).length : 0;
-      kv.push(["Son 30 gün", `${n} kez${tr.tag ? ` · ${ctEsc(tr.tag)} ${nt}` : ""}`]);
+      kv.push([lab(30), `${n} kez${tr.tag ? ` · ${ctEsc(tr.tag)} ${nt}` : ""}`]);
       const lm = ctLastHit(tr, t, (d) => ctVal(tr.id, d) > 0);
       kv.push([`Son ${ctEsc(tr.name.toLocaleLowerCase("tr-TR"))}`, lm ? `${ctAgoTxt(ctAgo(lm, t))} · ${ctDd(lm)}` : "kayıt yok"]);
       if (tr.tag) { const lt = ctLastHit(tr, t, (d) => ctTag(tr.id, d)); kv.push([`Son ${ctEsc(tr.tag)}`, lt ? `${ctAgoTxt(ctAgo(lt, t))} · ${ctDd(lt)}` : "kayıt yok"]); }
-      const from60 = shiftDateStr(t, -59), gs = Object.keys(CT.days).filter(d => d >= from60 && d <= t && ctHit(tr, d)).sort(), gap = ctAvgGap(gs);
+      const from60 = [shiftDateStr(t, -59), st0].sort().pop(), gs = Object.keys(CT.days).filter(d => d >= from60 && d <= t && ctHit(tr, d)).sort(), gap = ctAvgGap(gs);
       if (gap != null) kv.push(["Ortalama ara", `${ctGoalName(tr)} ${ctFmt(gap)} günde bir`]);
     }
     const goal = ctGoalTxt(tr);
@@ -15057,6 +15085,9 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
         ${seg("goal", goals, g.kind)}
         ${g.kind !== "none" ? `<div class="ct-goalrow"><div class="input-shell"><input type="number" id="ctN" min="1" max="99" inputmode="numeric" value="${parseInt(g.n) || ""}" placeholder="N"></div><span>${g.kind === "every" ? "günde bir" : g.kind === "week" ? "kez / hafta" : `${ctEsc(d.unit || "")} / gün`}</span></div>
           ${d.type === "check" && d.tag ? `<span class="k14-lab">Hedef neyi saysın?</span>${seg("on", [["main", ctEsc(d.name || "Ana")], ["tag", ctEsc(d.tag)]], g.on || "main")}` : ""}` : ""}
+        <span class="k14-lab">Başlangıç günü</span>
+        <div class="input-shell"><input type="date" id="ctStartIn" value="${ctEsc(d.start || todayLocalStr())}" max="${todayLocalStr()}"></div>
+        <p class="k14-hint">Bu günden önceki günler kapalı görünür, raporda da sayılmaz.</p>
         <span class="k14-lab">Renk</span>
         <div class="ct-colors">${CT_COLORS.map(c => `<button type="button" data-color="${c}" aria-label="Renk" aria-pressed="${c === d.color}" style="background:${c};"></button>`).join("")}</div>
         <span class="k14-lab">Seçenekler</span>
@@ -15073,6 +15104,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     if (v("ctTagIn") != null) d.tag = v("ctTagIn").trim();
     if (v("ctUnit") != null) d.unit = v("ctUnit").trim();
     if (v("ctN") != null) d.goal.n = parseInt(v("ctN")) || 0;
+    if (v("ctStartIn") != null && /^\d{4}-\d{2}-\d{2}$/.test(v("ctStartIn"))) d.start = v("ctStartIn");
   }
   function ctRender() {
     const box = document.getElementById("ctBody"); if (!box) return;
@@ -15080,13 +15112,15 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     if (!CT.sel || CT.sel > t) CT.sel = t;
     document.getElementById("ctDayLbl").textContent = ctDayLabel(CT.sel);
     document.getElementById("ctNext").disabled = CT.sel >= t;
+    const minStart = CT.list.filter(x => !x.archived).map(ctStart).sort()[0] || t;
+    document.getElementById("ctPrev").disabled = CT.sel <= minStart;
     document.getElementById("ctDayNav").hidden = !!CT.editing || !CT.list.length;
     const list = CT.list.filter(x => !x.archived);
     box.innerHTML = CT.editing ? ctEditor()
       : (list.length ? list.map(ctCard).join("") : `<p class="k14-hint" style="text-align:center;">Henüz sayaç yok.</p>`) + `<button type="button" class="btn-save" id="ctAdd" style="margin-top:4px;">Yeni sayaç</button>`;
     if (CT.editing) return ctWireEditor();
     document.getElementById("ctAdd").addEventListener("click", () => {
-      CT.editing = "new"; CT.draft = { id: "c" + Date.now().toString(36), name: "", type: "check", tag: "", unit: "", color: CT_COLORS.find(c => !CT.list.some(x => x.color === c)) || CT_COLORS[list.length % CT_COLORS.length], goal: { kind: "none", n: 0, on: "main" }, report: true, remind: true };
+      CT.editing = "new"; CT.draft = { id: "c" + Date.now().toString(36), start: todayLocalStr(), name: "", type: "check", tag: "", unit: "", color: CT_COLORS.find(c => !CT.list.some(x => x.color === c)) || CT_COLORS[list.length % CT_COLORS.length], goal: { kind: "none", n: 0, on: "main" }, report: true, remind: true };
       ctRender(); window.scrollTo && document.getElementById("ctPanel").scrollTo({ top: 0 });
     });
     box.querySelectorAll(".ct-card").forEach(cardEl => {
@@ -15098,7 +15132,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
         else if (a === "tag") ctSetDay(tr, ds, !tg ? Math.max(1, v) : v, !tg);
         else if (a === "plus") ctSetDay(tr, ds, v + 1, false);
         else if (a === "minus") ctSetDay(tr, ds, Math.max(0, v - 1), false);
-        else if (a === "edit") { CT.editing = tr.id; CT.draft = JSON.parse(JSON.stringify({ unit: "", tag: "", goal: { kind: "none", n: 0, on: "main" }, ...tr })); ctRender(); document.getElementById("ctPanel").scrollTo({ top: 0 }); }
+        else if (a === "edit") { CT.editing = tr.id; CT.draft = JSON.parse(JSON.stringify({ unit: "", tag: "", goal: { kind: "none", n: 0, on: "main" }, ...tr, start: ctStart(tr) })); ctRender(); document.getElementById("ctPanel").scrollTo({ top: 0 }); }
       }));
     });
   }
@@ -15171,7 +15205,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   }
   document.getElementById("ctLink").addEventListener("click", openCounters);
   document.getElementById("ctCloseBtn").addEventListener("click", () => { document.getElementById("ctPanel").classList.remove("is-active"); document.body.style.overflow = ""; });
-  document.getElementById("ctPrev").addEventListener("click", () => { CT.sel = shiftDateStr(CT.sel || todayLocalStr(), -1); ctRender(); });
+  document.getElementById("ctPrev").addEventListener("click", function () { if (this.disabled) return; CT.sel = shiftDateStr(CT.sel || todayLocalStr(), -1); ctRender(); });
   document.getElementById("ctNext").addEventListener("click", () => { const n = shiftDateStr(CT.sel || todayLocalStr(), 1); if (n <= todayLocalStr()) { CT.sel = n; ctRender(); } });
 
   // ---------- Rapor ----------
@@ -15181,6 +15215,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     return CT.list.filter(x => !x.archived && x.report && Object.values(CT.days).some(d => d && d.v && Number(d.v[x.id]) > 0));
   }
   function ctSummary(tr, a, b) {
+    const st0 = ctStart(tr); if (a < st0) a = st0;
     const days = []; for (let d = a; d <= b && days.length < 400; d = shiftDateStr(d, 1)) days.push(d);
     const N = days.length, goal = ctGoalTxt(tr);
     if (tr.type === "count") {
@@ -15205,14 +15240,14 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const list = await ctRangeData(); if (!list.length) return;
       const a = start || Object.keys(CT.days).sort()[0] || end;
       P(`## Sayaçlar`);
-      list.forEach(tr => P(ctSummary(tr, a, end).text));
+      list.forEach(tr => { if (ctStart(tr) <= end) P(ctSummary(tr, a, end).text); });
       P();
     } catch (e) { console.error(e); }
   }
   async function ctPdf(o) {
     const { small, st, a, b } = o;
     const list = await ctRangeData();
-    list.forEach(tr => { const s = ctSummary(tr, a, b); small(tr.name, ctRgb(tr.color || CT_COLORS[0]), s.rows.map(r => st(r[0], r[1], r[2]))); });
+    list.filter(tr => ctStart(tr) <= b).forEach(tr => { const s = ctSummary(tr, a, b); small(tr.name, ctRgb(tr.color || CT_COLORS[0]), s.rows.map(r => st(r[0], r[1], r[2]))); });
   }
 
   // ====== DEPOLAMA: Firebase kotası, bugünkü okuma/yazma, senkron durumu ======
