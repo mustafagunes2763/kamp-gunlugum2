@@ -1186,6 +1186,109 @@ html{ color-scheme: dark; }
 .mf-fire{ font-size:18px; display:inline-block; transform-origin:50% 90%; animation:mfFire 1.4s ease-in-out 4; }
 @keyframes mfFire{ 0%,100%{ transform:scale(1) rotate(-3deg); } 50%{ transform:scale(1.15, 1.22) rotate(3deg); } }
 .mf-rec{ margin-top:12px; }
+
+
+/* ===== Uyku kartı ===== */
+.sl-card{ position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(130% 70% at 50% 0%, #1C1844 0%, #0D0E20 55%, var(--panel) 100%); border-color:#2B2752; }
+.sl-card::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.55;
+  background-image:radial-gradient(1.2px 1.2px at 12% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 32% 6%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 58% 11%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 76% 4%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 91% 17%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 46% 22%, #cfc8ff 50%, transparent 51%), radial-gradient(1px 1px at 6% 30%, #cfc8ff 50%, transparent 51%); }
+.sl-card .card-head .hint{ font-family:var(--font-mono); color:#B9A8FF; }
+.sl-top{ display:flex; align-items:center; gap:12px; }
+.sl-dial{ width:min(170px, 48%); flex:none; }
+.sl-dial svg{ display:block; width:100%; height:auto; touch-action:none; user-select:none; -webkit-user-select:none; overflow:visible; }
+.sl-trk{ fill:none; stroke:rgba(255,255,255,.07); stroke-width:20; }
+#slTicks line{ stroke:rgba(255,255,255,.18); stroke-width:1.2; } #slTicks line.mj{ stroke:rgba(255,255,255,.35); stroke-width:1.6; }
+.sl-arc{ fill:none; stroke:#7B6BFF; stroke-width:20; stroke-linecap:round; filter:drop-shadow(0 0 6px rgba(123,107,255,.55)); transition:opacity .2s; }
+.sl-lbl text{ font:500 10px var(--font-mono); fill:#6E6A9E; text-anchor:middle; }
+.sl-mid{ font:600 25px var(--font-mono); fill:#fff; text-anchor:middle; }
+.sl-mids{ font:500 10.5px var(--font-display); fill:#9C95D6; text-anchor:middle; }
+.sl-hd{ cursor:grab; outline:none; }
+.sl-hd circle:first-child{ fill:#1C1844; stroke-width:2.4; }
+.sl-hd.bed circle:first-child{ stroke:#B9A8FF; } .sl-hd.bed path{ fill:#B9A8FF; }
+.sl-hd.wake circle:first-child{ stroke:#FFD66B; } .sl-hd.wake g circle{ fill:#FFD66B; } .sl-hd.wake g path{ stroke:#FFD66B; stroke-width:1.6; stroke-linecap:round; }
+.sl-hd.empty{ opacity:.45; }
+.sl-hd:focus-visible circle:first-child{ stroke:#fff; }
+.sl-hd.drag circle:first-child{ stroke-width:3.4; }
+.sl-times{ flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
+.sl-tc{ position:relative; display:block; padding:9px 12px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.07); cursor:pointer; }
+.sl-tc small{ display:flex; align-items:center; gap:5px; font-size:11px; color:#9C95D6; }
+.sl-ico{ font-size:12px; }
+.sl-tc b{ display:block; font:600 24px var(--font-mono); color:#fff; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.sl-tc b.ph{ color:#4C4877; }
+.sl-tc.wake b:not(.ph){ color:#FFE6A0; }
+.sl-tc input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; padding:0; margin:0; cursor:pointer; color-scheme:dark; }
+.sl-tip{ margin:8px 2px 0; font-size:11.5px; color:#7C77AE; }
+.sl-tot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); }
+.sl-tot b{ display:block; font-size:13.5px; color:var(--ink); }
+.sl-tot small{ display:block; font-size:11px; color:#9C95D6; margin-top:1px; }
+.sl-tot small.diff{ color:#FFD66B; }
+.sl-hm{ display:flex; align-items:center; gap:2px; }
+.sl-hm input{ width:38px; height:36px; border:1px solid rgba(255,255,255,.08); border-radius:10px; background:rgba(0,0,0,.28); color:#fff; text-align:center; font:600 16px var(--font-mono); padding:0; outline:none; -moz-appearance:textfield; appearance:textfield; }
+.sl-hm input:focus{ border-color:#7B6BFF; }
+.sl-hm input::placeholder{ color:#4C4877; font-weight:500; font-size:12px; }
+.sl-hm input::-webkit-outer-spin-button, .sl-hm input::-webkit-inner-spin-button, .sl-score input::-webkit-outer-spin-button, .sl-score input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.sl-hm span{ font-size:11.5px; color:#9C95D6; margin:0 4px 0 2px; }
+.sl-hm.big input{ width:44px; height:40px; font-size:19px; }
+.sl-bar{ display:flex; height:10px; border-radius:6px; overflow:hidden; margin:12px 0 8px; background:rgba(255,255,255,.06); }
+.sl-bar i{ display:block; height:100%; width:0; transition:width .35s cubic-bezier(.2,.8,.2,1); }
+#slBarDeep{ background:#6D5CF0; } #slBarRem{ background:#A99CFF; } #slBarLight{ background:#3A3F5A; }
+.sl-stg{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.sl-s{ padding:8px 8px 9px; border-radius:13px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.06); min-width:0; }
+.sl-s small{ display:flex; align-items:center; gap:5px; font-size:11px; color:#9C95D6; margin-bottom:6px; }
+.sl-s small i{ width:8px; height:8px; border-radius:2px; }
+.sl-s.deep small i{ background:#6D5CF0; } .sl-s.rem small i{ background:#A99CFF; } .sl-s.light small i{ background:#3A3F5A; }
+.sl-s .sl-hm input{ width:100%; min-width:0; height:34px; font-size:15px; }
+.sl-s .sl-hm span{ margin:0 2px; }
+.sl-s b{ display:flex; align-items:center; height:34px; font:600 15px var(--font-mono); color:#C7C2EE; }
+.sl-warn{ display:none; margin:8px 2px 0; font-size:12px; color:var(--coral); }
+.sl-card.over .sl-warn{ display:block; }
+.sl-card.over .sl-s.deep input, .sl-card.over .sl-s.rem input{ border-color:var(--coral); }
+.sl-score{ display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px 10px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); cursor:text; }
+.sl-score svg{ width:40px; height:40px; flex:none; transform:rotate(-90deg); }
+.sl-score circle{ fill:none; stroke-width:4.5; }
+.sl-score .bg{ stroke:rgba(255,255,255,.1); }
+.sl-score .fg{ stroke:#3DDC97; stroke-linecap:round; stroke-dasharray:94.25; stroke-dashoffset:94.25; transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1), stroke .3s; }
+.sl-score > span{ flex:1; min-width:0; }
+.sl-score b{ display:block; font-size:13.5px; color:var(--ink); }
+.sl-score small{ display:block; font-size:11px; color:#9C95D6; }
+.sl-score input{ width:64px; height:40px; border:1px solid rgba(255,255,255,.08); border-radius:11px; background:rgba(0,0,0,.28); color:#fff; text-align:center; font:600 19px var(--font-mono); outline:none; -moz-appearance:textfield; appearance:textfield; }
+.sl-score input:focus{ border-color:#7B6BFF; }
+.sl-tile-t{ margin-top:3px; font:500 11.5px var(--font-mono); color:#B9A8FF; letter-spacing:.01em; }
+.sl-tile-t[hidden]{ display:none; }
+/* ===== Antrenman kronometresi ===== */
+.ph-r{ position:relative; display:flex; align-items:center; gap:8px; }
+.wt-chip{ display:flex; align-items:center; gap:6px; height:38px; padding:0 12px 0 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink-dim); font:600 14px var(--font-mono); font-variant-numeric:tabular-nums; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .2s, border-color .2s, color .2s; }
+.wt-chip:active{ transform:scale(.97); }
+.wt-ic{ width:17px; height:17px; flex:none; }
+.wt-dot{ display:none; width:7px; height:7px; border-radius:50%; background:#3DDC97; box-shadow:0 0 8px #3DDC97; flex:none; }
+.wt-chip[data-st="run"]{ border-color:rgba(61,220,151,.5); background:rgba(61,220,151,.1); color:#3DDC97; }
+.wt-chip[data-st="run"] .wt-ic{ display:none; } .wt-chip[data-st="run"] .wt-dot{ display:block; }
+.wt-chip[data-st="pause"]{ border-color:rgba(255,214,107,.5); background:rgba(255,214,107,.08); color:#FFD66B; }
+.wt-pop{ position:absolute; right:0; top:46px; z-index:40; width:236px; padding:14px; border-radius:18px; background:#10131B; border:1px solid #2E3442; box-shadow:0 18px 40px rgba(0,0,0,.6); opacity:0; visibility:hidden; transform:translateY(-6px) scale(.97); transform-origin:85% 0; transition:opacity .15s, transform .2s cubic-bezier(.2,.9,.3,1.1), visibility 0s linear .2s; }
+.wt-pop.open{ opacity:1; visibility:visible; transform:none; transition:opacity .12s, transform .22s cubic-bezier(.2,.9,.3,1.1); }
+.wt-big{ text-align:center; font:600 36px var(--font-mono); font-variant-numeric:tabular-nums; letter-spacing:.02em; color:var(--ink); }
+.wt-pop[data-st="run"] .wt-big{ color:#3DDC97; } .wt-pop[data-st="pause"] .wt-big{ color:#FFD66B; }
+.wt-rest{ text-align:center; font-size:12px; color:var(--ink-dim); margin:2px 0 12px; }
+.wt-rest b{ color:#FFD66B; font:600 13px var(--font-mono); font-variant-numeric:tabular-nums; }
+.wt-rest.lap b{ animation:wtLap .5s 1; }
+@keyframes wtLap{ 30%{ color:#fff; text-shadow:0 0 10px #FFD66B; } }
+.wt-btns{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.wt-btns button{ height:40px; border-radius:11px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font:600 13px var(--font-display); cursor:pointer; }
+.wt-btns button.g{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.wt-btns button:active{ transform:scale(.96); }
+.wt-reset{ display:block; width:100%; margin-top:8px; height:30px; border:0; background:none; color:var(--ink-faint); font:500 12px var(--font-display); cursor:pointer; }
+.wt-today{ margin:2px 0 0; text-align:center; font-size:11.5px; color:var(--ink-faint); }
+.wt-today:empty{ display:none; }
+.wt-pop[data-st="idle"] .wt-rest, .wt-pop[data-st="idle"] .wt-reset{ display:none; }
+.wt-float{ position:fixed; right:max(16px, calc((100vw - 480px) / 2 + 16px)); bottom:calc(var(--safe-bottom, 0px) + 80px); z-index:160; display:flex; align-items:center; gap:7px; height:36px; padding:0 14px; border-radius:999px; border:1px solid rgba(61,220,151,.5); background:rgba(16,19,27,.94); color:#3DDC97; font:600 14px var(--font-mono); font-variant-numeric:tabular-nums; box-shadow:0 8px 24px rgba(0,0,0,.5); cursor:pointer; animation:wtIn .25s 1 both; }
+.wt-float[hidden]{ display:none; }
+.wt-float .wt-dot{ display:block; }
+.wt-float.pause{ border-color:rgba(255,214,107,.5); color:#FFD66B; } .wt-float.pause .wt-dot{ background:#FFD66B; box-shadow:none; }
+@keyframes wtIn{ from{ opacity:0; transform:translateY(10px) scale(.9); } }
+.wt-tile{ display:inline-flex; align-items:center; gap:5px; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(61,220,151,.12); color:#3DDC97; font:600 11px var(--font-mono); font-variant-numeric:tabular-nums; letter-spacing:0; vertical-align:1px; }
+.wt-tile[hidden]{ display:none; }
+.wt-tile .wt-dot{ display:block; width:6px; height:6px; }
+.wt-tile.pause{ background:rgba(255,214,107,.12); color:#FFD66B; } .wt-tile.pause .wt-dot{ background:#FFD66B; box-shadow:none; }
 /* ===== Halı saha: saha desenli üst kart, skor kartları, maç penceresi ===== */
 .mh-hero{ position:relative; overflow:hidden; isolation:isolate; border-radius:22px; padding:16px; color:#fff; background:linear-gradient(160deg,#0F4029 0%,#0A2C1D 55%,#07180F 100%); border:1px solid rgba(61,220,151,.2); }
 .mh-hero::before{ content:""; position:absolute; inset:0; z-index:-2; background:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 30px, transparent 30px 60px); }
@@ -2267,13 +2370,14 @@ html{ color-scheme: dark; }
 
     <button class="tile span2" type="button" data-open-edit="sleepHours">
       <div class="t-head"><span class="t-label">Uyku</span><span class="t-big" style="font-size:18px;" id="sumSleep">—</span></div>
+      <div class="sl-tile-t" id="sumSleepTimes" hidden></div>
       <div class="t-stage"><div id="sumDeepBar" style="width:0; background:#6D5CF0;"></div><div id="sumRemBar" style="width:0; background:#A99CFF;"></div><div id="sumLightBar" style="width:0; background:#2C3043;"></div></div>
       <div class="t-legend"><span><i style="background:#6D5CF0"></i><b style="font-weight:500" id="sumDeepTxt">Derin —</b></span><span><i style="background:#A99CFF"></i><b style="font-weight:500" id="sumRemTxt">REM —</b></span><span><i style="background:#2C3043; border:1px solid #4A4F66"></i>Hafif</span></div>
     </button>
 
     <button class="tile span2 row" type="button" id="sumTrainTile" style="align-items:center;">
       <div style="min-width:0;">
-        <div class="t-label">Antrenman</div>
+        <div class="t-label">Antrenman <span class="wt-tile" id="wtTile" hidden><span class="wt-dot" aria-hidden="true"></span><span id="wtTileTxt"></span></span></div>
         <div style="font-size:17px; font-weight:600; margin-top:4px;" id="sumTrainType">—</div>
         <div class="t-sub" style="margin-top:2px;" id="sumTrainMeta">&nbsp;</div>
       </div>
@@ -2554,7 +2658,20 @@ html{ color-scheme: dark; }
     <div class="panel-inner">
       <div class="panel-head">
         <div><span class="eyebrow" id="hypEyebrow">Antrenman</span><span class="panel-title">Antrenman</span></div>
-        <button class="drawer-close" id="hypertrophyCloseBtn" type="button" aria-label="Kapat">✕</button>
+        <div class="ph-r">
+          <button type="button" class="wt-chip" id="wtChip" data-st="idle" aria-label="Kronometreyi başlat" aria-expanded="false">
+            <svg class="wt-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M9.5 2.5h5M18.5 6.5l1.3-1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="wt-dot" aria-hidden="true"></span><span id="wtChipTxt">0:00</span>
+          </button>
+          <div class="wt-pop" id="wtPop" role="dialog" aria-label="Antrenman kronometresi">
+            <div class="wt-big" id="wtBig">0:00</div>
+            <div class="wt-rest" id="wtRest">set arası dinlenme <b id="wtRestTxt">0:00</b></div>
+            <div class="wt-btns"><button type="button" id="wtPauseBtn">Duraklat</button><button type="button" id="wtLapBtn">Tur</button><button type="button" class="g" id="wtFinBtn">Bitir</button></div>
+            <button type="button" class="wt-reset" id="wtResetBtn">Kaydetmeden sıfırla</button>
+            <p class="wt-today" id="wtToday"></p>
+          </div>
+          <button class="drawer-close" id="hypertrophyCloseBtn" type="button" aria-label="Kapat">✕</button>
+        </div>
       </div>
 
       <!-- GÜÇ / KARDİYO SEKMELERİ -->
@@ -2877,39 +2994,53 @@ html{ color-scheme: dark; }
 
       <!-- AKTİVİTE & TOPARLANMA -->
       <section class="card">
-        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2); box-shadow: 0 0 10px rgba(91,141,255,0.7);"></span><h2>Aktivite & Toparlanma</h2></div><span class="hint">Huawei Health</span></div>
+        <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2); box-shadow: 0 0 10px rgba(91,141,255,0.7);"></span><h2>Aktivite</h2></div><span class="hint">Huawei Health</span></div>
         <div class="card-body">
           <div class="field-grid">
             <div class="field" style="grid-column: span 2;"><label>Adım <span class="unit">SAYI</span></label><div class="input-shell accent-acid"><input type="number" id="stepsValue" min="0"></div></div>
-            <div class="field">
-              <label>Uyku Süresi <span class="unit">SA/DK</span></label>
-              <div class="input-shell accent-blue" style="display:flex; padding-right:12px;">
-                <input type="number" placeholder="7" id="sleepHours" min="0" max="24" oninput="window.limitInput(this, 24); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">sa</span>
-                <input type="number" placeholder="30" id="sleepMins" min="0" max="59" oninput="window.limitInput(this, 59); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">dk</span>
-              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UYKU -->
+      <section class="card sl-card" id="sleepCard">
+        <div class="card-head"><div class="tag"><span class="dot" style="background:#7B6BFF; box-shadow:0 0 10px rgba(123,107,255,.75);"></span><h2>Uyku</h2></div><span class="hint" id="slHint">saatleri gir</span></div>
+        <div class="card-body">
+          <div class="sl-top">
+            <div class="sl-dial">
+              <svg viewBox="0 0 200 200" id="slSvg" aria-hidden="true">
+                <circle class="sl-trk" cx="100" cy="100" r="80"/>
+                <g id="slTicks"></g>
+                <path class="sl-arc" id="slArc" d=""/>
+                <g class="sl-lbl"><text x="100" y="54">00</text><text x="150" y="103.5">06</text><text x="100" y="154">12</text><text x="50" y="103.5">18</text></g>
+                <text class="sl-mid" id="slMid" x="100" y="104">—</text>
+                <text class="sl-mids" id="slMidSub" x="100" y="121">uyku</text>
+                <g class="sl-hd bed" id="slHBed" data-h="sleepStart"><circle r="14"/><path d="M3.2 -4.6a5.6 5.6 0 1 0 1.8 8.4 4.6 4.6 0 0 1 -1.8 -8.4z"/></g>
+                <g class="sl-hd wake" id="slHWake" data-h="sleepEnd"><circle r="14"/><g><circle r="3.4"/><path d="M0 -7.6v2M0 5.6v2M-7.6 0h2M5.6 0h2M-5.4 -5.4l1.4 1.4M4 4l1.4 1.4M-5.4 5.4l1.4 -1.4M4 -4l1.4 -1.4"/></g></g>
+              </svg>
             </div>
-            <div class="field"><label>Uyku Puanı <span class="unit">MAX 100</span></label><div class="input-shell accent-blue"><input type="number" placeholder="71" id="sleepScore" min="0" max="100" oninput="window.limitInput(this, 100)"></div></div>
-            <div class="field">
-              <label>Derin Uyku <span class="unit">SA/DK</span></label>
-              <div class="input-shell accent-violet" style="display:flex; padding-right:12px;">
-                <input type="number" placeholder="1" id="deepSleepHours" min="0" max="24" oninput="window.limitInput(this, 24); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">sa</span>
-                <input type="number" placeholder="30" id="deepSleepMins" min="0" max="59" oninput="window.limitInput(this, 59); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">dk</span>
-              </div>
-            </div>
-            <div class="field">
-              <label>REM Uykusu <span class="unit">SA/DK</span></label>
-              <div class="input-shell accent-coral" style="display:flex; padding-right:12px;">
-                <input type="number" placeholder="2" id="remSleepHours" min="0" max="24" oninput="window.limitInput(this, 24); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">sa</span>
-                <input type="number" placeholder="11" id="remSleepMins" min="0" max="59" oninput="window.limitInput(this, 59); window.checkSleepLimits();" style="text-align:center; padding:13px 4px;">
-                <span style="color:var(--ink-dim); font-size:12px; font-weight:600;">dk</span>
-              </div>
+            <div class="sl-times">
+              <label class="sl-tc bed"><small><span class="sl-ico">🌙</span>Yattım</small><b id="slBedTxt">--:--</b><input type="time" id="sleepStart" aria-label="Yatış saati"></label>
+              <label class="sl-tc wake"><small><span class="sl-ico">☀️</span>Kalktım</small><b id="slWakeTxt">--:--</b><input type="time" id="sleepEnd" aria-label="Kalkış saati"></label>
             </div>
           </div>
+          <p class="sl-tip">Ayı ve güneşi kadranda sürükle ya da saatlere dokun.</p>
+          <div class="sl-tot">
+            <div><b>Toplam uyku</b><small id="slTotNote">saatlerden hesaplanır</small></div>
+            <div class="sl-hm big"><input type="number" placeholder="7" id="sleepHours" min="0" max="24" inputmode="numeric" aria-label="Uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>sa</span><input type="number" placeholder="30" id="sleepMins" min="0" max="59" inputmode="numeric" aria-label="Uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"><span>dk</span></div>
+          </div>
+          <div class="sl-bar" aria-hidden="true"><i id="slBarDeep"></i><i id="slBarRem"></i><i id="slBarLight"></i></div>
+          <div class="sl-stg">
+            <div class="sl-s deep"><small><i></i>Derin</small><div class="sl-hm"><input type="number" placeholder="sa" id="deepSleepHours" min="0" max="24" inputmode="numeric" aria-label="Derin uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="deepSleepMins" min="0" max="59" inputmode="numeric" aria-label="Derin uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
+            <div class="sl-s rem"><small><i></i>REM</small><div class="sl-hm"><input type="number" placeholder="sa" id="remSleepHours" min="0" max="24" inputmode="numeric" aria-label="REM saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="remSleepMins" min="0" max="59" inputmode="numeric" aria-label="REM dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
+            <div class="sl-s light"><small><i></i>Hafif</small><b id="slLight">—</b></div>
+          </div>
+          <p class="sl-warn" id="slWarn">Derin ve REM toplamı toplam uykuyu geçemez.</p>
+          <label class="sl-score">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" class="bg"/><circle cx="20" cy="20" r="15" class="fg" id="slScoreRing"/></svg>
+            <span><b>Uyku puanı</b><small id="slScoreTxt">0–100</small></span>
+            <input type="number" placeholder="—" id="sleepScore" min="0" max="100" inputmode="numeric" aria-label="Uyku puanı" oninput="window.limitInput(this, 100)">
+          </label>
         </div>
       </section>
 
@@ -3830,6 +3961,9 @@ html{ color-scheme: dark; }
     </div>
   </section>
 
+  <!-- Antrenman kronometresi: sayfa aşağı kayınca sekme çubuğunun üstünde duran mini hap -->
+  <button type="button" class="wt-float" id="wtFloat" hidden aria-label="Kronometre"><span class="wt-dot" aria-hidden="true"></span><span id="wtFloatTxt">0:00</span></button>
+
   <!-- PROFİL FOTOĞRAFI: KIRP VE ORTALA -->
   <div class="bc-modal bk-pg-modal" id="ppCropPop" role="dialog" aria-modal="true" aria-labelledby="ppCropTitle">
     <div class="bk-pg-sheet ppc-sheet">
@@ -4176,7 +4310,7 @@ html{ color-scheme: dark; }
 <!-- FIREBASE BAĞLANTISI (MODÜL OLARAK) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, waitForPendingWrites, arrayUnion, where, doc, setDoc as fsSetDoc, getDocs as fsGetDocs, collection, query, orderBy, getDoc as fsGetDoc, deleteDoc as fsDeleteDoc, getDocFromCache, getDocsFromCache } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, waitForPendingWrites, arrayUnion, increment, where, doc, setDoc as fsSetDoc, getDocs as fsGetDocs, collection, query, orderBy, getDoc as fsGetDoc, deleteDoc as fsDeleteDoc, getDocFromCache, getDocsFromCache } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
@@ -4568,6 +4702,9 @@ html{ color-scheme: dark; }
 
     if (tMins > 0 && (dMins + rMins > tMins)) { warnEls.forEach(el => el.style.color = 'var(--coral)'); } 
     else { warnEls.forEach(el => el.style.color = ''); }
+    const card = document.getElementById('sleepCard');
+    if (card) card.classList.toggle('over', tMins > 0 && dMins + rMins > tMins);
+    if (window.slRender) window.slRender();
   };
 
   const dayNote = document.getElementById('dayNote');
@@ -4650,6 +4787,7 @@ html{ color-scheme: dark; }
     // Hatırlatıcı panelindeki açık/kapalı düğmeleri günlük veri değildir, onlara dokunma
     document.querySelectorAll("#mainApp input[type='checkbox']").forEach(el => { if (!el.closest('#reminderPanel')) el.checked = false; });
     document.getElementById("trainingType").value = "";
+    ["sleepStart", "sleepEnd"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
     const viewPdfBtn = document.getElementById("viewPdfBtn");
     if(viewPdfBtn) viewPdfBtn.style.display = "none";
 
@@ -4707,6 +4845,7 @@ html{ color-scheme: dark; }
     if(!auth.currentUser) return;
     const mySeq = ++dayLoadSeq; // hızlı gün değiştirmede geç gelen eski cevap ekrana yazılmasın
     clearFields();
+    kdDayWorkoutMin = 0;
     document.getElementById("displayDate").textContent = "Yükleniyor...";
     
     const [year, month, day] = dateStr.split('-');
@@ -4747,9 +4886,12 @@ html{ color-scheme: dark; }
         }
 
         document.getElementById("stepsValue").value = data.steps || "";
+        kdDayWorkoutMin = parseInt(data.workoutMin) || 0;
         document.getElementById("sleepHours").value = data.sleepH || "";
         document.getElementById("sleepMins").value = data.sleepM || "";
         document.getElementById("sleepScore").value = data.sleepScore || "";
+        document.getElementById("sleepStart").value = data.sleepStart || "";
+        document.getElementById("sleepEnd").value = data.sleepEnd || "";
         document.getElementById("deepSleepHours").value = data.deepH || "";
         document.getElementById("deepSleepMins").value = data.deepM || "";
         document.getElementById("remSleepHours").value = data.remH || "";
@@ -4781,6 +4923,7 @@ html{ color-scheme: dark; }
         dailyFoods = [];
       }
       if (window.k14DayLoaded) window.k14DayLoaded(docSnap.exists() ? docSnap.data() : null);
+      if (window.slLoaded) window.slLoaded();
       renderFoodLog();
       // İnternet bekleyen fotoğraf varsa onu göster
       if (pendingPhoto && pendingPhoto.file) {
@@ -4989,6 +5132,8 @@ html{ color-scheme: dark; }
     document.getElementById('sumLightBar').style.width = (tot > 0 ? Math.max(0, 100 - pct(deep) - pct(rem)) : 0) + '%';
     setText('sumDeepTxt', 'Derin ' + fmtHM(val('deepSleepHours'), val('deepSleepMins')));
     setText('sumRemTxt', 'REM ' + fmtHM(val('remSleepHours'), val('remSleepMins')));
+    { const a = val('sleepStart'), b = val('sleepEnd'), el = document.getElementById('sumSleepTimes');
+      if (el) { el.hidden = !(a || b); el.textContent = a && b ? `${a} → ${b}` : a ? `${a}'de yattın` : b ? `${b}'de kalktın` : ''; } }
 
     // Adım
     const steps = num('stepsValue');
@@ -5056,7 +5201,8 @@ html{ color-scheme: dark; }
       let vol = 0, sets = 0;
       exs.forEach(ex => (ex.sets || []).forEach(st => { sets++; vol += (parseFloat(st.weight) || 0) * (parseInt(st.reps) || 0); }));
       if (!tLabel && exs.length) setText('sumTrainType', 'Antrenman');
-      setText('sumTrainMeta', exs.length ? `${exs.length} hareket · ${sets} set · ${Math.round(vol).toLocaleString('tr-TR')} kg` : 'Bugün hareket kaydı yok');
+      window.__trainMetaBase = exs.length ? `${exs.length} hareket · ${sets} set · ${Math.round(vol).toLocaleString('tr-TR')} kg` : 'Bugün hareket kaydı yok';
+      window.kdTrainMetaRefresh();
       const prs = prSnap.exists() ? prSnap.data() : {};
       const prToday = Object.values(prs).filter(p => p && p.date === dateStr).length;
       const chip = document.getElementById('sumPrChip');
@@ -5183,6 +5329,8 @@ saveBtn.addEventListener("click", async () => {
     sleepH: document.getElementById("sleepHours").value || "",
     sleepM: document.getElementById("sleepMins").value || "",
     sleepScore: document.getElementById("sleepScore").value || "",
+    sleepStart: document.getElementById("sleepStart").value || "",
+    sleepEnd: document.getElementById("sleepEnd").value || "",
     deepH: document.getElementById("deepSleepHours").value || "",
     deepM: document.getElementById("deepSleepMins").value || "",
     remH: document.getElementById("remSleepHours").value || "",
@@ -5199,7 +5347,8 @@ saveBtn.addEventListener("click", async () => {
     driveLink: document.getElementById("pdfLinkInput").value || "",
     foods: dailyFoods,
     weightSrc: document.getElementById("weightValue").value ? (K14.src || "ev") : "",
-    calFull: K14.full
+    calFull: K14.full,
+    ...(kdDayWorkoutMin ? { workoutMin: kdDayWorkoutMin } : {})
   };
 
   // --- 3. KAYDET (internet yoksa telefona yazılır, gelince Firebase kendisi gönderir) ---
@@ -8279,6 +8428,221 @@ document.getElementById("todaysWorkoutLog").addEventListener("click", () => setT
 
 // --- DERS ÇALIŞMA MOTORU ---
 // Veri: users/{uid}/study/{tarih} = { date, sessions: [{ id, subject, minutes, source, startedAt?, loggedAt }] }
+
+
+// ===== UYKU KARTI: 24 saatlik kadran, yatış / kalkış, otomatik toplam =====
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const svg = $("slSvg"); if (!svg) return;
+  const R = 80, C = 100, DAY = 1440;
+  const SL = { auto: null };
+  // saat çentikleri
+  let tk = "";
+  for (let h = 0; h < 24; h++) { const a = h / 24 * 2 * Math.PI, r1 = h % 6 ? 66 : 63, r2 = 70; tk += `<line class="${h % 6 ? "" : "mj"}" x1="${(C + r1 * Math.sin(a)).toFixed(1)}" y1="${(C - r1 * Math.cos(a)).toFixed(1)}" x2="${(C + r2 * Math.sin(a)).toFixed(1)}" y2="${(C - r2 * Math.cos(a)).toFixed(1)}"/>`; }
+  $("slTicks").innerHTML = tk;
+  const toMin = (v) => { if (!v || !/^\d{1,2}:\d{2}/.test(v)) return null; const [h, m] = v.split(":").map(Number); return (h * 60 + m) % DAY; };
+  const toStr = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const pt = (m, r = R) => { const a = m / DAY * 2 * Math.PI; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
+  const span = (a, b) => (b - a + DAY) % DAY;
+  const hm = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
+  const dur = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} sa${m ? ` ${m} dk` : ""}` : `${m} dk`; };
+  const num = (id) => parseInt($(id).value) || 0;
+  const total = () => num("sleepHours") * 60 + num("sleepMins");
+  const hasTotal = () => $("sleepHours").value !== "" || $("sleepMins").value !== "";
+  function setTotal(min) { $("sleepHours").value = String(Math.floor(min / 60)); $("sleepMins").value = String(min % 60); }
+
+  function render() {
+    const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value);
+    const ha = a == null ? 23 * 60 : a, hb = b == null ? 7 * 60 : b;
+    // ay ve güneş
+    [[$("slHBed"), ha, a == null], [$("slHWake"), hb, b == null]].forEach(([g, m, empty]) => {
+      const [x, y] = pt(m); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); g.classList.toggle("empty", empty);
+      g.setAttribute("aria-valuenow", String(m));
+    });
+    const arc = $("slArc");
+    if (a != null && b != null && span(a, b)) {
+      const sp = span(a, b), [x1, y1] = pt(a), [x2, y2] = pt(b);
+      arc.setAttribute("d", `M${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${sp > DAY / 2 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`);
+      arc.style.opacity = "1";
+    } else { arc.setAttribute("d", ""); arc.style.opacity = "0"; }
+    $("slBedTxt").textContent = a == null ? "--:--" : toStr(a); $("slBedTxt").classList.toggle("ph", a == null);
+    $("slWakeTxt").textContent = b == null ? "--:--" : toStr(b); $("slWakeTxt").classList.toggle("ph", b == null);
+    // toplam
+    const t = total(), inBed = a != null && b != null ? span(a, b) : null;
+    $("slMid").textContent = t ? hm(t) : inBed ? hm(inBed) : "—";
+    $("slMidSub").textContent = t ? "uyku" : inBed ? "yatakta" : "uyku";
+    $("slHint").textContent = a != null && b != null ? `${toStr(a)} → ${toStr(b)}` : "saatleri gir";
+    const note = $("slTotNote");
+    if (inBed != null && t && t !== inBed) { note.textContent = `yatakta ${dur(inBed)} · toplam elle girildi`; note.classList.add("diff"); }
+    else { note.textContent = inBed != null ? "yatış–kalkış saatlerinden" : "saatlerden hesaplanır"; note.classList.remove("diff"); }
+    // evreler
+    const d = num("deepSleepHours") * 60 + num("deepSleepMins"), r = num("remSleepHours") * 60 + num("remSleepMins");
+    const light = t ? Math.max(0, t - d - r) : 0;
+    const pc = (x) => t ? Math.max(0, Math.min(100, x / t * 100)) : 0;
+    $("slBarDeep").style.width = pc(d) + "%"; $("slBarRem").style.width = pc(r) + "%"; $("slBarLight").style.width = (t ? Math.max(0, 100 - pc(d) - pc(r)) : 0) + "%";
+    $("slLight").textContent = t && (d || r) ? hm(light) : "—";
+    // puan
+    const sc = Math.max(0, Math.min(100, parseInt($("sleepScore").value) || 0)), ring = $("slScoreRing");
+    ring.style.strokeDashoffset = String(94.25 * (1 - sc / 100));
+    ring.style.stroke = sc >= 80 ? "#3DDC97" : sc >= 60 ? "#FFD66B" : "#FF8FA3";
+    $("slScoreTxt").textContent = !sc ? "0–100" : sc >= 85 ? "çok iyi" : sc >= 70 ? "iyi" : sc >= 60 ? "idare eder" : "zayıf";
+  }
+  // Saat değişince toplam: boşsa ya da önceki otomatik değerdeyse yeniden hesaplanır; saatinden girdiğin farklı toplam korunur
+  function timesChanged() {
+    const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value);
+    if (a != null && b != null) {
+      const sp = span(a, b);
+      if (!hasTotal() || total() === SL.auto) setTotal(sp);
+      SL.auto = sp;
+    }
+    window.checkSleepLimits ? window.checkSleepLimits() : render();
+  }
+  ["sleepStart", "sleepEnd"].forEach(id => { $(id).addEventListener("input", timesChanged); $(id).addEventListener("change", timesChanged); });
+  $("sleepScore").addEventListener("input", render);
+  window.slRender = render;
+  window.slLoaded = () => { const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value); SL.auto = a != null && b != null ? span(a, b) : null; render(); };
+
+  // Sürükleme: ay = yatış, güneş = kalkış; 5 dakikaya yuvarlanır
+  let drag = null;
+  const minAt = (e) => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 200 - C, y = (e.clientY - r.top) / r.height * 200 - C;
+    let a = Math.atan2(x, -y); if (a < 0) a += 2 * Math.PI;
+    return (Math.round(a / (2 * Math.PI) * DAY / 5) * 5) % DAY;
+  };
+  svg.addEventListener("pointerdown", (e) => {
+    let g = e.target.closest(".sl-hd");
+    if (!g) {
+      // halkaya dokunulduysa en yakın tutamağı al
+      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 200 - C, y = (e.clientY - r.top) / r.height * 200 - C, d = Math.hypot(x, y);
+      if (d < 55 || d > 104) return;
+      const m = minAt(e), a = toMin($("sleepStart").value) ?? 23 * 60, b = toMin($("sleepEnd").value) ?? 7 * 60;
+      const da = Math.min(span(a, m), span(m, a)), db = Math.min(span(b, m), span(m, b));
+      g = da <= db ? $("slHBed") : $("slHWake");
+    }
+    e.preventDefault();
+    drag = { g, id: e.pointerId };
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    g.classList.add("drag");
+    move(e);
+  });
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const inp = $(drag.g.dataset.h), v = toStr(minAt(e));
+    if (inp.value !== v) { inp.value = v; timesChanged(); }
+  }
+  svg.addEventListener("pointermove", move);
+  const up = (e) => { if (!drag || e.pointerId !== drag.id) return; drag.g.classList.remove("drag"); drag = null; };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  // klavye: oklarla ±5 dk
+  [$("slHBed"), $("slHWake")].forEach(g => {
+    g.setAttribute("tabindex", "0"); g.setAttribute("role", "slider");
+    g.setAttribute("aria-label", g.id === "slHBed" ? "Yatış saati" : "Kalkış saati"); g.setAttribute("aria-valuemin", "0"); g.setAttribute("aria-valuemax", "1435");
+    g.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -5 : 0; if (!d) return;
+      e.preventDefault(); const inp = $(g.dataset.h), m = toMin(inp.value) ?? (g.id === "slHBed" ? 23 * 60 : 7 * 60);
+      inp.value = toStr((m + d + DAY) % DAY); timesChanged();
+    });
+  });
+  render();
+})();
+
+// ===== ANTRENMAN KRONOMETRESİ =====
+// Başlangıç zamanı telefonda saklanır: uygulama kapansa da süre doğru. Set arası dinlenme = son turdan beri geçen süre.
+const WT_KEY = "wtTimer";
+const WT_IDLE = { running: false, startedAt: 0, accMs: 0, lapMs: 0, date: "" };
+let WT = (() => { try { return Object.assign({}, WT_IDLE, JSON.parse(localStorage.getItem(WT_KEY) || "null") || {}); } catch (e) { return Object.assign({}, WT_IDLE); } })();
+let kdDayWorkoutMin = 0; // ekrandaki günün kaydedilmiş antrenman süresi (dakika)
+// Ana ekrandaki antrenman kutusunun alt satırı: hareket/set/hacim + kronometreyle kaydedilen süre
+window.kdTrainMetaRefresh = () => {
+  const el = document.getElementById("sumTrainMeta"); if (!el) return;
+  const base = window.__trainMetaBase || "";
+  const t = kdDayWorkoutMin ? `⏱ ${wtDur(kdDayWorkoutMin)}` : "";
+  const v = base && t ? (base.startsWith("Bugün hareket") ? t : `${base} · ${t}`) : (base || t || "\u00a0");
+  if (el.textContent !== v) el.textContent = v;
+};
+const wtStore = () => { try { localStorage.setItem(WT_KEY, JSON.stringify(WT)); } catch (e) {} };
+const wtMs = () => WT.accMs + (WT.running ? Math.max(0, Date.now() - WT.startedAt) : 0);
+const wtIsIdle = () => !WT.running && !WT.accMs;
+function wtFmt(ms) {
+  const t = Math.floor(Math.max(0, ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
+}
+const wtDur = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} sa${m ? ` ${m} dk` : ""}` : `${m} dk`; };
+let wtChipSeen = true;
+function wtRender() {
+  const ms = wtMs(), txt = wtFmt(ms), st = WT.running ? "run" : wtIsIdle() ? "idle" : "pause";
+  const chip = document.getElementById("wtChip"); if (!chip) return;
+  if (chip.dataset.st !== st) chip.dataset.st = st;
+  const set = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
+  set("wtChipTxt", txt);
+  chip.setAttribute("aria-label", st === "idle" ? "Kronometreyi başlat" : `Kronometre ${txt}${st === "pause" ? ", duraklatıldı" : ""}`);
+  const pop = document.getElementById("wtPop");
+  if (pop.dataset.st !== st) pop.dataset.st = st;
+  set("wtBig", txt);
+  set("wtRestTxt", wtFmt(ms - (WT.lapMs || 0)));
+  set("wtPauseBtn", st === "run" ? "Duraklat" : st === "pause" ? "Devam" : "Başlat");
+  set("wtToday", kdDayWorkoutMin && logDateInput && logDateInput.value === todayLocalStr() ? `Bugün kaydedilen: ${wtDur(kdDayWorkoutMin)}` : "");
+  // Sayfa aşağı kayınca köşedeki mini hap
+  const fl = document.getElementById("wtFloat"), panelOn = document.getElementById("hypertrophyPanel").classList.contains("is-active");
+  const showF = st !== "idle" && panelOn && !wtChipSeen;
+  if (fl.hidden === showF) fl.hidden = !showF;
+  if (showF) { set("wtFloatTxt", txt); fl.classList.toggle("pause", st === "pause"); }
+  // Ana ekrandaki antrenman kutusu
+  const tl = document.getElementById("wtTile");
+  if (tl) { if (tl.hidden !== (st === "idle")) tl.hidden = st === "idle"; if (st !== "idle") { set("wtTileTxt", txt); tl.classList.toggle("pause", st === "pause"); } }
+}
+let wtIv = 0;
+function wtLoop() { clearInterval(wtIv); wtIv = 0; if (WT.running) wtIv = setInterval(() => { if (!document.hidden) wtRender(); }, 1000); wtRender(); }
+function wtStart() { if (WT.running) return; if (wtIsIdle()) { WT.date = todayLocalStr(); WT.lapMs = 0; } WT.running = true; WT.startedAt = Date.now(); wtStore(); wtLoop(); }
+function wtPause() { if (!WT.running) return; WT.accMs = wtMs(); WT.running = false; wtStore(); wtLoop(); }
+function wtLap() {
+  if (wtIsIdle()) return;
+  WT.lapMs = wtMs(); wtStore(); wtRender();
+  const r = document.getElementById("wtRest"); r.classList.remove("lap"); void r.offsetWidth; r.classList.add("lap");
+}
+function wtReset() { WT = Object.assign({}, WT_IDLE); wtStore(); wtLoop(); }
+function wtPopOpen() { const p = document.getElementById("wtPop"); wtRender(); p.classList.add("open"); document.getElementById("wtChip").setAttribute("aria-expanded", "true"); }
+function wtPopClose() { const p = document.getElementById("wtPop"); if (!p.classList.contains("open")) return; p.classList.remove("open"); document.getElementById("wtChip").setAttribute("aria-expanded", "false"); }
+function wtFinish() {
+  const ms = wtMs(), date = WT.date || todayLocalStr(), min = Math.round(ms / 60000);
+  if (min > 300 && !confirm(`Kronometre ${wtDur(min)} gösteriyor, açık kalmış olabilir. Yine de kaydedilsin mi?`)) return;
+  wtPopClose(); wtReset();
+  if (min < 1) { showAppToast("1 dakikadan kısa sürdü, kaydedilmedi"); return; }
+  if (!auth.currentUser) return;
+  const prev = logDateInput.value === date ? kdDayWorkoutMin : 0;
+  // increment: internet olmasa da, başka cihazda süre olsa da doğru toplanır
+  setDoc(doc(db, "users", auth.currentUser.uid, "logs", date), { date, workoutMin: increment(min) }, { merge: true })
+    .catch(e => { console.error(e); showAppToast("❌ Süre kaydedilemedi"); });
+  if (logDateInput.value === date) { kdDayWorkoutMin += min; if (window.kdTrainMetaRefresh) window.kdTrainMetaRefresh(); }
+  showAppToast(`⏱ Antrenman süresi kaydedildi: ${wtDur(min)}${prev ? ` · bugün toplam ${wtDur(prev + min)}` : ""}`);
+}
+document.getElementById("wtChip").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (wtIsIdle()) { wtStart(); return; }
+  const p = document.getElementById("wtPop");
+  if (p.classList.contains("open")) wtPopClose(); else wtPopOpen();
+});
+document.getElementById("wtPauseBtn").addEventListener("click", () => { if (WT.running) wtPause(); else wtStart(); });
+document.getElementById("wtLapBtn").addEventListener("click", wtLap);
+document.getElementById("wtFinBtn").addEventListener("click", wtFinish);
+document.getElementById("wtResetBtn").addEventListener("click", () => { if (confirm("Kronometre sıfırlansın mı? Bu süre kaydedilmeyecek.")) { wtReset(); wtPopClose(); } });
+document.addEventListener("click", (e) => { const p = document.getElementById("wtPop"); if (p.classList.contains("open") && !e.target.closest("#wtPop, #wtChip, #wtFloat")) wtPopClose(); }, true);
+document.getElementById("wtFloat").addEventListener("click", () => {
+  const panel = document.getElementById("hypertrophyPanel");
+  panel.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(wtPopOpen, 320);
+});
+// Set bitti → yeni satır açılınca ya da hareket kaydedilince dinlenme yeniden başlar
+document.getElementById("addSetBtn").addEventListener("click", () => { if (!wtIsIdle()) wtLap(); });
+document.getElementById("saveExerciseBtn").addEventListener("click", () => { if (!wtIsIdle()) wtLap(); });
+try {
+  new IntersectionObserver((en) => { wtChipSeen = en[0].isIntersecting; wtRender(); }, { threshold: 0.6 }).observe(document.getElementById("wtChip"));
+} catch (e) {}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wtRender(); });
+// Panel açılıp kapanınca köşedeki hap da gelsin / gitsin (duraklatılmışken saniye sayacı çalışmıyor)
+try { new MutationObserver(() => { wtRender(); if (!document.getElementById("hypertrophyPanel").classList.contains("is-active")) wtPopClose(); }).observe(document.getElementById("hypertrophyPanel"), { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+wtLoop();
+
 // Kronometre telefonda saklanır (başlangıç zamanı), uygulama kapansa da süre doğru hesaplanır.
 const STUDY_KEY = "studyTimer";
 const STUDY_IDLE = { running: false, startedAt: 0, accMs: 0, date: "", firstStart: 0 };
@@ -14818,6 +15182,7 @@ if (themeToggle) {
     const LAYERS = [
       { sel: "#wsStory.is-active", close: () => document.getElementById("wsClose").click() },
       { sel: ".bd-cel.is-active", close: () => document.getElementById("bdCelOk").click() },
+      { sel: "#wtPop.open", close: (el) => { el.classList.remove("open"); const c = document.getElementById("wtChip"); if (c) c.setAttribute("aria-expanded", "false"); } },
       { sel: ".bk-viewer.is-active", sub: (el) => el.classList.contains("editing") ? 1 : 0,
         close: (el) => { if (el.classList.contains("editing")) el.classList.remove("editing"); else el.querySelector(".top button").click(); } },
       { sel: "#pdfOptionsOverlay", open: (el) => el.style.display === "flex", close: (el) => { el.style.display = "none"; } },
