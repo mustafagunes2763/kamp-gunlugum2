@@ -1377,6 +1377,24 @@ html{ color-scheme: dark; }
 .sl-score small{ display:block; font-size:11px; color:#9C95D6; }
 .sl-score input{ width:64px; height:40px; border:1px solid rgba(255,255,255,.08); border-radius:11px; background:rgba(0,0,0,.28); color:#fff; text-align:center; font:600 19px var(--font-mono); outline:none; -moz-appearance:textfield; appearance:textfield; }
 .sl-score input:focus{ border-color:#7B6BFF; }
+
+/* Uyku penceresi ve formdaki tek satır */
+.sl-pop .bk-pg-sheet.sl-sheet{ max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; background:radial-gradient(130% 60% at 50% 0%, #241E58 0%, #12122C 50%, #0B0C18 100%); border:1px solid #2B2752; box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(123,107,255,.08) inset; }
+.sl-sheet .bk-pg-head{ margin-bottom:12px; }
+.sl-hint{ display:block; margin-top:2px; font:500 12px var(--font-mono); color:#B9A8FF; }
+.sl-save{ margin-top:14px !important; background:linear-gradient(135deg, #8E7DFF, #6D5CF0) !important; color:#fff !important; }
+.sl-mini{ padding:0; overflow:hidden; }
+.sl-row{ display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px; border:0; background:radial-gradient(120% 140% at 0% 0%, rgba(123,107,255,.22), transparent 60%); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.sl-row:active{ background-color:rgba(255,255,255,.03); }
+.sl-row-ic{ width:38px; height:38px; flex:none; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(123,107,255,.16); color:#B9A8FF; }
+.sl-row-ic svg{ width:19px; height:19px; }
+.sl-row-t{ flex:1; min-width:0; }
+.sl-row-t b{ display:block; font-size:15px; }
+.sl-row-t small{ display:block; margin-top:2px; font:500 12.5px var(--font-mono); color:#B9A8FF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sl-row-t small.ph{ font-family:var(--font-display); color:var(--ink-faint); }
+.sl-row-go{ font-size:22px; color:var(--ink-faint); }
+.sl-row-sc{ flex:none; min-width:36px; height:28px; padding:0 8px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font:700 13px var(--font-mono); }
+.sl-row-sc[hidden]{ display:none; }
 .sl-tile-t{ margin-top:3px; font:500 11.5px var(--font-mono); color:#B9A8FF; letter-spacing:.01em; }
 .sl-tile-t[hidden]{ display:none; }
 /* ===== Antrenman kronometresi ===== */
@@ -2492,7 +2510,7 @@ html{ color-scheme: dark; }
       <div class="t-bar"><div id="sumCoffeeBar" style="width:0; background:#C08552;"></div></div>
     </button>
 
-    <button class="tile span2" type="button" data-open-edit="sleepHours">
+    <button class="tile span2" type="button" id="sumSleepTile" aria-label="Uyku">
       <div class="t-head"><span class="t-label">Uyku</span><span class="t-big" style="font-size:18px;" id="sumSleep">—</span></div>
       <div class="sl-tile-t" id="sumSleepTimes" hidden></div>
       <div class="t-stage"><div id="sumDeepBar" style="width:0; background:#6D5CF0;"></div><div id="sumRemBar" style="width:0; background:#A99CFF;"></div><div id="sumLightBar" style="width:0; background:#2C3043;"></div></div>
@@ -3130,46 +3148,14 @@ html{ color-scheme: dark; }
         </div>
       </section>
 
-      <!-- UYKU -->
-      <section class="card sl-card" id="sleepCard">
-        <div class="card-head"><div class="tag"><span class="dot" style="background:#7B6BFF; box-shadow:0 0 10px rgba(123,107,255,.75);"></span><h2>Uyku</h2></div><span class="hint" id="slHint">saatleri gir</span></div>
-        <div class="card-body">
-          <div class="sl-top">
-            <div class="sl-dial">
-              <svg viewBox="0 0 200 200" id="slSvg" aria-hidden="true">
-                <circle class="sl-trk" cx="100" cy="100" r="80"/>
-                <g id="slTicks"></g>
-                <path class="sl-arc" id="slArc" d=""/>
-                <g class="sl-lbl"><text x="100" y="54">00</text><text x="150" y="103.5">06</text><text x="100" y="154">12</text><text x="50" y="103.5">18</text></g>
-                <text class="sl-mid" id="slMid" x="100" y="104">—</text>
-                <text class="sl-mids" id="slMidSub" x="100" y="121">uyku</text>
-                <g class="sl-hd bed" id="slHBed" data-h="sleepStart"><circle r="14"/><path d="M3.2 -4.6a5.6 5.6 0 1 0 1.8 8.4 4.6 4.6 0 0 1 -1.8 -8.4z"/></g>
-                <g class="sl-hd wake" id="slHWake" data-h="sleepEnd"><circle r="14"/><g><circle r="3.4"/><path d="M0 -7.6v2M0 5.6v2M-7.6 0h2M5.6 0h2M-5.4 -5.4l1.4 1.4M4 4l1.4 1.4M-5.4 5.4l1.4 -1.4M4 -4l1.4 -1.4"/></g></g>
-              </svg>
-            </div>
-            <div class="sl-times">
-              <label class="sl-tc bed"><small><span class="sl-ico">🌙</span>Yattım</small><b id="slBedTxt">--:--</b><input type="time" id="sleepStart" aria-label="Yatış saati"></label>
-              <label class="sl-tc wake"><small><span class="sl-ico">☀️</span>Kalktım</small><b id="slWakeTxt">--:--</b><input type="time" id="sleepEnd" aria-label="Kalkış saati"></label>
-            </div>
-          </div>
-          <p class="sl-tip">Ayı ve güneşi kadranda sürükle ya da saatlere dokun.</p>
-          <div class="sl-tot">
-            <div><b>Toplam uyku</b><small id="slTotNote">saatlerden hesaplanır</small></div>
-            <div class="sl-hm big"><input type="number" placeholder="7" id="sleepHours" min="0" max="24" inputmode="numeric" aria-label="Uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>sa</span><input type="number" placeholder="30" id="sleepMins" min="0" max="59" inputmode="numeric" aria-label="Uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"><span>dk</span></div>
-          </div>
-          <div class="sl-bar" aria-hidden="true"><i id="slBarDeep"></i><i id="slBarRem"></i><i id="slBarLight"></i></div>
-          <div class="sl-stg">
-            <div class="sl-s deep"><small><i></i>Derin</small><div class="sl-hm"><input type="number" placeholder="sa" id="deepSleepHours" min="0" max="24" inputmode="numeric" aria-label="Derin uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="deepSleepMins" min="0" max="59" inputmode="numeric" aria-label="Derin uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
-            <div class="sl-s rem"><small><i></i>REM</small><div class="sl-hm"><input type="number" placeholder="sa" id="remSleepHours" min="0" max="24" inputmode="numeric" aria-label="REM saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="remSleepMins" min="0" max="59" inputmode="numeric" aria-label="REM dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
-            <div class="sl-s light"><small><i></i>Hafif</small><b id="slLight">—</b></div>
-          </div>
-          <p class="sl-warn" id="slWarn">Derin ve REM toplamı toplam uykuyu geçemez.</p>
-          <label class="sl-score">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" class="bg"/><circle cx="20" cy="20" r="15" class="fg" id="slScoreRing"/></svg>
-            <span><b>Uyku puanı</b><small id="slScoreTxt">0–100</small></span>
-            <input type="number" placeholder="—" id="sleepScore" min="0" max="100" inputmode="numeric" aria-label="Uyku puanı" oninput="window.limitInput(this, 100)">
-          </label>
-        </div>
+      <!-- UYKU (tek satır; dokununca bulanık pencere açılır) -->
+      <section class="card sl-mini">
+        <button type="button" class="sl-row" id="slRow" aria-label="Uykuyu düzenle">
+          <span class="sl-row-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 11.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/></svg></span>
+          <span class="sl-row-t"><b>Uyku</b><small id="slRowTxt">Yatış ve kalkış saatini ekle</small></span>
+          <span class="sl-row-sc" id="slRowSc" hidden></span>
+          <span class="sl-row-go" aria-hidden="true">›</span>
+        </button>
       </section>
 
       <!-- KALORİ -->
@@ -4092,6 +4078,50 @@ html{ color-scheme: dark; }
   <!-- Antrenman kronometresi: sayfa aşağı kayınca sekme çubuğunun üstünde duran mini hap -->
   <button type="button" class="wt-float" id="wtFloat" hidden aria-label="Kronometre"><span class="wt-dot" aria-hidden="true"></span><span id="wtFloatTxt">0:00</span></button>
 
+  <!-- UYKU PENCERESİ (ana ekrandaki Uyku kutusu ve formdaki satır açar) -->
+  <div class="bc-modal bk-pg-modal sl-pop" id="slPop" role="dialog" aria-modal="true" aria-labelledby="slPopTitle">
+    <div class="bk-pg-sheet sl-card sl-sheet" id="sleepCard">
+      <div class="bk-pg-head"><div><span class="bk-pg-eye" id="slPopEye">Uyku</span><b id="slPopTitle">Uyku</b><span class="sl-hint" id="slHint">saatleri gir</span></div><button type="button" class="drawer-close" id="slPopClose" aria-label="Kapat">✕</button></div>
+
+          <div class="sl-top">
+            <div class="sl-dial">
+              <svg viewBox="0 0 200 200" id="slSvg" aria-hidden="true">
+                <circle class="sl-trk" cx="100" cy="100" r="80"/>
+                <g id="slTicks"></g>
+                <path class="sl-arc" id="slArc" d=""/>
+                <g class="sl-lbl"><text x="100" y="54">00</text><text x="150" y="103.5">06</text><text x="100" y="154">12</text><text x="50" y="103.5">18</text></g>
+                <text class="sl-mid" id="slMid" x="100" y="104">—</text>
+                <text class="sl-mids" id="slMidSub" x="100" y="121">uyku</text>
+                <g class="sl-hd bed" id="slHBed" data-h="sleepStart"><circle r="14"/><path d="M3.2 -4.6a5.6 5.6 0 1 0 1.8 8.4 4.6 4.6 0 0 1 -1.8 -8.4z"/></g>
+                <g class="sl-hd wake" id="slHWake" data-h="sleepEnd"><circle r="14"/><g><circle r="3.4"/><path d="M0 -7.6v2M0 5.6v2M-7.6 0h2M5.6 0h2M-5.4 -5.4l1.4 1.4M4 4l1.4 1.4M-5.4 5.4l1.4 -1.4M4 -4l1.4 -1.4"/></g></g>
+              </svg>
+            </div>
+            <div class="sl-times">
+              <label class="sl-tc bed"><small><span class="sl-ico">🌙</span>Yattım</small><b id="slBedTxt">--:--</b><input type="time" id="sleepStart" aria-label="Yatış saati"></label>
+              <label class="sl-tc wake"><small><span class="sl-ico">☀️</span>Kalktım</small><b id="slWakeTxt">--:--</b><input type="time" id="sleepEnd" aria-label="Kalkış saati"></label>
+            </div>
+          </div>
+          <p class="sl-tip">Ayı ve güneşi kadranda sürükle ya da saatlere dokun.</p>
+          <div class="sl-tot">
+            <div><b>Toplam uyku</b><small id="slTotNote">saatlerden hesaplanır</small></div>
+            <div class="sl-hm big"><input type="number" placeholder="7" id="sleepHours" min="0" max="24" inputmode="numeric" aria-label="Uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>sa</span><input type="number" placeholder="30" id="sleepMins" min="0" max="59" inputmode="numeric" aria-label="Uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"><span>dk</span></div>
+          </div>
+          <div class="sl-bar" aria-hidden="true"><i id="slBarDeep"></i><i id="slBarRem"></i><i id="slBarLight"></i></div>
+          <div class="sl-stg">
+            <div class="sl-s deep"><small><i></i>Derin</small><div class="sl-hm"><input type="number" placeholder="sa" id="deepSleepHours" min="0" max="24" inputmode="numeric" aria-label="Derin uyku saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="deepSleepMins" min="0" max="59" inputmode="numeric" aria-label="Derin uyku dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
+            <div class="sl-s rem"><small><i></i>REM</small><div class="sl-hm"><input type="number" placeholder="sa" id="remSleepHours" min="0" max="24" inputmode="numeric" aria-label="REM saati" oninput="window.limitInput(this, 24); window.checkSleepLimits();"><span>:</span><input type="number" placeholder="dk" id="remSleepMins" min="0" max="59" inputmode="numeric" aria-label="REM dakikası" oninput="window.limitInput(this, 59); window.checkSleepLimits();"></div></div>
+            <div class="sl-s light"><small><i></i>Hafif</small><b id="slLight">—</b></div>
+          </div>
+          <p class="sl-warn" id="slWarn">Derin ve REM toplamı toplam uykuyu geçemez.</p>
+          <label class="sl-score">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" class="bg"/><circle cx="20" cy="20" r="15" class="fg" id="slScoreRing"/></svg>
+            <span><b>Uyku puanı</b><small id="slScoreTxt">0–100</small></span>
+            <input type="number" placeholder="—" id="sleepScore" min="0" max="100" inputmode="numeric" aria-label="Uyku puanı" oninput="window.limitInput(this, 100)">
+          </label>
+      <button type="button" class="btn-save sl-save" id="slSave">Kaydet</button>
+    </div>
+  </div>
+
   <!-- KUTLAMALAR: aç/kapa ve önizleme -->
   <div class="bc-modal bk-pg-modal" id="kclPop" role="dialog" aria-modal="true" aria-labelledby="kclTitle">
     <div class="bk-pg-sheet">
@@ -4922,7 +4952,7 @@ html{ color-scheme: dark; }
 
   // EKRAN TEMİZLEME MOTORU
   function clearFields() {
-    document.querySelectorAll("#mainApp input[type='number'], #mainApp input[type='url'], #mainApp textarea").forEach(el => el.value = "");
+    document.querySelectorAll("#mainApp input[type='number'], #mainApp input[type='url'], #mainApp textarea, #slPop input[type='number']").forEach(el => el.value = "");
     // Hatırlatıcı panelindeki açık/kapalı düğmeleri günlük veri değildir, onlara dokunma
     document.querySelectorAll("#mainApp input[type='checkbox']").forEach(el => { if (!el.closest('#reminderPanel')) el.checked = false; });
     document.getElementById("trainingType").value = "";
@@ -8810,7 +8840,7 @@ setTimeout(() => {
   const hasTotal = () => $("sleepHours").value !== "" || $("sleepMins").value !== "";
   function setTotal(min) { $("sleepHours").value = String(Math.floor(min / 60)); $("sleepMins").value = String(min % 60); }
 
-  function render() {
+  let render = function () {
     const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value);
     const ha = a == null ? 23 * 60 : a, hb = b == null ? 7 * 60 : b;
     // ay ve güneş
@@ -8845,7 +8875,7 @@ setTimeout(() => {
     ring.style.strokeDashoffset = String(94.25 * (1 - sc / 100));
     ring.style.stroke = sc >= 80 ? "#3DDC97" : sc >= 60 ? "#FFD66B" : "#FF8FA3";
     $("slScoreTxt").textContent = !sc ? "0–100" : sc >= 85 ? "çok iyi" : sc >= 70 ? "iyi" : sc >= 60 ? "idare eder" : "zayıf";
-  }
+  };
   // Saat değişince toplam: boşsa ya da önceki otomatik değerdeyse yeniden hesaplanır; saatinden girdiğin farklı toplam korunur
   function timesChanged() {
     const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value);
@@ -8858,7 +8888,54 @@ setTimeout(() => {
   }
   ["sleepStart", "sleepEnd"].forEach(id => { $(id).addEventListener("input", timesChanged); $(id).addEventListener("change", timesChanged); });
   $("sleepScore").addEventListener("input", render);
+  // Formdaki tek satır
+  function rowRender() {
+    const el = $("slRowTxt"); if (!el) return;
+    const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value), t = total(), sc = parseInt($("sleepScore").value) || 0;
+    const parts = [a != null && b != null ? `${toStr(a)} → ${toStr(b)}` : "", t ? dur(t) : ""].filter(Boolean);
+    el.textContent = parts.length ? parts.join(" · ") : (sc ? "Uyku puanı girildi" : "Yatış ve kalkış saatini ekle");
+    el.classList.toggle("ph", !parts.length);
+    const b2 = $("slRowSc"); b2.hidden = !sc; b2.textContent = sc ? String(sc) : ""; b2.style.color = sc >= 80 ? "#3DDC97" : sc >= 60 ? "#FFD66B" : "#FF8FA3";
+    b2.setAttribute("aria-label", sc ? `Uyku puanı ${sc}` : "");
+  }
+  const render0 = render;
+  render = function () { render0(); rowRender(); };
   window.slRender = render;
+  // --- Pencere: açarken değerler saklanır; Kaydet'e basmadan kapatılırsa geri alınır ---
+  const FIELDS = ["sleepStart", "sleepEnd", "sleepHours", "sleepMins", "deepSleepHours", "deepSleepMins", "remSleepHours", "remSleepMins", "sleepScore"];
+  let snap = null;
+  function popOpen() {
+    snap = FIELDS.map(id => $(id).value);
+    const ds = logDateInput.value, [y, m, d] = ds.split("-").map(Number);
+    $("slPopEye").textContent = ds ? new Date(y, m - 1, d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) : "Uyku";
+    SL.auto = (() => { const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value); return a != null && b != null ? span(a, b) : null; })();
+    render();
+    $("slPop").classList.add("is-active");
+    $("slPop").querySelector(".sl-sheet").scrollTop = 0;
+  }
+  function popClose(saved) {
+    if (!saved && snap) { FIELDS.forEach((id, i) => { $(id).value = snap[i]; }); window.checkSleepLimits ? window.checkSleepLimits() : render(); }
+    snap = null;
+    $("slPop").classList.remove("is-active");
+    if (document.activeElement && $("slPop").contains(document.activeElement)) document.activeElement.blur();
+  }
+  window.slPopOpen = popOpen;
+  $("slRow").addEventListener("click", popOpen);
+  $("sumSleepTile").addEventListener("click", popOpen);
+  $("slPopClose").addEventListener("click", () => popClose(false));
+  $("slPop").addEventListener("click", (e) => { if (e.target === e.currentTarget) popClose(false); });
+  $("slSave").addEventListener("click", () => {
+    const d = num("deepSleepHours") * 60 + num("deepSleepMins"), r = num("remSleepHours") * 60 + num("remSleepMins"), t = total();
+    if (t > 0 && d + r > t) { $("sleepCard").classList.add("over"); $("slWarn").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (!auth.currentUser || !logDateInput.value) { popClose(true); return; }
+    const v = (id) => $(id).value || "";
+    const data = { date: logDateInput.value, sleepH: v("sleepHours"), sleepM: v("sleepMins"), sleepScore: v("sleepScore"), deepH: v("deepSleepHours"), deepM: v("deepSleepMins"), remH: v("remSleepHours"), remM: v("remSleepMins"), sleepStart: v("sleepStart"), sleepEnd: v("sleepEnd") };
+    // Sadece uyku alanları yazılır (günün diğer kayıtlarına dokunulmaz); internet yoksa telefona yazılır, gelince gider
+    setDoc(doc(db, "users", auth.currentUser.uid, "logs", data.date), data, { merge: true }).catch(e => { console.error(e); showAppToast("❌ Uyku kaydedilemedi"); });
+    popClose(true);
+    try { if (typeof renderTodaySummary === "function") renderTodaySummary(); } catch (e) {}
+    showAppToast(t ? `🌙 Uyku kaydedildi · ${dur(t)}` : "🌙 Uyku kaydedildi");
+  });
   window.slLoaded = () => { const a = toMin($("sleepStart").value), b = toMin($("sleepEnd").value); SL.auto = a != null && b != null ? span(a, b) : null; render(); };
 
   // Sürükleme: ay = yatış, güneş = kalkış; 5 dakikaya yuvarlanır
