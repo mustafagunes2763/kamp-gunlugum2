@@ -1188,6 +1188,130 @@ html{ color-scheme: dark; }
 .mf-rec{ margin-top:12px; }
 
 
+.sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* ===== KUTLAMA EKRANLARI =====
+   Ekranın üstüne eklenen sabit katman; dokunmayı engellemez, ~3,5 sn sonra kendini siler.
+   Bütün hareketler transform ve opacity ile; parçacıkların konumu/hızı/gecikmesi her seferinde rastgele (--x, --d, --dl ...). */
+.kc{ position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden; contain:strict; --dur:3.5s; --gold:#FFD66B; }
+.kc *{ pointer-events:none; }
+.kc-veil{ position:absolute; inset:0; background:rgba(4,5,8,.64); animation:kcVeil var(--dur) ease both; }
+@keyframes kcVeil{ 0%{ opacity:0; } 9%{ opacity:1; } 84%{ opacity:1; } 100%{ opacity:0; } }
+.kc-fx{ position:absolute; inset:0; animation:kcFx var(--dur) ease both; }
+@keyframes kcFx{ 0%{ opacity:0; } 6%{ opacity:1; } 82%{ opacity:1; } 100%{ opacity:0; } }
+.kc-fx i, .kc-fx b, .kc-fx > svg{ position:absolute; display:block; will-change:transform, opacity; }
+.kc-txt{ position:absolute; left:6vw; right:6vw; top:50%; text-align:center; transform:translateY(-50%); }
+.kc-in{ animation:kcTxt var(--dur) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kcTxt{ 0%{ opacity:0; transform:scale(.86); } 13%{ opacity:1; transform:scale(1.02); } 20%{ transform:scale(1); } 78%{ opacity:1; transform:translateY(0); } 96%,100%{ opacity:0; transform:translateY(-34px); } }
+.kc-title{ font:800 var(--ts, 44px)/1.08 var(--font-display); letter-spacing:.04em; color:#fff; text-wrap:balance; overflow-wrap:anywhere; text-shadow:0 2px 24px rgba(0,0,0,.6); }
+.kc-sub{ margin-top:12px; font:700 13px var(--font-display); letter-spacing:.34em; color:var(--gold); text-shadow:0 0 14px rgba(255,214,107,.5); }
+.kc-big{ font:900 var(--bs, 128px)/1 var(--font-display); letter-spacing:-.02em; background:linear-gradient(180deg, #FFF3C4 0%, #FFD66B 45%, #E0A526 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 26px rgba(255,190,60,.45)); animation:kcBig var(--dur) cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes kcBig{ 0%{ transform:scale(.2) translateY(30px); opacity:0; } 14%{ transform:scale(1.12); opacity:1; } 22%{ transform:scale(.96); } 28%,100%{ transform:scale(1); opacity:1; } }
+.kc-msg{ margin-top:10px; font:700 clamp(20px, 6vw, 30px) var(--font-display); color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+/* ortak parçacıklar */
+.kc-cf{ top:-5vh; left:var(--x); width:var(--w); height:var(--h); background:var(--c); border-radius:1.5px; animation:kcCf var(--d) cubic-bezier(.25,.45,.6,1) var(--dl) both; }
+@keyframes kcCf{ 0%{ transform:translate(0,0) rotate(0); opacity:1; } 100%{ transform:translate(var(--sx), 112vh) rotate(var(--r)); opacity:.9; } }
+.kc-bst{ left:var(--x); top:var(--y); width:0; height:0; }
+.kc-bst i{ left:0; top:0; width:10px; height:10px; margin:-5px; border-radius:50%; background:radial-gradient(circle, #fff 0 22%, var(--c) 34% 56%, transparent 72%); opacity:0; animation:kcBst 1.25s cubic-bezier(.15,.7,.3,1) var(--dl) both; }
+@keyframes kcBst{ 0%{ transform:rotate(var(--a)) translateX(0) scale(1.2); opacity:1; } 75%{ opacity:1; } 100%{ transform:rotate(var(--a)) translateX(var(--r)) translateY(14px) scale(.3); opacity:0; } }
+.kc-bst b{ left:-22px; top:-22px; width:44px; height:44px; border-radius:50%; background:radial-gradient(circle, #fff 0%, var(--c) 30%, transparent 70%); opacity:0; animation:kcPop .5s ease-out var(--dl) both; }
+@keyframes kcPop{ 0%{ transform:scale(.2); opacity:1; } 100%{ transform:scale(2.4); opacity:0; } }
+.kc-halo{ left:50%; top:50%; width:90vmin; height:90vmin; margin:-45vmin 0 0 -45vmin; border-radius:50%; background:radial-gradient(circle, var(--hc, rgba(255,190,80,.55)) 0%, transparent 62%); animation:kcHalo var(--dur) ease-out both; }
+@keyframes kcHalo{ 0%{ transform:scale(.3); opacity:0; } 25%{ transform:scale(1); opacity:1; } 100%{ transform:scale(1.15); opacity:.8; } }
+/* --- Dune: kum fırtınası --- */
+.kc-sand .kc-haze{ inset:0; background:radial-gradient(ellipse 120% 80% at 30% 60%, rgba(232,140,58,.6), rgba(150,70,22,.35) 55%, transparent 80%), linear-gradient(90deg, rgba(210,120,50,.25), rgba(255,170,90,.12)); animation:kcHaze var(--dur) ease both; }
+@keyframes kcHaze{ 0%{ opacity:0; transform:translateX(-8vw); } 25%{ opacity:1; } 100%{ opacity:1; transform:translateX(6vw); } }
+.kc-sand .kc-st{ left:0; top:var(--y); width:var(--w); height:var(--h, 1.5px); border-radius:2px; background:linear-gradient(90deg, transparent, rgba(255,205,150,var(--o)), transparent); transform:translateX(-40vw); animation:kcStreak var(--d) linear var(--dl) 4 both; }
+@keyframes kcStreak{ to{ transform:translateX(140vw); } }
+.kc-sand .kc-title{ font-family:"Copperplate", "Optima", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight:600; letter-spacing:.32em; color:#F6DDB6; text-shadow:0 0 24px rgba(240,140,60,.7); }
+.kc-sand .kc-sub{ color:#FFD08A; }
+/* --- Stephen King: şimşek ve yağmur --- */
+.kc-storm .kc-veil{ background:rgba(3,4,10,.72); }
+.kc-storm .kc-flash{ inset:0; background:#fff; opacity:0; animation:kcFlash var(--dur) linear both; }
+@keyframes kcFlash{ 0%,4%{ opacity:0; } 6%{ opacity:.92; } 9%{ opacity:.05; } 13%{ opacity:.75; } 17%,100%{ opacity:0; } }
+.kc-storm .kc-bolt{ left:50%; top:4vh; width:22vmin; margin-left:-11vmin; opacity:0; filter:drop-shadow(0 0 12px #CFE0FF) drop-shadow(0 0 30px #8FB4FF); animation:kcBolt var(--dur) linear both; }
+@keyframes kcBolt{ 0%,4%{ opacity:0; transform:scaleY(.6); transform-origin:top; } 6%{ opacity:1; transform:scaleY(1); } 9%{ opacity:.2; } 13%{ opacity:1; } 30%{ opacity:.85; } 60%{ opacity:.35; } 100%{ opacity:0; } }
+.kc-storm .kc-rain{ top:-12vh; left:var(--x); width:1.2px; height:var(--h); background:linear-gradient(transparent, rgba(185,205,255,.75)); transform:translate(0,0) rotate(14deg); animation:kcRain var(--d) linear var(--dl) 9 both; }
+@keyframes kcRain{ to{ transform:translate(-28vh, 122vh) rotate(14deg); } }
+.kc-storm .kc-title{ font-family:Impact, "Arial Narrow", "Roboto Condensed", var(--font-display), sans-serif; font-weight:900; letter-spacing:.05em; color:#F4F4F4; text-shadow:0 0 18px rgba(220,30,40,.85), 0 2px 0 #300; }
+/* --- Çizgi roman: BAM! --- */
+.kc-comic .kc-veil{ background:rgba(4,5,8,.55); }
+.kc-comic .kc-dots{ left:50%; top:50%; width:120vmin; height:120vmin; margin:-60vmin 0 0 -60vmin; border-radius:50%; background-image:radial-gradient(circle, #FF3B6B 28%, transparent 31%); background-size:14px 14px; -webkit-mask-image:radial-gradient(circle, transparent 30%, #000 33%, #000 46%, transparent 50%); mask-image:radial-gradient(circle, transparent 30%, #000 33%, #000 46%, transparent 50%); animation:kcDots 1.4s ease-out .15s both; }
+@keyframes kcDots{ 0%{ transform:scale(.2); opacity:0; } 30%{ opacity:1; } 100%{ transform:scale(1.25); opacity:0; } }
+.kc-comic .kc-spd{ left:50%; top:42%; width:46vmax; height:4px; margin-top:-2px; transform-origin:0 50%; background:linear-gradient(90deg, transparent, #fff 60%, transparent); opacity:0; animation:kcSpd .7s ease-out var(--dl) both; }
+@keyframes kcSpd{ 0%{ transform:rotate(var(--a)) translateX(8vmax) scaleX(.1); opacity:1; } 100%{ transform:rotate(var(--a)) translateX(24vmax) scaleX(1); opacity:0; } }
+.kc-comic .kc-pow{ left:50%; top:42%; width:min(78vw, 360px); margin-left:calc(min(78vw, 360px) / -2); transform:translateY(-50%); animation:kcPow var(--dur) cubic-bezier(.3,1.7,.5,1) both; }
+@keyframes kcPow{ 0%{ transform:translateY(-50%) scale(0) rotate(-24deg); } 10%{ transform:translateY(-50%) scale(1.22) rotate(-6deg); } 16%{ transform:translateY(-50%) scale(.94) rotate(-9deg); } 22%,82%{ transform:translateY(-50%) scale(1) rotate(-8deg); opacity:1; } 100%{ transform:translateY(-60%) scale(1.06) rotate(-8deg); opacity:0; } }
+.kc-comic .kc-txt{ top:72%; }
+.kc-comic .kc-title{ font-family:"Comic Sans MS", "Chalkboard SE", "Bangers", var(--font-display), sans-serif; font-weight:900; font-style:italic; color:#FFE14D; -webkit-text-stroke:1.4px #111; text-shadow:3px 3px 0 #E8344E; }
+.kc-comic .kc-sub{ color:#fff; text-shadow:2px 2px 0 #E8344E; }
+/* --- Tolkien: altın yüzük --- */
+.kc-ring .kc-gold{ left:50%; top:36%; width:36vmin; height:36vmin; margin:-18vmin 0 0 -18vmin; border-radius:50%; border:4.6vmin solid #E9B949; box-shadow:inset 0 0 0 .6vmin rgba(255,240,190,.55), inset 0 0 3vmin rgba(120,70,0,.7), 0 0 4vmin rgba(255,180,60,.75), 0 0 12vmin rgba(255,160,40,.45); background:transparent; animation:kcRing 2.2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kcRing{ 0%{ transform:perspective(700px) rotateX(84deg) rotateZ(-160deg) scale(.5); opacity:0; } 25%{ opacity:1; } 100%{ transform:perspective(700px) rotateX(0deg) rotateZ(0deg) scale(1); opacity:1; } }
+.kc-ring .kc-halo{ top:36%; }
+.kc-ring .kc-spk{ left:50%; top:36%; width:4px; height:4px; margin:-2px; border-radius:50%; background:#FFE39A; box-shadow:0 0 8px #FFB347; opacity:0; animation:kcSpk var(--d) cubic-bezier(.15,.7,.3,1) var(--dl) both; }
+@keyframes kcSpk{ 0%{ transform:rotate(var(--a)) translateX(14vmin) scale(1); opacity:1; } 100%{ transform:rotate(var(--a)) translateX(var(--r)) scale(.2); opacity:0; } }
+.kc-ring .kc-txt{ top:68%; }
+.kc-ring .kc-title{ font-family:"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-style:italic; font-weight:600; letter-spacing:.07em; color:#F7D58E; text-shadow:0 0 22px rgba(255,170,60,.65); }
+/* --- Korku: kızıl ay ve yarasalar --- */
+.kc-bats .kc-veil{ background:rgba(8,2,4,.72); }
+.kc-bats .kc-moon{ left:50%; top:24%; width:34vmin; height:34vmin; margin:-17vmin 0 0 -17vmin; border-radius:50%; background:radial-gradient(circle at 38% 34%, #FF8A70 0%, #D8213A 42%, #7A0A1C 78%, #4A0410 100%); box-shadow:0 0 6vmin rgba(220,30,50,.65), 0 0 18vmin rgba(160,10,30,.45); animation:kcMoon var(--dur) ease-out both; }
+@keyframes kcMoon{ 0%{ transform:translateY(8vh) scale(.85); opacity:0; } 30%{ opacity:1; } 100%{ transform:translateY(0) scale(1); opacity:1; } }
+.kc-bats .kc-bat{ left:0; top:0; width:var(--s); height:calc(var(--s) * .5); opacity:0; animation:kcBat var(--d) linear var(--dl) both; }
+.kc-bats .kc-bat svg{ width:100%; height:100%; fill:#1E060C; filter:drop-shadow(0 0 2px rgba(255,70,90,.95)) drop-shadow(0 0 7px rgba(200,20,40,.6)); animation:kcFlap .22s ease-in-out 16 alternate; transform-origin:50% 40%; }
+@keyframes kcBat{ 0%{ transform:translate(var(--sx), var(--sy)) rotate(var(--rt)); opacity:1; } 92%{ opacity:1; } 100%{ transform:translate(var(--ex), var(--ey)) rotate(var(--rt)); opacity:0; } }
+@keyframes kcFlap{ from{ transform:scaleY(1); } to{ transform:scaleY(.35); } }
+.kc-bats .kc-txt{ top:60%; }
+.kc-bats .kc-title{ font-family:"Creepster", "Chiller", Georgia, serif; font-weight:700; letter-spacing:.12em; color:#FF5266; text-shadow:0 0 18px rgba(255,0,40,.75); }
+/* --- Zaman Çarkı --- */
+.kc-wheel .kc-halo{ top:38%; --hc:rgba(255,200,90,.5); }
+.kc-wheel .kc-wh{ left:50%; top:38%; width:44vmin; height:44vmin; margin:-22vmin 0 0 -22vmin; animation:kcWheel var(--dur) cubic-bezier(.2,.8,.2,1) both; filter:drop-shadow(0 0 3vmin rgba(255,190,70,.6)); }
+@keyframes kcWheel{ 0%{ transform:rotate(-200deg) scale(.3); opacity:0; } 35%{ transform:rotate(-12deg) scale(1); opacity:1; } 100%{ transform:rotate(28deg) scale(1.02); opacity:1; } }
+.kc-wheel .kc-txt{ top:72%; }
+.kc-wheel .kc-title{ font-family:"Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight:600; letter-spacing:.18em; color:#F7DA97; }
+/* --- Sandman: hilal ve altın kum --- */
+.kc-sandman .kc-veil{ background:rgba(4,3,14,.74); }
+.kc-sandman .kc-cres{ left:50%; top:22%; width:28vmin; height:28vmin; margin:-14vmin 0 0 -14vmin; filter:drop-shadow(0 0 3vmin rgba(210,200,255,.7)); animation:kcMoon var(--dur) ease-out both; }
+.kc-sandman .kc-gr{ top:-3vh; left:var(--x); width:var(--w); height:var(--w); border-radius:50%; background:#FFD66B; box-shadow:0 0 6px rgba(255,214,107,.9); animation:kcGrain var(--d) cubic-bezier(.4,0,.8,.6) var(--dl) both; }
+@keyframes kcGrain{ 0%{ transform:translate(0,0); opacity:0; } 10%{ opacity:1; } 100%{ transform:translate(var(--sx), 108vh); opacity:.8; } }
+.kc-sandman .kc-txt{ top:58%; }
+.kc-sandman .kc-title{ font-family:Georgia, "Times New Roman", serif; font-weight:400; letter-spacing:.3em; color:#EEE8FF; text-shadow:0 0 16px rgba(185,168,255,.75); }
+/* --- Bilimkurgu / Asimov: ışık hızı --- */
+.kc-warp .kc-veil{ background:rgba(2,3,10,.8); }
+.kc-warp .kc-glow{ left:50%; top:50%; width:70vmin; height:70vmin; margin:-35vmin 0 0 -35vmin; border-radius:50%; background:radial-gradient(circle, var(--c) 0%, transparent 60%); opacity:0; animation:kcWglow var(--dur) ease both; }
+@keyframes kcWglow{ 0%{ opacity:0; transform:scale(.4); } 20%{ opacity:.55; } 35%{ opacity:.25; transform:scale(1); } 100%{ opacity:.15; } }
+.kc-warp .kc-ln{ left:50%; top:50%; width:var(--l); height:2px; margin-top:-1px; transform-origin:0 50%; background:linear-gradient(90deg, transparent, var(--c) 70%, #fff); border-radius:2px; opacity:0; animation:kcWarp var(--d) cubic-bezier(.6,0,.9,.5) var(--dl) 3 both; }
+@keyframes kcWarp{ 0%{ transform:rotate(var(--a)) translateX(3vmax) scaleX(.05); opacity:0; } 20%{ opacity:1; } 100%{ transform:rotate(var(--a)) translateX(64vmax) scaleX(1); opacity:0; } }
+.kc-warp .kc-title{ font-family:"Eurostile", "Orbitron", "Roboto Mono", var(--font-mono), monospace; font-weight:700; letter-spacing:.24em; color:#EEF4FF; text-shadow:0 0 18px var(--c); }
+.kc-warp .kc-sub{ color:var(--c); text-shadow:0 0 12px var(--c); }
+/* --- Klasikler: defne çelengi --- */
+.kc-laurel .kc-lau{ left:50%; top:50%; width:min(96vw, 520px); margin-left:calc(min(96vw, 520px) / -2); transform:translateY(-50%); animation:kcLau var(--dur) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kcLau{ 0%{ transform:translateY(-50%) scale(.6) rotate(-6deg); opacity:0; } 22%{ transform:translateY(-50%) scale(1) rotate(0); opacity:1; } 100%{ transform:translateY(-50%) scale(1.03); opacity:1; } }
+.kc-laurel .kc-lf{ top:-6vh; left:var(--x); width:var(--w); height:calc(var(--w) * .5); border-radius:0 100% 0 100%; background:linear-gradient(135deg, #F7DC8C, #C99A2E); animation:kcLeaf var(--d) ease-in-out var(--dl) both; }
+@keyframes kcLeaf{ 0%{ transform:translate(0,0) rotate(0); opacity:0; } 10%{ opacity:1; } 35%{ transform:translate(var(--sx), 34vh) rotate(calc(var(--r) * .4)); } 65%{ transform:translate(calc(var(--sx) * -1), 70vh) rotate(calc(var(--r) * .7)); } 100%{ transform:translate(var(--sx), 110vh) rotate(var(--r)); opacity:.9; } }
+.kc-laurel .kc-title{ font-family:"Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif; font-variant:small-caps; font-weight:600; letter-spacing:.12em; color:#F8E9C4; }
+/* --- Modern klasikler: art deco ışınlar --- */
+.kc-deco .kc-rays{ left:50%; top:50%; width:150vmax; height:150vmax; margin:-75vmax 0 0 -75vmax; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(243,213,138,.34) 0deg 4deg, transparent 4deg 15deg); -webkit-mask-image:radial-gradient(circle, transparent 6%, #000 14%, #000 38%, transparent 62%); mask-image:radial-gradient(circle, transparent 6%, #000 14%, #000 38%, transparent 62%); animation:kcRays var(--dur) linear both; }
+@keyframes kcRays{ 0%{ transform:rotate(-20deg) scale(.6); opacity:0; } 20%{ opacity:1; transform:rotate(-8deg) scale(1); } 100%{ transform:rotate(26deg) scale(1.04); opacity:1; } }
+.kc-deco .kc-frm{ left:50%; top:50%; width:min(80vw, 380px); height:min(52vw, 240px); margin:calc(min(52vw, 240px) / -2) 0 0 calc(min(80vw, 380px) / -2); border:1.5px solid rgba(243,213,138,.75); outline:1px solid rgba(243,213,138,.35); outline-offset:7px; animation:kcFrm var(--dur) ease both; }
+@keyframes kcFrm{ 0%{ transform:scaleX(.2); opacity:0; } 18%{ transform:scaleX(1); opacity:1; } 100%{ opacity:1; } }
+.kc-deco .kc-title{ font-family:"Futura", "Century Gothic", "Avenir Next", var(--font-display), sans-serif; font-weight:300; letter-spacing:.34em; color:#F5DC96; }
+/* --- Kilometre taşı --- */
+.kc-mile .kc-beams{ left:50%; top:44%; width:160vmax; height:160vmax; margin:-80vmax 0 0 -80vmax; background:repeating-conic-gradient(from 0deg, rgba(255,214,107,.16) 0deg 9deg, transparent 9deg 22deg); -webkit-mask-image:radial-gradient(circle, #000 8%, transparent 45%); mask-image:radial-gradient(circle, #000 8%, transparent 45%); animation:kcBeams var(--dur) linear both; }
+@keyframes kcBeams{ 0%{ transform:rotate(0) scale(.7); opacity:0; } 15%{ opacity:1; transform:rotate(6deg) scale(1); } 100%{ transform:rotate(40deg) scale(1.05); opacity:1; } }
+.kc-mile .kc-txt{ top:46%; }
+/* --- Yılbaşı --- */
+.kc-ny .kc-veil{ background:rgba(2,3,12,.72); }
+.kc-ny .kc-txt{ top:56%; }
+@media (prefers-reduced-motion: reduce){ .kc{ display:none !important; } }
+/* Kutlamalar penceresi (önizleme) */
+.kcl-list{ display:flex; flex-direction:column; gap:6px; max-height:min(52vh, 420px); overflow-y:auto; overscroll-behavior:contain; margin:12px 0; padding-right:2px; }
+.kcl-it{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; border-radius:13px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.kcl-it[aria-pressed="true"]{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--panel-2)); }
+.kcl-it i{ width:30px; height:30px; flex:none; border-radius:9px; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:16px; background:var(--panel); }
+.kcl-it span{ min-width:0; } .kcl-it b{ display:block; font-size:13.5px; } .kcl-it small{ display:block; font-size:11.5px; color:var(--ink-faint); }
+.kcl-on{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:14px; background:var(--panel); border:1px solid var(--line); }
+.kcl-on b{ font-size:13.5px; } .kcl-on small{ display:block; font-size:11.5px; color:var(--ink-faint); }
+
 /* ===== Uyku kartı ===== */
 .sl-card{ position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(130% 70% at 50% 0%, #1C1844 0%, #0D0E20 55%, var(--panel) 100%); border-color:#2B2752; }
 .sl-card::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.55;
@@ -2517,6 +2641,10 @@ html{ color-scheme: dark; }
       <a href="#" class="drawer-link" id="themeToggle">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M13 21a3 3 0 0 1 0-6h3"/></svg></span>
         <span class="link-text"><span class="link-title">Vurgu rengi</span><span class="link-sub" id="themeStatus">Vurgu: Yeşil</span></span>
+      </a>
+      <a href="#" class="drawer-link" id="kclLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-12L16 15.5z"/><path d="M14 4.5c1 .6 1.3 1.8.7 2.8M19.5 8.5c-.9-.4-2 0-2.4.9M17 2.5v1.5M21.5 13l-1.4-.5M11 2.5l.4 1.3"/></svg></span>
+        <span class="link-text"><span class="link-title">Kutlamalar</span><span class="link-sub">önizle, aç / kapat</span></span>
       </a>
       <a href="#" class="drawer-link" id="statsLink" style="display:none;">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
@@ -3963,6 +4091,17 @@ html{ color-scheme: dark; }
 
   <!-- Antrenman kronometresi: sayfa aşağı kayınca sekme çubuğunun üstünde duran mini hap -->
   <button type="button" class="wt-float" id="wtFloat" hidden aria-label="Kronometre"><span class="wt-dot" aria-hidden="true"></span><span id="wtFloatTxt">0:00</span></button>
+
+  <!-- KUTLAMALAR: aç/kapa ve önizleme -->
+  <div class="bc-modal bk-pg-modal" id="kclPop" role="dialog" aria-modal="true" aria-labelledby="kclTitle">
+    <div class="bk-pg-sheet">
+      <div class="bk-pg-head"><div><span class="bk-pg-eye">Ayarlar</span><b id="kclTitle">Kutlamalar</b></div><button type="button" class="drawer-close" id="kclClose" aria-label="Kapat">✕</button></div>
+      <div class="kcl-on"><div><b>Kutlamalar açık</b><small>Kitap, dizi, gol ve kilometre taşlarında oynar</small></div><button type="button" class="pp-sw" id="kclOn" role="switch" aria-checked="true" aria-label="Kutlamalar açık"><i></i></button></div>
+      <div class="kcl-list" id="kclList"></div>
+      <button type="button" class="btn-save" id="kclShow" style="margin:0;">Göster</button>
+    </div>
+  </div>
+  <div id="kcLive" class="sr-only" aria-live="polite"></div>
 
   <!-- PROFİL FOTOĞRAFI: KIRP VE ORTALA -->
   <div class="bc-modal bk-pg-modal" id="ppCropPop" role="dialog" aria-modal="true" aria-labelledby="ppCropTitle">
@@ -6073,6 +6212,8 @@ saveBtn.addEventListener("click", async () => {
       // Kayıt telefona anında yazılır; sunucunun cevabı beklenmez (salonda internet yavaşken düğme takılmasın).
       // Gönderilemezse kayıt telefonda bekler ve internet gelince kendiliğinden gider.
       setDoc(docRef, { exercises: arrayUnion({ name: exName, sets: setsData, loggedAt: Date.now() }) }, { merge: true }).catch(() => {});
+      // Kutlama: o güne ilk hareket kaydedildiyse antrenman günü sayısı bir arttı
+      try { if (window.kdCelWorkout) { let n = 0, had = false; hypBeforeSnap.forEach(d => { const ex = (d.data() || {}).exercises; if (Array.isArray(ex) && ex.length) { n++; if (d.id === docRef.id) had = true; } }); if (!had) window.kdCelWorkout(n, n + 1); } } catch (e) {}
       if (window.rcRefresh) setTimeout(() => window.rcRefresh(true), 500);
 
       // 2. PR KONTROLÜ VE KAYDI
@@ -6806,8 +6947,10 @@ saveBtn.addEventListener("click", async () => {
       loggedAt: old ? (old.loggedAt || Date.now()) : Date.now()
     };
     if (old) entry.editedAt = Date.now();
+    const prevGoals = MT.list.reduce((a, x) => a + (x.played !== false ? mtN(x.myGoals) : 0), 0);
     MT.list = MT.list.filter(x => x._id !== id).concat([{ ...(old || {}), ...entry, _id: id }]).sort(mtSort);
     MT.fresh = id;
+    if (window.kdCelMatch) { try { window.kdCelMatch(entry, prevGoals, MT.list.reduce((a, x) => a + (x.played !== false ? mtN(x.myGoals) : 0), 0)); } catch (e) { console.error(e); } }
     mtClose();
     mtRenderAll();
     try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
@@ -8429,6 +8572,222 @@ document.getElementById("todaysWorkoutLog").addEventListener("click", () => setT
 // --- DERS ÇALIŞMA MOTORU ---
 // Veri: users/{uid}/study/{tarih} = { date, sessions: [{ id, subject, minutes, source, startedAt?, loggedAt }] }
 
+
+// ===== KUTLAMA EKRANLARI =====
+// kdCelebrate({ theme, title, sub, big, msg, color }) → ekranın üstünde ~3,5 sn oynar, dokunmayı engellemez, kendini siler.
+// Aynı anda ikisi gelirse sıraya girer: önce ilki, bittikten sonra (3,5 sn) ikincisi.
+(function () {
+  const DUR = 3500;
+  const Q = []; let busy = false;
+  const R = (a, b) => a + Math.random() * (b - a);
+  const RI = (a, b) => Math.floor(R(a, b + 1));
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const rep = (n, fn) => { let h = ""; for (let i = 0; i < n; i++) h += fn(i); return h; };
+  const f2 = (v) => +v.toFixed(2);
+  const st = (o) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";");
+  const reduce = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  const isOff = () => { try { return localStorage.getItem("kdCelOff") === "1"; } catch (e) { return false; } };
+  const CF_COLORS = ["#FF6B81", "#FFD66B", "#3DDC97", "#7FB2FF", "#B98BFF", "#FF9F43", "#5CE1E6"];
+  const GOLD = ["#FFD66B", "#FFE9A6", "#F2B93B", "#FFF5D6", "#E0A526"];
+  const conf = (n, colors, dl = [0, 1.2]) => rep(n, () => `<i class="kc-cf" style="${st({ x: f2(R(-2, 100)) + "vw", w: f2(R(6, 11)) + "px", h: f2(R(10, 17)) + "px", c: pick(colors), d: f2(R(2.2, 3.4)) + "s", dl: f2(R(dl[0], dl[1])) + "s", sx: f2(R(-18, 18)) + "vw", r: RI(-720, 720) + "deg" })}"></i>`);
+  const burst = (x, y, t, colors, n = 30) => `<b class="kc-bst" style="${st({ x: x + "vw", y: y + "vh", dl: t + "s" })}"><b></b>${rep(n, (i) => `<i style="${st({ a: f2(i * 360 / n + R(-5, 5)) + "deg", r: f2(R(15, 26)) + "vmin", c: pick(colors) })}"></i>`)}</b>`;
+  const halo = (c) => `<b class="kc-halo"${c ? ` style="--hc:${c}"` : ""}></b>`;
+  const WARP_COLORS = ["#7FB2FF", "#FFD66B", "#5CE1E6", "#B98BFF"];
+  const hashColor = (s) => { let h = 0; for (const ch of String(s || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return WARP_COLORS[h % WARP_COLORS.length]; };
+
+  const FX = {
+    sand: () => `<b class="kc-haze"></b>` + rep(170, () => `<i class="kc-st" style="${st({ y: f2(R(0, 100)) + "vh", w: f2(R(8, 34)) + "vw", h: f2(R(1, 2.4)) + "px", o: f2(R(.25, .85)), d: f2(R(.45, 1.1)) + "s", dl: f2(R(0, 1.3)) + "s" })}"></i>`),
+    storm: () => `<b class="kc-flash"></b><svg class="kc-bolt" viewBox="0 0 60 120" aria-hidden="true"><path d="M36 0 L10 62 L28 62 L18 120 L52 46 L33 46 L46 0 Z" fill="#F4F8FF"/></svg>` + rep(150, () => `<i class="kc-rain" style="${st({ x: f2(R(-5, 125)) + "vw", h: f2(R(8, 18)) + "vh", d: f2(R(.42, .75)) + "s", dl: f2(R(0, .9)) + "s" })}"></i>`),
+    comic: (o) => `<b class="kc-dots"></b>` + rep(26, (i) => `<i class="kc-spd" style="${st({ a: f2(i * 360 / 26 + R(-4, 4)) + "deg", dl: f2(R(.08, .3)) + "s" })}"></i>`) +
+      `<svg class="kc-pow" viewBox="0 0 200 140" aria-hidden="true"><polygon points="${rep(18, (i) => { const a = i / 18 * Math.PI * 2, r = i % 2 ? 50 : 70 + (i % 4 ? 0 : 10); return `${f2(100 + r * 1.35 * Math.cos(a))},${f2(70 + r * Math.sin(a))} `; })}" fill="#FFD400" stroke="#111" stroke-width="4" stroke-linejoin="round"/><text x="100" y="86" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="${(o.pow || "BAM!").length > 5 ? 30 : 46}" font-style="italic" font-weight="900" fill="#E8344E" stroke="#111" stroke-width="3" paint-order="stroke">${(o.pow || "BAM!").replace(/[<&>]/g, "")}</text></svg>` + conf(90, CF_COLORS, [.15, 1.1]),
+    ring: () => halo("rgba(255,170,60,.5)") + rep(64, () => `<i class="kc-spk" style="${st({ a: f2(R(0, 360)) + "deg", r: f2(R(26, 52)) + "vmin", d: f2(R(1, 1.9)) + "s", dl: f2(R(.5, 1.8)) + "s" })}"></i>`) + `<b class="kc-gold"></b>`,
+    bats: () => `<b class="kc-moon"></b>` + rep(15, () => {
+      const ltr = Math.random() < .5, sy = R(20, 95), ey = sy - R(40, 75);
+      return `<i class="kc-bat" style="${st({ s: f2(R(9, 17)) + "vmin", sx: (ltr ? -20 : 115) + "vw", ex: (ltr ? 115 : -20) + "vw", sy: f2(sy) + "vh", ey: f2(ey) + "vh", rt: f2(ltr ? R(-22, -8) : R(8, 22)) + "deg", d: f2(R(1.6, 2.6)) + "s", dl: f2(R(0, 1.3)) + "s" })}"><svg viewBox="0 0 100 50"><path d="M50 18c-3-6-7-7-9-4 1-7-5-11-12-9 4 3 4 8 2 11-6-5-17-6-25 0 7 2 12 7 13 14 3-5 9-7 14-4 2-4 7-5 10-1 3-4 8-3 10 1 5-3 11-1 14 4 1-7 6-12 13-14-8-6-19-5-25 0-2-3-2-8 2-11-7-2-13 2-12 9-2-3-6-2-9 4z"/></svg></i>`;
+    }),
+    wheel: () => halo() + `<svg class="kc-wh" viewBox="-100 -100 200 200" aria-hidden="true"><defs><linearGradient id="kcWg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".5" stop-color="#F0C04A"/><stop offset="1" stop-color="#B07A18"/></linearGradient></defs><g fill="none" stroke="url(#kcWg)"><circle r="86" stroke-width="10"/><circle r="74" stroke-width="2.5"/><circle r="20" stroke-width="8"/>${rep(8, (i) => { const a = i * 45; return `<g transform="rotate(${a})"><line x1="0" y1="-22" x2="0" y2="-74" stroke-width="7" stroke-linecap="round"/><path d="M0 -74 C 12 -80 12 -92 0 -96 C -12 -92 -12 -80 0 -74" stroke-width="4"/></g>`; })}</g><circle r="7" fill="url(#kcWg)"/></svg>`,
+    sandman: () => `<svg class="kc-cres" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 8 A44 44 0 1 0 92 70 A36 36 0 1 1 64 8 Z" fill="#F2EDFF"/></svg>` + rep(150, () => `<i class="kc-gr" style="${st({ x: f2(R(0, 100)) + "vw", w: f2(R(1.6, 3.4)) + "px", d: f2(R(1.8, 3.2)) + "s", dl: f2(R(0, 1.6)) + "s", sx: f2(R(-6, 6)) + "vw" })}"></i>`),
+    warp: () => `<b class="kc-glow"></b>` + rep(140, () => `<i class="kc-ln" style="${st({ a: f2(R(0, 360)) + "deg", l: f2(R(5, 22)) + "vmax", d: f2(R(.6, 1.1)) + "s", dl: f2(R(0, .9)) + "s" })}"></i>`),
+    laurel: () => {
+      // İki dal alttan başlayıp yanlardan yukarı kıvrılır; her boğumda içe ve dışa bakan iki yaprak
+      const cx = 150, cy = 100, rx = 122, ry = 86; let stems = "", leaves = "";
+      [-1, 1].forEach(sd => {
+        const pts = [];
+        for (let i = 0; i <= 13; i++) { const t = i / 13, th = (98 + 128 * t) * Math.PI / 180; let x = cx + rx * Math.cos(th); const y = cy + ry * Math.sin(th); if (sd === 1) x = 2 * cx - x; pts.push([x, y, th, t]); }
+        stems += `<path d="M${pts.map(p => f2(p[0]) + " " + f2(p[1])).join(" L")}" fill="none" stroke="#D9AB45" stroke-width="2.2" stroke-linecap="round"/>`;
+        pts.slice(1).forEach(([x, y, th, t]) => {
+          let tx = -rx * Math.sin(th); const ty = ry * Math.cos(th); if (sd === 1) tx = -tx;
+          const ang = Math.atan2(ty, tx) * 180 / Math.PI, sc = 1 - .45 * t;
+          [-34, 34].forEach(k => { const a = (ang + k) * Math.PI / 180, lx = x + Math.cos(a) * 9 * sc, ly = y + Math.sin(a) * 9 * sc;
+            leaves += `<ellipse cx="${f2(lx)}" cy="${f2(ly)}" rx="${f2(11 * sc)}" ry="${f2(4.4 * sc)}" transform="rotate(${f2(ang + k)} ${f2(lx)} ${f2(ly)})"/>`; });
+        });
+      });
+      return `<svg class="kc-lau" viewBox="0 0 300 200" aria-hidden="true"><defs><linearGradient id="kcLg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE7A2"/><stop offset="1" stop-color="#C9952C"/></linearGradient></defs>${stems}<g fill="url(#kcLg)">${leaves}</g></svg>` +
+        rep(34, () => `<i class="kc-lf" style="${st({ x: f2(R(0, 100)) + "vw", w: f2(R(14, 24)) + "px", d: f2(R(2.4, 3.4)) + "s", dl: f2(R(0, 1)) + "s", sx: f2(R(-8, 8)) + "vw", r: RI(-300, 300) + "deg" })}"></i>`) + conf(50, GOLD.concat(["#fff"]), [.1, 1]);
+    },
+    deco: () => `<b class="kc-rays"></b><b class="kc-frm"></b>` + conf(70, GOLD.concat(["#fff", "#111"]), [.2, 1.1]),
+    confetti: () => conf(150, CF_COLORS, [0, 1.3]) + burst(50, 42, .05, CF_COLORS, 26),
+    mile: () => `<b class="kc-beams"></b>` + burst(22, 24, .55, GOLD) + burst(78, 30, 1.05, ["#FF6B81", "#FFD66B", "#fff"]) + burst(50, 16, 1.55, ["#7FB2FF", "#FFD66B", "#fff"]) + conf(110, GOLD, [.3, 1.4]),
+    ny: () => { let h = ""; const C = [["#FF6B81", "#FFD66B"], ["#7FB2FF", "#fff"], ["#3DDC97", "#FFE9A6"], ["#B98BFF", "#5CE1E6"], ["#FF9F43", "#FFD66B"], ["#fff", "#FFD66B"], ["#5CE1E6", "#7FB2FF"]]; for (let i = 0; i < 7; i++) h += burst(f2(R(14, 86)), f2(R(12, 46)), f2(.1 + i * .36 + R(0, .15)), C[i % C.length], 28); return h + conf(60, GOLD.concat(["#fff"]), [1, 1.8]); }
+  };
+  const CLS = { sand: "sand", storm: "storm", comic: "comic", ring: "ring", bats: "bats", wheel: "wheel", sandman: "sandman", warp: "warp", laurel: "laurel", deco: "deco", confetti: "confetti", mile: "mile", ny: "ny" };
+
+  function play(o) {
+    busy = true;
+    const theme = FX[o.theme] ? o.theme : "confetti";
+    const el = document.createElement("div");
+    el.className = "kc kc-" + CLS[theme];
+    el.setAttribute("aria-hidden", "true");
+    if (theme === "warp") el.style.setProperty("--c", o.color || hashColor(o.title));
+    el.innerHTML = `<div class="kc-veil"></div><div class="kc-fx">${FX[theme](o)}</div><div class="kc-txt"><div class="kc-in">${o.big != null ? `<div class="kc-big"></div><div class="kc-msg"></div>` : `<div class="kc-title"></div><div class="kc-sub"></div>`}</div></div>`;
+    if (o.big != null) {
+      const b = el.querySelector(".kc-big"), s = String(o.big);
+      b.textContent = s; b.style.setProperty("--bs", s.length > 5 ? "clamp(64px, 19vw, 110px)" : s.length > 3 ? "clamp(80px, 24vw, 140px)" : "clamp(104px, 34vw, 170px)");
+      el.querySelector(".kc-msg").textContent = o.msg || "";
+    } else {
+      const t = el.querySelector(".kc-title"), s = String(o.title || "").toLocaleUpperCase("tr-TR");
+      t.textContent = s; t.style.setProperty("--ts", s.length > 26 ? "clamp(22px, 6.2vw, 34px)" : s.length > 14 ? "clamp(26px, 7.6vw, 42px)" : "clamp(32px, 10vw, 58px)");
+      el.querySelector(".kc-sub").textContent = String(o.sub || "").toLocaleUpperCase("tr-TR");
+    }
+    document.body.appendChild(el);
+    // ekran okuyucu için kısa duyuru
+    const live = document.getElementById("kcLive");
+    if (live) live.textContent = o.big != null ? `${o.msg || o.big}` : `${o.title || ""} ${o.sub || ""}`;
+    setTimeout(() => { el.remove(); busy = false; next(); }, DUR + 60);
+  }
+  // Rozet penceresi (Tamam'a basılması beklenen) açıksa sıradaki kutlama o kapanınca oynar
+  let waitT = 0;
+  function next() {
+    if (busy || !Q.length) return;
+    if (document.querySelector(".bd-cel.is-active")) { clearTimeout(waitT); waitT = setTimeout(next, 600); return; }
+    play(Q.shift());
+  }
+  window.kdCelebrate = (o, force) => {
+    if (reduce()) return false;
+    if (!force && isOff()) return false;
+    Q.push(o); next(); return true;
+  };
+  window.kdCelHashColor = hashColor;
+})();
+
+// --- Hangi tema? Yazar / senarist / ad / türe göre ---
+function kdCelTheme(x) {
+  const A = `${x.author || ""} ${x.writer || ""} ${x.director || ""}`, T = x.title || "", G = x.genre || "";
+  if (/herbert/i.test(A) || /\bdune\b/i.test(T)) return { theme: "sand" };
+  if (/stephen king/i.test(A)) return { theme: "storm" };
+  if (/tolkien/i.test(A) || /yüzüklerin efendisi|hobbit|silmarillion|lord of the rings|rings of power/i.test(T)) return { theme: "ring" };
+  if (/robert jordan/i.test(A) || /zaman çarkı|wheel of time/i.test(T)) return { theme: "wheel" };
+  if (/gaiman/i.test(A) || /sandman/i.test(T)) return { theme: "sandman" };
+  if (/asimov/i.test(A) || /\bvakıf\b|foundation/i.test(T)) return { theme: "warp" };
+  if (/lovecraft|edgar allan poe|bram stoker|shirley jackson|clive barker|anne rice|mary shelley/i.test(A) || /drakula|dracula|frankenstein/i.test(T) || /\bhorror\b|korku/i.test(G)) return { theme: "bats" };
+  if (/philip k\.? ?dick|arthur c\.? ?clarke|le guin|liu cixin|cixin liu|ray bradbury|orson scott card|stanis[lł]aw lem|andy weir|dan simmons|william gibson|ted chiang|iain m\.? ?banks|alastair reynolds|kim stanley robinson/i.test(A) || /sci-fi|science fiction|bilim ?kurgu/i.test(G)) return { theme: "warp" };
+  if (/alan moore|frank miller|herg[eé]|goscinny|stan lee|jack kirby/i.test(A) || /batman|superman|marvel|watchmen|tenten|asteriks|red kit|örümcek|spider|x-men|avengers|deadpool|joker|çizgi roman/i.test(T) || /animation|comedy|animasyon|komedi/i.test(G)) return { theme: "comic" };
+  if (/dostoyevski|dostoevsk|tolstoy|gogol|çehov|chekhov|turgenyev|turgenev|puşkin|pushkin|balzac|victor hugo|dickens|jane austen|homeros|homer\b|shakespeare|cervantes|goethe|stendhal|flaubert|zola|melville|bront[eë]|dante|voltaire|moli[eè]re|platon|eflatun|aristoteles|machiavelli|montaigne|rousseau|tagore|kafka|maupassant|dumas|jules verne/i.test(A) || /\b(history|biography|war)\b|tarih|biyografi/i.test(G)) return { theme: "laurel" };
+  if (/thriller|mystery|crime|gerilim|polisiye/i.test(G)) return { theme: "storm" };
+  if (/orwell|huxley|camus|steinbeck|hemingway|fitzgerald|virginia woolf|m[aá]rquez|saramago|sabahattin ali|oğuz atay|yaşar kemal|orhan pamuk|tanpınar|zweig|kundera|nabokov|salinger|remarque|calvino|borges|bulgakov|faulkner|sartre|hesse|thomas mann|harper lee|kazancakis|kazantzakis|paul auster|ishiguro|murakami/i.test(A) || /\bdrama\b|dram\b/i.test(G)) return { theme: "deco" };
+  if (/fantasy|fantastik/i.test(G)) return { theme: "wheel" };
+  return { theme: "confetti" };
+}
+// --- Kilometre taşları: önceki < eşik ≤ yeni olan en büyük eşik; her biri bir kez kutlanır ---
+const KC_STEPS = {
+  count: { list: [1, 10, 25, 50, 75, 100, 150, 200, 250, 300, 400], every: 100 },
+  pages: { list: [1000, 5000, 10000, 20000, 30000, 50000, 75000, 100000], every: 50000 },
+  goals: { list: [1, 10, 25, 50, 75, 100, 150, 200, 250, 300, 400], every: 100 },
+  workouts: { list: [10, 25, 50, 75, 100, 150, 200, 250, 300, 400], every: 100 },
+  camp: { list: [50, 100, 150, 200, 250, 300, 365, 400, 500, 600, 700, 730, 800, 900, 1000], every: 100 }
+};
+function kcCrossed(prev, next, kind) {
+  const S = KC_STEPS[kind]; let best = 0;
+  S.list.forEach(t => { if (prev < t && t <= next) best = t; });
+  const last = S.list[S.list.length - 1];
+  if (next > last) { const k = Math.floor(next / S.every) * S.every; if (k > last && prev < k && k <= next) best = Math.max(best, k); }
+  return best;
+}
+function kcOnce(key) {
+  try { const S = JSON.parse(localStorage.getItem("kdCelSeen") || "{}"); if (S[key]) return false; S[key] = Date.now(); localStorage.setItem("kdCelSeen", JSON.stringify(S)); return true; } catch (e) { return true; }
+}
+const kcNum = (n) => Number(n).toLocaleString("tr-TR");
+function kcMilestone(kind, key, prev, next, msgFn) {
+  const t = kcCrossed(prev, next, kind);
+  if (t && kcOnce(`${key}-${t}`)) window.kdCelebrate({ theme: "mile", big: kcNum(t), msg: msgFn(t) });
+}
+window.kcMilestone = kcMilestone;
+
+// --- Olaylar ---
+// Kitap bitti: kitaba özel tema (son 7 gün içinde bittiyse; geçmişi toplu eklerken her kitap için oynamasın) + kilometre taşları
+window.kdCelBookDone = (b, books) => {
+  const recent = !b.endDate || b.endDate >= shiftDateStr(todayLocalStr(), -7);
+  if (recent && kcOnce(`bk-done-${b.id}`)) window.kdCelebrate({ ...kdCelTheme(b), title: b.title, sub: "Kitap bitti" });
+  const done = Object.values(books).filter(x => x.status === "done");
+  const n = done.length, pg = done.reduce((a, x) => a + (parseInt(x.pages) || 0), 0), mine = parseInt(b.pages) || 0;
+  kcMilestone("count", "bk-n", n - 1, n, (t) => t === 1 ? "İlk kitabın rafta!" : `${t}. kitabın!`);
+  kcMilestone("pages", "bk-p", pg - mine, pg, (t) => `${kcNum(t)} sayfa okudun!`);
+};
+window.kdCelSeriesDone = (x) => { if (kcOnce(`sr-done-${x.id}`)) window.kdCelebrate({ ...kdCelTheme(x), title: x.title, sub: "Dizi bitti" }); };
+window.kdCelFilmAdded = (n) => kcMilestone("count", "fm-n", n - 1, n, (t) => t === 1 ? "İlk filmin!" : `${t}. filmin!`);
+window.kdCelWorkout = (prev, next) => kcMilestone("workouts", "wk", prev, next, (t) => `${t}. antrenmanın!`);
+window.kdCelMatch = (m, prevGoals, goals) => {
+  if (m && m.played !== false && (parseInt(m.myGoals) || 0) >= 3 && kcOnce(`ht-${m.id}`))
+    window.kdCelebrate({ theme: "comic", pow: "GOL!", title: "Hat-trick", sub: `${parseInt(m.myGoals)} gol · ${parseInt(m.scoreUs) || 0}–${parseInt(m.scoreRival) || 0}` });
+  kcMilestone("goals", "gol", prevGoals, goals, (t) => t === 1 ? "İlk golün!" : `${t}. golün!`);
+};
+// Uygulama açılınca: kamp günü kilometre taşı ve yılbaşı
+setTimeout(() => {
+  try {
+    const t = todayLocalStr(), [y, mo, d] = t.split("-").map(Number);
+    if (mo === 1 && d <= 3 && kcOnce(`ny-${y}`)) window.kdCelebrate({ theme: "ny", big: String(y), msg: "Mutlu yıllar!" });
+    const day = Math.round((new Date(y, mo - 1, d) - new Date(2026, 5, 19)) / 86400000) + 1;
+    const hit = KC_STEPS.camp.list.concat(day > 1000 ? [Math.floor(day / 100) * 100] : []).find(v => day >= v && day <= v + 2);
+    if (hit && kcOnce(`camp-${hit}`)) window.kdCelebrate({ theme: "mile", big: String(hit), msg: `Kampın ${hit}. günü!` });
+  } catch (e) {}
+}, 3500);
+
+// --- Kutlamalar penceresi: aç/kapa + önizleme ---
+(function () {
+  const ny = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+  const L = [
+    { ic: "🏜️", t: "Kum fırtınası", s: "Dune, Frank Herbert", o: { theme: "sand", title: "Dune", sub: "Kitap bitti" } },
+    { ic: "⚡", t: "Şimşek ve yağmur", s: "Stephen King, gerilim, polisiye", o: { theme: "storm", title: "Kara Kule", sub: "Kitap bitti" } },
+    { ic: "💥", t: "BAM!", s: "Çizgi roman, komedi, animasyon", o: { theme: "comic", title: "Watchmen", sub: "Kitap bitti" } },
+    { ic: "⚽", t: "Hat-trick", s: "Bir maçta 3 gol", o: { theme: "comic", pow: "GOL!", title: "Hat-trick", sub: "3 gol · 7–4" } },
+    { ic: "💍", t: "Altın yüzük", s: "Tolkien", o: { theme: "ring", title: "Yüzüklerin Efendisi", sub: "Kitap bitti" } },
+    { ic: "🦇", t: "Kızıl ay ve yarasalar", s: "Korku: Poe, Lovecraft, Drakula", o: { theme: "bats", title: "Drakula", sub: "Kitap bitti" } },
+    { ic: "☸️", t: "Zaman Çarkı", s: "Robert Jordan, fantastik", o: { theme: "wheel", title: "Zaman Çarkı", sub: "Dizi bitti" } },
+    { ic: "🌙", t: "Hilal ve altın kum", s: "Sandman, Neil Gaiman", o: { theme: "sandman", title: "Sandman", sub: "Dizi bitti" } },
+    { ic: "🚀", t: "Işık hızı", s: "Bilimkurgu, Asimov (her seferinde başka renk)", o: { theme: "warp", title: "Vakıf", sub: "Kitap bitti", rnd: true } },
+    { ic: "🌿", t: "Defne çelengi", s: "Klasikler, tarih, biyografi", o: { theme: "laurel", title: "Suç ve Ceza", sub: "Kitap bitti" } },
+    { ic: "✨", t: "Art deco", s: "Modern klasikler, dram", o: { theme: "deco", title: "Muhteşem Gatsby", sub: "Kitap bitti" } },
+    { ic: "🎉", t: "Konfeti", s: "Diğer bütün kitaplar ve diziler", o: { theme: "confetti", title: "Simyacı", sub: "Kitap bitti" } },
+    { ic: "🏆", t: "Kilometre taşı", s: "1, 10, 25, 50, 100. kitap; sayfa, film, gol, antrenman, kamp günü", o: { theme: "mile", big: "100", msg: "100. kitabın!" } },
+    { ic: "🎆", t: "Yılbaşı havai fişeği", s: "1 Ocak'ta ilk açılışta", o: { theme: "ny", big: String(ny), msg: "Mutlu yıllar!" } }
+  ];
+  let sel = 0;
+  const render = () => {
+    const box = document.getElementById("kclList"); if (!box) return;
+    box.innerHTML = L.map((x, i) => `<button type="button" class="kcl-it" data-i="${i}" aria-pressed="${i === sel}"><i aria-hidden="true">${x.ic}</i><span><b>${x.t}</b><small>${x.s}</small></span></button>`).join("");
+    const on = document.getElementById("kclOn");
+    let off = false; try { off = localStorage.getItem("kdCelOff") === "1"; } catch (e) {}
+    on.setAttribute("aria-checked", String(!off));
+  };
+  window.kclOpen = () => { render(); document.getElementById("kclPop").classList.add("is-active"); };
+  document.getElementById("kclClose").addEventListener("click", () => document.getElementById("kclPop").classList.remove("is-active"));
+  document.getElementById("kclPop").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("is-active"); });
+  document.getElementById("kclList").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; sel = +b.dataset.i; render(); });
+  document.getElementById("kclOn").addEventListener("click", () => {
+    let off = false; try { off = localStorage.getItem("kdCelOff") === "1"; localStorage.setItem("kdCelOff", off ? "0" : "1"); } catch (e) {}
+    render(); showAppToast(off ? "Kutlamalar açık" : "Kutlamalar kapalı");
+  });
+  document.getElementById("kclShow").addEventListener("click", () => {
+    const x = L[sel], o = { ...x.o };
+    if (o.rnd) o.color = ["#7FB2FF", "#FFD66B", "#5CE1E6", "#B98BFF"][Math.floor(Math.random() * 4)];
+    if (!window.kdCelebrate(o, true)) showAppToast("Telefonda “hareketleri azalt” açık; kutlamalar oynamıyor");
+  });
+  document.getElementById("kclLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    drawer.classList.remove("is-active"); overlay.classList.remove("is-active"); menuBtn.classList.remove("is-open");
+    window.kclOpen();
+  });
+})();
 
 // ===== UYKU KARTI: 24 saatlik kadran, yatış / kalkış, otomatik toplam =====
 (function () {
@@ -10957,8 +11316,9 @@ if (themeToggle) {
     return uploadToImgBB(file, max);
   }
   async function bkSave(id, data) {
-    const now = Date.now();
+    const now = Date.now(), wasDone = BK.books[id] && BK.books[id].status === "done";
     BK.books[id] = { ...(BK.books[id] || { id }), ...data, id, updatedAt: now };
+    if (data.status === "done" && !wasDone && window.kdCelBookDone) { try { window.kdCelBookDone(BK.books[id], BK.books); } catch (e) { console.error(e); } }
     await setDoc(bkRef(id), { ...data, id, updatedAt: now }, { merge: true });
   }
 
@@ -12704,8 +13064,9 @@ if (themeToggle) {
   const fmRateBar = (id, r) => `<div class="fm-rate" id="${id}" role="group" aria-label="Puan, 10 üzerinden">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-rate="${n}" class="${r >= n ? "on" : ""}${r === n ? " cur" : ""}" aria-label="${n} puan" aria-pressed="${r === n}">${n}</button>`).join("")}</div>`;
 
   async function fmSave(id, data) {
-    const now = Date.now();
+    const now = Date.now(), isNew = !FM.films[id];
     FM.films[id] = { ...(FM.films[id] || { id }), ...data, id, updatedAt: now };
+    if (isNew && window.kdCelFilmAdded) { try { window.kdCelFilmAdded(Object.keys(FM.films).length); } catch (e) { console.error(e); } }
     await setDoc(fmRef(id), { ...data, id, updatedAt: now }, { merge: true });
   }
 
@@ -13215,7 +13576,9 @@ if (themeToggle) {
     const mem = { ...cur, ...data, id, updatedAt: now };
     if (data.eps) { mem.eps = { ...(cur.eps || {}) }; Object.keys(data.eps).forEach(k => { mem.eps[k] = { ...(mem.eps[k] || {}), ...data.eps[k] }; }); }
     if (data.seasons) mem.seasons = { ...(cur.seasons || {}), ...data.seasons };
+    const wasDone = cur.status === "done";
     SR.list[id] = mem;
+    if (data.status === "done" && !wasDone && window.kdCelSeriesDone) { try { window.kdCelSeriesDone(mem); } catch (e) { console.error(e); } }
     await setDoc(srRef(id), { ...data, id, updatedAt: now }, { merge: true });
   }
 
