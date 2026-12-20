@@ -716,6 +716,9 @@ html{ color-scheme: dark; }
 .bk-stats .k{ font-size:11px; color: var(--ink-faint); }
 .bk-stats .v{ font-family: var(--font-mono); font-size:15px; font-weight:700; color: var(--ink); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bk-actions{ display:grid; grid-template-columns: 2fr 1fr; gap:8px; }
+.bk-actions .armed{ font-size:13px; letter-spacing:0; box-shadow:0 0 0 2px var(--accent) inset; }
+.bk-actions .bc-ghost.armed{ color:#FF8A7A; box-shadow:0 0 0 1.5px rgba(255,138,122,.6) inset; }
+.bk-undo{ display:block; margin:-2px auto 0; padding:8px 12px; background:none; border:0; color:var(--ink-dim); font:inherit; font-size:12.5px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .bk-photos{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; }
 .bk-photos button{ position:relative; aspect-ratio: 3 / 4; border:none; padding:0; border-radius:10px; overflow:hidden; background:#1A1D26; cursor:pointer; }
 .bk-photos img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -1887,8 +1890,8 @@ html{ color-scheme: dark; }
 @keyframes wbShade{ 0%,8%{ opacity:.2; } 28%{ opacity:1; } 50%,100%{ opacity:.1; } }
 @keyframes wbFlip{ 0%{ transform:rotateY(0); opacity:0; } 8%{ opacity:1; } 50%{ transform:rotateY(-178deg); opacity:1; } 60%,100%{ transform:rotateY(-178deg); opacity:0; } }
 .wb-sh{ position:absolute; bottom:2%; left:8%; right:8%; height:16%; background:radial-gradient(closest-side, rgba(0,0,0,.5), transparent); }
-.wc{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.wc i{ position:absolute; top:-16px; left:var(--x); width:8px; height:12px; border-radius:2px; opacity:0; animation:wcFall 3.4s var(--d) linear infinite; }
+.ws-cf{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.ws-cf i{ position:absolute; top:-16px; left:var(--x); width:8px; height:12px; border-radius:2px; opacity:0; animation:wcFall 3.4s var(--d) linear infinite; }
 @keyframes wcFall{ 0%{ opacity:1; transform:translateY(-20px) rotate(var(--r)); } 100%{ opacity:.85; transform:translateY(110vh) rotate(calc(var(--r) + 540deg)); } }
 .ws-mbars{ position:relative; display:flex; align-items:flex-end; gap:5px; height:64px; margin-top:16px; }
 .ws-mbars span{ width:18px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; }
@@ -11830,6 +11833,7 @@ if (themeToggle) {
       ${pageLine ? `<div style="font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:-4px;">${pageLine}</div>` : ""}
       ${b.status === "reading" ? `<div class="bk-actions"><button type="button" class="btn-save" id="bkFinish">Bitirdim</button><button type="button" class="bc-ghost" id="bkDrop">Yarım bıraktım</button></div>` : ""}
       ${b.status === "dropped" ? `<button type="button" class="bc-ghost" id="bkResume">Okumaya devam ediyorum</button>` : ""}
+      ${b.status === "done" ? `<button type="button" class="bk-undo" id="bkResume">Bitmedi, hâlâ okuyorum</button>` : ""}
       ${phBoxHTML(b)}
       ${wdBoxHTML(b)}
       <section class="card bk-notes">
@@ -11849,12 +11853,26 @@ if (themeToggle) {
     if (WD.popOpen) wdPopRender();
     const pgBox = document.getElementById("bkPgBox"); if (pgBox) pgBox.addEventListener("click", () => bkPgOpen(b.id));
     bkNotesBind(b);
-    const fin = document.getElementById("bkFinish");
-    if (fin) fin.addEventListener("click", async () => { await bkSave(b.id, { status: "done", endDate: today }); bkRenderDetail(); showAppToast(`Tebrikler! ${b.startDate ? bkDays(b.startDate, today) + " günde bitirdin." : ""} Puan verebilirsin.`); });
-    const drop = document.getElementById("bkDrop");
-    if (drop) drop.addEventListener("click", async () => { await bkSave(b.id, { status: "dropped", endDate: today }); bkRenderDetail(); });
+    // Durum değişikliği ikinci dokunuşla onaylanır: yanlışlıkla gelen tek dokunuş kitabı bitirmesin
+    const bkArm = (btn, ask, run) => {
+      if (!btn) return;
+      const label = btn.textContent;
+      btn.addEventListener("click", async () => {
+        if (!btn.classList.contains("armed")) {
+          document.querySelectorAll(".bk-actions .armed").forEach(x => x.dispatchEvent(new Event("bk-disarm")));
+          btn.classList.add("armed"); btn.textContent = ask; btn.dataset.at = Date.now();
+          clearTimeout(btn._t); btn._t = setTimeout(() => btn.dispatchEvent(new Event("bk-disarm")), 3500);
+          return;
+        }
+        if (Date.now() - (+btn.dataset.at || 0) < 350) return; // çift dokunuşu onay sayma
+        clearTimeout(btn._t); await run();
+      });
+      btn.addEventListener("bk-disarm", () => { clearTimeout(btn._t); btn.classList.remove("armed"); btn.textContent = label; });
+    };
+    bkArm(document.getElementById("bkFinish"), "Bitti mi? Onayla", async () => { await bkSave(b.id, { status: "done", endDate: today }); bkRenderDetail(); showAppToast(`Tebrikler! ${b.startDate ? bkDays(b.startDate, today) + " günde bitirdin." : ""} Puan verebilirsin.`); });
+    bkArm(document.getElementById("bkDrop"), "Bırakıyor musun? Onayla", async () => { await bkSave(b.id, { status: "dropped", endDate: today }); bkRenderDetail(); });
     const res = document.getElementById("bkResume");
-    if (res) res.addEventListener("click", async () => { await bkSave(b.id, { status: "reading", endDate: "" }); bkRenderDetail(); });
+    if (res) res.addEventListener("click", async () => { await bkSave(b.id, { status: "reading", endDate: "" }); bkRenderDetail(); if (res.classList.contains("bk-undo")) showAppToast("Tamam, kitap yeniden okunanlarda."); });
     const phBoxEl = document.getElementById("phBox"); if (phBoxEl) phBoxEl.addEventListener("click", () => phPopOpen(b.id));
     if (BK.phOpen) phPopRender();
     const note = document.getElementById("bkNote"), gnView = document.getElementById("bkGnView");
@@ -15562,7 +15580,7 @@ if (themeToggle) {
       ${Array.from({ length: 9 }, (_, i) => `<path class="wa-drop" style="animation-delay:${(i * .23) % 1.2}s" d="M${82 + i * 7} ${64 + (i % 3) * 4}l-${1 + (i % 2)} 10" stroke="#5BD6E6" stroke-width="3" stroke-linecap="round"/>`).join("")}
       <ellipse cx="108" cy="146" rx="48" ry="6" fill="rgba(91,214,230,.18)"/>
       ${[86, 108, 130].map((x, i) => `<circle class="wa-splash" style="animation-delay:${i * .4}s" cx="${x}" cy="146" r="4" fill="none" stroke="#5BD6E6" stroke-width="1.5"/>`).join("")}</svg>`,
-    outro: () => `<div class="wc">${Array.from({ length: 36 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 9) * .25}s;--r:${(i * 47) % 360}deg;background:${["#FFD66B", "#3DDC97", "#B9A8FF", "#FF8FD1", "#5BD6E6", "#FF9B6B"][i % 6]}"></i>`).join("")}</div>
+    outro: () => `<div class="ws-cf">${Array.from({ length: 36 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 9) * .25}s;--r:${(i * 47) % 360}deg;background:${["#FFD66B", "#3DDC97", "#B9A8FF", "#FF8FD1", "#5BD6E6", "#FF9B6B"][i % 6]}"></i>`).join("")}</div>
       <svg viewBox="0 0 200 160" class="ws-svg"><g class="wa-pop"><circle cx="100" cy="78" r="50" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
       <path class="wa-draw" pathLength="100" d="M76 80l16 16 32-34" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>${wsSparks()}</svg>`
   };
