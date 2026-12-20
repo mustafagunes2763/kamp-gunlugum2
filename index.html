@@ -1240,6 +1240,77 @@ html{ color-scheme: dark; }
 .bn-pg input::-webkit-outer-spin-button, .bn-pg input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
 .bn-del{ display:block; width:100%; height:40px; margin-top:6px; border:0; background:none; color:#FF9DB7; font:600 13.5px var(--font-display); cursor:pointer; }
 .bn-del[hidden]{ display:none; }
+
+/* ===== Uyku sekmesi ===== */
+.slp-range{ grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:4px; }
+.slp-range button{ height:38px; }
+.sl-tab-link{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:40px; margin-top:6px; border:0; background:none; color:#B9A8FF; font:600 13px var(--font-display); cursor:pointer; }
+.slp-hero{ position:relative; overflow:hidden; isolation:isolate; padding:16px; border-radius:20px; border:1px solid #2B2752; background:radial-gradient(130% 80% at 50% 0%, #241E58 0%, #12122C 55%, #0B0C18 100%); }
+.slp-hero::before{ content:""; position:absolute; inset:0; z-index:-1; opacity:.5; pointer-events:none; background-image:radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 8%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 64% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 6%, #cfc8ff 50%, transparent 51%), radial-gradient(1px 1px at 92% 30%, #fff 50%, transparent 51%); }
+.slp-top{ display:flex; align-items:center; gap:14px; }
+.slp-avg{ flex:1; min-width:0; }
+.slp-avg small{ display:block; font-size:11.5px; color:#9C95D6; }
+.slp-avg b{ display:block; font:700 40px/1.05 var(--font-mono); color:#fff; letter-spacing:-.01em; }
+.slp-avg span{ display:block; font-size:12px; color:#B9A8FF; margin-top:2px; }
+.slp-ring{ position:relative; width:96px; height:96px; flex:none; }
+.slp-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.slp-ring circle{ fill:none; stroke-width:8; }
+.slp-ring .bg{ stroke:rgba(255,255,255,.1); }
+.slp-ring .fg{ stroke:#A99CFF; stroke-linecap:round; stroke-dasharray:238.8; stroke-dashoffset:238.8; transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1); }
+.slp-ring > div{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.slp-ring b{ font:700 22px var(--font-mono); color:#fff; line-height:1; }
+.slp-ring small{ margin-top:3px; font-size:9.5px; color:#9C95D6; line-height:1.15; max-width:70px; }
+.slp-kpi{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:14px; }
+.slp-kpi div{ padding:9px 8px; border-radius:12px; background:rgba(255,255,255,.06); text-align:center; }
+.slp-kpi b{ display:block; font:700 17px var(--font-mono); color:#fff; }
+.slp-kpi small{ font-size:10.5px; color:#9C95D6; }
+.slp-card{ padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--panel); }
+.slp-card h3{ margin:0 0 2px; font-size:14.5px; font-weight:700; color:var(--ink); }
+.slp-card .sub{ margin:0 0 12px; font-size:11.5px; color:var(--ink-faint); }
+.slp-ax{ position:relative; height:14px; margin-left:46px; font:500 9.5px var(--font-mono); color:var(--ink-faint); }
+.slp-ax span{ position:absolute; transform:translateX(-50%); }
+.slp-rows{ position:relative; display:flex; flex-direction:column; }
+.slp-row{ display:flex; align-items:center; gap:6px; height:var(--rh, 20px); }
+.slp-row .d{ width:40px; flex:none; font:500 10px var(--font-mono); color:var(--ink-dim); text-align:right; white-space:nowrap; }
+.slp-row .tr{ position:relative; flex:1; height:100%; border-bottom:1px solid rgba(255,255,255,.03); }
+.slp-row .tr i{ position:absolute; top:22%; bottom:22%; border-radius:4px; background:linear-gradient(90deg, #6D5CF0, #A99CFF); box-shadow:0 0 8px rgba(123,107,255,.35); }
+.slp-row .tr i.tot{ background:repeating-linear-gradient(90deg, rgba(169,156,255,.35) 0 4px, transparent 4px 7px); box-shadow:none; }
+.slp-row .tr i.lo{ background:linear-gradient(90deg, #8A5CC8, #C49CFF); }
+.slp-row.we .d{ color:#FFD66B; }
+.slp-avgl{ position:absolute; top:0; bottom:0; width:0; border-left:1.5px dashed rgba(255,214,107,.6); pointer-events:none; }
+.slp-grid{ position:absolute; top:0; bottom:0; width:0; border-left:1px solid rgba(255,255,255,.05); pointer-events:none; }
+.slp-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:11px; color:var(--ink-faint); }
+.slp-legend i{ display:inline-block; width:14px; height:6px; border-radius:3px; margin-right:5px; vertical-align:1px; background:linear-gradient(90deg, #6D5CF0, #A99CFF); }
+.slp-legend i.dash{ width:0; height:10px; border-left:1.5px dashed rgba(255,214,107,.8); border-radius:0; background:none; margin-right:8px; vertical-align:-1px; }
+.slp-legend i.tot{ background:repeating-linear-gradient(90deg, rgba(169,156,255,.6) 0 4px, transparent 4px 7px); }
+.slp-bars{ position:relative; display:flex; align-items:flex-end; gap:var(--bg, 4px); height:130px; padding-top:6px; }
+.slp-band{ position:absolute; left:0; right:0; border-top:1px dashed rgba(61,220,151,.45); border-bottom:1px dashed rgba(61,220,151,.45); background:rgba(61,220,151,.06); pointer-events:none; }
+.slp-bars > i{ position:relative; flex:1; min-width:2px; border-radius:4px 4px 1px 1px; background:#6D5CF0; transition:height .5s cubic-bezier(.2,.8,.2,1); }
+.slp-bars > i.ok{ background:#A99CFF; } .slp-bars > i.lo{ background:#FF8FA3; } .slp-bars > i.none{ background:rgba(255,255,255,.06); height:4px !important; }
+.slp-bx{ display:flex; justify-content:space-between; margin-top:6px; font:500 9.5px var(--font-mono); color:var(--ink-faint); }
+.slp-stg{ display:flex; height:12px; border-radius:6px; overflow:hidden; background:rgba(255,255,255,.06); }
+.slp-stg i{ display:block; height:100%; }
+.slp-stl{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:10px; }
+.slp-stl div{ padding:8px; border-radius:12px; background:var(--panel-2); }
+.slp-stl small{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--ink-dim); }
+.slp-stl small i{ width:8px; height:8px; border-radius:2px; }
+.slp-stl b{ display:block; margin-top:3px; font:700 15px var(--font-mono); color:var(--ink); }
+.slp-stl span{ font-size:10.5px; color:var(--ink-faint); }
+.slp-ins{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+.slp-ins li{ display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; color:var(--ink); }
+.slp-ins li span:first-child{ flex:none; width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(123,107,255,.14); font-size:13px; }
+.slp-ins b{ font-family:var(--font-mono); }
+.slp-n{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; border-radius:13px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer; margin-bottom:6px; }
+.slp-n .dt{ width:52px; flex:none; font-size:12px; color:var(--ink-dim); line-height:1.2; }
+.slp-n .dt b{ display:block; font-size:14px; color:var(--ink); }
+.slp-n .tm{ flex:1; min-width:0; font:500 12.5px var(--font-mono); color:#B9A8FF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.slp-n .tm.no{ color:var(--ink-faint); font-family:var(--font-display); }
+.slp-n .du{ font:700 14px var(--font-mono); }
+.slp-n .sc{ min-width:30px; height:24px; padding:0 6px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.06); font:700 12px var(--font-mono); }
+.slp-more{ width:100%; height:40px; border:1px dashed var(--line); border-radius:12px; background:none; color:var(--ink-dim); font:600 13px var(--font-display); cursor:pointer; }
+.slp-empty{ padding:26px 16px; border:1px dashed #2B2752; border-radius:18px; text-align:center; color:var(--ink-faint); font-size:13px; line-height:1.5; }
+.slp-empty b{ display:block; margin-bottom:4px; color:var(--ink); font-size:15px; }
+.slp-empty button{ margin-top:12px; }
 /* ===== KUTLAMA EKRANLARI =====
    Ekranın üstüne eklenen sabit katman; dokunmayı engellemez, ~3,5 sn sonra kendini siler.
    Bütün hareketler transform ve opacity ile; parçacıkların konumu/hızı/gecikmesi her seferinde rastgele (--x, --d, --dl ...). */
@@ -2683,6 +2754,10 @@ html{ color-scheme: dark; }
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
         <span class="link-text"><span class="link-title">Namaz</span><span class="link-sub">vakitler ve kılınış rehberi</span></span>
       </a>
+      <a href="#" class="drawer-link" id="sleepLink">
+        <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span>
+        <span class="link-text"><span class="link-title">Uyku</span><span class="link-sub">uyku düzeni, ortalamalar, geceler</span></span>
+      </a>
       <a href="#" class="drawer-link" id="footballLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></span>
         <span class="link-text"><span class="link-title">Halı saha</span><span class="link-sub">maç kayıtları</span></span>
@@ -3373,7 +3448,7 @@ html{ color-scheme: dark; }
     </div>
     <div class="cal-wd"><span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span></div>
     <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-legend"><span><i style="background: var(--accent);"></i>Antrenman</span><span><i style="background:#FF9DB7;"></i>Maç</span><span><i style="background:#FFD66B;"></i>Kitap bitti</span><span><i style="background:#6FC3FF;"></i>Film</span><span><i style="background:#FF9F5B;"></i>Sınav</span><span><i style="background:#A99CFF;"></i>5 vakit</span></div>
+    <div class="cal-legend"><span><i style="background: var(--accent);"></i>Antrenman</span><span><i style="background:#FF9DB7;"></i>Maç</span><span><i style="background:#FFD66B;"></i>Kitap bitti</span><span><i style="background:#6FC3FF;"></i>Film & dizi</span><span><i style="background:#FF9F5B;"></i>Sınav</span><span><i style="background:#A99CFF;"></i>5 vakit</span></div>
     <p class="hg-note" id="calSummary" style="text-align:center;"></p>
   </div>
 </div>
@@ -3571,7 +3646,7 @@ html{ color-scheme: dark; }
     <div id="srListView" hidden>
       <div class="panel-head">
         <div><span class="eyebrow" id="srEyebrow">Diziler</span><span class="panel-title">Diziler</span></div>
-        <div class="panel-head-acts"><button type="button" class="st-pdf-btn ac-btn" data-acopen="fm" aria-label="İzleme istatistiği"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button><button class="drawer-close" id="srCloseBtn" type="button" aria-label="Kapat">✕</button></div>
+        <div class="panel-head-acts"><button type="button" class="st-pdf-btn ac-btn" data-acopen="fm" aria-label="İzleme istatistiği"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button><button type="button" class="st-pdf-btn" id="srPdfBtn" aria-label="Dizilerimi PDF olarak al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button><button class="drawer-close" id="srCloseBtn" type="button" aria-label="Kapat">✕</button></div>
       </div>
       <div class="stack" style="gap: 14px;">
         <div class="bk-seg fm-kind" data-sg="fmkind" role="group" aria-label="Filmler ya da diziler"><button type="button" data-kind="film" aria-pressed="true">Filmler<small></small></button><button type="button" data-kind="series" aria-pressed="false">Diziler<small></small></button></div>
@@ -4199,6 +4274,7 @@ html{ color-scheme: dark; }
             <input type="number" placeholder="—" id="sleepScore" min="0" max="100" inputmode="numeric" aria-label="Uyku puanı" oninput="window.limitInput(this, 100)">
           </label>
       <button type="button" class="btn-save sl-save" id="slSave">Kaydet</button>
+      <button type="button" class="sl-tab-link" id="slTabLink">Uyku düzeni ve geçmiş <span aria-hidden="true">›</span></button>
     </div>
   </div>
 
@@ -4429,6 +4505,17 @@ html{ color-scheme: dark; }
   </section>
 
   <!-- HALI SAHA PANELİ -->
+  <section class="full-panel" id="sleepPanel">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <div><span class="eyebrow" id="slpEyebrow">Uyku</span><span class="panel-title">Uyku</span></div>
+        <button class="drawer-close" id="sleepCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="bk-seg slp-range" id="slpRange" role="group" aria-label="Dönem"><button type="button" data-n="14" aria-pressed="true">14 gece</button><button type="button" data-n="30" aria-pressed="false">30 gece</button><button type="button" data-n="90" aria-pressed="false">90 gece</button></div>
+      <div class="stack" id="slpBody" style="gap:14px; margin-top:12px;"></div>
+    </div>
+  </section>
+
   <section class="full-panel" id="footballPanel">
     <div class="panel-inner">
       <div class="panel-head">
@@ -8804,7 +8891,8 @@ const KC_STEPS = {
   pages: { list: [1000, 5000, 10000, 20000, 30000, 50000, 75000, 100000], every: 50000 },
   goals: { list: [1, 10, 25, 50, 75, 100, 150, 200, 250, 300, 400], every: 100 },
   workouts: { list: [10, 25, 50, 75, 100, 150, 200, 250, 300, 400], every: 100 },
-  camp: { list: [50, 100, 150, 200, 250, 300, 365, 400, 500, 600, 700, 730, 800, 900, 1000], every: 100 }
+  camp: { list: [50, 100, 150, 200, 250, 300, 365, 400, 500, 600, 700, 730, 800, 900, 1000], every: 100 },
+  eps: { list: [10, 50, 100, 250, 500, 750, 1000], every: 250 }
 };
 function kcCrossed(prev, next, kind) {
   const S = KC_STEPS[kind]; let best = 0;
@@ -9012,6 +9100,7 @@ setTimeout(() => {
     const data = { date: logDateInput.value, sleepH: v("sleepHours"), sleepM: v("sleepMins"), sleepScore: v("sleepScore"), deepH: v("deepSleepHours"), deepM: v("deepSleepMins"), remH: v("remSleepHours"), remM: v("remSleepMins"), sleepStart: v("sleepStart"), sleepEnd: v("sleepEnd") };
     // Sadece uyku alanları yazılır (günün diğer kayıtlarına dokunulmaz); internet yoksa telefona yazılır, gelince gider
     setDoc(doc(db, "users", auth.currentUser.uid, "logs", data.date), data, { merge: true }).catch(e => { console.error(e); showAppToast("❌ Uyku kaydedilemedi"); });
+    if (window.slpPatch) window.slpPatch(data.date, data);
     popClose(true);
     try { if (typeof renderTodaySummary === "function") renderTodaySummary(); } catch (e) {}
     showAppToast(t ? `🌙 Uyku kaydedildi · ${dur(t)}` : "🌙 Uyku kaydedildi");
@@ -9060,6 +9149,150 @@ setTimeout(() => {
     });
   });
   render();
+})();
+
+
+// ===== UYKU SEKMESİ: düzen grafiği, ortalamalar, düzenlilik, geceler =====
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const SLP = { n: 14, logs: null, more: false };
+  try { const v = parseInt(localStorage.getItem("slpRange")); if ([14, 30, 90].includes(v)) SLP.n = v; } catch (e) {}
+  const toMin = (v) => { if (!v || !/^\d{1,2}:\d{2}/.test(v)) return null; const [h, m] = v.split(":").map(Number); return (h * 60 + m) % 1440; };
+  const hm = (m) => `${String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, "0")}:${String(Math.round(((m % 1440) + 1440) % 1440 % 60)).padStart(2, "0")}`;
+  const dur = (min) => { min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return h ? `${h} sa${m ? ` ${m} dk` : ""}` : `${m} dk`; };
+  const durS = (min) => { min = Math.round(min); return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; };
+  const num = (v) => parseInt(v) || 0;
+  const bedU = (m) => m < 720 ? m + 1440 : m; // gece yarısından sonra yatış: 01:30 → 25:30
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const sd = (a) => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+  const dShort = (ds) => { const [y, mo, d] = ds.split("-").map(Number); return new Date(y, mo - 1, d).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }); };
+  const dWk = (ds) => { const [y, mo, d] = ds.split("-").map(Number); return new Date(y, mo - 1, d).toLocaleDateString("tr-TR", { weekday: "short" }); };
+  const dWkL = (ds) => { const [y, mo, d] = ds.split("-").map(Number); return new Date(y, mo - 1, d).toLocaleDateString("tr-TR", { weekday: "long" }); };
+  const isWE = (ds) => { const [y, mo, d] = ds.split("-").map(Number); const w = new Date(y, mo - 1, d).getDay(); return w === 6 || w === 0; }; // Cumartesi/Pazar sabahı = Cuma/Cumartesi gecesi
+  const night = (d) => {
+    const tot = num(d.sleepH) * 60 + num(d.sleepM), bed = toMin(d.sleepStart), wake = toMin(d.sleepEnd);
+    if (!tot && bed == null && wake == null) return null;
+    const inBed = bed != null && wake != null ? (wake - bed + 1440) % 1440 : null;
+    return { date: d.date, tot: tot || inBed || 0, bed, wake, inBed, score: num(d.sleepScore), deep: num(d.deepH) * 60 + num(d.deepM), rem: num(d.remH) * 60 + num(d.remM) };
+  };
+  async function load() {
+    if (!auth.currentUser) return;
+    try {
+      const snap = await getDocs(collection(db, "users", auth.currentUser.uid, "logs"));
+      const L = {}; snap.forEach(x => { const d = x.data(); const k = d.date || x.id; if (/^\d{4}-\d{2}-\d{2}$/.test(k)) L[k] = { ...d, date: k }; });
+      SLP.logs = L;
+    } catch (e) { console.error(e); if (!SLP.logs) SLP.logs = {}; }
+    render();
+  }
+  function render() {
+    const box = $("slpBody"); if (!box) return;
+    document.querySelectorAll("#slpRange [data-n]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === SLP.n)));
+    if (!SLP.logs) { box.innerHTML = kdSkel("rows", 4); return; }
+    const t = todayLocalStr(), days = [];
+    for (let i = SLP.n - 1; i >= 0; i--) days.push(shiftDateStr(t, -i));
+    const N = days.map(ds => SLP.logs[ds] ? night(SLP.logs[ds]) : null);
+    const has = N.filter(Boolean), timed = has.filter(x => x.bed != null && x.wake != null);
+    $("slpEyebrow").textContent = has.length ? `Son ${SLP.n} gece · ort. ${dur(mean(has.map(x => x.tot)))}` : "Uyku";
+    if (!has.length) {
+      box.innerHTML = `<div class="slp-empty"><b>Bu dönemde uyku kaydı yok</b>Uyku kutusundan yatış ve kalkış saatini girdikçe burada düzenin çıkar.<br><button type="button" class="btn-save" id="slpAddNow" style="margin-top:12px;">Bu geceyi ekle</button></div>`;
+      $("slpAddNow").addEventListener("click", () => goEdit(t));
+      return;
+    }
+    // --- özet ---
+    const avgTot = mean(has.map(x => x.tot));
+    const avgBed = timed.length ? mean(timed.map(x => bedU(x.bed))) : null, avgWake = timed.length ? mean(timed.map(x => x.wake)) : null;
+    const scs = has.filter(x => x.score).map(x => x.score), avgSc = scs.length ? Math.round(mean(scs)) : null;
+    let reg = null;
+    if (timed.length >= 3) { const s1 = sd(timed.map(x => bedU(x.bed))), s2 = sd(timed.map(x => x.wake)); reg = Math.max(0, Math.min(100, Math.round(100 - (s1 + s2) / 2 * 0.9))); }
+    const regL = reg == null ? "en az 3 gece saat gerekli" : reg >= 80 ? "çok düzenli" : reg >= 60 ? "düzenli" : reg >= 40 ? "biraz dağınık" : "dağınık";
+    let html = `<div class="slp-hero"><div class="slp-top"><div class="slp-avg"><small>Ortalama uyku</small><b>${durS(avgTot)}</b><span>${has.length} gece kayıtlı · ${dur(avgTot)}</span></div>
+      <div class="slp-ring" title="Düzenlilik"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" class="bg"/><circle cx="46" cy="46" r="38" class="fg" id="slpRing"/></svg><div><b>${reg == null ? "—" : reg}</b><small>düzenlilik<br>${regL}</small></div></div></div>
+      <div class="slp-kpi"><div><b>${avgBed == null ? "—" : hm(avgBed)}</b><small>ort. yatış</small></div><div><b>${avgWake == null ? "—" : hm(avgWake)}</b><small>ort. kalkış</small></div><div><b>${avgSc == null ? "—" : avgSc}</b><small>ort. puan</small></div></div></div>`;
+    // --- uyku düzeni: her gece yatış → kalkış çubuğu (20:00 → 12:00) ---
+    const A = 20 * 60, SPAN = 16 * 60;
+    const px = (m) => Math.max(0, Math.min(100, (m - A) / SPAN * 100));
+    const rh = SLP.n <= 14 ? 20 : SLP.n <= 30 ? 12 : 6;
+    const lblEvery = SLP.n <= 14 ? 1 : SLP.n <= 30 ? 3 : 7;
+    let rows = "";
+    N.forEach((x, i) => {
+      const ds = days[i], lab = (i % lblEvery === (SLP.n - 1) % lblEvery) || SLP.n <= 14 ? `${dWk(ds)} ${+ds.slice(8)}` : "";
+      let bar = "";
+      if (x && x.bed != null && x.wake != null) { let b = bedU(x.bed), w = x.wake + 1440; if (w <= b) w += 1440; bar = `<i class="${x.tot && x.tot < 360 ? "lo" : ""}" style="left:${px(b).toFixed(2)}%;width:${(px(w) - px(b)).toFixed(2)}%" title="${hm(x.bed)} → ${hm(x.wake)}"></i>`; }
+      else if (x && x.tot && avgBed != null) { const b = avgBed, w = b + x.tot; bar = `<i class="tot" style="left:${px(b).toFixed(2)}%;width:${(px(w) - px(b)).toFixed(2)}%" title="${dur(x.tot)} (saat girilmemiş)"></i>`; }
+      rows += `<div class="slp-row${isWE(ds) ? " we" : ""}" style="--rh:${rh}px"><span class="d">${lab}</span><span class="tr">${bar}</span></div>`;
+    });
+    const ticks = [20, 22, 24, 26, 28, 30, 32, 34, 36].map(h => `<span style="left:${((h * 60 - A) / SPAN * 100).toFixed(2)}%">${String(h % 24).padStart(2, "0")}</span>`).join("");
+    const grid = [22, 24, 26, 28, 30, 32, 34].map(h => `<span class="slp-grid" style="left:calc(46px + (100% - 46px) * ${((h * 60 - A) / SPAN).toFixed(4)})"></span>`).join("");
+    const avgLines = (avgBed != null ? `<span class="slp-avgl" style="left:calc(46px + (100% - 46px) * ${(px(avgBed) / 100).toFixed(4)})"></span>` : "") + (avgWake != null ? `<span class="slp-avgl" style="left:calc(46px + (100% - 46px) * ${(px(avgWake + 1440) / 100).toFixed(4)})"></span>` : "");
+    html += `<div class="slp-card"><h3>Uyku düzeni</h3><p class="sub">Her satır bir gece: yattığın saatten kalktığın saate. Sarı tarihler hafta sonu geceleri.</p>
+      <div class="slp-ax">${ticks}</div><div class="slp-rows">${grid}${avgLines}${rows}</div>
+      <div class="slp-legend"><span><i></i>yatış → kalkış</span>${avgBed != null ? `<span><i class="dash"></i>ortalama yatış ve kalkış</span>` : ""}${has.some(x => x.bed == null && x.tot) ? `<span><i class="tot"></i>saat girilmemiş (sadece süre)</span>` : ""}</div></div>`;
+    // --- süre grafiği ---
+    const maxH = 11 * 60, hPct = (m) => Math.min(100, m / maxH * 100);
+    const bars = N.map((x, i) => x && x.tot ? `<i class="${x.tot < 360 ? "lo" : x.tot >= 420 ? "ok" : ""}" style="height:${hPct(x.tot).toFixed(1)}%" title="${dShort(days[i])}: ${dur(x.tot)}"></i>` : `<i class="none" title="${dShort(days[i])}: kayıt yok"></i>`).join("");
+    const short = has.filter(x => x.tot < 420).length;
+    html += `<div class="slp-card"><h3>Uyku süresi</h3><p class="sub">Yeşil şerit 7–9 saat. ${short ? `${short} gece 7 saatin altında kaldı.` : "Hiç 7 saatin altına düşmedin."}</p>
+      <div class="slp-bars" style="--bg:${SLP.n <= 14 ? 5 : SLP.n <= 30 ? 3 : 1}px"><span class="slp-band" style="bottom:${hPct(420).toFixed(1)}%;height:${(hPct(540) - hPct(420)).toFixed(1)}%"></span>${bars}</div>
+      <div class="slp-bx"><span>${dShort(days[0])}</span><span>${dShort(days[days.length - 1])}</span></div></div>`;
+    // --- evreler ---
+    const st = has.filter(x => x.tot && (x.deep || x.rem));
+    if (st.length) {
+      const aT = mean(st.map(x => x.tot)), aD = mean(st.map(x => x.deep)), aR = mean(st.map(x => x.rem)), aL = Math.max(0, aT - aD - aR);
+      const pc = (v) => Math.round(v / aT * 100);
+      html += `<div class="slp-card"><h3>Uyku evreleri</h3><p class="sub">${st.length} gecenin ortalaması</p>
+        <div class="slp-stg"><i style="width:${pc(aD)}%;background:#6D5CF0"></i><i style="width:${pc(aR)}%;background:#A99CFF"></i><i style="width:${Math.max(0, 100 - pc(aD) - pc(aR))}%;background:#3A3F5A"></i></div>
+        <div class="slp-stl"><div><small><i style="background:#6D5CF0"></i>Derin</small><b>${durS(aD)}</b><span>%${pc(aD)}</span></div><div><small><i style="background:#A99CFF"></i>REM</small><b>${durS(aR)}</b><span>%${pc(aR)}</span></div><div><small><i style="background:#3A3F5A"></i>Hafif</small><b>${durS(aL)}</b><span>%${pc(aL)}</span></div></div></div>`;
+    }
+    // --- gözlemler ---
+    const ins = [];
+    if (timed.length) {
+      const late = timed.slice().sort((a, b) => bedU(b.bed) - bedU(a.bed))[0];
+      ins.push(["🌙", `En geç yattığın gece: <b>${hm(late.bed)}</b> · ${dWkL(shiftDateStr(late.date, -1))} gecesi`]);
+      const early = timed.slice().sort((a, b) => a.wake - b.wake)[0];
+      ins.push(["☀️", `En erken kalktığın sabah: <b>${hm(early.wake)}</b> · ${dShort(early.date)}`]);
+      const we = timed.filter(x => isWE(x.date)), wd = timed.filter(x => !isWE(x.date));
+      if (we.length >= 2 && wd.length >= 2) {
+        const df = Math.round(mean(we.map(x => bedU(x.bed))) - mean(wd.map(x => bedU(x.bed))));
+        if (Math.abs(df) >= 15) ins.push(["📅", `Hafta sonu geceleri ortalama <b>${dur(Math.abs(df))}</b> ${df > 0 ? "daha geç" : "daha erken"} yatıyorsun.`]);
+        else ins.push(["📅", "Hafta içi ve hafta sonu aşağı yukarı aynı saatte yatıyorsun."]);
+      }
+    }
+    const withTot = has.filter(x => x.tot);
+    if (withTot.length >= 2) {
+      const lo = withTot.slice().sort((a, b) => a.tot - b.tot)[0], hi = withTot.slice().sort((a, b) => b.tot - a.tot)[0];
+      ins.push(["⏱", `En uzun uyku <b>${dur(hi.tot)}</b> (${dShort(hi.date)}), en kısa <b>${dur(lo.tot)}</b> (${dShort(lo.date)}).`]);
+    }
+    if (scs.length >= 3) { const best = has.filter(x => x.score).sort((a, b) => b.score - a.score)[0]; ins.push(["⭐", `En yüksek puan <b>${best.score}</b> · ${dShort(best.date)}${best.bed != null ? ` (yatış ${hm(best.bed)})` : ""}`]); }
+    if (ins.length) html += `<div class="slp-card"><h3>Gözlemler</h3><p class="sub">Bu dönemdeki kayıtlarından</p><ul class="slp-ins">${ins.map(([i, x]) => `<li><span aria-hidden="true">${i}</span><span>${x}</span></li>`).join("")}</ul></div>`;
+    // --- geceler ---
+    const list = days.map((ds, i) => [ds, N[i]]).filter(([, x]) => x).reverse();
+    const shown = SLP.more ? list : list.slice(0, 7);
+    html += `<div><div class="bk-sec" style="margin:4px 2px 8px;">Geceler · ${list.length}</div>${shown.map(([ds, x]) => `<button type="button" class="slp-n" data-sld="${ds}" aria-label="${dShort(ds)} gecesini düzenle"><span class="dt"><b>${+ds.slice(8)} ${dShort(ds).split(" ")[1] || ""}</b>${dWk(ds)}</span><span class="tm${x.bed == null ? " no" : ""}">${x.bed != null && x.wake != null ? `${hm(x.bed)} → ${hm(x.wake)}` : "saat yok"}</span><span class="du">${x.tot ? durS(x.tot) : "—"}</span>${x.score ? `<span class="sc" style="color:${x.score >= 80 ? "#3DDC97" : x.score >= 60 ? "#FFD66B" : "#FF8FA3"}">${x.score}</span>` : ""}</button>`).join("")}${list.length > 7 && !SLP.more ? `<button type="button" class="slp-more" id="slpMore">Tümünü göster · ${list.length}</button>` : ""}</div>`;
+    box.innerHTML = html;
+    requestAnimationFrame(() => { const r = $("slpRing"); if (r) r.style.strokeDashoffset = String(238.8 * (1 - (reg || 0) / 100)); });
+    box.querySelectorAll("[data-sld]").forEach(b => b.addEventListener("click", () => goEdit(b.dataset.sld)));
+    const more = $("slpMore"); if (more) more.addEventListener("click", () => { SLP.more = true; render(); });
+  }
+  // Bir geceye dokununca o günü aç ve uyku penceresini göster
+  async function goEdit(ds) {
+    if (ds !== logDateInput.value) { logDateInput.value = ds; updateDateAndCampDay(); try { await loadDayData(ds); } catch (e) {} }
+    if (window.slPopOpen) window.slPopOpen();
+  }
+  function open(e) {
+    if (e) e.preventDefault();
+    closeAllPanels();
+    $("sleepPanel").classList.add("is-active");
+    document.body.style.overflow = "hidden";
+    SLP.more = false;
+    render(); load();
+  }
+  window.slpOpen = open;
+  // Uyku penceresinde kaydedilince sekme açıksa hemen güncellensin
+  window.slpPatch = (date, data) => { if (!SLP.logs) return; SLP.logs[date] = { ...(SLP.logs[date] || {}), ...data, date }; if ($("sleepPanel").classList.contains("is-active")) render(); };
+  $("sleepLink").addEventListener("click", open);
+  $("sleepCloseBtn").addEventListener("click", () => { $("sleepPanel").classList.remove("is-active"); document.body.style.overflow = ""; });
+  $("slpRange").addEventListener("click", (e) => { const b = e.target.closest("[data-n]"); if (!b) return; SLP.n = +b.dataset.n; SLP.more = false; try { localStorage.setItem("slpRange", String(SLP.n)); } catch (er) {} render(); });
+  $("slTabLink").addEventListener("click", () => { document.getElementById("slPopClose").click(); setTimeout(() => open(), 120); });
 })();
 
 // ===== ANTRENMAN KRONOMETRESİ =====
@@ -9907,10 +10140,10 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
         if (S.sayac) { try { await ctPdf({ small, st, a: rStart, b: rEnd }); } catch (e) { console.error("sayaç pdf", e); } }
         // Kitap / film
         if (S.kitap || S.film) {
-          let rpBooks = [], rpFilms = [];
+          let rpBooks = [], rpFilms = [], rpSeries = [];
           try {
-            const [bS, fS] = await Promise.all([S.kitap ? getDocs(collection(db, "users", auth.currentUser.uid, "books")) : null, S.film ? getDocs(collection(db, "users", auth.currentUser.uid, "films")) : null]);
-            if (bS) bS.forEach(d => rpBooks.push(d.data())); if (fS) fS.forEach(d => rpFilms.push(d.data()));
+            const [bS, fS, sS] = await Promise.all([S.kitap ? getDocs(collection(db, "users", auth.currentUser.uid, "books")) : null, S.film ? getDocs(collection(db, "users", auth.currentUser.uid, "films")) : null, S.film ? getDocs(collection(db, "users", auth.currentUser.uid, "series")).catch(() => null) : null]);
+            if (bS) bS.forEach(d => rpBooks.push(d.data())); if (fS) fS.forEach(d => rpFilms.push(d.data())); if (sS) sS.forEach(d => rpSeries.push(d.data()));
           } catch (e) { console.error(e); }
           const sc = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ","));
           const doneB = rpBooks.filter(b => b.status === "done" && b.endDate && inRange(b.endDate)).sort((a, b) => a.endDate.localeCompare(b.endDate));
@@ -9930,6 +10163,13 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
             const rated = watched.filter(f => f.rating > 0);
             if (rated.length > 1) r.push(st("Ortalama puan", sc(rated.reduce((a, f) => a + f.rating, 0) / rated.length) + "/10"));
             small("Filmler", K.cyan, r);
+          }
+          // Diziler: bu aralıkta izlenen bölümler
+          const srR = rpSeries.map(x => { const ws = Object.values(x.eps || {}).map(e => e && e.w).filter(w => /^\d{4}-\d{2}-\d{2}$/.test(w || "") && inRange(w)).sort(); return { x, n: ws.length, last: ws[ws.length - 1] }; }).filter(o => o.n).sort((a, b) => b.n - a.n);
+          if (S.film && srR.length) {
+            const r = srR.map(o => st(o.x.title, `${o.n} bölüm${o.x.status === "done" && o.x.endDate && inRange(o.x.endDate) ? " · bitti" : ""}`, o.x.rating ? o.x.rating + "/10" : dShort(o.last)));
+            if (srR.length > 1) r.push(st("Toplam", `${srR.reduce((a, o) => a + o.n, 0)} bölüm`));
+            small("Diziler", K.cyan, r);
           }
         }
         flushSmall();
@@ -12013,7 +12253,7 @@ if (themeToggle) {
     { name: "Altın", c1: "#FFE28A", c2: "#C9921E" },
     { name: "Elmas", c1: "#B5F0FF", c2: "#3F9CC4" }
   ];
-  const BD_CATS = [["all", "Tümü"], ["kamp", "Kamp"], ["namaz", "Namaz"], ["antrenman", "Antrenman"], ["ders", "Ders"], ["kitap", "Kitap"], ["film", "Film"], ["mac", "Halı saha"], ["saglik", "Sağlık"]];
+  const BD_CATS = [["all", "Tümü"], ["kamp", "Kamp"], ["namaz", "Namaz"], ["antrenman", "Antrenman"], ["ders", "Ders"], ["kitap", "Kitap"], ["film", "Film & dizi"], ["mac", "Halı saha"], ["saglik", "Sağlık"]];
   const BD_GLYPH = {
     kamp: '<rect x="4.5" y="6" width="15" height="13.5" rx="2"/><path d="M4.5 10h15M9 4v3.5M15 4v3.5M9.5 14.5l2 2 3.5-3.5"/>',
     namaz: '<path d="M18 14.5A7 7 0 1 1 9.5 6a5.5 5.5 0 0 0 8.5 8.5z"/>',
@@ -12112,6 +12352,10 @@ if (themeToggle) {
     // FİLM
     { id: "sinefil", cat: "film", name: "Sinefil", unit: "film", t: [5, 25, 50, 100], desc: (v) => `${v} film izle ve kaydet`,
       tl: (D) => bdCum((D.films || []).filter(f => f.date).map(f => [f.date, 1])) },
+    { id: "dizikurdu", cat: "film", name: "Dizi kurdu", unit: "bölüm", t: [10, 50, 150, 300], desc: (v) => `${v} dizi bölümü izle ve işaretle`,
+      tl: (D) => bdCum((D.series || []).flatMap(x => Object.values(x.eps || {}).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.w || "")).map(e => [e.w, 1]))) },
+    { id: "final", cat: "film", name: "Final", unit: "dizi", t: [1, 3, 10, 25], desc: (v) => `${v} diziyi sonuna kadar izle`,
+      tl: (D) => bdCum((D.series || []).filter(x => x.status === "done" && x.endDate).map(x => [x.endDate, 1])) },
     // HALI SAHA
     { id: "mac", cat: "mac", name: "Sahada", unit: "maç", t: [5, 25, 50, 100], desc: (v) => `${v} maç`, tl: (D) => bdCum(D.matches.filter(m => m.date).map(m => [m.date, 1])) },
     { id: "gol", cat: "mac", name: "Golcü", unit: "gol", t: [10, 50, 100, 250], desc: (v) => `Toplam ${v} gol`, tl: (D) => bdCum(D.matches.filter(m => m.date).map(m => [m.date, n0(m.myGoals)])) },
@@ -12139,8 +12383,8 @@ if (themeToggle) {
   async function bdFetch(fromCache) {
     const uid = auth.currentUser.uid;
     const g = (name) => fromCache ? getDocsFromCache(collection(db, "users", uid, name)) : getDocs(collection(db, "users", uid, name));
-    const [logs, hyp, cardio, meas, matches, study, books, films] = await Promise.all(["logs", "hypertrophy", "cardio", "measurements", "matches", "study", "books", "films"].map(g));
-    const D = { logs: {}, hyp: {}, cardio: {}, meas: {}, matches: [], study: {}, books: [], films: [] };
+    const [logs, hyp, cardio, meas, matches, study, books, films, series] = await Promise.all(["logs", "hypertrophy", "cardio", "measurements", "matches", "study", "books", "films", "series"].map(n => g(n).catch(() => ({ forEach() {} }))));
+    const D = { logs: {}, hyp: {}, cardio: {}, meas: {}, matches: [], study: {}, books: [], films: [], series: [] };
     logs.forEach(d => { const x = d.data(); D.logs[x.date || d.id] = x; });
     hyp.forEach(d => { D.hyp[d.id] = Array.isArray(d.data().exercises) ? d.data().exercises : []; });
     cardio.forEach(d => { D.cardio[d.id] = Array.isArray(d.data().sessions) ? d.data().sessions : []; });
@@ -12149,6 +12393,7 @@ if (themeToggle) {
     study.forEach(d => { const x = d.data(); D.study[x.date || d.id] = Array.isArray(x.sessions) ? x.sessions : []; });
     books.forEach(d => D.books.push(d.data()));
     films.forEach(d => D.films.push(d.data()));
+    series.forEach(d => D.series.push(d.data()));
     try { const ex = await getDocFast(doc(db, "users", uid, "records", "exams")); D.exams = ex.exists() && Array.isArray(ex.data().list) ? ex.data().list : []; } catch (e) { D.exams = []; }
     try { const ph = await getDocFast(doc(db, "users", uid, "records", "phase")); D.phases = ph.exists() ? (ph.data().history || []) : []; } catch (e) { D.phases = []; }
     return D;
@@ -12987,7 +13232,7 @@ if (themeToggle) {
     ["antrenman", "Antrenman", "var(--accent)"],
     ["mac", "Maç", "#FF9DB7"],
     ["kitap", "Kitap bitti", "#FFD66B"],
-    ["film", "Film", "#6FC3FF"],
+    ["film", "Film & dizi", "#6FC3FF"],
     ["sinav", "Sınav", "#FF9F5B"],
     ["namaz", "5 vakit", "#A99CFF"]
   ];
@@ -13008,6 +13253,7 @@ if (themeToggle) {
     if (D.matches.some(x => x.date === ds)) m.mac = true;
     if (D.books.some(b => b.status === "done" && b.endDate === ds)) m.kitap = true;
     if ((D.films || []).some(f => f.date === ds)) m.film = true;
+    else { if (!D.__epDays) { D.__epDays = new Set(); (D.series || []).forEach(x => Object.values(x.eps || {}).forEach(e => { if (e && e.w) D.__epDays.add(e.w); })); } if (D.__epDays.has(ds)) m.film = true; }
     if ((D.exams || []).some(x => x.date === ds)) m.sinav = true;
     const L = D.logs[ds];
     if (L && PRAYERS.every(([id]) => (L.prayerArray || []).includes(id))) m.namaz = true;
@@ -13060,7 +13306,7 @@ if (themeToggle) {
     grid.innerHTML = html;
     grid.querySelectorAll("[data-ds]").forEach(b => b.addEventListener("click", () => calGo(b.dataset.ds)));
     const parts = [`${logged} gün kayıt`];
-    const CAL_WORD = { antrenman: "antrenman", mac: "maç", kitap: "kitap", film: "film", sinav: "sınav", namaz: "tam namaz günü" };
+    const CAL_WORD = { antrenman: "antrenman", mac: "maç", kitap: "kitap", film: "izleme günü", sinav: "sınav", namaz: "tam namaz günü" };
     CAL_MARKS.forEach(([k]) => { if (tally[k]) parts.push(`${tally[k]} ${CAL_WORD[k] || k}`); });
     document.getElementById("calSummary").textContent = parts.join(" · ");
   }
@@ -13901,7 +14147,11 @@ if (themeToggle) {
       const list = all.filter(x => st(x) === s).sort((a, b) => (s === "done" ? (b.endDate || "").localeCompare(a.endDate || "") : lastW(b).localeCompare(lastW(a))) || (b.updatedAt || 0) - (a.updatedAt || 0));
       return list.length ? `<div class="bk-sec" style="margin:18px 2px 8px;">${label[s]} · ${list.length}</div>${list.map(row).join("")}` : "";
     }).join("").replace('style="margin:18px', 'style="margin:2px');
+    // Son izlediklerin (filmlerdeki gibi afiş galerisi): en son bölüm izlenen diziler
+    const recentSr = all.filter(x => lastW(x)).sort((a, b) => lastW(b).localeCompare(lastW(a))).slice(0, 12);
+    if (recentSr.length >= 3) box.innerHTML = kdFlowHTML(recentSr, true) + `<div style="height:14px;"></div>` + box.innerHTML;
     box.querySelectorAll("[data-sr]").forEach(b => b.addEventListener("click", () => srOpen(b.dataset.sr)));
+    if (recentSr.length >= 3) kdFlowBind("kdFlowSr");
   }
   document.getElementById("srAddBtn").addEventListener("click", () => srOpenForm(null));
 
@@ -14073,6 +14323,8 @@ if (themeToggle) {
   // İzledim işaretleri: w = gün ("2026-12-17"), "x" (tarihi bilinmiyor) ya da "" (geri al)
   function srMark(id, keys, w) {
     const x = SR.list[id]; if (!x || !keys.length) return Promise.resolve();
+    // Kutlama: toplam izlenen bölüm bir kilometre taşını geçtiyse (10, 50, 100, 250, 500…)
+    if (w && window.kcMilestone) { try { const tot = () => sum(Object.values(SR.list).map(s2 => Object.values(s2.eps || {}).filter(e => e && e.w).length)); const before = tot(), add = keys.filter(k => !(((x.eps || {})[k] || {}).w)).length; if (add) window.kcMilestone("eps", "sr-ep", before, before + add, (t) => `${t}. bölümün!`); } catch (e) {} }
     const eps = {}; keys.forEach(k => { eps[k] = { w }; });
     const data = { eps }, today = todayLocalStr(), st = SR_ST[x.status] ? x.status : "watching";
     let msg = "";
@@ -15049,12 +15301,12 @@ if (themeToggle) {
   }
 
   // ====== AFİŞ GALERİSİ (Filmler): son izlenenler, kaydırdıkça dönen 3B şerit ======
-  function kdFlowHTML(list) {
-    return `<div class="bk-sec">Son izlediklerin</div><div class="kd-flow" id="kdFlow">${list.map(f => `<button type="button" class="kd-po" data-film="${f.id}" aria-label="${escHTML(f.title)}">
-      <span class="bk-cover fm-poster kd-po-in">${fmPosterInner(f)}${f.rating ? `<span class="badge fm-badge">★ ${f.rating}</span>` : ""}</span></button>`).join("")}</div>`;
+  function kdFlowHTML(list, sr) {
+    return `<div class="bk-sec">Son izlediklerin</div><div class="kd-flow" id="${sr ? "kdFlowSr" : "kdFlow"}">${list.map(f => `<button type="button" class="kd-po" ${sr ? "data-sr" : "data-film"}="${f.id}" aria-label="${escHTML(f.title)}">
+      <span class="bk-cover fm-poster kd-po-in">${sr ? srPosterInner(f) : fmPosterInner(f)}${f.rating ? `<span class="badge fm-badge">★ ${f.rating}</span>` : ""}</span></button>`).join("")}</div>`;
   }
-  function kdFlowBind() {
-    const el = document.getElementById("kdFlow"); if (!el) return;
+  function kdFlowBind(id) {
+    const el = document.getElementById(id || "kdFlow"); if (!el) return;
     let raf = 0;
     const ps = [...el.querySelectorAll(".kd-po")];
     const upd = () => {
@@ -15351,7 +15603,7 @@ if (themeToggle) {
       list: [...(Y && D.read.best ? [li("Yılın kitabı", `${esc(D.read.best.title)} ★ ${bkScoreFmt(bkScore(D.read.best))}`)] : []), ...D.read.done.filter(t => !(Y && D.read.best && t === D.read.best.title)).map(t => li(esc(t), "bitirdin ✓")), ...D.read.started.filter(t => !D.read.done.includes(t)).map(t => li(esc(t), "başladın")), ...(!D.read.done.length && !D.read.started.length ? D.read.reading.slice(0, 2).map(t => li(esc(t), "okuyorsun")) : [])].slice(0, 4) });
     if (D.watch.films.length || D.watch.eps) S.push({ th: "watch", art: ART.watch(D), k: "İzleme", to: D.watch.films.length + D.watch.eps, unit: D.watch.films.length && D.watch.eps ? "film + bölüm" : D.watch.films.length ? "film" : "bölüm",
       sub: D.watch.min >= 60 ? `Yaklaşık ${wsF(D.watch.min / 60)} saat ekran başındaydın.` : "Keyifli bir hafta.",
-      list: [...(Y && D.watch.best ? [li("Yılın filmi", `${esc(D.watch.best.title)} ★ ${D.watch.best.rating}`)] : []), ...(Y ? [] : D.watch.films.slice(0, 3).map(f => li(esc(f.title), f.rating ? `★ ${f.rating}` : "film"))), ...D.watch.series.slice(0, 3).map(([t, n]) => li(esc(t), `${n} bölüm`))].slice(0, 4) });
+      list: [...(Y && D.watch.best ? [li("Yılın filmi", `${esc(D.watch.best.title)} ★ ${D.watch.best.rating}`)] : []), ...(Y && D.watch.series.length ? [li("Yılın dizisi", `${esc(D.watch.series[0][0])} · ${D.watch.series[0][1]} bölüm`)] : []), ...(Y ? [] : D.watch.films.slice(0, 3).map(f => li(esc(f.title), f.rating ? `★ ${f.rating}` : "film"))), ...D.watch.series.slice(Y ? 1 : 0, 3).map(([t, n]) => li(esc(t), `${n} bölüm`))].slice(0, 4) });
     if (D.ct.length) S.push({ th: "ct", art: ART.ct(D), k: "Sayaçlar", to: D.ct[0].t.type === "count" ? D.ct[0].tot : D.ct[0].n, unit: D.ct[0].t.type === "count" ? (D.ct[0].t.unit || "") + " " + esc(D.ct[0].t.name.toLocaleLowerCase("tr-TR")) : `kez ${esc(D.ct[0].t.name.toLocaleLowerCase("tr-TR"))}`, sub: "",
       list: D.ct.map(o => li(esc(o.t.name), o.t.type === "count" ? `${wsF(o.tot, o.tot % 1 ? 1 : 0)}${o.t.unit ? " " + esc(o.t.unit) : ""}` : `${o.n} gün${o.t.tag && o.tg ? ` · ${esc(o.t.tag)} ${o.tg}` : ""}`)).slice(0, 4) });
     const tiles = [D.train.n ? [D.train.n, "antrenman"] : null, D.prs.length ? [D.prs.length, Y ? "gelişen hareket" : "rekor"] : null, Y && D.read.done.length ? [D.read.done.length, "kitap"] : null, D.read.pages ? [wsF(D.read.pages), "sayfa"] : null,
@@ -15693,7 +15945,8 @@ if (themeToggle) {
   const PR = { kind: null, opt: {} };
   const PR_DEF = {
     books: { which: "all", cover: true, note: true, photos: false, words: true },
-    films: { which: "all", sort: "date", cover: true, info: true, note: true, photos: false }
+    films: { which: "all", sort: "date", cover: true, info: true, note: true, photos: false },
+    series: { which: "all", sort: "date", cover: true, info: true, note: true, eps: true, photos: false }
   };
   const prLoadOpt = (k) => { let o = { ...PR_DEF[k] }; try { Object.assign(o, JSON.parse(localStorage.getItem("prOpt_" + k) || "{}")); } catch (e) {} return o; };
   const prSaveOpt = () => { try { localStorage.setItem("prOpt_" + PR.kind, JSON.stringify(PR.opt)); } catch (e) {} };
@@ -15703,8 +15956,14 @@ if (themeToggle) {
   function prOpen(kind) {
     PR.kind = kind; PR.opt = prLoadOpt(kind);
     const isB = kind === "books";
-    document.getElementById("prTitle").textContent = isB ? "Kitaplarım PDF" : "Filmlerim PDF";
-    document.getElementById("prBody").innerHTML = isB ? `
+    document.getElementById("prTitle").textContent = isB ? "Kitaplarım PDF" : kind === "series" ? "Dizilerim PDF" : "Filmlerim PDF";
+    document.getElementById("prBody").innerHTML = kind === "series" ? `
+      <div class="pr-lab">Hangi diziler</div>
+      ${prSeg("which", [["all", "Hepsi"], ["done", "Bitirdiklerim"], ["year", "Bu yıl izlediklerim"]])}
+      <div class="pr-lab">Sıralama</div>
+      ${prSeg("sort", [["date", "Son izlediğim"], ["rating", "Puan"]])}
+      <div class="pr-lab">Neler olsun</div>
+      <div class="pr-chks">${prChk("cover", "Afişler")}${prChk("info", "Dizi bilgileri (senarist, tür, konu)")}${prChk("note", "Notlarım ve bölüm notları")}${prChk("eps", "Bölüm puanlarım")}${prChk("photos", "Diziden kareler")}</div>` : isB ? `
       <div class="pr-lab">Hangi kitaplar</div>
       ${prSeg("which", [["all", "Hepsi"], ["done", "Bitirdiklerim"], ["year", "Bu yıl"]])}
       <div class="pr-lab">Neler olsun</div>
@@ -15732,9 +15991,18 @@ if (themeToggle) {
   document.getElementById("prModal").addEventListener("click", (e) => { if (e.target.id === "prModal") prClose(); });
   document.getElementById("bkPdfBtn").addEventListener("click", () => prOpen("books"));
   document.getElementById("fmPdfBtn").addEventListener("click", () => prOpen("films"));
+  document.getElementById("srPdfBtn").addEventListener("click", () => prOpen("series"));
 
+  // Dizinin en son izlenen bölüm tarihi
+  const srLastW = (x) => Object.values(x.eps || {}).map(e => srIsDate(e && e.w) ? e.w : "").sort().pop() || "";
   function prItems() {
     const yr = String(new Date().getFullYear());
+    if (PR.kind === "series") {
+      let all = Object.values(SR.list);
+      if (PR.opt.which === "done") all = all.filter(x => x.status === "done");
+      if (PR.opt.which === "year") all = all.filter(x => Object.values(x.eps || {}).some(e => e && String(e.w || "").startsWith(yr)) || (x.endDate || "").startsWith(yr));
+      return all;
+    }
     if (PR.kind === "books") {
       let all = Object.values(BK.books);
       if (PR.opt.which === "done") all = all.filter(b => b.status === "done");
@@ -15750,7 +16018,8 @@ if (themeToggle) {
     const n = prItems().length;
     const btn = document.getElementById("prGo");
     btn.disabled = !n;
-    btn.textContent = n ? `PDF oluştur · ${n} ${PR.kind === "books" ? "kitap" : "film"}` : (PR.kind === "books" ? "Bu seçimde kitap yok" : "Bu seçimde film yok");
+    const w = PR.kind === "books" ? "kitap" : PR.kind === "series" ? "dizi" : "film";
+    btn.textContent = n ? `PDF oluştur · ${n} ${w}` : `Bu seçimde ${w} yok`;
   }
 
   const prE = (t) => escHTML(String(t == null ? "" : t));
@@ -15837,8 +16106,49 @@ if (themeToggle) {
     };
   }
 
+  function prSeriesHTML() {
+    const o = PR.opt, list = prItems(), yr = String(new Date().getFullYear());
+    const rated = list.filter(x => x.rating > 0);
+    const avg = rated.length ? (sum(rated.map(x => x.rating)) / rated.length).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) : "—";
+    const epsAll = sum(list.map(x => srProg(x).n));
+    const card = (x) => {
+      const p = srProg(x), poster = srPosterSrc(x), fr = o.photos ? (x.frames || []) : [];
+      const st = { watching: "İzliyorum", waiting: "Yeni sezonu bekliyorum", done: "Bitti", dropped: "Yarıda bıraktım" }[x.status] || "İzliyorum";
+      const meta = [st, p.total ? `${p.n}/${p.total} bölüm` : (p.n ? `${p.n} bölüm` : ""), p.last && x.status !== "done" ? `son: S${p.last.s} · B${p.last.e}` : "",
+        x.startDate ? (x.endDate ? `${prDate(x.startDate)} – ${prDate(x.endDate)}` : `${prDate(x.startDate)} tarihinde başladım`) : ""].filter(Boolean);
+      // Puan verdiğim ya da not yazdığım bölümler
+      const eps = srEpList(x).map(ep => ({ ep, v: (x.eps || {})[ep.k] || {} })).filter(o2 => (o.eps && o2.v.r) || (o.note && o2.v.n));
+      return `<article class="pp-item${o.cover ? "" : " nocover"}${fr.length ? " has-photos" : ""}">
+        ${o.cover ? `<div class="pp-cover film">${poster ? `<img src="${prE(poster)}" alt="">` : `<span>${prE(x.title)}</span>`}</div>` : ""}
+        <div class="pp-main">
+          <div class="pp-titlerow"><h3>${prE(x.title)}</h3>${x.rating ? `<span class="pp-rate">★ ${x.rating}<small>/10</small></span>` : ""}</div>
+          ${x.year ? `<div class="pp-sub">${prE(x.year)}${x.totalSeasons ? ` · ${prE(x.totalSeasons)} sezon` : ""}</div>` : ""}
+          <div class="pp-meta">${meta.map(prE).join(" · ")}</div>
+          ${o.info && (x.writer || x.genre) ? `<div class="pp-meta">${[x.writer ? "Senarist: " + x.writer : "", x.genre, x.imdbRating ? "IMDb " + x.imdbRating : ""].filter(Boolean).map(prE).join(" · ")}</div>` : ""}
+          ${o.info && x.plot ? `<div class="pp-plot">${prE(x.plot)}</div>` : ""}
+          ${o.note && x.note ? `<div class="pp-note"><p>${prNote(x.note)}</p></div>` : ""}
+          ${eps.length ? `<div class="pp-note pp-fnotes">${eps.map(({ ep, v }) => `<p><b class="pp-ft">S${ep.s} · B${ep.e}</b> ${ep.t ? `${prE(ep.t)} ` : ""}${o.eps && v.r ? `<b>★ ${prE(v.r)}</b> ` : ""}${o.note && v.n ? `— ${prNote(v.n)}` : ""}</p>`).join("")}</div>` : ""}
+        </div>
+        ${fr.length ? `<div class="pp-photos film">${fr.map(f => `<figure><img src="${prE(f.url)}" alt="">${f.time || f.caption ? `<figcaption>${f.time ? `<b>${prE(f.time)}</b> ` : ""}${prE(f.caption || "")}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
+      </article>`;
+    };
+    let body = "";
+    if (o.sort === "rating") {
+      const arr = list.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0) || srLastW(b).localeCompare(srLastW(a)));
+      body = `<h2 class="pp-sec">Puana göre <span>${arr.length}</span></h2>${arr.map(card).join("")}`;
+    } else {
+      const order = ["watching", "waiting", "done", "dropped"], lab = { watching: "İzliyorum", waiting: "Yeni sezon bekleniyor", done: "Bitirdiklerim", dropped: "Yarıda bıraktıklarım" };
+      body = order.map(stt => { const arr = list.filter(x => (lab[x.status] ? x.status : "watching") === stt).sort((a, b) => srLastW(b).localeCompare(srLastW(a))); return arr.length ? `<h2 class="pp-sec">${lab[stt]} <span>${arr.length}</span></h2>${arr.map(card).join("")}` : ""; }).join("");
+    }
+    return {
+      title: "Dizilerim", count: `${list.length} dizi`,
+      stats: [[list.length, "dizi"], [list.filter(x => x.status === "done").length, "bitti"], [epsAll || "—", "izlenen bölüm"], [avg, "ortalama puan"]],
+      body
+    };
+  }
+
   async function prBuild() {
-    const d = PR.kind === "books" ? prBooksHTML() : prFilmsHTML();
+    const d = PR.kind === "books" ? prBooksHTML() : PR.kind === "series" ? prSeriesHTML() : prFilmsHTML();
     const today = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
     const root = document.getElementById("printRoot");
     root.innerHTML = `<div class="pp">
@@ -15866,7 +16176,7 @@ if (themeToggle) {
       if (missing) showAppToast(`${missing} fotoğraf yüklenemedi (internet?)`);
       prClose();
       const prevTitle = document.title;
-      document.title = PR.kind === "books" ? "Kitaplarim" : "Filmlerim"; // kaydedilen PDF'in adı
+      document.title = PR.kind === "books" ? "Kitaplarim" : PR.kind === "series" ? "Dizilerim" : "Filmlerim"; // kaydedilen PDF'in adı
       const done = () => { window.removeEventListener("afterprint", done); setTimeout(() => { document.title = prevTitle; }, 1500); };
       window.addEventListener("afterprint", done);
       setTimeout(() => { window.print(); }, 80);
@@ -17123,7 +17433,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   async function clReport(S, detail) {
     const uid = auth.currentUser.uid;
     const g = (c) => getDocs(collection(db, "users", uid, c)).catch(() => null);
-    const [logS, hypS, carS, matS, stuS, bkS, fmS, frS, cfS, msS] = await Promise.all(["logs", "hypertrophy", "cardio", "matches", "study", "books", "films", "fruits", "coffee", "measurements"].map(g));
+    const [logS, hypS, carS, matS, stuS, bkS, fmS, frS, cfS, msS, srS] = await Promise.all(["logs", "hypertrophy", "cardio", "matches", "study", "books", "films", "fruits", "coffee", "measurements", "series"].map(g));
     const one = (id) => getDocFast(doc(db, "users", uid, "records", id)).then(s => s.exists() ? s.data() : null).catch(() => null);
     const [phase, profile, supRec] = await Promise.all(["phase", "profile", "supplementsList"].map(one));
     const map = (snap) => { const o = {}; if (snap) snap.forEach(d => { o[d.id] = d.data(); }); return o; };
@@ -17327,6 +17637,15 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     if (S.film && fmS) {
       const fs = []; fmS.forEach(d => { const f = d.data(); if (f.date && inR(f.date)) fs.push(f); });
       if (fs.length) { P(`## Filmler`); fs.sort((a, b) => a.date.localeCompare(b.date)).forEach(f => P(`- ${f.date}: ${f.title}${f.year ? " (" + f.year + ")" : ""}${f.rating ? `, puanım ${f.rating}/10` : ""}${f.oneLine ? ` · tek cümleyle: "${f.oneLine}"` : ""}`)); P(); }
+    }
+    if (S.film && srS) {
+      const rs = []; srS.forEach(d => { const x = d.data(); const ws = Object.values(x.eps || {}).map(e => e && e.w).filter(w => /^\d{4}-\d{2}-\d{2}$/.test(w || "") && inR(w)).sort(); if (ws.length) rs.push({ x, ws }); });
+      if (rs.length) {
+        P(`## Diziler`);
+        const stl = { watching: "izliyorum", waiting: "yeni sezonu bekliyorum", done: "bitirdim", dropped: "yarıda bıraktım" };
+        rs.sort((a, b) => b.ws.length - a.ws.length).forEach(({ x, ws }) => P(`- ${x.title}${x.year ? " (" + x.year + ")" : ""}: bu aralıkta ${ws.length} bölüm izledim (${ws[0]}${ws.length > 1 ? " – " + ws[ws.length - 1] : ""}), durum: ${stl[x.status] || "izliyorum"}${x.rating ? `, puanım ${x.rating}/10` : ""}`));
+        P();
+      }
     }
     if (S.sayac) await ctClReport(P, start, end);
     await k14ClCoach(P);
