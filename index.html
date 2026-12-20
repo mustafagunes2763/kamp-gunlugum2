@@ -1621,7 +1621,27 @@ html{ color-scheme: dark; }
 /* Maç penceresi */
 .mt-sheet{ max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:12px; }
 .mt-sheet .bk-pg-head{ margin-bottom:0; }
-.mt-when{ display:grid; grid-template-columns:1.5fr 1fr; gap:8px; }
+.mt-when{ display:grid; grid-template-columns:1fr; gap:8px; }
+.mt-range{ display:grid; grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) auto; align-items:center; gap:6px; padding:4px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); }
+.mt-tc{ position:relative; display:flex; flex-direction:column; justify-content:center; gap:1px; height:46px; padding:0 11px; border-radius:10px; min-width:0; cursor:pointer; transition:background .15s; }
+.mt-tc:active{ background:rgba(255,255,255,.05); }
+.mt-tc small{ font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; }
+.mt-tc span{ font:700 17px var(--font-mono, ui-monospace, monospace); color:var(--ink); line-height:1.15; white-space:nowrap; }
+.mt-tc span.ph{ font:500 14px var(--font-body, inherit); color:var(--ink-faint); }
+.mt-tc input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; padding:0; margin:0; cursor:pointer; color-scheme:dark; }
+.mt-tc input:disabled{ cursor:not-allowed; }
+.mt-tc:has(input:disabled){ opacity:.45; }
+.mt-arr{ width:18px; height:18px; color:var(--ink-faint); justify-self:center; }
+.mt-dur{ margin-right:6px; padding:5px 9px; border-radius:999px; font:700 12px var(--font-display); white-space:nowrap; color:#3DDC97; background:rgba(61,220,151,.12); border:1px solid rgba(61,220,151,.3); }
+.mt-dur.long{ color:#FFD66B; background:rgba(255,214,107,.12); border-color:rgba(255,214,107,.35); }
+.mt-dur.err{ color:#FF9DB7; background:rgba(255,143,163,.1); border-color:rgba(255,143,163,.4); }
+.mt-quick{ display:flex; gap:6px; flex-wrap:wrap; margin-top:-2px; }
+.mt-quick[hidden], .mt-dur[hidden]{ display:none; }
+.mt-quick button{ height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--ink-dim); font:600 12px var(--font-display); cursor:pointer; }
+.mt-quick button[aria-pressed="true"]{ color:var(--ink); background:rgba(61,220,151,.12); border-color:rgba(61,220,151,.45); }
+.mt-quick button.x{ margin-left:auto; border-style:dashed; }
+.mh-meta .dur{ font-style:normal; color:var(--ink-dim); }
+.mh-meta .dur.long{ color:#FFD66B; }
 .mt-chip{ position:relative; display:flex; align-items:center; gap:8px; height:44px; padding:0 12px; border-radius:13px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); font-size:13.5px; font-weight:600; min-width:0; cursor:pointer; }
 .mt-chip svg{ width:17px; height:17px; flex:none; color:var(--ink-dim); }
 .mt-chip span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -4569,7 +4589,15 @@ html{ color-scheme: dark; }
       <div class="bk-pg-head"><div><span class="bk-pg-eye">Halı saha</span><b id="mtPopTitle">Maç ekle</b></div><button type="button" class="drawer-close" id="mtPopClose" aria-label="Kapat">✕</button></div>
       <div class="mt-when">
         <label class="mt-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="matchDateTxt">Bugün</span><input type="date" id="matchDate" aria-label="Tarih"></label>
-        <label class="mt-chip t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="matchTimeTxt">Saat</span><input type="time" id="matchTime" aria-label="Saat"></label>
+      </div>
+      <div class="mt-range" id="mtRange">
+        <label class="mt-tc"><small>Başlama</small><span id="matchTimeTxt" class="ph">Saat</span><input type="time" id="matchTime" aria-label="Başlama saati"></label>
+        <svg class="mt-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <label class="mt-tc e"><small>Bitiş</small><span id="matchEndTxt" class="ph">—</span><input type="time" id="matchTimeEnd" aria-label="Bitiş saati"></label>
+        <span class="mt-dur" id="mtDur" aria-live="polite" hidden></span>
+      </div>
+      <div class="mt-quick" id="mtQuick" hidden>
+        <button type="button" data-dur="60">60 dk</button><button type="button" data-dur="90">90 dk</button><button type="button" data-dur="120">120 dk</button><button type="button" class="x" data-dur="0">Bitiş yok</button>
       </div>
       <div class="bk-seg mt-played" id="matchPlayedSeg" role="group" aria-label="Bu maçta oynadın mı?">
         <button type="button" data-played="1" aria-pressed="true">Ben de oynadım</button>
@@ -7051,6 +7079,19 @@ saveBtn.addEventListener("click", async () => {
   const mtRes = (m) => { const a = mtN(m.scoreUs), b = mtN(m.scoreRival); return a > b ? "G" : a < b ? "M" : "B"; };
   const mtSort = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.time || "").localeCompare(a.time || "") || (b.loggedAt || 0) - (a.loggedAt || 0);
   const mt$ = (id) => document.getElementById(id);
+  // Süre: başlama → bitiş (gece yarısını geçerse ertesi güne sayılır)
+  const mtMin = (t) => /^\d{1,2}:\d{2}$/.test(t || "") ? (+t.split(":")[0]) * 60 + (+t.split(":")[1]) : null;
+  const mtDurOf = (a, b) => { const x = mtMin(a), y = mtMin(b); if (x == null || y == null) return null; const d = y - x; return d > 0 ? d : d + 1440; };
+  const mtAddMin = (t, d) => { const x = mtMin(t); if (x == null) return ""; const v = ((x + d) % 1440 + 1440) % 1440; return String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); };
+  const MT_MAXDUR = 300; // 5 saatten uzunsa büyük ihtimalle bitiş yanlış girildi
+  window.kdMDur = (m) => { const d = m ? mtDurOf(m.time, m.timeEnd) : null; return d && d <= MT_MAXDUR ? d : null; };
+  window.kdMRange = (m) => m && m.time ? m.time + (window.kdMDur(m) ? "–" + m.timeEnd : "") : "";
+  // Her zamanki maç süren: kayıtlı sürelerin en sık olanı
+  function mtUsual(L) {
+    const c = {}; (L || MT.list).forEach(m => { const d = window.kdMDur(m); if (d) c[d] = (c[d] || 0) + 1; });
+    let best = null; Object.keys(c).forEach(k => { if (best == null || c[k] > c[best] || (c[k] === c[best] && +k < +best)) best = k; });
+    return best == null ? null : +best;
+  }
   const MT_BALL = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2l3.8 2.8-1.45 4.45h-4.7L8.2 10z" fill="currentColor"/><path d="M12 7.2V2.6M15.8 10l4.4-1.5M14.35 14.45l2.7 3.8M9.65 14.45l-2.7 3.8M8.2 10L3.8 8.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>`;
   const MT_AST = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-7 8-10 14-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3.5L18.5 7 14 10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -7065,10 +7106,35 @@ saveBtn.addEventListener("click", async () => {
   }
   function mtWhen() {
     const dt = mt$("matchDateTxt"), tt = mt$("matchTimeTxt"), tv = mt$("matchTime").value;
+    const et = mt$("matchEndTxt"), endIn = mt$("matchTimeEnd"), ev = tv ? endIn.value : "";
     dt.textContent = mtDateTxt(mt$("matchDate").value);
     tt.textContent = tv || "Saat"; tt.classList.toggle("ph", !tv);
+    endIn.disabled = !tv;
+    et.textContent = ev || (tv ? "Ekle" : "—"); et.classList.toggle("ph", !ev);
+    const d = tv && ev ? mtDurOf(tv, ev) : null, bad = d != null && d > MT_MAXDUR, us = mtUsual();
+    const pill = mt$("mtDur");
+    pill.hidden = d == null;
+    pill.className = "mt-dur" + (bad ? " err" : (us && d >= us + 10 ? " long" : ""));
+    pill.textContent = bad ? "kontrol et" : d != null ? `${d} dk` : "";
+    pill.title = !bad && us && d >= us + 10 ? `her zamankinden ${d - us} dk uzun` : "";
+    mt$("mtQuick").hidden = !tv;
+    mt$("mtQuick").querySelectorAll("[data-dur]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dur ? d === +b.dataset.dur : !ev)));
   }
-  ["matchDate", "matchTime"].forEach(id => {
+  // Başlama saati değişince süre korunur, bitiş birlikte kayar
+  mt$("matchTime").addEventListener("focus", () => { MT.prevStart = mt$("matchTime").value; });
+  mt$("matchTime").addEventListener("input", () => {
+    const st = mt$("matchTime").value, endIn = mt$("matchTimeEnd");
+    if (!st) endIn.value = "";
+    else if (endIn.value && MT.prevStart) { const d = mtDurOf(MT.prevStart, endIn.value); if (d && d <= MT_MAXDUR) endIn.value = mtAddMin(st, d); }
+    MT.prevStart = st;
+  });
+  mt$("mtQuick").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dur]"); if (!b) return;
+    const st = mt$("matchTime").value; if (!st) return;
+    mt$("matchTimeEnd").value = +b.dataset.dur ? mtAddMin(st, +b.dataset.dur) : "";
+    mt$("mtMsg").textContent = ""; mtWhen();
+  });
+  ["matchDate", "matchTime", "matchTimeEnd"].forEach(id => {
     const el = mt$(id);
     el.addEventListener("input", mtWhen); el.addEventListener("change", mtWhen);
     // Masaüstünde görünmez kutuya tıklayınca seçici açılsın (telefonda zaten kendisi açar)
@@ -7088,6 +7154,9 @@ saveBtn.addEventListener("click", async () => {
     mt$("mtPopTitle").textContent = m ? "Maçı düzenle" : "Maç ekle";
     mt$("matchDate").value = m ? (m.date || "") : todayLocalStr();
     mt$("matchTime").value = m ? (m.time || "") : ((last && last.time) || "");
+    { const st = mt$("matchTime").value, us = mtUsual();
+      mt$("matchTimeEnd").value = m ? (m.time ? (m.timeEnd || "") : "") : (st && us ? mtAddMin(st, us) : ""); }
+    MT.prevStart = mt$("matchTime").value;
     mt$("matchTeamUs").value = nm(m ? m.teamUs : last && last.teamUs);
     mt$("matchTeamRival").value = nm(m ? m.teamRival : last && last.teamRival);
     mt$("matchScoreUs").value = m ? mtN(m.scoreUs) : "";
@@ -7132,13 +7201,15 @@ saveBtn.addEventListener("click", async () => {
     board.classList.remove("err");
     if (!dateStr) { msg.textContent = "Kanka önce bir tarih seçmelisin."; return; }
     if (su === "" || sr === "") { msg.textContent = "Skoru girmeyi unuttun kanka."; void board.offsetWidth; board.classList.add("err"); return; }
+    const tStart = mt$("matchTime").value || "", tEnd = tStart ? (mt$("matchTimeEnd").value || "") : "";
+    if (tEnd && mtDurOf(tStart, tEnd) > MT_MAXDUR) { msg.textContent = `Bitiş saati başlamadan önce görünüyor (${tStart} → ${tEnd}). Bir kontrol et kanka.`; return; }
     msg.textContent = "";
     const played = mt$("mtMine").hidden === false;
     const old = MT.edit ? MT.list.find(x => x._id === MT.edit) : null;
     const id = old ? old._id : "match_" + Date.now();
     const entry = {
       played, id, date: dateStr,
-      time: mt$("matchTime").value || "",
+      time: tStart, timeEnd: tEnd,
       teamUs: mt$("matchTeamUs").value.trim() || "Biz",
       teamRival: mt$("matchTeamRival").value.trim() || "Rakip",
       scoreUs: Math.max(0, mtN(su)), scoreRival: Math.max(0, mtN(sr)),
@@ -7211,6 +7282,7 @@ saveBtn.addEventListener("click", async () => {
       g.items.push(m);
     });
     let i = 0, html = "";
+    const us = mtUsual(L);
     groups.forEach(g => {
       const [y, mo] = g.k.split("-").map(Number);
       const title = y && mo ? new Date(y, mo - 1, 1).toLocaleDateString("tr-TR", { month: "long", year: "numeric" }).toLocaleUpperCase("tr-TR") : "TARİHSİZ";
@@ -7224,12 +7296,12 @@ saveBtn.addEventListener("click", async () => {
         const when = yy && mm && dd ? new Date(yy, mm - 1, dd).toLocaleDateString("tr-TR", { day: "numeric", month: "short", weekday: "long" }) : "";
         const chips = absent ? `<span class="mh-chip no">oynamadım</span>`
           : (g2 ? `<span class="mh-chip g${g2 >= 3 ? " hat" : ""}" title="${g2} gol">${MT_BALL}${g2}</span>` : "") + (a ? `<span class="mh-chip a" title="${a} asist">${MT_AST}${a}</span>` : "");
-        const id = escHTML(m._id);
-        html += `<button type="button" class="mh-card ${r}${absent ? " absent" : ""}" data-mid="${id}" style="--i:${Math.min(i++, 10)}" aria-label="${escHTML(`${m.teamUs || "Biz"} ${su} – ${sr} ${m.teamRival || "Rakip"}, ${when}. Düzenlemek için dokun`)}">
+        const id = escHTML(m._id), dur = window.kdMDur(m);
+        html += `<button type="button" class="mh-card ${r}${absent ? " absent" : ""}" data-mid="${id}" style="--i:${Math.min(i++, 10)}" aria-label="${escHTML(`${m.teamUs || "Biz"} ${su} – ${sr} ${m.teamRival || "Rakip"}, ${when}${dur ? `, ${dur} dakika` : ""}. Düzenlemek için dokun`)}">
             <span class="mh-tn">${escHTML(m.teamUs || "Biz")}</span>
             <span class="mh-sc"><b class="${su < sr ? "lo" : ""}">${su}</b><i>–</i><b class="${sr < su ? "lo" : ""}">${sr}</b></span>
             <span class="mh-tn r">${escHTML(m.teamRival || "Rakip")}</span>
-            <span class="mh-meta"><span>${when}${m.time ? " · " + escHTML(m.time) : ""}</span><span class="mh-chips">${chips}</span></span>
+            <span class="mh-meta"><span>${when}${m.time ? " · " + escHTML(window.kdMRange(m)) : ""}${dur ? ` · <em class="dur${us && dur >= us + 10 ? " long" : ""}">${dur} dk</em>` : ""}</span><span class="mh-chips">${chips}</span></span>
           </button>`;
       });
       html += `</section>`;
@@ -7290,6 +7362,13 @@ saveBtn.addEventListener("click", async () => {
     const withG = M.filter(x => x.g > 0), noG = M.filter(x => x.g === 0);
     const pct = (L) => Math.round(L.filter(x => x.r === "G").length / L.length * 100);
     if (withG.length >= 3 && noG.length >= 3) rows.push(["Gol attığında / atmadığında", `%${pct(withG)} / %${pct(noG)} galibiyet`]);
+    const DM = M.map(x => ({ x, d: window.kdMDur(x.m) })).filter(o => o.d);
+    if (DM.length) {
+      const tot = sum(DM.map(o => o.d)), h = Math.floor(tot / 60), mi = tot % 60;
+      rows.push(["Sahada geçen süre", `${h ? h + " sa" : ""}${h && mi ? " " : ""}${mi || !h ? mi + " dk" : ""} · ${DM.length} maç${DM.length < M.length ? " (süresi girilen)" : ""}`]);
+      const lg = DM.reduce((b, o) => o.d > b.d || (o.d === b.d && o.x.m.date > b.x.m.date) ? o : b, DM[0]);
+      if (DM.length >= 2 && DM.some(o => o.d !== lg.d)) rows.push(["En uzun maç", `${lg.d} dk · ${dd(lg.x.m.date)} (${lg.x.su}–${lg.x.sr})`]);
+    }
     const tg = sum(M.map(x => x.su)); if (tg) rows.push(["Takım golündeki payın", `%${Math.round(sum(M.map(x => x.g + x.a)) / tg * 100)} (gol + asist)`]);
     document.getElementById("mfRec").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
   }
@@ -10207,7 +10286,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
           }
           if (S.ders && studyDays.length) card("Ders dökümü", K.purple, studyDays.map(d => { const subj = {}; d.sessions.forEach(x => { const k = (x.subject || "Ders").trim(); subj[k] = (subj[k] || 0) + (parseFloat(x.minutes) || 0); }); return st(dShort(d.date), pdfMin(d.total), Object.keys(subj).join(", ")); }));
           if (S.namaz && nmRows.length) { const nmN = { sabah: "Sabah", ogle: "Öğle", ikindi: "İkindi", aksam: "Akşam", yatsi: "Yatsı" }; card("Namaz dökümü", K.green, nmRows.map(r => st(dShort(r.date), `${r.prayerArray.length}/5`, r.prayerArray.map(k => nmN[k] || k).join(", ")))); }
-          if (S.mac && matchList.length) card("Maç dökümü", K.cyan, matchList.map(m => { const su = parseInt(m.scoreUs) || 0, sr = parseInt(m.scoreRival) || 0; return st(`${dShort(m.date)}${m.time ? " " + m.time : ""} · ${m.teamUs || "Biz"} – ${m.teamRival || "Rakip"}`, `${su} – ${sr} ${su > sr ? "G" : su < sr ? "M" : "B"}`, `${parseInt(m.myGoals) || 0} gol · ${parseInt(m.myAssists) || 0} asist`); }));
+          if (S.mac && matchList.length) card("Maç dökümü", K.cyan, matchList.map(m => { const su = parseInt(m.scoreUs) || 0, sr = parseInt(m.scoreRival) || 0; return st(`${dShort(m.date)}${m.time ? " " + (window.kdMRange ? window.kdMRange(m) : m.time) : ""} · ${m.teamUs || "Biz"} – ${m.teamRival || "Rakip"}`, `${su} – ${sr} ${su > sr ? "G" : su < sr ? "M" : "B"}`, `${parseInt(m.myGoals) || 0} gol · ${parseInt(m.myAssists) || 0} asist`); }));
         }
 
         // ---------- ALT BİLGİ (her sayfa) ----------
@@ -17307,9 +17386,11 @@ if (themeToggle) {
         });
       });
     });
-    // Halı saha: ~60 dk maç bacağa yük
-    if (mat) mat.forEach(d => { const x = d.data(); if (x.played === false || !x.date || x.date < from10) return; const t = at(x.date, x.time);
-      [["quad", 4], ["hams", 4], ["kalca", 3], ["baldir", 4], ["adduktor", 3], ["abduktor", 2]].forEach(([m, n]) => hit(m, 13 * n * 0.8, t)); });
+    // Halı saha: bacağa yük; süre girildiyse ona göre (60 dk = 1), yoksa ~60 dk sayılır. Toparlanma maç bitince başlar.
+    if (mat) mat.forEach(d => { const x = d.data(); if (x.played === false || !x.date || x.date < from10) return;
+      const dur = window.kdMDur ? window.kdMDur(x) : null, k = dur ? Math.min(2, Math.max(0.5, dur / 60)) : 1;
+      const t = at(x.date, x.time) + (x.time && dur ? dur * 60000 : 0);
+      [["quad", 4], ["hams", 4], ["kalca", 3], ["baldir", 4], ["adduktor", 3], ["abduktor", 2]].forEach(([m, n]) => hit(m, 13 * n * 0.8 * k, t)); });
     // Kardiyo: 30 dk eğimli yürüyüş ≈ hafif bacak yükü
     if (car) car.forEach(d => { if (d.id < from10) return; (d.data().sessions || []).forEach(s => { const k = Math.min(3, (parseFloat(s.duration) || 30) / 30); const t = s.loggedAt || at(d.id);
       [["quad", 1], ["baldir", 1.5], ["kalca", (parseFloat(s.incline) || 0) > 4 ? 1.5 : 0.8]].forEach(([m, n]) => hit(m, 13 * n * 0.6 * k, t)); }); });
@@ -17610,7 +17691,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       if (ms.length) {
         ms.sort((a, b) => a.date.localeCompare(b.date));
         P(`## Halı saha (${ms.length} maç; yaklaşık 60 dk, bacak için yük)`);
-        ms.forEach(m => P(`- ${m.date}${m.time ? " " + m.time : ""}: ${m.scoreUs}-${m.scoreRival}${m.played === false ? " · ben oynamadım" : ` · ${m.myGoals || 0} gol, ${m.myAssists || 0} asist`}`));
+        ms.forEach(m => P(`- ${m.date}${m.time ? " " + (window.kdMRange ? window.kdMRange(m) : m.time) : ""}${window.kdMDur && window.kdMDur(m) ? ` (${window.kdMDur(m)} dk)` : ""}: ${m.scoreUs}-${m.scoreRival}${m.played === false ? " · ben oynamadım" : ` · ${m.myGoals || 0} gol, ${m.myAssists || 0} asist`}`));
         P();
       }
     }
