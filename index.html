@@ -1080,6 +1080,153 @@ html{ color-scheme: dark; }
 .fr-kcal{ margin-top:6px; }
 .fr-kcal:empty{ display:none; }
 .fr-week-hint{ font-size:12px; color: var(--ink-dim); margin:8px 0 0; }
+/* --- MEZURA --- */
+.mz-hero{ position:relative; overflow:hidden; border-radius:24px; padding:16px; background:radial-gradient(120% 90% at 0% 0%, rgba(140,124,255,.22), transparent 60%), radial-gradient(90% 80% at 100% 100%, rgba(255,122,156,.12), transparent 60%), var(--panel); border:1px solid rgba(140,124,255,.28); }
+.mz-top{ display:grid; grid-template-columns:132px minmax(0,1fr); gap:14px; align-items:center; }
+.mz-torso{ width:132px; height:158px; display:block; overflow:visible; }
+.mz-torso path{ transition:d .7s cubic-bezier(.2,.8,.2,1); }
+.mz-torso .cur{ fill:url(#mzGrad); stroke:#B4A9FF; stroke-width:1.6; }
+.mz-torso .gh{ fill:none; stroke:rgba(255,255,255,.4); stroke-width:1.2; stroke-dasharray:3 3; }
+.mz-torso .ln{ stroke:rgba(255,255,255,.55); stroke-width:1; stroke-dasharray:2 3; }
+.mz-torso text{ font:700 10px var(--font-mono); fill:#fff; text-anchor:middle; paint-order:stroke; stroke:rgba(30,22,70,.7); stroke-width:3px; }
+.mz-torso.na{ opacity:.35; }
+.mz-k{ font-family:var(--font-mono); font-size:10px; letter-spacing:.6px; text-transform:uppercase; color:var(--ink-faint); }
+.mz-r{ display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+.mz-r b{ font:800 40px/1 var(--font-mono); letter-spacing:-1.5px; color:#E4DEFF; }
+.mz-r em{ font-style:normal; font-size:12px; font-weight:700; }
+.mz-tier{ font-size:13.5px; font-weight:700; color:#C2B8FF; margin-top:4px; }
+.mz-gauge{ position:relative; height:8px; border-radius:99px; background:rgba(255,255,255,.08); margin:12px 0 6px; }
+.mz-gauge > i{ position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg, #5A4BD6, #8C7CFF, #FF7A9C); transition:width .7s cubic-bezier(.2,.8,.2,1); }
+.mz-gauge > u{ position:absolute; top:-4px; width:2px; height:16px; margin-left:-1px; background:#FFD66B; border-radius:2px; }
+.mz-gauge > s{ position:absolute; top:-3px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(140,124,255,.5); transition:left .7s cubic-bezier(.2,.8,.2,1); }
+.mz-gl{ display:flex; justify-content:space-between; font:600 10px var(--font-mono); color:var(--ink-faint); }
+.mz-gl span:last-child{ color:#FFD66B; }
+.mz-sub{ font-size:12px; color:var(--ink-dim); margin-top:8px; line-height:1.45; }
+.mz-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.08); font-size:12.5px; color:var(--ink-dim); }
+.mz-foot b{ color:var(--ink); font-weight:700; }
+.mz-due{ padding:5px 10px; border-radius:999px; font:700 11.5px var(--font-display); white-space:nowrap; color:var(--ink-dim); background:rgba(255,255,255,.06); }
+.mz-due.now{ color:#0A0C14; background:#C2B8FF; }
+.mz-add{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:50px; margin-top:12px; border:0; border-radius:15px; background:#8C7CFF; color:#0A0C14; font:800 15px var(--font-display); cursor:pointer; }
+.mz-add svg{ width:18px; height:18px; }
+.mz-add:active{ transform:scale(.98); }
+.mz-empty{ text-align:center; padding:6px 4px 2px; }
+.mz-empty .mz-torso{ margin:0 auto 6px; }
+.mz-empty h3{ margin:0; font:700 17px var(--font-display); }
+.mz-empty p{ margin:6px 0 0; font-size:13px; color:var(--ink-dim); line-height:1.5; }
+.mz-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mz-grid:empty{ display:none; }
+.mz-tile{ position:relative; display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px 12px 10px; border-radius:18px; background:var(--panel); border:1px solid var(--line); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:border-color .2s, transform .12s; }
+.mz-tile:active{ transform:scale(.98); }
+.mz-tile.sel{ border-color:color-mix(in srgb, var(--c) 60%, transparent); }
+.mz-tile.wide{ grid-column:1 / -1; }
+.mz-tile .h{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink-dim); }
+.mz-tile .h i{ width:7px; height:7px; border-radius:50%; background:var(--c); flex:none; }
+.mz-tile .h em{ margin-left:auto; font:700 11.5px var(--font-mono); font-style:normal; color:var(--ink-faint); }
+.mz-tile b{ font:800 22px var(--font-mono); letter-spacing:-.5px; margin-top:2px; }
+.mz-tile b small{ font-size:12px; font-weight:600; color:var(--ink-faint); letter-spacing:0; }
+.mz-tile.na b{ color:var(--ink-faint); }
+.mz-tile svg{ width:100%; height:26px; margin:4px 0 2px; overflow:visible; }
+.mz-tile .f{ font-size:11px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mz-tile .f em, .mz-in em{ font-style:normal; font-weight:700; }
+.good{ color:#3DDC97 !important; } .bad{ color:#FF8FA3 !important; } .meh{ color:#FFD66B !important; }
+.mz-in{ padding:12px 0; border-top:1px solid var(--line); }
+.mz-in:first-child{ border-top:0; padding-top:0; }
+.mz-in:last-child{ padding-bottom:0; }
+.mz-in-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.mz-in-h span{ font-size:13.5px; font-weight:600; }
+.mz-in-h b{ font:800 18px var(--font-mono); white-space:nowrap; }
+.mz-in p{ margin:5px 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-dim); }
+.mz-zone{ position:relative; height:7px; border-radius:99px; margin:9px 0 4px; background:linear-gradient(90deg, #5AA9FF 0 16.7%, #3DDC97 16.7% 50%, #FFD66B 50% 83.3%, #FF6B81 83.3%); opacity:.85; }
+.mz-zone i{ position:absolute; top:-4px; width:4px; height:15px; margin-left:-2px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px rgba(10,12,20,.8); }
+.mz-zl{ display:flex; justify-content:space-between; font:600 9.5px var(--font-mono); color:var(--ink-faint); }
+.mz-pair{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.mz-pair span{ padding:5px 10px; border-radius:10px; background:var(--panel-2); font:700 12.5px var(--font-mono); }
+.mz-hin{ display:flex; gap:8px; margin-top:9px; }
+.mz-hin input{ flex:1; min-width:0; height:40px; padding:0 12px; border-radius:11px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font:700 15px var(--font-mono); }
+.mz-hin button, .mz-lnk{ height:40px; padding:0 14px; border-radius:11px; border:1px solid rgba(140,124,255,.45); background:rgba(140,124,255,.12); color:#C2B8FF; font:700 13px var(--font-display); cursor:pointer; }
+.mz-seg{ display:flex; gap:2px; padding:3px; border-radius:11px; background:var(--panel-2); }
+.mz-seg button{ height:28px; padding:0 10px; border:0; border-radius:8px; background:none; color:var(--ink-faint); font:700 11.5px var(--font-display); cursor:pointer; white-space:nowrap; }
+.mz-seg button[aria-pressed="true"]{ background:rgba(140,124,255,.22); color:#E4DEFF; }
+.mz-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 -16px 6px; padding:0 16px 4px; }
+.mz-chips::-webkit-scrollbar{ display:none; }
+.mz-chips button{ flex:none; display:flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--ink-dim); font:600 12.5px var(--font-display); cursor:pointer; }
+.mz-chips button i{ width:7px; height:7px; border-radius:50%; background:var(--c); }
+.mz-chips button[aria-pressed="true"]{ color:var(--ink); border-color:color-mix(in srgb, var(--c) 65%, transparent); background:color-mix(in srgb, var(--c) 14%, transparent); }
+.mz-chart{ position:relative; height:196px; margin-top:4px; touch-action:pan-y; }
+.mz-chart svg{ display:block; width:100%; height:100%; overflow:visible; }
+.mz-chart .gl{ stroke:rgba(255,255,255,.06); }
+.mz-chart .yl, .mz-chart .xl{ font:600 10px var(--font-mono); fill:var(--ink-faint); }
+.mz-chart .xl.e{ text-anchor:end; }
+.mz-chart .gold{ stroke:#FFD66B; stroke-dasharray:4 4; opacity:.7; }
+.mz-chart .goldt{ font:700 9.5px var(--font-mono); fill:#FFD66B; text-anchor:end; }
+.mz-chart .vg{ stroke:rgba(255,255,255,.35); stroke-dasharray:3 3; }
+.mz-chart .nd{ font-size:13px; color:var(--ink-faint); text-align:center; padding:26px 10px; line-height:1.5; }
+.mz-chart:has(.nd){ height:auto; }
+.mz-tip{ position:absolute; top:0; transform:translate(-50%, -100%); padding:6px 9px; border-radius:10px; background:#1B1D2B; border:1px solid var(--line); font-size:11.5px; white-space:nowrap; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+.mz-tip b{ font:800 13px var(--font-mono); display:block; }
+.mz-tip[hidden]{ display:none; }
+.mz-cstats{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-top:12px; }
+.mz-cstats div{ padding:8px 8px 7px; border-radius:12px; background:var(--panel-2); min-width:0; }
+.mz-cstats span{ display:block; font:600 9.5px var(--font-mono); letter-spacing:.4px; text-transform:uppercase; color:var(--ink-faint); }
+.mz-cstats b{ display:block; font:800 14px var(--font-mono); margin-top:3px; white-space:nowrap; }
+.mz-cstats small{ display:block; font-size:10.5px; color:var(--ink-faint); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mz-mon{ font:700 11px var(--font-mono); letter-spacing:.6px; text-transform:uppercase; color:var(--ink-faint); margin:14px 0 6px; }
+.mz-mon:first-child{ margin-top:0; }
+.mz-h{ display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:12px; width:100%; padding:10px 4px; border:0; border-bottom:1px solid var(--line); background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.mz-h:last-child{ border-bottom:0; }
+.mz-h .dd{ text-align:center; }
+.mz-h .dd b{ display:block; font:800 18px/1 var(--font-mono); }
+.mz-h .dd small{ font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; }
+.mz-h .vals{ font-size:12.5px; line-height:1.55; color:var(--ink-dim); }
+.mz-h .vals b{ color:var(--ink); font-weight:700; font-family:var(--font-mono); font-size:12px; }
+.mz-h .rt{ font:700 12px var(--font-mono); color:#C2B8FF; padding:4px 8px; border-radius:8px; background:rgba(140,124,255,.12); }
+.mz-more{ width:100%; margin-top:8px; height:40px; border-radius:12px; border:1px dashed var(--line); background:none; color:var(--ink-dim); font:600 13px var(--font-display); cursor:pointer; }
+.mz-srow{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 12px; }
+.mz-srow > span{ font-size:13.5px; font-weight:600; flex:1; min-width:0; }
+.mz-srow .mz-seg button{ padding:0 9px; }
+.mz-srow > span small{ display:block; font-size:11.5px; font-weight:500; color:var(--ink-faint); margin-top:1px; }
+.mz-guide-t{ display:flex; justify-content:space-between; align-items:center; width:100%; padding:12px 0 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:600 13.5px var(--font-display); cursor:pointer; }
+.mz-guide{ margin-top:8px; }
+.mz-guide[hidden]{ display:none; }
+.mz-guide p{ margin:0 0 8px; font-size:12.5px; line-height:1.5; color:var(--ink-dim); }
+.mz-guide p b{ color:var(--ink); }
+.mz-guide p i{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--c); margin-right:6px; }
+/* ölçüm penceresi */
+.mz-sheet{ max-height:calc(100dvh - 40px - var(--safe-top, 0px)); overflow-y:auto; overscroll-behavior:contain; }
+.mz-date{ position:relative; display:flex; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:13px; background:var(--panel-2); border:1px solid var(--line); font-weight:700; font-size:14px; cursor:pointer; }
+.mz-date svg{ width:17px; height:17px; color:#C2B8FF; }
+.mz-date input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; border:0; cursor:pointer; color-scheme:dark; }
+.mz-date small{ margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink-faint); }
+.mz-exist{ margin-top:8px; padding:8px 12px; border-radius:11px; font-size:12px; color:#FFD66B; background:rgba(255,214,107,.08); border:1px solid rgba(255,214,107,.25); }
+.mz-exist[hidden]{ display:none; }
+.mz-rows{ margin-top:6px; }
+.mz-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 10px; padding:9px 0; border-bottom:1px solid var(--line); }
+.mz-row:last-child{ border-bottom:0; }
+.mz-row.err .mz-step{ box-shadow:0 0 0 1.5px #FF8FA3; }
+.mz-rl b{ display:flex; align-items:center; gap:7px; font-size:14px; }
+.mz-rl b i{ width:8px; height:8px; border-radius:50%; background:var(--c); }
+.mz-rl small{ display:flex; align-items:center; gap:4px; font-size:11px; color:var(--ink-faint); margin-top:2px; }
+.mz-rl .mz-q{ width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:none; color:var(--ink-faint); font:700 10.5px var(--font-display); padding:0; cursor:pointer; }
+.mz-rd{ display:block; font-size:11px; color:var(--ink-dim); margin-top:2px; font-family:var(--font-mono); }
+.mz-step{ display:grid; grid-template-columns:34px 66px 34px; height:40px; border-radius:12px; background:var(--panel-2); border:1px solid var(--line); overflow:hidden; }
+.mz-step button{ border:0; background:none; color:var(--ink-dim); font:700 18px var(--font-display); cursor:pointer; }
+.mz-step button:active{ background:rgba(255,255,255,.06); }
+.mz-step input{ width:100%; min-width:0; border:0; background:none; text-align:center; color:var(--ink); font:800 16px var(--font-mono); padding:0; outline:none; }
+.mz-step input::placeholder{ color:var(--ink-faint); font-weight:500; }
+.mz-tipx{ grid-column:1 / -1; margin:2px 0 0; padding:8px 10px; border-radius:10px; background:rgba(140,124,255,.08); font-size:12px; line-height:1.5; color:var(--ink-dim); }
+.mz-tipx[hidden]{ display:none; }
+.mz-live{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:11px 14px; border-radius:14px; background:rgba(140,124,255,.1); border:1px solid rgba(140,124,255,.3); }
+.mz-live[hidden]{ display:none; }
+.mz-live span{ font-size:12px; color:var(--ink-dim); }
+.mz-live span small{ display:block; font-size:11px; color:var(--ink-faint); }
+.mz-live b{ font:800 22px var(--font-mono); color:#E4DEFF; white-space:nowrap; }
+.mz-live b em{ font-size:12px; font-style:normal; margin-left:4px; }
+.mz-msg{ margin:10px 0 0; font-size:12.5px; color:#FF9DB7; min-height:0; }
+.mz-msg:empty{ display:none; }
+.mz-btns{ display:flex; gap:8px; margin-top:12px; }
+.mz-btns .btn-save{ flex:1; margin:0; background:#8C7CFF; }
+.mz-btns .bc-ghost{ height:auto; padding:0 16px; color:#FF9DB7; }
+.mz-btns .bc-ghost[hidden]{ display:none; }
 /* --- KAHVE --- */
 .cf-pre{ border-radius:16px; background:linear-gradient(135deg, rgba(255,159,91,.12), rgba(255,107,129,.06)); border:1px solid rgba(255,159,91,.28); padding:12px; }
 .cf-pre-h{ display:flex; align-items:center; gap:10px; }
@@ -2843,7 +2990,7 @@ html{ color-scheme: dark; }
       </a>
       <a href="#" class="drawer-link" id="mezuraLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg></span>
-        <span class="link-text"><span class="link-title">Mezura</span><span class="link-sub">omuz, bel ve Adonis oranı</span></span>
+        <span class="link-text"><span class="link-title">Mezura</span><span class="link-sub">ölçüler, V-oranı ve gelişim</span></span>
       </a>
       <a href="#" class="drawer-link" id="ctLink">
         <span class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></span>
@@ -4479,75 +4626,33 @@ html{ color-scheme: dark; }
   <section class="full-panel" id="mezuraPanel">
     <div class="panel-inner">
       <div class="panel-head">
-        <div><span class="eyebrow">Omuz · bel · kol · göğüs · uyluk</span><span class="panel-title">Mezura</span></div>
-        <button class="drawer-close" id="mezuraCloseBtn" type="button">✕</button>
+        <div><span class="eyebrow">Vücut ölçüleri</span><span class="panel-title">Mezura</span></div>
+        <button class="drawer-close" id="mezuraCloseBtn" type="button" aria-label="Kapat">✕</button>
       </div>
-
-      <div class="stack" style="gap: 14px;">
-
-        <!-- YENİ ÖLÇÜM GİRİŞ KARTI -->
-        <section class="card">
-          <div class="card-head">
-            <div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Yeni ölçüm</h2></div>
-            <input type="date" id="mezuraDate" class="date-chip" aria-label="Ölçüm tarihi">
-          </div>
+      <div class="stack mz-stack" style="gap: 14px;">
+        <section class="mz-hero" id="mzHero" aria-live="polite"></section>
+        <div class="mz-grid" id="mzGrid"></div>
+        <section class="card mz-card" id="mzInsCard" hidden>
+          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Göstergeler</h2></div><span class="hint" id="mzInsHint"></span></div>
+          <div class="card-body" id="mzIns"></div>
+        </section>
+        <section class="card mz-card" id="mzChartCard" hidden>
+          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Gelişim</h2></div>
+            <div class="mz-seg" id="mzRange" role="group" aria-label="Aralık"><button type="button" data-mzr="3">3 ay</button><button type="button" data-mzr="6">6 ay</button><button type="button" data-mzr="all">Tümü</button></div></div>
           <div class="card-body">
-            <div class="field-grid">
-              <div class="field">
-                <label>Omuz Çevresi <span class="unit">CM</span></label>
-                <div class="input-shell accent-violet"><input type="number" id="shoulderMeasure" placeholder="Örn: 125.5" step="0.1"></div>
-              </div>
-              <div class="field">
-                <label>Bel Çevresi <span class="unit">CM</span></label>
-                <div class="input-shell accent-fire"><input type="number" id="waistMeasure" placeholder="Örn: 82.0" step="0.1"></div>
-              </div>
-              <div class="field">
-                <label>Sağ kol (pump) <span class="unit">CM</span></label>
-                <div class="input-shell accent-acid"><input type="number" id="k14RightArm" placeholder="Örn: 38.5" step="0.1"></div>
-              </div>
-              <div class="field">
-                <label>Sol kol (pump) <span class="unit">CM</span></label>
-                <div class="input-shell accent-acid"><input type="number" id="k14LeftArm" placeholder="Örn: 38.0" step="0.1"></div>
-              </div>
-              <div class="field">
-                <label>Göğüs <span class="unit">CM</span></label>
-                <div class="input-shell accent-blue"><input type="number" id="k14Chest" placeholder="Örn: 104.0" step="0.1"></div>
-              </div>
-              <div class="field">
-                <label>Uyluk <span class="unit">CM</span></label>
-                <div class="input-shell accent-coral"><input type="number" id="k14Thigh" placeholder="Örn: 60.0" step="0.1"></div>
-              </div>
-            </div>
-            <p class="k14-hint">Kolları pump halinde, aynı noktadan ölç. Uyluk: ortası, sağ bacak.</p>
-
-            <div id="adonisLiveBadge" style="display:none; margin-top: 14px; align-items:center; justify-content:space-between; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px;">
-              <div>
-                <span style="font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); display:block;">Adonis İndeksi</span>
-                <span id="adonisLiveLabel" style="font-size: 11px; color: var(--ink-dim);">—</span>
-              </div>
-              <span id="adonisLiveValue" style="font-family: var(--font-mono); font-weight: 700; font-size: 22px; color: #C2B8FF;">—</span>
-            </div>
-
-            <button type="button" id="saveMezuraBtn" class="btn-save" style="margin-top: 14px;">Ölçümü kaydet</button>
+            <div class="mz-chips" id="mzChips" role="group" aria-label="Ölçü seç"></div>
+            <div class="mz-chart" id="mzChart"></div>
+            <div class="mz-cstats" id="mzCStats"></div>
           </div>
         </section>
-
-        <section class="card">
-          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Son ölçümler</h2></div><span class="hint">değişim · tarih</span></div>
-          <div class="card-body" id="k14MzList"></div>
+        <section class="card mz-card" id="mzHistCard" hidden>
+          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Geçmiş</h2></div><span class="hint" id="mzHistHint"></span></div>
+          <div class="card-body" id="mzHist"></div>
         </section>
-
-        <!-- MEZURA TRENDİ (GRAFİK) KARTI -->
-        <section class="card">
-          <div class="card-head">
-            <div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Gelişim grafiği</h2></div>
-            <span class="hint" id="adonisChartBadge" style="font-family: var(--font-mono);">Omuz vs Bel</span>
-          </div>
-          <div class="card-body">
-            <div class="chart-wrap" style="height: 250px;"><canvas id="measureChart"></canvas></div>
-          </div>
+        <section class="card mz-card" id="mzSetCard">
+          <div class="card-head"><div class="tag"><span class="dot" style="background: var(--violet-2);"></span><h2>Ölçüm düzeni</h2></div></div>
+          <div class="card-body" id="mzSet"></div>
         </section>
-
       </div>
     </div>
   </section>
@@ -7517,14 +7622,7 @@ saveBtn.addEventListener("click", async () => {
     document.getElementById('menuBtn').classList.remove('is-open');
     document.getElementById('mezuraPanel').classList.add('is-active');
     document.body.style.overflow = 'hidden';
-
-    // Tarihi bugüne ayarla
-    const today = new Date();
-    const tzOffset = today.getTimezoneOffset() * 60000;
-    const localISOTime = (new Date(Date.now() - tzOffset)).toISOString().split('T')[0];
-    document.getElementById("mezuraDate").value = localISOTime;
-
-    loadMezuraData(); // Verileri ve grafiği yükle
+    window.mzOpenPanel();
   });
 
   document.getElementById("mezuraCloseBtn").addEventListener("click", () => {
@@ -8260,130 +8358,480 @@ saveBtn.addEventListener("click", async () => {
     if(infoDiv) infoDiv.style.display = infoDiv.style.display === "block" ? "none" : "block";
   };
 
-  // --- MEZURA & RECOMP KAYIT VE GRAFİK MOTORU ---
+  // ====== MEZURA (ölçüm sekmesi) ======
+  // users/{uid}/measurements/{gün} = { date, shoulder, chest, waist, neck, rightArm, leftArm, thigh } (cm, metin; girilmeyen "")
+  // Profil (boy, cinsiyet) records/profile, dönem (cut/bulk/koruma) records/phase; kilo trendi hedef ekranından.
+  const MZ_PARTS = [
+    { k: "shoulder", nm: "Omuz", c: "#8C7CFF", typ: 120, lo: 80, hi: 180, jump: 4, hint: "en geniş yer", tip: "Ayakta, kollar yanda ve gevşek. Mezurayı deltoidlerin en geniş yerinden, yere paralel geçir." },
+    { k: "chest", nm: "Göğüs", c: "#5AA9FF", typ: 100, lo: 60, hi: 170, jump: 4, hint: "meme ucu hizası", tip: "Meme ucu hizasından, kollar yanda. Normal nefes verdikten sonra, şişirmeden ölç." },
+    { k: "waist", nm: "Bel", c: "#FF7A9C", typ: 84, lo: 50, hi: 170, jump: 3, hint: "göbek hizası", tip: "Göbek deliği hizasından. Nefesini normal ver, karnı içine çekme, mezurayı sıkma." },
+    { k: "neck", nm: "Boyun", c: "#FFD66B", typ: 38, lo: 25, hi: 60, jump: 2, hint: "âdemelması altı", tip: "Âdemelmasının hemen altından, mezura öne doğru hafif aşağı eğik. Yağ oranı tahmini için gerekiyor." },
+    { k: "rightArm", nm: "Sağ kol", c: "#3DDC97", typ: 36, lo: 20, hi: 65, jump: 2, hint: "pump · en kalın", tip: "Antrenman sonrası pump halinde. Kol bükülü ve sıkılı, pazının en kalın yerinden." },
+    { k: "leftArm", nm: "Sol kol", c: "#2FC4B2", typ: 36, lo: 20, hi: 65, jump: 2, hint: "pump · en kalın", tip: "Sağ kolla aynı şekilde: pump halinde, bükülü ve sıkılı, en kalın yerden." },
+    { k: "thigh", nm: "Uyluk", c: "#FF9F5B", typ: 57, lo: 35, hi: 95, jump: 3, hint: "sağ bacak · ortası", tip: "Sağ bacak, ayakta ve gevşek. Kalça kıvrımı ile diz kapağının tam ortasından." }
+  ];
+  const MZ_P = Object.fromEntries(MZ_PARTS.map(p => [p.k, p]));
+  const MZ_RATIO = { k: "ratio", nm: "V-oranı", c: "#C2B8FF" };
+  const MZ_TIERS = [[1.6, "Efsanevi V"], [1.5, "Adonis'e çok yakın"], [1.4, "Güçlü V"], [1.3, "Gelişiyor"], [0, "Temel atılıyor"]];
+  const MZ = { recs: [], byDate: {}, prof: null, phase: null, loaded: false, sel: "ratio", range: "6", every: 7, all: false, guide: false, edit: null, jumpSig: "" };
+  try { MZ.every = [7, 14, 30].includes(parseInt(localStorage.getItem("mzEvery"))) ? parseInt(localStorage.getItem("mzEvery")) : 7; MZ.range = ["3", "6", "all"].includes(localStorage.getItem("mzRange")) ? localStorage.getItem("mzRange") : "6"; MZ.sel = localStorage.getItem("mzSel") || "ratio"; } catch (e) {}
+  const mzNum = (v) => { const x = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(x) && x > 0 ? x : null; };
+  const mzF = (v, d = 1) => Number(v).toLocaleString("tr-TR", { minimumFractionDigits: d === 2 ? 2 : 0, maximumFractionDigits: d });
+  const mzSgn = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "±") + mzF(Math.abs(v), d);
+  const mzDay = (ds) => { const [y, m, d] = ds.split("-").map(Number); return new Date(y, m - 1, d); };
+  const mzDays = (a, b) => Math.round((mzDay(b) - mzDay(a)) / 86400000);
+  const mzDT = (ds, o) => mzDay(ds).toLocaleDateString("tr-TR", o || { day: "numeric", month: "short" });
+  const mzTier = (r) => MZ_TIERS.find(t => r >= t[0])[1];
+  const mzVal = (r, k) => k === "ratio" ? (r.v.shoulder && r.v.waist ? r.v.shoulder / r.v.waist : null) : (r.v[k] || null);
+  const mzSeries = (k, recs) => (recs || MZ.recs).map(r => [r.date, mzVal(r, k)]).filter(x => x[1]);
+  const mzDec = (k) => k === "ratio" ? 2 : 1;
+  const mzUnit = (k) => k === "ratio" ? "" : " cm";
+  const mzPhase = () => MZ.phase && MZ.phase.current ? MZ.phase.current.type : "";
+  // İyi yön: belde inmek, diğerlerinde artmak. Dönem yumuşatır: cut'ta kolun biraz inmesi, bulk'ta belin biraz artması beklenir.
+  function mzTone(k, dv) {
+    if (dv == null || Math.abs(dv) < 0.05 || k === "neck") return "";
+    if (k === "waist") return dv < 0 ? "good" : mzPhase() === "bulk" ? "meh" : "bad";
+    return dv > 0 ? "good" : mzPhase() === "cut" ? "meh" : "bad";
+  }
+  // Tarihten önceki son değer (pencerede "son" ve fark için)
+  function mzPrev(k, date) { const s = mzSeries(k).filter(x => x[0] < date); return s.length ? s[s.length - 1] : null; }
 
-  // --- ADONİS İNDEKSİ HESAPLAYICI ---
-  // İdeal referans oran ~1.618 (altın oran). Omuz / Bel.
-  function formatAdonisLabel(ratio) {
-    if (ratio >= 1.6) return "🏆 Efsanevi V-Taper";
-    if (ratio >= 1.5) return "🔥 Adonis Bölgesine Çok Yakın";
-    if (ratio >= 1.4) return "💪 Güçlü V-Taper";
-    if (ratio >= 1.3) return "📈 Gelişiyor";
-    return "🌱 İnşaat Sürüyor";
+  async function mzLoad() {
+    if (!auth.currentUser) return;
+    const uid = auth.currentUser.uid;
+    const [snap, pf, ph] = await Promise.all([
+      getDocs(collection(db, "users", uid, "measurements")),
+      getDocFast(doc(db, "users", uid, "records", "profile")).catch(() => null),
+      getDocFast(doc(db, "users", uid, "records", "phase")).catch(() => null)
+    ]);
+    const recs = [];
+    snap.forEach(d => {
+      const x = d.data(), date = x.date || d.id; if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const v = {}; MZ_PARTS.forEach(p => { const n = mzNum(x[p.k]); if (n) v[p.k] = n; });
+      if (Object.keys(v).length) recs.push({ date, v });
+    });
+    recs.sort((a, b) => a.date < b.date ? -1 : 1);
+    MZ.recs = recs; MZ.byDate = Object.fromEntries(recs.map(r => [r.date, r]));
+    MZ.prof = pf && pf.exists() ? pf.data() : null;
+    MZ.phase = ph && ph.exists() ? ph.data() : null;
+    MZ.loaded = true;
+    mzRender();
+    // Kilo / tartı yağ oranı: hedef ekranının kayıtlarından (arka planda)
+    if (window.kdHG && !MZ.hg) window.kdHG.load().then(() => { MZ.hg = true; mzRenderIns(); }).catch(() => {});
+  }
+  function mzRender() { mzRenderHero(); mzRenderGrid(); mzRenderIns(); mzRenderChart(); mzRenderHist(); mzRenderSet(); }
+
+  // ---------- Silüet: omuz, göğüs ve bel çevresinden ön görünüş ----------
+  function mzTorsoD(sh, ch, wa, f) {
+    const cx = 66, S = sh * f, C = (ch || sh * 0.84) * f, W = wa * f, N = 8.5;
+    const L = [[[cx - N, 12], [cx - N, 18], [cx - N, 22]], [[cx - 11, 28], [cx - S * .55, 29], [cx - S * .8, 34]], [[cx - S * .93, 37], [cx - S, 44], [cx - S, 52]],
+      [[cx - S, 60], [cx - S * .96, 66], [cx - S * .9, 70]], [[cx - S * .86, 76], [cx - C, 82], [cx - C, 92]], [[cx - C, 112], [cx - W - 2, 128], [cx - W, 140]], [[cx - W, 150], [cx - W * 1.04, 154], [cx - W * 1.06, 156]]];
+    const m = (pt) => [2 * cx - pt[0], pt[1]], r = (n) => Math.round(n * 10) / 10, P = (pt) => `${r(pt[0])} ${r(pt[1])}`;
+    let d = `M${P([cx - N, 6])}`;
+    L.forEach(sg => { d += ` C${P(sg[0])} ${P(sg[1])} ${P(sg[2])}`; });
+    const end = L[L.length - 1][2]; d += ` L${P(m(end))}`;
+    for (let i = L.length - 1; i >= 0; i--) { const from = i ? L[i - 1][2] : [cx - N, 6]; d += ` C${P(m(L[i][1]))} ${P(m(L[i][0]))} ${P(m(from))}`; }
+    return d + " Z";
+  }
+  function mzTorsoSVG(cur, first, na) {
+    const sh = cur.shoulder || 122, wa = cur.waist || 84;
+    const f = 60 / Math.max(sh, first && first.shoulder || 0);
+    const gh = first && first.shoulder && first.waist && (first.shoulder !== cur.shoulder || first.waist !== cur.waist) ? `<path class="gh" d="${mzTorsoD(first.shoulder, first.chest, first.waist, f)}"/>` : "";
+    const S = sh * f, W = wa * f;
+    return `<svg class="mz-torso${na ? " na" : ""}" viewBox="0 0 132 158" aria-hidden="true"><defs><linearGradient id="mzGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C7CFF" stop-opacity=".75"/><stop offset="1" stop-color="#5A4BD6" stop-opacity=".35"/></linearGradient></defs>
+      ${gh}<path class="cur" d="${mzTorsoD(sh, cur.chest, wa, f)}"/>
+      ${na ? "" : `<line class="ln" x1="${66 - S}" x2="${66 + S}" y1="52" y2="52"/><text x="66" y="48">${mzF(sh)}</text><line class="ln" x1="${66 - W}" x2="${66 + W}" y1="140" y2="140"/><text x="66" y="135">${mzF(wa)}</text>`}</svg>`;
   }
 
-  function updateAdonisLiveBadge() {
-    const sh = parseFloat(document.getElementById("shoulderMeasure").value);
-    const wa = parseFloat(document.getElementById("waistMeasure").value);
-    const badge = document.getElementById("adonisLiveBadge");
-    const valueEl = document.getElementById("adonisLiveValue");
-    const labelEl = document.getElementById("adonisLiveLabel");
-
-    if (!sh || !wa || wa === 0) {
-      badge.style.display = "none";
+  function mzRenderHero() {
+    const box = document.getElementById("mzHero"); if (!box) return;
+    const add = `<button type="button" class="mz-add" data-mzadd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ölçüm ekle</button>`;
+    if (!MZ.loaded) { box.innerHTML = `<div class="mz-empty">${mzTorsoSVG({}, null, true)}<p>Ölçümler yükleniyor…</p></div>`; return; }
+    if (!MZ.recs.length) {
+      box.innerHTML = `<div class="mz-empty">${mzTorsoSVG({}, null, true)}<h3>İlk ölçümünü ekle</h3><p>Omuz ve beli girince V-oranın, boyunla birlikte yağ oranı tahminin çıkar. Haftada bir, aynı koşullarda ölçmek yeterli.</p></div>${add}`;
       return;
     }
-
-    const ratio = sh / wa;
-    badge.style.display = "flex";
-    valueEl.innerText = ratio.toFixed(2);
-    labelEl.innerText = formatAdonisLabel(ratio);
+    const cur = {}, first = {};
+    ["shoulder", "chest", "waist"].forEach(k => { const s = mzSeries(k); if (s.length) { cur[k] = s[s.length - 1][1]; first[k] = s[0][1]; } });
+    const rs = mzSeries("ratio"), r = rs.length ? rs[rs.length - 1][1] : null, r0 = rs.length > 1 ? rs[0][1] : null;
+    const last = MZ.recs[MZ.recs.length - 1].date, t = todayLocalStr(), ago = mzDays(last, t);
+    const due = shiftDateStr(last, MZ.every), left = mzDays(t, due);
+    const pct = (v) => Math.max(0, Math.min(100, (v - 1.2) / 0.5 * 100));
+    const right = r ? `<div class="mz-k">V-oranı · omuz ÷ bel</div>
+        <div class="mz-r"><b>${mzF(r, 2)}</b>${r0 != null ? `<em class="${r - r0 > 0.004 ? "good" : r - r0 < -0.004 ? "bad" : ""}">${mzSgn(r - r0, 2)}</em>` : ""}</div>
+        <div class="mz-tier">${mzTier(r)}</div>
+        <div class="mz-gauge" role="img" aria-label="V-oranı ${mzF(r, 2)}, altın oran 1,618"><i style="width:${pct(r)}%"></i><u style="left:${pct(1.618)}%"></u><s style="left:${pct(r)}%"></s></div>
+        <div class="mz-gl"><span>1,2</span><span>altın oran 1,618</span></div>
+        ${r0 != null ? `<div class="mz-sub">İlk ölçümden (${mzDT(rs[0][0])}) bu yana · kesikli çizgi o günkü halin</div>` : ""}`
+      : `<div class="mz-k">V-oranı</div><div class="mz-sub" style="margin-top:6px;">Omuz ve beli aynı gün ölçünce omuz ÷ bel oranın burada görünür. İdeal sayılan altın oran 1,618.</div>`;
+    box.innerHTML = `<div class="mz-top">${mzTorsoSVG(cur, rs.length > 1 ? first : null, !(cur.shoulder && cur.waist))}<div>${right}</div></div>
+      <div class="mz-foot"><span>Son ölçüm <b>${mzDT(last)}</b> · ${ago <= 0 ? "bugün" : ago === 1 ? "dün" : ago + " gün önce"}</span>
+        <span class="mz-due${left <= 0 ? " now" : ""}">${left <= 0 ? "Ölçüm zamanı" : `Sıradaki ${mzDT(due)} · ${left} gün`}</span></div>${add}`;
   }
 
-  document.getElementById("shoulderMeasure").addEventListener("input", updateAdonisLiveBadge);
-  document.getElementById("waistMeasure").addEventListener("input", updateAdonisLiveBadge);
+  // ---------- Ölçü kutuları ----------
+  function mzSpark(s, c) {
+    if (s.length < 2) return `<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"></svg>`;
+    const v = s.slice(-12).map(x => x[1]), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1;
+    const pts = v.map((y, i) => [i / (v.length - 1) * 100, 22 - (y - lo) / sp * 18]);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" "), e = pts[pts.length - 1];
+    return `<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M${e[0]} ${e[1]}h0" stroke="${c}" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function mzRenderGrid() {
+    const box = document.getElementById("mzGrid"); if (!box) return;
+    if (!MZ.recs.length) { box.innerHTML = ""; return; }
+    box.innerHTML = MZ_PARTS.map((p, i) => {
+      const s = mzSeries(p.k), wide = i === MZ_PARTS.length - 1 && MZ_PARTS.length % 2;
+      if (!s.length) return `<button type="button" class="mz-tile na${wide ? " wide" : ""}" data-mzk="${p.k}" style="--c:${p.c}"><span class="h"><i></i>${p.nm}</span><b>—</b>${mzSpark([], p.c)}<span class="f">${p.k === "neck" ? "yağ oranı tahmini için ekle" : "henüz ölçülmedi"}</span></button>`;
+      const [ld, lv] = s[s.length - 1], pv = s.length > 1 ? s[s.length - 2][1] : null, dv = pv != null ? lv - pv : null;
+      const tot = s.length > 1 ? lv - s[0][1] : null, days = s.length > 1 ? mzDays(s[0][0], ld) : 0;
+      return `<button type="button" class="mz-tile${MZ.sel === p.k ? " sel" : ""}${wide ? " wide" : ""}" data-mzk="${p.k}" style="--c:${p.c}" aria-label="${p.nm} ${mzF(lv)} santim${dv != null ? `, son ölçüme göre ${mzSgn(dv)}` : ""}. Grafikte göster">
+        <span class="h"><i></i>${p.nm}${dv != null ? `<em class="${mzTone(p.k, dv)}">${mzSgn(dv)}</em>` : ""}</span>
+        <b>${mzF(lv)}<small> cm</small></b>${mzSpark(s, p.c)}
+        <span class="f">${tot != null ? `${days} günde <em class="${mzTone(p.k, tot)}">${mzSgn(tot)}</em>` : `ilk ölçüm · ${mzDT(ld)}`}</span></button>`;
+    }).join("");
+  }
 
-  // 1. Ölçümü Kaydet
-  document.getElementById("saveMezuraBtn").addEventListener("click", async () => {
-    if(!auth.currentUser) return;
-    const dateStr = document.getElementById("mezuraDate").value;
-    const sh = document.getElementById("shoulderMeasure").value;
-    const wa = document.getElementById("waistMeasure").value;
-    const k14m = { rightArm: document.getElementById("k14RightArm").value, leftArm: document.getElementById("k14LeftArm").value, chest: document.getElementById("k14Chest").value, thigh: document.getElementById("k14Thigh").value };
-
-    if(!sh && !wa && !Object.values(k14m).some(Boolean)) { alert("En az bir ölçüm girmelisin kanka!"); return; }
-
-    const btn = document.getElementById("saveMezuraBtn");
-    btn.innerText = "⏳ Yazılıyor...";
-
-    try {
-      // Mezura verilerini ayrı bir koleksiyona kaydediyoruz
-      await setDoc(doc(db, "users", auth.currentUser.uid, "measurements", dateStr), {
-        date: dateStr,
-        shoulder: sh,
-        waist: wa,
-        ...k14m
-      });
-      btn.innerText = "✅ Kaydedildi";
-      setTimeout(() => { btn.innerText = "Ölçümü kaydet"; }, 2000);
-      loadMezuraData(); // Grafiği hemen güncelle
-    } catch(e) {
-      console.error(e);
-      btn.innerText = "❌ Hata";
+  // ---------- Göstergeler ----------
+  const MZ_WHTR = [[0.4, "ince"], [0.5, "sağlıklı"], [0.6, "dikkat"], [9, "riskli"]];
+  // ABD Donanması formülü (erkek, cm): bel, boyun ve boydan yağ oranı
+  const mzNavy = (wa, nk, h) => wa - nk > 0 ? 495 / (1.0324 - 0.19077 * Math.log10(wa - nk) + 0.15456 * Math.log10(h)) - 450 : null;
+  window.mzDerived = (recs, prof) => {
+    // Rapor için: bel/boy ve mezuradan yağ oranı (son değerlerden)
+    const L = (recs || []).map(m => ({ date: m.date, v: { waist: mzNum(m.waist), neck: mzNum(m.neck) } }));
+    const wa = mzSeries("waist", L).pop(), nk = mzSeries("neck", L).pop(), h = prof && mzNum(prof.height), out = [];
+    if (wa && h) out.push(`Bel / boy oranı: ${mzF(wa[1] / h, 2)} (0,50 altı sağlıklı)`);
+    if (wa && nk && h && (!prof.sex || prof.sex === "m") && Math.abs(mzDays(wa[0], nk[0])) <= 14) { const bf = mzNavy(wa[1], nk[1], h); if (bf > 2 && bf < 50) out.push(`Mezuradan yağ oranı (ABD Donanması formülü): %${mzF(bf)}`); }
+    return out;
+  };
+  function mzRenderIns() {
+    const card = document.getElementById("mzInsCard"), box = document.getElementById("mzIns"); if (!card) return;
+    if (!MZ.recs.length) { card.hidden = true; return; }
+    const out = [], h = MZ.prof && mzNum(MZ.prof.height), female = MZ.prof && MZ.prof.sex === "f";
+    const wa = mzSeries("waist").pop(), nk = mzSeries("neck").pop();
+    // 1) Bel / boy
+    if (wa) {
+      if (h) {
+        const v = wa[1] / h, z = MZ_WHTR.find(x => v < x[0]), pos = Math.max(0, Math.min(100, (v - 0.35) / 0.3 * 100));
+        out.push(`<div class="mz-in"><div class="mz-in-h"><span>Bel / boy oranı</span><b>${mzF(v, 2)}</b></div>
+          <div class="mz-zone"><i style="left:${pos}%"></i></div><div class="mz-zl"><span>0,35</span><span>0,40</span><span>0,50</span><span>0,60</span><span>0,65</span></div>
+          <p><em class="${z[1] === "sağlıklı" ? "good" : z[1] === "ince" ? "" : z[1] === "dikkat" ? "meh" : "bad"}">${z[1][0].toLocaleUpperCase("tr-TR") + z[1].slice(1)}.</em> Bel, boyunun yarısından az olmalı: ${h} cm için ${mzF(h / 2)} cm altı. Şu an ${mzF(h / 2 - wa[1] > 0 ? h / 2 - wa[1] : wa[1] - h / 2)} cm ${wa[1] < h / 2 ? "altındasın" : "üstündesin"}.</p></div>`);
+      } else out.push(`<div class="mz-in"><div class="mz-in-h"><span>Bel / boy oranı</span><b>—</b></div><p>Boyunu gir, belinin boyuna oranını (en iyi sağlık göstergelerinden biri) ve yağ oranı tahminini hesaplayayım.</p>
+          <div class="mz-hin"><input id="mzHIn" inputmode="numeric" placeholder="Boy (cm), ör. 178" aria-label="Boy (cm)"><button type="button" id="mzHSave">Kaydet</button></div></div>`);
     }
-  });
-
-  // 2. Verileri Çek ve Grafiği Çiz
-  async function loadMezuraData() {
-    if(!auth.currentUser) return;
-    try {
-      // Firebase'den tüm ölçüm geçmişini çek
-      const msrSnap = await getDocs(collection(db, "users", auth.currentUser.uid, "measurements"));
-      let records = [];
-      msrSnap.forEach(d => records.push(d.data()));
-
-      // Tarihe göre sırala
-      records.sort((a, b) => new Date(a.date) - new Date(b.date));
-      if (window.k14MzRender) window.k14MzRender(records);
-
-      const labels = [];
-      const shoulderData = [];
-      const waistData = [];
-
-      records.forEach(r => {
-        labels.push(r.date);
-        shoulderData.push(r.shoulder ? parseFloat(r.shoulder) : null);
-        waistData.push(r.waist ? parseFloat(r.waist) : null);
-      });
-
-      // En son ikisi de dolu olan ölçüme göre Adonis rozetini güncelle
-      const chartBadge = document.getElementById("adonisChartBadge");
-      const lastComplete = [...records].reverse().find(r => r.shoulder && r.waist);
-      if (lastComplete) {
-        const ratio = parseFloat(lastComplete.shoulder) / parseFloat(lastComplete.waist);
-        chartBadge.innerText = `Adonis: ${ratio.toFixed(2)}`;
-      } else {
-        chartBadge.innerText = "Omuz vs Bel";
-      }
-
-      // Grafiği Ateşle
-      await window.loadChartLib().catch(() => {});
-      if (typeof Chart === "undefined") return;
-      if(window.msrChart) window.msrChart.destroy();
-      window.msrChart = new Chart(document.getElementById('measureChart'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            { label: 'Omuz (cm)', data: shoulderData, borderColor: '#8C7CFF', backgroundColor: 'rgba(140,124,255,0.1)', tension: 0.4, fill: true, spanGaps: true, borderWidth: 3 },
-            { label: 'Bel (cm)', data: waistData, borderColor: '#FF7A9C', backgroundColor: 'rgba(255,122,156,0.1)', tension: 0.4, fill: true, spanGaps: true, borderWidth: 3 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: true, labels: { color: '#9499B3', font: {size: 11, family: "'JetBrains Mono', monospace", weight: 'bold'} } }
-          },
-          scales: {
-            y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9499B3', font: {family: "'JetBrains Mono', monospace"} } },
-            x: { grid: { display: false }, ticks: { color: '#9499B3', font: {family: "'JetBrains Mono', monospace"} } }
-          }
+    // 2) Mezuradan yağ oranı
+    if (wa && h && !female) {
+      if (nk && Math.abs(mzDays(wa[0], nk[0])) <= 14) {
+        const bf = mzNavy(wa[1], nk[1], h);
+        let sc = "";
+        if (MZ.hg && window.kdHG) { const t = window.kdHG.bf(wa[0]); const v = t && t.at(wa[0]); if (v) sc = ` Tartın aynı gün ~%${mzF(v)} gösteriyor; tartı suya göre oynar, ikisinin yönüne bak.`; }
+        if (bf > 2 && bf < 50) out.push(`<div class="mz-in"><div class="mz-in-h"><span>Yağ oranı · mezuradan</span><b>%${mzF(bf)}</b></div><p>Bel, boyun ve boydan (ABD Donanması formülü, ±3–4 puan hata payı).${sc}</p></div>`);
+      } else out.push(`<div class="mz-in"><div class="mz-in-h"><span>Yağ oranı · mezuradan</span><b>—</b></div><p>${nk ? "Boyun ölçün eski kaldı. " : ""}Bel ile aynı gün boynunu da ölç, yağ oranını mezuradan tahmin edeyim. Tartıdan daha az oynar.</p></div>`);
+    }
+    // 3) Bel ve kilo birlikte (son ~4 hafta)
+    if (MZ.hg && window.kdHG) {
+      const ws = mzSeries("waist");
+      if (ws.length >= 2) {
+        const b = ws[ws.length - 1], cand = ws.filter(x => mzDays(x[0], b[0]) >= 14);
+        const a = cand.length ? cand.reduce((best, x) => Math.abs(mzDays(x[0], b[0]) - 28) < Math.abs(mzDays(best[0], b[0]) - 28) ? x : best, cand[0]) : null;
+        const tr = a ? window.kdHG.trend(b[0]) : null, k1 = tr && tr.at(a[0]), k2 = tr && tr.at(b[0]);
+        if (a && k1 && k2) {
+          const dw = b[1] - a[1], dk = k2 - k1, ph = mzPhase(), n = mzDays(a[0], b[0]);
+          const W = dw <= -0.5 ? -1 : dw >= 0.5 ? 1 : 0, K = dk <= -0.3 ? -1 : dk >= 0.3 ? 1 : 0;
+          const V = {
+            "-1,-1": ["good", "Bel kiloyla birlikte iniyor: verdiğin kilonun büyük kısmı yağ."],
+            "-1,0": ["good", "Kilo yerindeyken bel inceliyor: recomp, yani yağ gidip kas geliyor olabilir."],
+            "-1,1": ["good", "Kilo alırken bel inceliyor: aldığın kilo kas gibi görünüyor."],
+            "0,-1": ["meh", "Kilo düşüyor ama bel yerinde: su ya da glikojen olabilir. Bir iki ölçüm daha izle."],
+            "0,0": ["", ph === "koruma" ? "Kilo da bel de yerinde: koruma dönemine uygun." : "Kilo da bel de yerinde."],
+            "0,1": [ph === "bulk" ? "good" : "meh", "Kilo alırken bel sabit: temiz bir artış."],
+            "1,-1": ["bad", "Kilo düşerken bel artıyor: ölçüm noktasını ya da şişkinliği kontrol et, aynı koşullarda tekrar ölç."],
+            "1,0": ["meh", "Bel artıyor ama kilo değil: ölçüm farkı ya da şişkinlik olabilir, aynı koşullarda tekrar ölç."],
+            "1,1": [ph === "bulk" ? "meh" : "bad", ph === "bulk" ? "Kilo ve bel birlikte artıyor: bulk'ta normal, ama bel hızlı artıyorsa fazlayı biraz azalt." : "Kilo ve bel birlikte artıyor."]
+          }[`${W},${K}`];
+          out.push(`<div class="mz-in"><div class="mz-in-h"><span>Bel ve kilo · son ${n} gün</span><b class="${V[0]}">${V[0] === "good" ? "iyi yönde" : V[0] === "bad" ? "dikkat" : V[0] === "meh" ? "izle" : "sabit"}</b></div>
+            <div class="mz-pair"><span class="${mzTone("waist", dw)}">Bel ${mzSgn(dw)} cm</span><span>Kilo ${mzSgn(dk)} kg</span></div><p>${V[1]}</p></div>`);
         }
-      });
-
-    } catch(e) { console.error("Mezura verileri çekilemedi: ", e); }
+      }
+    }
+    // 4) Kol simetrisi
+    const ra = mzSeries("rightArm"), la = mzSeries("leftArm");
+    const both = MZ.recs.filter(r => r.v.rightArm && r.v.leftArm).pop();
+    if (both && ra.length && la.length) {
+      const d = both.v.rightArm - both.v.leftArm, big = Math.abs(d) >= 1, weak = d > 0 ? "sol" : "sağ";
+      out.push(`<div class="mz-in"><div class="mz-in-h"><span>Kol simetrisi</span><b class="${big ? "meh" : "good"}">${mzSgn(d)} cm</b></div>
+        <p>Sağ ${mzF(both.v.rightArm)} · sol ${mzF(both.v.leftArm)} cm (${mzDT(both.date)}). ${big ? `Fark belirgin: ${weak} kola tek kol çalışmayla biraz daha hacim ver.` : "Dengeli; pump halinde 1 cm'ye kadar fark normal."}</p></div>`);
+    }
+    card.hidden = !out.length;
+    const ph = mzPhase();
+    document.getElementById("mzInsHint").textContent = ph ? `${{ cut: "Cut", bulk: "Bulk", koruma: "Koruma" }[ph] || ph} dönemi` : "";
+    box.innerHTML = out.join("");
   }
+
+  // ---------- Grafik ----------
+  function mzRangeRecs() {
+    if (MZ.range === "all") return MZ.recs;
+    const from = shiftDateStr(todayLocalStr(), -(parseInt(MZ.range) * 30.5 | 0));
+    return MZ.recs.filter(r => r.date >= from);
+  }
+  function mzSlope(s) {
+    if (s.length < 3 || mzDays(s[0][0], s[s.length - 1][0]) < 14) return null;
+    const xs = s.map(x => mzDays(s[0][0], x[0])), ys = s.map(x => x[1]), n = s.length;
+    const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    const num = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), den = xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+    return den ? num / den * 30 : null;
+  }
+  function mzRenderChart() {
+    const card = document.getElementById("mzChartCard"); if (!card) return;
+    const any = MZ.recs.length > 0; card.hidden = !any; if (!any) return;
+    const opts = [MZ_RATIO, ...MZ_PARTS].filter(p => mzSeries(p.k).length);
+    if (!opts.some(p => p.k === MZ.sel)) MZ.sel = opts.length ? opts[0].k : "ratio";
+    document.getElementById("mzChips").innerHTML = opts.map(p => `<button type="button" data-mzc="${p.k}" style="--c:${p.c}" aria-pressed="${MZ.sel === p.k}"><i></i>${p.nm}</button>`).join("");
+    document.querySelectorAll("#mzRange [data-mzr]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mzr === MZ.range)));
+    const P = MZ.sel === "ratio" ? MZ_RATIO : MZ_P[MZ.sel], k = P.k, dec = mzDec(k);
+    const s = mzSeries(k, mzRangeRecs()), box = document.getElementById("mzChart"), st = document.getElementById("mzCStats");
+    if (s.length < 2) {
+      const all = mzSeries(k);
+      box.innerHTML = `<div class="nd">${all.length >= 2 ? `Bu aralıkta ${P.nm.toLocaleLowerCase("tr-TR")} için yeterli ölçüm yok.<br><button type="button" class="mz-lnk" data-mzr="all" style="margin-top:10px;">Tümünü göster</button>` : `Grafik için en az 2 ölçüm gerekiyor.${all.length ? ` Şu an: ${mzF(all[0][1], dec)}${mzUnit(k)} (${mzDT(all[0][0])}).` : ""}`}</div>`;
+      st.innerHTML = ""; return;
+    }
+    const Wd = box.clientWidth || 320, H = 196, pl = 34, pr = 10, pt = 14, pb = 24;
+    const d0 = s[0][0], span = Math.max(1, mzDays(d0, s[s.length - 1][0]));
+    let lo = Math.min(...s.map(x => x[1])), hi = Math.max(...s.map(x => x[1]));
+    if (k === "ratio" && hi >= 1.5) hi = Math.max(hi, 1.618);
+    const pad = Math.max((hi - lo) * 0.15, k === "ratio" ? 0.02 : 0.4); lo -= pad; hi += pad;
+    const X = (ds) => pl + mzDays(d0, ds) / span * (Wd - pl - pr), Y = (v) => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+    const pts = s.map(x => [X(x[0]), Y(x[1])]);
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+    const area = `${line} L${pts[pts.length - 1][0].toFixed(1)} ${H - pb} L${pts[0][0].toFixed(1)} ${H - pb} Z`;
+    const ticks = [hi - pad, (hi + lo) / 2, lo + pad];
+    const gid = "mzA" + k;
+    let g = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.c}" stop-opacity=".28"/><stop offset="1" stop-color="${P.c}" stop-opacity="0"/></linearGradient></defs>`;
+    ticks.forEach(v => { g += `<line class="gl" x1="${pl}" x2="${Wd - pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="yl" x="0" y="${(Y(v) + 3.5).toFixed(1)}">${mzF(v, dec)}</text>`; });
+    if (k === "ratio" && hi >= 1.618 && lo <= 1.618) g += `<line class="gold" x1="${pl}" x2="${Wd - pr}" y1="${Y(1.618)}" y2="${Y(1.618)}"/><text class="goldt" x="${Wd - pr}" y="${Y(1.618) - 4}">altın oran</text>`;
+    g += `<path d="${area}" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="${P.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p, i) => { const L = i === pts.length - 1; g += L ? `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${P.c}" opacity=".18"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${P.c}"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--panel)" stroke="${P.c}" stroke-width="1.8"/>`; });
+    g += `<text class="xl" x="${pl}" y="${H - 6}">${mzDT(s[0][0])}</text><text class="xl e" x="${Wd - pr}" y="${H - 6}">${mzDT(s[s.length - 1][0])}</text>`;
+    g += `<line class="vg" id="mzVg" x1="0" x2="0" y1="${pt}" y2="${H - pb}" style="display:none"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${P.nm} grafiği: ${mzF(s[0][1], dec)}'dan ${mzF(s[s.length - 1][1], dec)}'a">${g}</svg><div class="mz-tip" id="mzTip" hidden></div>`;
+    MZ.cpts = s.map((x, i) => ({ x: pts[i][0], y: pts[i][1], d: x[0], v: x[1] })); MZ.cdec = dec; MZ.cunit = mzUnit(k);
+    const dv = s[s.length - 1][1] - s[0][1], sl = mzSlope(s), tone = k === "ratio" ? (dv > 0.004 ? "good" : dv < -0.004 ? "bad" : "") : mzTone(k, dv);
+    st.innerHTML = `<div><span>Başlangıç</span><b>${mzF(s[0][1], dec)}</b><small>${mzDT(s[0][0])}</small></div>
+      <div><span>Şimdi</span><b>${mzF(s[s.length - 1][1], dec)}</b><small>${mzDT(s[s.length - 1][0])}</small></div>
+      <div><span>Değişim</span><b class="${tone}">${mzSgn(dv, dec)}</b><small>${mzDays(s[0][0], s[s.length - 1][0])} gün</small></div>
+      <div><span>Aylık</span><b class="${sl == null ? "" : k === "ratio" ? (sl > 0.002 ? "good" : sl < -0.002 ? "bad" : "") : mzTone(k, sl)}">${sl == null ? "—" : mzSgn(sl, dec)}</b><small>${sl == null ? "veri az" : "eğilim"}</small></div>`;
+  }
+  function mzTipAt(clientX) {
+    const box = document.getElementById("mzChart"), svg = box.querySelector("svg"); if (!svg || !MZ.cpts) return;
+    const r = svg.getBoundingClientRect(), x = (clientX - r.left) * (svg.viewBox.baseVal.width / r.width);
+    const p = MZ.cpts.reduce((b, q) => Math.abs(q.x - x) < Math.abs(b.x - x) ? q : b, MZ.cpts[0]);
+    const tip = document.getElementById("mzTip"), vg = document.getElementById("mzVg"), sc = r.width / svg.viewBox.baseVal.width;
+    tip.hidden = false; tip.innerHTML = `<b>${mzF(p.v, MZ.cdec)}${MZ.cunit}</b>${mzDT(p.d, { day: "numeric", month: "long", year: "numeric" })}`;
+    tip.style.left = Math.max(48, Math.min(r.width - 48, p.x * sc)) + "px"; tip.style.top = Math.max(34, p.y * sc - 10) + "px";
+    vg.setAttribute("x1", p.x); vg.setAttribute("x2", p.x); vg.style.display = "";
+  }
+
+  // ---------- Geçmiş ----------
+  function mzRenderHist() {
+    const card = document.getElementById("mzHistCard"); if (!card) return;
+    card.hidden = !MZ.recs.length; if (!MZ.recs.length) return;
+    const L = MZ.recs.slice().reverse(), show = MZ.all ? L : L.slice(0, 6);
+    document.getElementById("mzHistHint").textContent = `${MZ.recs.length} ölçüm`;
+    let html = "", mon = "";
+    show.forEach(r => {
+      const m = r.date.slice(0, 7);
+      if (m !== mon) { mon = m; html += `<div class="mz-mon">${mzDay(r.date).toLocaleDateString("tr-TR", { month: "long", year: "numeric" })}</div>`; }
+      const parts = [];
+      MZ_PARTS.forEach(p => {
+        if (p.k === "leftArm") return;
+        if (p.k === "rightArm") { const a = r.v.rightArm, b = r.v.leftArm; if (a || b) parts.push(`Kol <b>${a ? mzF(a) : "—"}/${b ? mzF(b) : "—"}</b>`); return; }
+        if (r.v[p.k]) parts.push(`${p.nm} <b>${mzF(r.v[p.k])}</b>`);
+      });
+      const rt = mzVal(r, "ratio");
+      html += `<button type="button" class="mz-h" data-mzd="${r.date}" aria-label="${mzDT(r.date, { day: "numeric", month: "long" })} ölçümü, düzenle"><span class="dd"><b>${mzDay(r.date).getDate()}</b><small>${mzDT(r.date, { weekday: "short" })}</small></span><span class="vals">${parts.join(" · ")}</span>${rt ? `<span class="rt">${mzF(rt, 2)}</span>` : "<span></span>"}</button>`;
+    });
+    if (L.length > 6) html += `<button type="button" class="mz-more" data-mzall>${MZ.all ? "Daha az göster" : `Tümünü göster (${L.length})`}</button>`;
+    document.getElementById("mzHist").innerHTML = html;
+  }
+
+  // ---------- Ölçüm düzeni + nasıl ölçülür ----------
+  function mzRenderSet() {
+    const box = document.getElementById("mzSet"); if (!box) return;
+    const h = MZ.prof && mzNum(MZ.prof.height);
+    box.innerHTML = `<div class="mz-srow"><span>Hatırlatma aralığı<small>Sıradaki ölçüm üst kartta görünür</small></span><div class="mz-seg" role="group" aria-label="Ölçüm aralığı">${[7, 14, 30].map(n => `<button type="button" data-mze="${n}" aria-pressed="${MZ.every === n}">${n} gün</button>`).join("")}</div></div>
+      <div class="mz-srow"><span>Boy<small>${h ? "Hedef ekranındaki profilden" : "Bel/boy oranı ve yağ oranı için"}</small></span>${h ? `<button type="button" class="mz-lnk" data-mzh>${h} cm · değiştir</button>` : `<button type="button" class="mz-lnk" data-mzh>Boyunu ekle</button>`}</div>
+      <button type="button" class="mz-guide-t" data-mzg aria-expanded="${MZ.guide}">Nasıl ölçülür?<span>${MZ.guide ? "▴" : "▾"}</span></button>
+      <div class="mz-guide"${MZ.guide ? "" : " hidden"}><p><b>Her seferinde aynı koşullar:</b> sabah, tuvaletten sonra, aç karnına; kollar hariç antrenmandan önce. Mezurayı tene değecek kadar sar, sıkma. Aynı mezura, aynı nokta.</p>
+        ${MZ_PARTS.map(p => `<p style="--c:${p.c}"><i></i><b>${p.nm}:</b> ${p.tip}</p>`).join("")}</div>`;
+  }
+
+  // ---------- Ölçüm penceresi ----------
+  function mzEnsurePop() {
+    let pop = document.getElementById("mzPop"); if (pop) return pop;
+    pop = document.createElement("div");
+    pop.className = "bc-modal bk-pg-modal mz-pop"; pop.id = "mzPop";
+    pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-labelledby", "mzPopTitle");
+    pop.innerHTML = `<div class="bk-pg-sheet mz-sheet">
+      <div class="bk-pg-head"><div><span class="bk-pg-eye" id="mzPopEye">Mezura</span><b id="mzPopTitle">Ölçüm ekle</b></div><button type="button" class="drawer-close" id="mzPopClose" aria-label="Kapat">✕</button></div>
+      <label class="mz-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="mzDateTxt">Bugün</span><small id="mzDateSub"></small><input type="date" id="mzDate" aria-label="Ölçüm tarihi"></label>
+      <div class="mz-exist" id="mzExist" hidden>Bu tarihte ölçüm var, onu düzenliyorsun.</div>
+      <div class="mz-rows" id="mzRows">${MZ_PARTS.map(p => `<div class="mz-row" data-k="${p.k}" style="--c:${p.c}">
+        <div class="mz-rl"><b><i></i>${p.nm}</b><small>${p.hint}<button type="button" class="mz-q" data-mzq="${p.k}" aria-label="${p.nm} nasıl ölçülür" aria-expanded="false">?</button></small><span class="mz-rd" data-rd></span></div>
+        <div class="mz-step"><button type="button" data-mzs="-1" aria-label="${p.nm} 0,5 azalt">−</button><input type="text" inputmode="decimal" autocomplete="off" data-mzin="${p.k}" aria-label="${p.nm} (cm)"><button type="button" data-mzs="1" aria-label="${p.nm} 0,5 artır">+</button></div>
+        <p class="mz-tipx" hidden>${p.tip}</p></div>`).join("")}</div>
+      <div class="mz-live" id="mzLive" hidden></div>
+      <p class="mz-msg" id="mzMsg" role="alert"></p>
+      <div class="mz-btns"><button type="button" class="btn-save" id="mzSave">Ölçümü kaydet</button><button type="button" class="bc-ghost" id="mzDel" hidden>Sil</button></div>
+      <p class="k14-hint">Boş bıraktığın ölçü kaydedilmez. Haftada bir, aynı koşullarda ölçmek yeterli.</p></div>`;
+    document.body.appendChild(pop);
+    const val = (k) => pop.querySelector(`[data-mzin="${k}"]`);
+    pop.addEventListener("click", (e) => {
+      if (e.target === pop) { mzClose(); return; }
+      const st = e.target.closest("[data-mzs]");
+      if (st) {
+        const row = st.closest(".mz-row"), k = row.dataset.k, inp = val(k), prev = mzPrev(k, document.getElementById("mzDate").value);
+        // Boşsa son ölçümden yarım santim aşağı/yukarı başlar (ilk ölçümse tipik değerden)
+        let v = mzNum(inp.value);
+        v = v == null && !prev ? MZ_P[k].typ : Math.max(MZ_P[k].lo, Math.min(MZ_P[k].hi, (v == null ? prev[1] : v) + parseInt(st.dataset.mzs) * 0.5));
+        inp.value = mzF(Math.round(v * 10) / 10); MZ.jumpSig = ""; mzRowUpd(k); return;
+      }
+      const q = e.target.closest("[data-mzq]");
+      if (q) { const tp = q.closest(".mz-row").querySelector(".mz-tipx"); tp.hidden = !tp.hidden; q.setAttribute("aria-expanded", String(!tp.hidden)); return; }
+    });
+    pop.addEventListener("input", (e) => { const k = e.target.dataset && e.target.dataset.mzin; if (k) { MZ.jumpSig = ""; mzRowUpd(k); } });
+    document.getElementById("mzPopClose").addEventListener("click", mzClose);
+    document.getElementById("mzDate").addEventListener("change", (e) => mzSetDate(e.target.value || todayLocalStr(), true));
+    document.getElementById("mzSave").addEventListener("click", mzSave);
+    document.getElementById("mzDel").addEventListener("click", mzDelete);
+    return pop;
+  }
+  function mzRowUpd(k) {
+    const pop = document.getElementById("mzPop"), row = pop.querySelector(`.mz-row[data-k="${k}"]`), inp = row.querySelector("input");
+    const date = document.getElementById("mzDate").value, prev = mzPrev(k, date), v = mzNum(inp.value);
+    row.classList.remove("err");
+    inp.placeholder = prev ? mzF(prev[1]) : "—";
+    row.querySelector("[data-rd]").innerHTML = v != null && prev ? `son ${mzF(prev[1])} → <em class="${mzTone(k, v - prev[1])}">${mzSgn(v - prev[1])}</em>` : prev ? `son ${mzF(prev[1])} · ${mzDT(prev[0])}` : "ilk ölçüm";
+    if (k === "shoulder" || k === "waist") mzLiveUpd();
+  }
+  function mzLiveUpd() {
+    const date = document.getElementById("mzDate").value, g = (k) => { const v = mzNum(document.querySelector(`#mzPop [data-mzin="${k}"]`).value); return v != null ? { v, typed: true } : null; };
+    const sh = g("shoulder"), wa = g("waist"), live = document.getElementById("mzLive");
+    if (!sh && !wa) { live.hidden = true; return; }
+    const ps = mzPrev("shoulder", date), pw = mzPrev("waist", date);
+    const S = sh ? sh.v : ps && ps[1], W = wa ? wa.v : pw && pw[1];
+    if (!S || !W) { live.hidden = true; return; }
+    const r = S / W, before = MZ.recs.filter(x => x.date < date).map(x => mzVal(x, "ratio")).filter(Boolean).pop();
+    live.hidden = false;
+    live.innerHTML = `<span>V-oranı · ${mzTier(r)}<small>${sh && wa ? "omuz ÷ bel" : sh ? "yeni omuz ÷ son bel" : "son omuz ÷ yeni bel"}</small></span><b>${mzF(r, 2)}${before ? `<em class="${r - before > 0.004 ? "good" : r - before < -0.004 ? "bad" : ""}">${mzSgn(r - before, 2)}</em>` : ""}</b>`;
+  }
+  function mzSetDate(ds, fromInput) {
+    const t = todayLocalStr(), rec = MZ.byDate[ds], wasEdit = !!MZ.edit;
+    document.getElementById("mzDate").value = ds;
+    document.getElementById("mzDateTxt").textContent = ds === t ? "Bugün" : ds === shiftDateStr(t, -1) ? "Dün" : mzDT(ds, { day: "numeric", month: "long", weekday: "short" });
+    document.getElementById("mzDateSub").textContent = ds === t ? mzDT(ds, { day: "numeric", month: "long" }) : "";
+    MZ.edit = rec ? ds : null; MZ.jumpSig = "";
+    // Kayıtlı güne geçince onu yükle; boş güne geçince düzenlemeden geliyorsan temizle, yeni girişi koru
+    if (rec || wasEdit || !fromInput) MZ_PARTS.forEach(p => { document.querySelector(`#mzPop [data-mzin="${p.k}"]`).value = rec && rec.v[p.k] ? mzF(rec.v[p.k]) : ""; });
+    document.getElementById("mzExist").hidden = !rec;
+    document.getElementById("mzDel").hidden = !rec;
+    document.getElementById("mzPopTitle").textContent = rec ? "Ölçümü düzenle" : "Ölçüm ekle";
+    document.getElementById("mzMsg").textContent = "";
+    MZ_PARTS.forEach(p => mzRowUpd(p.k));
+    mzLiveUpd();
+  }
+  function mzOpen(date) {
+    const pop = mzEnsurePop();
+    MZ.edit = null;
+    pop.querySelectorAll(".mz-tipx").forEach(x => { x.hidden = true; });
+    mzSetDate(date || todayLocalStr(), false);
+    pop.classList.add("is-active");
+    pop.querySelector(".mz-sheet").scrollTop = 0;
+  }
+  function mzClose() { const pop = document.getElementById("mzPop"); if (pop) pop.classList.remove("is-active"); if (document.activeElement) document.activeElement.blur(); }
+  async function mzSave() {
+    if (!auth.currentUser) return;
+    const date = document.getElementById("mzDate").value || todayLocalStr(), msg = document.getElementById("mzMsg");
+    if (date > todayLocalStr()) { msg.textContent = "İleri bir tarihe ölçüm girilemez."; return; }
+    const vals = {}; let bad = null;
+    MZ_PARTS.forEach(p => {
+      const raw = document.querySelector(`#mzPop [data-mzin="${p.k}"]`).value.trim(); if (!raw) return;
+      const n = mzNum(raw);
+      if (n == null || n < p.lo || n > p.hi) { if (!bad) bad = p; document.querySelector(`#mzPop .mz-row[data-k="${p.k}"]`).classList.add("err"); }
+      else vals[p.k] = Math.round(n * 10) / 10;
+    });
+    if (bad) { msg.textContent = `${bad.nm} için ${bad.lo}–${bad.hi} cm arası bir değer gir.`; return; }
+    if (!Object.keys(vals).length) { msg.textContent = "En az bir ölçü gir."; return; }
+    // Önceki ölçüme göre büyük sıçrama: yazım hatası olabilir, ikinci basışta kaydet
+    const jumps = MZ_PARTS.filter(p => { const pr = mzPrev(p.k, date); return vals[p.k] && pr && Math.abs(vals[p.k] - pr[1]) > p.jump && mzDays(pr[0], date) <= 45; });
+    const sig = JSON.stringify(vals);
+    if (jumps.length && MZ.jumpSig !== sig) {
+      MZ.jumpSig = sig;
+      jumps.forEach(p => document.querySelector(`#mzPop .mz-row[data-k="${p.k}"]`).classList.add("err"));
+      msg.textContent = `${jumps.map(p => `${p.nm} ${mzSgn(vals[p.k] - mzPrev(p.k, date)[1])} cm`).join(", ")}: önceki ölçüme göre büyük fark. Doğruysa tekrar kaydet'e bas.`;
+      return;
+    }
+    const before = { ratio: Math.max(0, ...mzSeries("ratio").map(x => x[1])), waist: mzSeries("waist").map(x => x[1]) };
+    const btn = document.getElementById("mzSave"); btn.disabled = true;
+    const payload = { date }; MZ_PARTS.forEach(p => { payload[p.k] = vals[p.k] ? String(vals[p.k]) : ""; });
+    try {
+      await setDoc(doc(db, "users", auth.currentUser.uid, "measurements", date), payload);
+    } catch (e) { console.error(e); msg.textContent = "Kaydedilemedi, bağlantını kontrol et."; btn.disabled = false; return; }
+    btn.disabled = false;
+    const rec = { date, v: vals };
+    MZ.recs = MZ.recs.filter(r => r.date !== date).concat([rec]).sort((a, b) => a.date < b.date ? -1 : 1);
+    MZ.byDate = Object.fromEntries(MZ.recs.map(r => [r.date, r]));
+    mzClose(); mzRender();
+    const latest = MZ.recs[MZ.recs.length - 1].date === date;
+    let toast = MZ.edit ? "Ölçüm güncellendi" : "Ölçüm kaydedildi";
+    // Kutlamalar: V-oranı eşikleri ve belin en ince hali
+    const r = mzVal(rec, "ratio");
+    if (latest && r) { const th = [1.4, 1.5, 1.618].filter(t => before.ratio < t && r >= t).pop(); if (th && kcOnce(`mz-v-${th}`) && window.kdCelebrate) window.kdCelebrate({ theme: "mile", big: mzF(th, th === 1.618 ? 3 : 1), msg: th === 1.618 ? "Altın orana ulaştın!" : `V-oranın ${mzF(th, 1)}'i geçti!` }); }
+    if (latest && vals.waist && before.waist.length >= 2 && vals.waist < Math.min(...before.waist) - 0.15) toast = `Belin şimdiye kadarki en ince hali: ${mzF(vals.waist)} cm`;
+    showAppToast(toast);
+    if (window.scheduleBadgeCheck) window.scheduleBadgeCheck();
+  }
+  async function mzDelete() {
+    const date = MZ.edit; if (!date || !auth.currentUser) return;
+    if (!confirm(`${mzDT(date, { day: "numeric", month: "long" })} ölçümü silinsin mi?`)) return;
+    try { await deleteDoc(doc(db, "users", auth.currentUser.uid, "measurements", date)); } catch (e) { console.error(e); showAppToast("Silinemedi"); return; }
+    MZ.recs = MZ.recs.filter(r => r.date !== date); MZ.byDate = Object.fromEntries(MZ.recs.map(r => [r.date, r]));
+    mzClose(); mzRender(); showAppToast("Ölçüm silindi");
+  }
+  async function mzSaveHeight(h) {
+    if (!(h >= 120 && h <= 230)) { showAppToast("Boyu cm olarak yaz (ör. 178)"); return; }
+    MZ.prof = Object.assign({}, MZ.prof || {}, { height: h });
+    try { await setDoc(doc(db, "users", auth.currentUser.uid, "records", "profile"), { height: h }, { merge: true }); } catch (e) { console.error(e); }
+    if (window.kdHG && window.kdHG.setHeight) window.kdHG.setHeight(h);
+    mzRenderIns(); mzRenderSet(); showAppToast("Boy kaydedildi");
+  }
+
+  // ---------- Panel olayları ----------
+  {
+    const panel = document.getElementById("mezuraPanel");
+    panel.addEventListener("click", (e) => {
+      if (e.target.closest("[data-mzadd]")) { mzOpen(); return; }
+      const tl = e.target.closest("[data-mzk]");
+      if (tl) {
+        if (!mzSeries(tl.dataset.mzk).length) { mzOpen(); return; }
+        MZ.sel = tl.dataset.mzk; try { localStorage.setItem("mzSel", MZ.sel); } catch (x) {}
+        mzRenderGrid(); mzRenderChart(); document.getElementById("mzChartCard").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+      }
+      const ch = e.target.closest("[data-mzc]"); if (ch) { MZ.sel = ch.dataset.mzc; try { localStorage.setItem("mzSel", MZ.sel); } catch (x) {} mzRenderGrid(); mzRenderChart(); return; }
+      const rg = e.target.closest("[data-mzr]"); if (rg) { MZ.range = rg.dataset.mzr; try { localStorage.setItem("mzRange", MZ.range); } catch (x) {} mzRenderChart(); return; }
+      const hd = e.target.closest("[data-mzd]"); if (hd) { mzOpen(hd.dataset.mzd); return; }
+      if (e.target.closest("[data-mzall]")) { MZ.all = !MZ.all; mzRenderHist(); return; }
+      const ev = e.target.closest("[data-mze]"); if (ev) { MZ.every = parseInt(ev.dataset.mze); try { localStorage.setItem("mzEvery", MZ.every); } catch (x) {} mzRenderSet(); mzRenderHero(); return; }
+      if (e.target.closest("[data-mzg]")) { MZ.guide = !MZ.guide; mzRenderSet(); return; }
+      if (e.target.closest("[data-mzh]")) { const cur = MZ.prof && MZ.prof.height; const v = prompt("Boyun kaç cm?", cur || ""); if (v != null && v.trim()) mzSaveHeight(parseInt(v)); return; }
+      if (e.target.closest("#mzHSave")) { mzSaveHeight(parseInt(document.getElementById("mzHIn").value)); return; }
+    });
+    const ch = document.getElementById("mzChart");
+    ch.addEventListener("pointerdown", (e) => mzTipAt(e.clientX));
+    ch.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons) mzTipAt(e.clientX); });
+    ch.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { const t = document.getElementById("mzTip"), v = document.getElementById("mzVg"); if (t) t.hidden = true; if (v) v.style.display = "none"; } });
+    let rw = 0; new ResizeObserver(() => { const w = ch.clientWidth; if (w && w !== rw && panel.classList.contains("is-active")) { rw = w; mzRenderChart(); } }).observe(ch);
+  }
+  window.mzOpenPanel = () => { mzRender(); mzLoad().catch(e => { console.error("Mezura yüklenemedi", e); if (!MZ.loaded) { MZ.loaded = true; mzRender(); } }); };
 
 // --- PROFİL FOTOĞRAFLARI MOTORU (galeri + menüde gösterilen seçim) ---
 // Veri: users/{uid}/records/profilePhotos = { gallery: [url...], active: [url... en fazla 9, ilki ana] }
@@ -9131,6 +9579,7 @@ setTimeout(() => {
     { ic: "✨", t: "Art deco", s: "Modern klasikler, dram", o: { theme: "deco", title: "Muhteşem Gatsby", sub: "Kitap bitti" } },
     { ic: "🎉", t: "Konfeti", s: "Diğer bütün kitaplar ve diziler", o: { theme: "confetti", title: "Simyacı", sub: "Kitap bitti" } },
     { ic: "🏆", t: "Kilometre taşı", s: "1, 10, 25, 50, 100. kitap; sayfa, film, gol, antrenman, kamp günü", o: { theme: "mile", big: "100", msg: "100. kitabın!" } },
+    { ic: "📏", t: "V-oranı eşiği", s: "Mezura: omuz ÷ bel 1,4, 1,5 ve altın oran 1,618'i geçince", o: { theme: "mile", big: "1,618", msg: "Altın orana ulaştın!" } },
     { ic: "🎆", t: "Yılbaşı havai fişeği", s: "1 Ocak'ta ilk açılışta", o: { theme: "ny", big: String(ny), msg: "Mutlu yıllar!" } }
   ];
   let sel = 0;
@@ -12810,6 +13259,12 @@ if (themeToggle) {
     HG.salonInfo = k14CalcSalonOff(HG.logs); HG.salonOff = HG.salonInfo.off;
     HG.loaded = true;
   }
+  window.kdHG = {
+    load: async () => { await hgLoad(); return HG; },
+    trend: (end) => hgTrend(HG.logs || {}, end),
+    bf: (end) => hgTrend(HG.logs || {}, end, "bodyFat", 0.9, (x) => x >= 3 && x <= 60),
+    setHeight: (h) => { if (HG.profile) HG.profile.height = h; }
+  };
 
   // Trend kilo: tartı aralıklarına göre ayarlanan üstel ortalama (seyrek tartıda da çalışır)
   function hgTrend(logs, endDate, field = "weight", keep = 0.85, valid = (x) => x > 0) {
@@ -16879,6 +17334,7 @@ if (themeToggle) {
     { id: "2026-12-03-koc", fdate: "2026-12-03", text: "Senin önerilerin uygulamaya eklendi: kas grubu başına haftalık set (yardımcı kas yarım set), kalori kaydında tam gün / kısmi gün işareti (kısmi günler bakım kalorisine ve ortalamalara girmiyor), hazır öğünler, tartı yeri (sabah ev / öğleden sonra salon; salon tartıları trend kiloda düzeltiliyor), aralıkta tartı yoksa son bilinen kilo, son 6 hafta e1RM gidişatı, mezurada sağ/sol kol, göğüs ve uyluk, antrenman başına ağrı kaydı (0–10), kas gruplarının en son çalışıldığı gün ve 14/28 günlük rapor. Bu tarihten önceki günlerde tam/kısmi işareti, tartı yeri, ağrı kaydı ve yeni mezura ölçüleri yok." },
     { id: "2026-12-05-sayac", fdate: "2026-12-05", text: "Sayaç eklendi: duş aldığım günleri ve Ketoral'li duşları işaretliyorum. 5 Aralık'tan önce duş kaydı tutulmuyordu, o günlerde kayıt olmaması duş almadığım anlamına gelmez. İlk günlerde işaretlemeyi unuttuğum günler de olabilir." },
     { id: "2026-12-21-antrenman", fdate: "2026-12-21", text: "Antrenman kaydına eklenenler: her setin bitiş saati kaydediliyor, antrenman süresi ilk setten son sete (ya da kronometreyle) görünüyor; 21 Aralık'tan önceki setlerde saat yok. Ağrıları artık ayrı ayrı, girdiğim saatle, bölge/taraf, 1–10 şiddet ve o anki hareketle kaydediyorum (önceden antrenman başına tek kayıt, 0–10 ölçek). Pre-workout da kafein kaydına giriyor: ProteinOCN Pre-Workout Supreme, 1 ölçek 210 mg kafein (yarım ölçek 105 mg); kahve bardak sayısına dahil değil." },
+    { id: "2026-12-22-mezura", fdate: "2026-12-22", text: "Mezura yenilendi: ölçülere boyun eklendi. Boyun, bel ve boydan yağ oranı tahmini (ABD Donanması formülü) ve bel/boy oranı rapora giriyor. Boyun ölçüsü 22 Aralık'tan önce yoktu. Ölçümleri sabah, aç karnına, aynı noktalardan alıyorum; kollar pump halinde." },
   ];
   try { KC.ctx = localStorage.getItem("kcCtx") !== "0"; } catch (e) {}
   const kcRef = () => doc(db, "users", auth.currentUser.uid, "records", "coachQs");
@@ -17876,7 +18332,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     // MEZURA
     if (S.kilo && msS) {
       const mm = []; msS.forEach(d => { const m = d.data(); if (m.date && inR(m.date)) mm.push(m); });
-      if (mm.length) { mm.sort((a, b) => a.date.localeCompare(b.date)); k14ClMezura(P, mm); }
+      if (mm.length) { mm.sort((a, b) => a.date.localeCompare(b.date)); k14ClMezura(P, mm, profile); }
     }
     // DERS
     if (S.ders) {
@@ -18239,8 +18695,8 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   });
 
   // ---------- Mezura ----------
-  const K14_MZ = [["shoulder", "Omuz"], ["chest", "Göğüs"], ["waist", "Bel"], ["rightArm", "Sağ kol (pump)"], ["leftArm", "Sol kol (pump)"], ["thigh", "Uyluk"]];
-  const K14_MZ_NM = { shoulder: "omuz", waist: "bel", chest: "göğüs", rightArm: "sağ kol (pump)", leftArm: "sol kol (pump)", thigh: "uyluk" };
+  const K14_MZ = [["shoulder", "Omuz"], ["chest", "Göğüs"], ["waist", "Bel"], ["neck", "Boyun"], ["rightArm", "Sağ kol (pump)"], ["leftArm", "Sol kol (pump)"], ["thigh", "Uyluk"]];
+  const K14_MZ_NM = { shoulder: "omuz", waist: "bel", neck: "boyun", chest: "göğüs", rightArm: "sağ kol (pump)", leftArm: "sol kol (pump)", thigh: "uyluk" };
   function k14ArmDiff(records) {
     const r = [...records].reverse().find(x => k14Num(x.rightArm) > 0 && k14Num(x.leftArm) > 0);
     if (!r) return null;
@@ -18255,14 +18711,6 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       return { k, nm, v: k14Num(last[k]), date: last.date, dv: prev ? k14Num(last[k]) - k14Num(prev[k]) : null };
     }).filter(Boolean);
   }
-  window.k14MzRender = (records) => {
-    const box = document.getElementById("k14MzList"); if (!box) return;
-    const L = k14MzLatest(records);
-    if (!L.length) { box.innerHTML = `<p class="k14-hint" style="margin:0;">Henüz ölçüm yok.</p>`; return; }
-    const ad = k14ArmDiff(records);
-    box.innerHTML = L.map(x => `<div class="k14-mz"><span class="n">${x.nm}</span><span class="v">${k14Fmt(x.v)} cm</span><span class="d ${x.dv == null || !x.dv ? "" : (x.k === "waist" ? x.dv < 0 : x.dv > 0) ? "up" : "down"}">${x.dv == null ? "" : (x.dv > 0 ? "+" : x.dv < 0 ? "−" : "±") + k14Fmt(Math.abs(x.dv))}</span><span class="t">${bkD(x.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</span></div>`).join("")
-      + (ad ? `<div class="k14-mz arm"><span class="n">Sağ − sol kol</span><span class="v">${ad.d > 0 ? "+" : ad.d < 0 ? "−" : "±"}${k14Fmt(Math.abs(ad.d))} cm</span><span class="d">%${k14Fmt(Math.abs(ad.pct))}</span><span class="t">${Math.abs(ad.d) >= 1 ? "fark belirgin" : "dengeli"}</span></div>` : "");
-  };
 
   // ---------- Rapor aralığı ----------
   let k14Range = "14";
@@ -18368,11 +18816,12 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       P();
     } catch (e) {}
   }
-  function k14ClMezura(P, mm) {
+  function k14ClMezura(P, mm, prof) {
     P(`## Mezura`);
     mm.forEach(m => P(`- ${m.date}: ${K14_MZ.filter(([k]) => k14Num(m[k]) > 0).map(([k]) => `${K14_MZ_NM[k]} ${k14Fmt(k14Num(m[k]))} cm`).join(", ")}`));
     const ad = k14ArmDiff(mm);
     if (ad) P(`- Sağ − sol kol farkı (${ad.date}, pump halinde): ${ad.d > 0 ? "+" : ""}${k14Fmt(ad.d)} cm (%${k14Fmt(Math.abs(ad.pct))})`);
+    if (window.mzDerived) window.mzDerived(mm, prof || MZ.prof).forEach(x => P(`- ${x}`));
     P();
   }
   function k14LastWeightLine(L, end, dLong) {
