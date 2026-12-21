@@ -249,7 +249,9 @@
   .set-head, .set-row { display: grid; grid-template-columns: 34px minmax(0,1fr) 14px minmax(0,1fr) 36px; gap: 8px; align-items: center; }
   .set-head { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; color: var(--ink-faint); margin-bottom: 6px; }
   .set-row { margin-bottom: 8px; }
-  .set-row .set-number-label { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-dim); }
+  .set-row .set-number-label { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-dim); display:flex; flex-direction:column; line-height:1.1; }
+  .set-row .set-at { font-style: normal; font-size: 9.5px; font-weight: 600; color: #3DDC97; margin-top: 3px; letter-spacing: -.2px; }
+  .set-row .set-at:empty { display: none; }
   .set-row .input-shell { padding: 0; min-width: 0; }
   .set-row input { width: 100%; height: 46px; padding: 0 6px !important; text-align: center; font-family: var(--font-mono) !important; font-size: 16px !important; font-weight: 700; }
   .set-row .x { color: var(--ink-faint); text-align: center; font-size: 12px; }
@@ -260,6 +262,17 @@
   .set-chips { display:flex; flex-wrap: wrap; gap: 6px; }
   .set-chip { padding: 6px 10px; border-radius: 10px; background: #171A22; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink); }
   .set-chip.pr { background: #2A2410; color: #FFD66B; font-weight: 700; }
+  .set-chip i { display: block; font-style: normal; font-size: 9.5px; font-weight: 500; color: var(--ink-faint); margin-top: 2px; text-align: center; letter-spacing: -.2px; }
+  .set-chip.pr i { color: rgba(255,214,107,.7); }
+  .hyp-sess{ display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 14px 10px 10px; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
+  .hyp-sess[hidden]{ display:none; }
+  .hyp-sess .hs-ic{ width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:rgba(61,220,151,.12); color:#3DDC97; }
+  .hyp-sess .hs-ic svg{ width:19px; height:19px; }
+  .hyp-sess .hs-k{ display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.5px; color:var(--ink-faint); text-transform:uppercase; }
+  .hyp-sess b{ display:block; font-family:var(--font-mono); font-size:18px; font-weight:700; margin-top:2px; white-space:nowrap; }
+  .hyp-sess .hs-sub{ text-align:right; font-size:11.5px; color:var(--ink-dim); line-height:1.45; white-space:nowrap; }
+  .hyp-sess .hs-sub em{ font-style:normal; display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:700; color:#3DDC97; background:rgba(61,220,151,.12); }
+  .hyp-sess.live .hs-ic{ animation:none; box-shadow:0 0 0 1.5px rgba(61,220,151,.45) inset; }
   .mini-badge { padding: 3px 7px; border-radius: 7px; background: #2A2410; color: #FFD66B; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
   .sum-strip { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
   .sum-strip > div { padding: 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
@@ -1068,6 +1081,24 @@ html{ color-scheme: dark; }
 .fr-kcal:empty{ display:none; }
 .fr-week-hint{ font-size:12px; color: var(--ink-dim); margin:8px 0 0; }
 /* --- KAHVE --- */
+.cf-pre{ border-radius:16px; background:linear-gradient(135deg, rgba(255,159,91,.12), rgba(255,107,129,.06)); border:1px solid rgba(255,159,91,.28); padding:12px; }
+.cf-pre-h{ display:flex; align-items:center; gap:10px; }
+.cf-pre-ic{ width:38px; height:38px; border-radius:11px; display:grid; place-items:center; background:rgba(255,159,91,.18); color:#FF9F5B; flex:none; }
+.cf-pre-ic svg{ width:20px; height:20px; }
+.cf-pre-h b{ display:block; font-size:14.5px; }
+.cf-pre-h small{ display:block; font-size:11.5px; color:var(--ink-dim); margin-top:1px; }
+.cf-pre-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.cf-pre-btns button{ position:relative; height:52px; border-radius:12px; border:1px solid rgba(255,159,91,.35); background:rgba(10,12,20,.35); color:var(--ink); font:700 14px var(--font-display); cursor:pointer; }
+.cf-pre-btns button small{ display:block; font:600 11px var(--font-mono); color:#FFB98A; margin-top:2px; }
+.cf-pre-btns button b{ position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; border-radius:10px; background:#FF9F5B; color:#0A0C14; font:800 11px var(--font-mono); display:grid; place-items:center; padding:0 5px; }
+.cf-pre-tg{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:10px; padding:6px 2px; border:0; background:none; color:var(--ink-dim); font:600 12.5px var(--font-display); cursor:pointer; }
+.cf-pre-tbl{ margin-top:4px; display:grid; grid-template-columns:1fr auto; gap:0 12px; font-size:12.5px; }
+.cf-pre-tbl[hidden]{ display:none; }
+.cf-pre-tbl span{ padding:6px 0; border-top:1px solid var(--line); color:var(--ink-dim); }
+.cf-pre-tbl span:nth-child(2n){ text-align:right; font-family:var(--font-mono); color:var(--ink); font-weight:600; }
+.cf-pre-tbl span.hl, .cf-pre-tbl span.hl + span{ color:#FFB98A; }
+.cf-pre-tbl p{ grid-column:1 / -1; margin:8px 0 0; font-size:11px; line-height:1.45; color:var(--ink-faint); }
+.fr-row.pre .fr-n{ color:#FFB98A; }
 .cf-meta{ font-size:12px; color: var(--ink-dim); margin-top:6px; min-height:16px; }
 .cf-over{ color: var(--coral) !important; font-weight:700; }
 .cf-cafbar{ height:6px; border-radius:3px; background: var(--panel-2); overflow:hidden; margin:-4px 0 10px; }
@@ -2279,7 +2310,32 @@ html{ color-scheme: dark; }
 .ct-del{ color:#FF6B81 !important; }
 
 .k14-mform button{ grid-column:1 / -1; min-height:42px; border-radius:12px; border:1px solid rgba(61,220,151,.45); background:rgba(61,220,151,.12); color:var(--ink); font-family:var(--font-display); font-weight:600; font-size:13px; cursor:pointer; }
-.k14-pain{ display:grid; grid-template-columns:repeat(11, minmax(0,1fr)); gap:4px; }
+.k14-pain{ display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:4px; margin-top:10px; }
+.kp-list{ display:flex; flex-direction:column; gap:6px; }
+.kp-list:empty{ display:none; }
+.kp-it{ display:grid; grid-template-columns:42px 40px minmax(0,1fr) 34px; align-items:center; gap:8px; padding:8px 6px 8px 10px; border-radius:13px; background:var(--panel-2); border:1px solid var(--line); text-align:left; font:inherit; color:inherit; width:100%; cursor:pointer; }
+.kp-it.ed{ border-color:rgba(255,214,107,.55); }
+.kp-it .t{ font-family:var(--font-mono); font-size:12.5px; font-weight:700; color:var(--ink-dim); }
+.kp-it .sc{ height:26px; border-radius:8px; display:grid; place-items:center; font-family:var(--font-mono); font-size:12px; font-weight:800; color:#0A0C14; }
+.kp-it .sc.na{ background:var(--line); color:var(--ink-faint); }
+.kp-it .tx{ min-width:0; font-size:13.5px; font-weight:600; line-height:1.3; }
+.kp-it .tx small{ display:block; font-size:11px; font-weight:500; color:var(--ink-faint); margin-top:1px; line-height:1.35; }
+.kp-it .x{ width:34px; height:34px; border:0; border-radius:10px; background:none; color:#FF9DB7; font-size:16px; cursor:pointer; display:grid; place-items:center; }
+.kp-form{ margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.kp-list:empty + .kp-form{ margin-top:0; padding-top:0; border-top:0; }
+.kp-lab{ font-family:var(--font-mono); font-size:10px; letter-spacing:.6px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
+.kp-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.kp-chips button, .kp-side button{ height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--ink-dim); font:600 12.5px var(--font-display); cursor:pointer; }
+.kp-chips button[aria-pressed="true"], .kp-side button[aria-pressed="true"]{ color:#FFB0BF; border-color:rgba(255,143,163,.55); background:rgba(255,143,163,.12); }
+.kp-side{ display:flex; gap:6px; margin-top:8px; }
+.kp-ex{ display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:var(--ink-dim); }
+.kp-ex[hidden]{ display:none; }
+.kp-ex b{ color:var(--ink); font-weight:600; }
+.kp-ex button{ margin-left:auto; border:0; background:none; color:var(--ink-faint); font:inherit; font-size:12px; text-decoration:underline; cursor:pointer; padding:4px; }
+.kp-btns{ display:flex; gap:8px; margin-top:10px; }
+.kp-btns .btn-save{ flex:1; margin:0; }
+.kp-btns .bc-ghost{ height:auto; padding:0 16px; }
+.kp-btns .bc-ghost[hidden]{ display:none; }
 .k14-pain button{ min-height:40px; border-radius:9px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-dim); font-family:var(--font-mono); font-weight:700; font-size:13px; padding:0; cursor:pointer; }
 .k14-pain button[aria-pressed="true"]{ color:#0A0C14; border-color:transparent; }
 .k14-pain-scale{ display:flex; justify-content:space-between; font-size:10px; color:var(--ink-faint); margin-top:4px; }
@@ -3011,7 +3067,12 @@ html{ color-scheme: dark; }
           <div><div class="k">Hareket</div><div class="v" id="hypSumEx">0</div></div>
           <div><div class="k">Set</div><div class="v" id="hypSumSets">0</div></div>
           <div><div class="k">Rekor</div><div class="v" id="hypSumPR">0</div></div>
-          <button type="button" class="sum-pain" id="k14PainBox" aria-label="Ağrı / sakatlık kaydı"><div class="k">Ağrı</div><div class="v" id="k14PainBoxV">yok</div></button>
+          <button type="button" class="sum-pain" id="k14PainBox" aria-label="Ağrı / sakatlık kaydı"><div class="k" id="k14PainBoxK">Ağrı</div><div class="v" id="k14PainBoxV">yok</div></button>
+        </div>
+        <div class="hyp-sess" id="hypSess" hidden aria-live="polite">
+          <span class="hs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M9.5 2.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div><span class="hs-k">Antrenman süresi</span><b id="hypSessV">—</b></div>
+          <div class="hs-sub" id="hypSessSub"></div>
         </div>
         <section class="card">
           <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Hareket ekle</h2></div></div>
@@ -3047,13 +3108,20 @@ html{ color-scheme: dark; }
         </section>
         <div class="bc-modal bk-pg-modal" id="k14PainPop" role="dialog" aria-modal="true" aria-label="Ağrı / sakatlık">
           <div class="bk-pg-sheet">
-          <div class="bk-pg-head"><div><span class="bk-pg-eye" id="k14PainEye">Bu antrenman</span><b>Ağrı / sakatlık</b></div><button type="button" class="drawer-close" id="k14PainClose" aria-label="Kapat">✕</button></div>
+          <div class="bk-pg-head"><div><span class="bk-pg-eye" id="k14PainEye">Bu antrenman</span><b>Ağrılar</b></div><button type="button" class="drawer-close" id="k14PainClose" aria-label="Kapat">✕</button></div>
           <div>
-            <div class="k14-pain" id="k14PainScale" role="group" aria-label="Ağrı puanı 0–10"></div>
-            <div class="k14-pain-scale"><span>0 yok</span><span>5 orta</span><span>10 çok kötü</span></div>
-            <div class="input-shell" style="margin-top:10px;"><input type="text" id="k14PainNote" placeholder="Bölge / hareket (örn. sol omuz, bench'te)" maxlength="160" autocomplete="off"></div>
-            <button type="button" class="btn-save" id="k14PainSave" style="margin-top:10px;">Ağrıyı kaydet</button>
-            <p class="k14-hint" id="k14PainHint">0 = ağrı yok. Koçun raporunda görünür.</p>
+            <div class="kp-list" id="kpList"></div>
+            <div class="kp-form" id="kpForm">
+              <div class="kp-lab" id="kpFormLab">Yeni ağrı</div>
+              <div class="kp-chips" id="kpRegions" role="group" aria-label="Bölge"></div>
+              <div class="kp-side" role="group" aria-label="Taraf"><button type="button" data-side="Sol" aria-pressed="false">Sol</button><button type="button" data-side="Sağ" aria-pressed="false">Sağ</button></div>
+              <div class="k14-pain" id="k14PainScale" role="group" aria-label="Ağrı şiddeti 1–10"></div>
+              <div class="k14-pain-scale"><span>1 hafif</span><span>5 orta</span><span>10 çok kötü</span></div>
+              <div class="input-shell" style="margin-top:10px;"><input type="text" id="k14PainNote" placeholder="Nasıl bir ağrı? (örn. batma, inerken)" maxlength="120" autocomplete="off"></div>
+              <div class="kp-ex" id="kpEx" hidden></div>
+              <div class="kp-btns"><button type="button" class="btn-save" id="k14PainSave">Ağrıyı ekle</button><button type="button" class="bc-ghost" id="kpCancel" hidden>Vazgeç</button></div>
+              <p class="k14-hint" id="k14PainHint">Saati otomatik kaydedilir. Koçun raporunda görünür.</p>
+            </div>
           </div>
           </div>
         </div>
@@ -3929,6 +3997,8 @@ html{ color-scheme: dark; }
       </div>
       <button type="button" class="btn-save" id="cfNewSave" style="margin:0;">Listeye ekle</button>
     </div>
+    <div class="pr-lab">Pre-workout</div>
+    <div class="cf-pre" id="cfPre"></div>
     <div class="pr-lab">Son 7 gün · kafein</div>
     <div class="fr-week" id="cfWeek"></div>
     <p class="fr-week-hint" id="cfWeekHint"></p>
@@ -5254,6 +5324,7 @@ html{ color-scheme: dark; }
 
         document.getElementById("stepsValue").value = data.steps || "";
         kdDayWorkoutMin = parseInt(data.workoutMin) || 0;
+        if (window.hypSessRender) window.hypSessRender();
         document.getElementById("sleepHours").value = data.sleepH || "";
         document.getElementById("sleepMins").value = data.sleepM || "";
         document.getElementById("sleepScore").value = data.sleepScore || "";
@@ -6344,7 +6415,7 @@ saveBtn.addEventListener("click", async () => {
     const row = document.createElement("div");
     row.className = "set-row";
     row.innerHTML = `
-      <span class="set-number-label">1</span>
+      <span class="set-number-label"><b>1</b><i class="set-at"></i></span>
       <div class="input-shell"><input type="number" class="set-weight" placeholder="—" inputmode="decimal" step="0.5" aria-label="Kilo"></div>
       <span class="x">×</span>
       <div class="input-shell"><input type="number" class="set-reps" placeholder="—" inputmode="numeric" aria-label="Tekrar"></div>
@@ -6355,16 +6426,33 @@ saveBtn.addEventListener("click", async () => {
     row.querySelector('.remove-set-btn').addEventListener('click', () => {
       row.remove();
       document.querySelectorAll('#setsContainer .set-row').forEach((r, idx) => {
-        r.querySelector('.set-number-label').innerText = String(idx + 1);
+        r.querySelector('.set-number-label b').innerText = String(idx + 1);
       });
+      if (window.hypSessRender) window.hypSessRender();
     });
+    // Set bitiş saati: tekrar yazılınca (setin bittiği an) kaydedilir
+    row.querySelector('.set-reps').addEventListener('change', () => setStamp(row));
+    row.querySelector('.set-weight').addEventListener('change', () => { if (row.dataset.at) setStamp(row); });
 
+    // Önceki setler doluysa "+ Set ekle" onların bittiği an
+    setsContainer.querySelectorAll('.set-row').forEach(r => setStamp(r, true));
     setsContainer.appendChild(row);
     
     // Yeni set eklenince sayıları güncelle
     document.querySelectorAll('#setsContainer .set-row').forEach((r, idx) => {
-        r.querySelector('.set-number-label').innerText = String(idx + 1);
+        r.querySelector('.set-number-label b').innerText = String(idx + 1);
     });
+  }
+  const setHHMM = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  function setStamp(row, anyFilled) {
+    const w = parseFloat(row.querySelector('.set-weight').value) || 0, r = parseInt(row.querySelector('.set-reps').value) || 0;
+    const el = row.querySelector('.set-at');
+    if (!w && !r) { delete row.dataset.at; el.textContent = ""; el.removeAttribute("aria-label"); if (window.hypSessRender) window.hypSessRender(); return; }
+    if (row.dataset.at || (!r && !anyFilled)) return;
+    if (document.getElementById("logDate").value !== todayLocalStr()) return; // geçmiş güne girilen sete saat yazılmaz
+    row.dataset.at = Date.now();
+    el.textContent = setHHMM(+row.dataset.at); el.setAttribute("aria-label", "bitiş " + el.textContent);
+    if (window.hypSessRender) window.hypSessRender();
   }
 
   document.getElementById("hypertrophyLink").addEventListener("click", (e) => {
@@ -6398,12 +6486,14 @@ saveBtn.addEventListener("click", async () => {
     const reps = setsContainer.querySelectorAll(".set-reps");
     const setsData = [];
     let bestSetThisSession = null;
+    const saveToday = document.getElementById("logDate").value === todayLocalStr();
 
     for(let i=0; i<weights.length; i++){
       const w = parseFloat(weights[i].value) || 0;
       const r = parseInt(reps[i].value) || 0;
       if(w > 0 || r > 0) { 
-        setsData.push({ set: i+1, weight: w, reps: r });
+        const at = saveToday ? (+weights[i].closest(".set-row").dataset.at || Date.now()) : 0; // setin bitiş saati
+        setsData.push({ set: i+1, weight: w, reps: r, ...(at ? { at } : {}) });
         
         // Bu girişin EN İYİ setini bul (Önce Ağırlık, sonra Tekrar)
         if(!bestSetThisSession) {
@@ -7694,7 +7784,8 @@ saveBtn.addEventListener("click", async () => {
           if (!pr || ((pr.date || "") <= dateStr && beats(b, pr))) prMap[k] = { ...(pr || {}), weight: b.weight, reps: b.reps, date: dateStr };
         });
       }
-      if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data().pain : null);
+      if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data() : null);
+      window.__hypDay = { date: dateStr, exs }; if (window.hypSessRender) window.hypSessRender();
       let setCount = 0;
       exs.forEach(ex => (ex.sets || []).forEach(() => { setCount++; }));
       // Bu gün kırılan rekor sayısı (hacim yerine)
@@ -7716,7 +7807,8 @@ saveBtn.addEventListener("click", async () => {
             const w = parseFloat(st.weight) || 0, r = parseInt(st.reps) || 0;
             const isPr = prToday && !prMarked && w === pr.weight && r === pr.reps;
             if (isPr) prMarked = true;
-            return `<span class="set-chip${isPr ? " pr" : ""}">${w > 0 ? w : "VA"}×${r}</span>`;
+            const tm = st.at ? new Date(st.at).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+            return `<span class="set-chip${isPr ? " pr" : ""}"${tm ? ` aria-label="${w > 0 ? w + " kilo" : "vücut ağırlığı"} ${r} tekrar, ${tm}"` : ""}>${w > 0 ? w : "VA"}×${r}${tm ? `<i>${tm}</i>` : ""}</span>`;
           }).join("");
           html += `<div class="workout-log-item">
                      <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px; margin-bottom: 10px;">
@@ -9390,8 +9482,48 @@ window.kdTrainMetaRefresh = () => {
   const t = kdDayWorkoutMin ? `⏱ ${wtDur(kdDayWorkoutMin)}` : "";
   const v = base && t ? (base.startsWith("Bugün hareket") ? t : `${base} · ${t}`) : (base || t || "\u00a0");
   if (el.textContent !== v) el.textContent = v;
+  if (window.hypSessRender) window.hypSessRender();
 };
 const wtStore = () => { try { localStorage.setItem(WT_KEY, JSON.stringify(WT)); } catch (e) {} };
+// Antrenman ekranındaki süre: kronometre kullanıldıysa o; yoksa ilk setten son sete (sürüyorsa şu ana kadar)
+const HS_LIVE_GAP = 20 * 60000; // son setten bu kadar sonra hâlâ antrenman sürüyor sayılır
+window.hypSessTimes = () => {
+  const day = window.__hypDay, ds = logDateInput ? logDateInput.value : "", ats = []; let setAts = 0;
+  if (day && day.date === ds) (day.exs || []).forEach(ex => {
+    const st = (ex.sets || []).map(x => +x.at || 0).filter(Boolean);
+    if (st.length) { ats.push(...st); setAts += st.length; } else if (ex.loggedAt) ats.push(+ex.loggedAt); // eski kayıt: sadece hareketin kaydedildiği an
+  });
+  document.querySelectorAll("#setsContainer .set-row").forEach(r => { if (+r.dataset.at) { ats.push(+r.dataset.at); setAts++; } });
+  ats.sort((a, b) => a - b);
+  const approx = ats.length > 0 && !setAts; // hiç set saati yoksa hareket kayıt anlarından yaklaşık
+  return { ats, approx, first: ats[0] || 0, last: ats[ats.length - 1] || 0 };
+};
+window.hypSessRender = () => {
+  const box = document.getElementById("hypSess"); if (!box) return;
+  const ds = logDateInput ? logDateInput.value : "", today = ds === todayLocalStr(), now = Date.now();
+  const T = window.hypSessTimes(), hh = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const swOn = today && !wtIsIdle() && (WT.date || ds) === ds;
+  const swMin = kdDayWorkoutMin + (swOn ? Math.floor(wtMs() / 60000) : 0);
+  const live = today && T.last && now - T.last < HS_LIVE_GAP;
+  const spanMin = T.first ? Math.round(((live ? now : T.last) - T.first) / 60000) : 0;
+  const useSw = swMin > 0 || swOn;
+  const show = useSw || T.ats.length > 0;
+  if (box.hidden === show) box.hidden = !show;
+  if (!show) return;
+  const v = useSw ? (swOn ? wtFmt(kdDayWorkoutMin * 60000 + wtMs()) : wtDur(swMin)) : spanMin ? (T.approx && !live ? "≈ " : "") + wtDur(spanMin) : "az önce başladı";
+  let sub = "";
+  if (T.first) sub = `${hh(T.first)} → ${live ? "<em>sürüyor</em>" : hh(T.last)}`;
+  if (useSw) sub = (swOn ? `<em>${WT.running ? "kronometre" : "duraklatıldı"}</em>` : "kronometreyle") + (T.first ? `<br>${hh(T.first)} → ${live ? "şimdi" : hh(T.last)}` : "");
+  else if (T.first) sub += `<br>${T.approx ? "hareket kayıtlarına göre" : "ilk set → son set"}`;
+  const pre = today && window.cfPreToday ? window.cfPreToday().filter(t => t <= (T.first || now) + 60 * 60000).sort((a, b) => b - a)[0] : 0;
+  if (pre) sub += `${sub ? " · " : ""}pre ${hh(pre)}`;
+  const vEl = document.getElementById("hypSessV"), sEl = document.getElementById("hypSessSub");
+  if (vEl.textContent !== v) vEl.textContent = v;
+  if (sEl.innerHTML !== sub) sEl.innerHTML = sub;
+  box.classList.toggle("live", !!(live || (swOn && WT.running)));
+};
+// Panel açıkken dakikada bir tazele (sürüyorsa süre artsın)
+setInterval(() => { if (!document.hidden && document.getElementById("hypertrophyPanel").classList.contains("is-active")) window.hypSessRender(); }, 30000);
 const wtMs = () => WT.accMs + (WT.running ? Math.max(0, Date.now() - WT.startedAt) : 0);
 const wtIsIdle = () => !WT.running && !WT.accMs;
 function wtFmt(ms) {
@@ -9413,6 +9545,7 @@ function wtRender() {
   set("wtRestTxt", wtFmt(ms - (WT.lapMs || 0)));
   set("wtPauseBtn", st === "run" ? "Duraklat" : st === "pause" ? "Devam" : "Başlat");
   set("wtToday", kdDayWorkoutMin && logDateInput && logDateInput.value === todayLocalStr() ? `Bugün kaydedilen: ${wtDur(kdDayWorkoutMin)}` : "");
+  if (window.hypSessRender && document.getElementById("hypertrophyPanel").classList.contains("is-active")) window.hypSessRender();
   // Sayfa aşağı kayınca köşedeki mini hap
   const fl = document.getElementById("wtFloat"), panelOn = document.getElementById("hypertrophyPanel").classList.contains("is-active");
   const showF = st !== "idle" && panelOn && !wtChipSeen;
@@ -9833,7 +9966,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
         hypSnap.forEach(d => {
           const data = d.data();
           if (data.exercises && data.exercises.length > 0) {
-            workoutDays.push({ date: d.id, exercises: data.exercises, pain: data.pain || null });
+            workoutDays.push({ date: d.id, exercises: data.exercises, pains: window.kdPains ? window.kdPains(data) : [] });
           }
         });
         if (window.rangeStart && window.rangeEnd) {
@@ -10263,7 +10396,7 @@ const avgCardioCalories = totalCardioSessions > 0 ? Math.round(totalCardioCalori
             workoutDays.forEach(w => {
               r.push({ t: "sub", text: `${dShort(w.date)} · ${bkD(w.date).toLocaleDateString("tr-TR", { weekday: "long" })}` });
               w.exercises.forEach(ex => r.push({ t: "line", text: `${ex.name}: ${(ex.sets || []).filter(s => num(s.reps) || num(s.weight)).map(s => `${trNum(num(s.weight))}×${parseInt(s.reps) || 0}`).join(", ") || "set yok"}` }));
-              if (w.pain && (w.pain.score > 0 || w.pain.note)) r.push({ t: "line", text: `Ağrı ${w.pain.score != null ? w.pain.score + "/10" : ""}${w.pain.note ? " · " + w.pain.note : ""}` });
+              (w.pains || []).forEach(pn => r.push({ t: "line", text: `Ağrı ${window.kdPainLine(pn)}` }));
             });
             card("Antrenman dökümü", K.green, r);
             const pk = Object.keys(periodBest).sort((a, b) => a.localeCompare(b, "tr"));
@@ -16744,7 +16877,8 @@ if (themeToggle) {
   // Uygulamaya eklenen ve koçun verileri doğru okuması için bilmesi gerekenler (bir kez iletilir)
   const KC_APP_NEWS = [
     { id: "2026-12-03-koc", fdate: "2026-12-03", text: "Senin önerilerin uygulamaya eklendi: kas grubu başına haftalık set (yardımcı kas yarım set), kalori kaydında tam gün / kısmi gün işareti (kısmi günler bakım kalorisine ve ortalamalara girmiyor), hazır öğünler, tartı yeri (sabah ev / öğleden sonra salon; salon tartıları trend kiloda düzeltiliyor), aralıkta tartı yoksa son bilinen kilo, son 6 hafta e1RM gidişatı, mezurada sağ/sol kol, göğüs ve uyluk, antrenman başına ağrı kaydı (0–10), kas gruplarının en son çalışıldığı gün ve 14/28 günlük rapor. Bu tarihten önceki günlerde tam/kısmi işareti, tartı yeri, ağrı kaydı ve yeni mezura ölçüleri yok." },
-    { id: "2026-12-05-sayac", fdate: "2026-12-05", text: "Sayaç eklendi: duş aldığım günleri ve Ketoral'li duşları işaretliyorum. 5 Aralık'tan önce duş kaydı tutulmuyordu, o günlerde kayıt olmaması duş almadığım anlamına gelmez. İlk günlerde işaretlemeyi unuttuğum günler de olabilir." }
+    { id: "2026-12-05-sayac", fdate: "2026-12-05", text: "Sayaç eklendi: duş aldığım günleri ve Ketoral'li duşları işaretliyorum. 5 Aralık'tan önce duş kaydı tutulmuyordu, o günlerde kayıt olmaması duş almadığım anlamına gelmez. İlk günlerde işaretlemeyi unuttuğum günler de olabilir." },
+    { id: "2026-12-21-antrenman", fdate: "2026-12-21", text: "Antrenman kaydına eklenenler: her setin bitiş saati kaydediliyor, antrenman süresi ilk setten son sete (ya da kronometreyle) görünüyor; 21 Aralık'tan önceki setlerde saat yok. Ağrıları artık ayrı ayrı, girdiğim saatle, bölge/taraf, 1–10 şiddet ve o anki hareketle kaydediyorum (önceden antrenman başına tek kayıt, 0–10 ölçek). Pre-workout da kafein kaydına giriyor: ProteinOCN Pre-Workout Supreme, 1 ölçek 210 mg kafein (yarım ölçek 105 mg); kahve bardak sayısına dahil değil." },
   ];
   try { KC.ctx = localStorage.getItem("kcCtx") !== "0"; } catch (e) {}
   const kcRef = () => doc(db, "users", auth.currentUser.uid, "records", "coachQs");
@@ -16796,7 +16930,7 @@ if (themeToggle) {
       return `<article class="id-item kc-item ${x.status === "open" ? "open" : "asked"}" data-id="${x.id}">
         <div class="id-top"><span class="id-type kc-yenilik">Yenilik · ${fd}</span><span class="id-date">${x.status === "open" ? "iletilecek" : `${kcDate(x.askedAt || x.createdAt)} iletildi`}</span></div>
         <p class="id-text">${escHTML(x.text)}</p>
-        <div class="id-acts">${x.status === "open" ? `<button type="button" data-act="edit">Düzenle</button>` : `<button type="button" data-act="reopen">Tekrar ilet</button>`}<button type="button" data-act="del" class="del">Sil</button></div>
+        <div class="id-acts">${x.status === "open" ? `<button type="button" data-act="asked" class="ok">İletildi ✓</button><button type="button" data-act="edit">Düzenle</button>` : `<button type="button" data-act="reopen">Tekrar ilet</button>`}<button type="button" data-act="del" class="del">Sil</button></div>
       </article>`;
     }
     const st = x.status === "asked" ? `${kcDate(x.askedAt || x.createdAt)} soruldu` : x.status === "answered" ? `${kcDate(x.answeredAt || x.createdAt)} cevaplandı` : kcDate(x.createdAt);
@@ -16808,7 +16942,7 @@ if (themeToggle) {
       ${answering ? `<textarea class="bk-note kc-ans-in" id="kcAnsIn" placeholder="Koçun cevabını kısaca not et…">${escHTML(x.answer || "")}</textarea>` : ""}
       <div class="id-acts">
         ${answering ? `<button type="button" data-act="ansSave" class="ok">Kaydet</button><button type="button" data-act="ansCancel">Vazgeç</button>` : `
-        ${x.status === "open" ? `<button type="button" data-act="edit">Düzenle</button>` : ""}
+        ${x.status === "open" ? `<button type="button" data-act="asked" class="ok">Soruldu ✓</button><button type="button" data-act="edit">Düzenle</button>` : ""}
         ${x.status === "asked" ? `<button type="button" data-act="ans" class="ok">Cevabı not et</button><button type="button" data-act="reopen">Tekrar sor</button>` : ""}
         ${x.status === "answered" ? `<button type="button" data-act="ans">Cevabı düzenle</button>` : ""}
         <button type="button" data-act="del" class="del">Sil</button>`}
@@ -16825,6 +16959,7 @@ if (themeToggle) {
     document.getElementById("kcEyebrow").textContent = open.length ? `${open.length} soru bekliyor` : "Gym koçu";
     let html = open.length ? `<div class="bk-sec">Sorulacaklar · ${open.length}</div>${open.map(kcItem).join("")}`
       : `<div class="bk-empty" style="padding:22px 12px;">${KC.list.length ? "Sorulacak yeni soru yok." : "Antrenmanda, yemekte aklına takılanları buraya yaz.<br>Biriktirince hepsini son günlerinin verileriyle birlikte koçuna tek mesajla gönderirsin."}</div>`;
+    if (open.length) html += `<p class="id-hint" style="margin-top:8px;">Koçuna yüz yüze ya da tek tek sorduysan "Soruldu ✓"ye bas.</p>`;
     if (asked.length) html += `<div class="bk-sec" style="margin-top:20px;">Soruldu · ${asked.length}</div><p class="id-hint">Koçun cevap verince "Cevabı not et"e bas, burada saklansın.</p>${asked.map(kcItem).join("")}`;
     if (done.length) {
       html += `<button type="button" class="ex-past-toggle" id="kcDoneToggle" aria-expanded="${KC.showDone}" style="margin-top:14px;">Cevaplananlar · ${done.length}<span>${KC.showDone ? "▴" : "▾"}</span></button>`;
@@ -16847,6 +16982,7 @@ if (themeToggle) {
       const act = b.dataset.act;
       if (act === "del") { if (!confirm("Bu soru silinsin mi?")) return; KC.list = KC.list.filter(i => i.id !== id); }
       else if (act === "reopen") { x.status = "open"; delete x.askedAt; }
+      else if (act === "asked") { x.status = "asked"; x.askedAt = Date.now(); showAppToast(x.type === "yenilik" ? "İletildi olarak işaretlendi" : "Soruldu olarak işaretlendi"); }
       else if (act === "edit") { kcEdit(x); return; }
       else if (act === "ans") { KC.answering = id; kcRender(); return; }
       else if (act === "ansCancel") { KC.answering = null; kcRender(); return; }
@@ -16965,10 +17101,12 @@ if (themeToggle) {
       const cfS = await getDocs(collection(db, "users", uid, "coffee"));
       const K = []; cfS.forEach(d => { const x = d.data(); if (inR(x.date || d.id) && (x.cups || []).length) K.push(x); });
       if (K.length) {
-        const cups = K.reduce((a, x) => a + x.cups.length, 0), caf = K.reduce((a, x) => a + x.cups.reduce((b, c) => b + (Number(c.caf) || 0), 0), 0);
+        const isPre = (c) => c.kind === "pre" || /^Pre-workout/i.test(c.name || "");
+        const cups = K.reduce((a, x) => a + x.cups.filter(c => !isPre(c)).length, 0), caf = K.reduce((a, x) => a + x.cups.reduce((b, c) => b + (Number(c.caf) || 0), 0), 0);
+        const preDays = K.filter(x => x.cups.some(isPre)).length;
         const lastMins = K.map(x => { const t = new Date(Math.max(...x.cups.map(c => c.at || 0))); return t.getHours() * 60 + t.getMinutes(); }).filter(v => v > 0);
         const lm = lastMins.length ? Math.round(lastMins.reduce((a, v) => a + v, 0) / lastMins.length) : 0;
-        out.push(`Kahve: ${K.length} gün kayıtlı, günde ortalama ${fx(cups / K.length)} bardak, ~${Math.round(caf / K.length)} mg kafein${lm ? `, son kahve ortalama ${String(Math.floor(lm / 60)).padStart(2, "0")}:${String(lm % 60).padStart(2, "0")}` : ""}`);
+        out.push(`Kahve: ${K.length} gün kayıtlı, günde ortalama ${fx(cups / K.length)} bardak, ~${Math.round(caf / K.length)} mg kafein${preDays ? ` (pre-workout dahil; ${preDays} gün pre-workout içti, 1 ölçek 210 mg)` : ""}${lm ? `, son kafein ortalama ${String(Math.floor(lm / 60)).padStart(2, "0")}:${String(lm % 60).padStart(2, "0")}` : ""}`);
       }
     } catch (e) {}
     return out.join("\n");
@@ -17167,6 +17305,14 @@ if (themeToggle) {
     ["Türk kahvesi", 10, 60, "☕"], ["Filtre kahve", 5, 95, "☕"], ["Sıcak çikolata", 120, 5, "🍫"], ["Çay", 2, 30, "🍵"]
   ];
   const CF_SUGAR = [["Şekersiz", 0], ["Az şekerli", 12], ["Şekerli", 24]];
+  // ProteinOCN Pre-Workout Supreme · 1 ölçek ≈ 14 g (300 ml suyla). Değerler ürün etiketinden (servis başına).
+  const CF_PRE = { name: "Pre-Workout Supreme", brand: "ProteinOCN", g: 14, kcal: 17, caf: 210, rows: [
+    ["Kafein", "210 mg", 1], ["Beta alanin", "3,5 g"], ["L-Arjinin", "1 g"], ["L-Sitrülin", "1 g"], ["Betain", "1 g"], ["Taurin", "800 mg"],
+    ["Turunç ekstresi", "340 mg"], ["↳ Sinefrin", "20 mg", 1], ["L-Tirozin", "200 mg"], ["Himalaya tuzu", "200 mg"], ["Potasyum klorür", "200 mg"],
+    ["L-Teanin", "100 mg"], ["Bioperine (karabiber)", "5 mg"], ["B12 vitamini", "200 µg"], ["Hüperzin A", "100 µg"]] };
+  const cfIsPre = (c) => c && (c.kind === "pre" || /^Pre-workout/i.test(c.name || ""));
+  const cfCups = (cups) => (cups || []).filter(c => !cfIsPre(c)); // "bardak" sayısına pre-workout girmez
+  let cfPreOpen = false;
   const CF = { date: null, cups: [], custom: [], sugar: 0, kcalSync: true, limit: 400, prefsLoaded: false, week: {} };
   const cfRef = (d) => doc(db, "users", auth.currentUser.uid, "coffee", d);
   const cfPrefRef = () => doc(db, "users", auth.currentUser.uid, "records", "coffeePrefs");
@@ -17195,10 +17341,10 @@ if (themeToggle) {
   window.cfRefresh = (d) => cfLoad(d);
 
   function cfTile() {
-    const n = CF.cups.length, caf = cfSum(CF.cups, "caf");
-    document.getElementById("sumCoffeeCount").innerHTML = `${n}<small> bardak</small>`;
+    const n = cfCups(CF.cups).length, caf = cfSum(CF.cups, "caf"), pre = CF.cups.filter(cfIsPre);
+    document.getElementById("sumCoffeeCount").innerHTML = `${n}<small> bardak${pre.length ? " + pre" : ""}</small>`;
     const last = CF.cups.length ? CF.cups[CF.cups.length - 1] : null;
-    document.getElementById("sumCoffeeMeta").innerHTML = n
+    document.getElementById("sumCoffeeMeta").innerHTML = CF.cups.length
       ? `<span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span> · son ${cfTime(last.at)}${cfSum(CF.cups, "kcal") ? ` · ~${cfSum(CF.cups, "kcal")} kcal` : ""}`
       : `<span class="t-sub">Kahve içince dokun</span>`;
     const pct = Math.min(100, caf / CF.limit * 100);
@@ -17230,6 +17376,20 @@ if (themeToggle) {
     cfSyncKcal(cup.kcal, 1);
     await cfSave();
   }
+  async function cfAddPre(dose) {
+    const isToday = CF.date === todayLocalStr();
+    const cup = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: "pre", dose,
+      name: `Pre-workout (${dose === 0.5 ? "½ ölçek" : "1 ölçek"})`, kcal: Math.round(CF_PRE.kcal * dose), caf: Math.round(CF_PRE.caf * dose), sugar: 0,
+      at: isToday ? Date.now() : new Date(`${CF.date}T12:00`).getTime() };
+    const before = cfSum(CF.cups, "caf");
+    CF.cups = [...CF.cups, cup];
+    cfTile(); cfRender();
+    if (before <= CF.limit && cfSum(CF.cups, "caf") > CF.limit) showAppToast(`Bugün ~${cfSum(CF.cups, "caf")} mg kafein oldu, günlük ${CF.limit} mg sınırını geçtin`);
+    else showAppToast(`Pre-workout eklendi · ~${cup.caf} mg kafein`);
+    cfSyncKcal(cup.kcal, 1);
+    await cfSave();
+  }
+  window.cfPreToday = () => CF.date === todayLocalStr() ? CF.cups.filter(cfIsPre).map(c => c.at) : [];
   async function cfRemove(id) {
     const c = CF.cups.find(x => x.id === id); if (!c) return;
     CF.cups = CF.cups.filter(x => x.id !== id);
@@ -17241,21 +17401,31 @@ if (themeToggle) {
     const end = CF.date;
     const days = Array.from({ length: 7 }, (_, i) => shiftDateStr(end, i - 6));
     const snaps = await Promise.all(days.map(d => getDocFast(cfRef(d)).catch(() => null)));
-    CF.week = {}; days.forEach((d, i) => { const s = snaps[i]; const cups = s && s.exists() ? (s.data().cups || []) : []; CF.week[d] = { n: cups.length, caf: cfSum(cups, "caf") }; });
+    CF.week = {}; days.forEach((d, i) => { const s = snaps[i]; const cups = s && s.exists() ? (s.data().cups || []) : []; CF.week[d] = { n: cfCups(cups).length, caf: cfSum(cups, "caf") }; });
     if (cfOpen()) cfRender();
   }
 
   function cfRender() {
-    const n = CF.cups.length, caf = cfSum(CF.cups, "caf"), kcal = cfSum(CF.cups, "kcal");
+    const n = cfCups(CF.cups).length, caf = cfSum(CF.cups, "caf"), kcal = cfSum(CF.cups, "kcal"), nPre = CF.cups.filter(cfIsPre).length;
     if (CF.date in CF.week) CF.week[CF.date] = { n, caf };
     const isToday = CF.date === todayLocalStr();
     document.getElementById("cfTitle").textContent = isToday ? "Bugün içtiğim kahveler" : bkD(CF.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " kahveleri";
-    document.getElementById("cfSum").innerHTML = `<b>${n}</b> bardak${n ? ` · <span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span>${kcal ? ` · ~${kcal} kcal` : ""}` : ""}<span>sınır ${CF.limit} mg</span>`;
+    document.getElementById("cfSum").innerHTML = `<b>${n}</b> bardak${nPre ? ` + pre-workout` : ""}${n || nPre ? ` · <span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span>${kcal ? ` · ~${kcal} kcal` : ""}` : ""}<span>sınır ${CF.limit} mg</span>`;
     document.getElementById("cfCafBar").innerHTML = `<i style="width:${Math.min(100, caf / CF.limit * 100)}%;" class="${caf > CF.limit ? "over" : ""}"></i>`;
-    document.getElementById("cfToday").innerHTML = n ? CF.cups.slice().reverse().map(c => `
-      <div class="fr-row"><span class="cf-t">${isToday ? cfTime(c.at) : ""}</span><span class="fr-n">${escHTML(c.name)}<small>${c.caf} mg${c.kcal ? ` · ${c.kcal} kcal` : ""}${c.sugar ? ` · ${CF_SUGAR[c.sugar][0].toLocaleLowerCase("tr-TR")}` : ""}</small></span>
+    document.getElementById("cfToday").innerHTML = CF.cups.length ? CF.cups.slice().reverse().map(c => `
+      <div class="fr-row${cfIsPre(c) ? " pre" : ""}"><span class="cf-t">${isToday ? cfTime(c.at) : ""}</span><span class="fr-n">${escHTML(c.name)}<small>${c.caf} mg${c.kcal ? ` · ${c.kcal} kcal` : ""}${c.sugar ? ` · ${CF_SUGAR[c.sugar][0].toLocaleLowerCase("tr-TR")}` : ""}</small></span>
         <button type="button" data-cf-del="${c.id}" aria-label="${escHTML(c.name)} sil">−</button></div>`).join("")
       : `<p class="fr-empty">Aşağıdan içtiğin içeceğe dokun; saatiyle kaydedilir.</p>`;
+    const preN = (d) => CF.cups.filter(c => cfIsPre(c) && (c.dose || 1) === d).length;
+    document.getElementById("cfPre").innerHTML = `<div class="cf-pre-h"><span class="cf-pre-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" fill="currentColor"/></svg></span>
+      <div><b>${CF_PRE.name}</b><small>${CF_PRE.brand} · 1 ölçek ≈ ${CF_PRE.g} g · ~${CF_PRE.kcal} kcal</small></div></div>
+      <div class="cf-pre-btns">
+        <button type="button" data-cf-pre="0.5">½ ölçek<small>${CF_PRE.caf / 2} mg kafein</small>${preN(0.5) ? `<b>${preN(0.5)}</b>` : ""}</button>
+        <button type="button" data-cf-pre="1">1 ölçek<small>${CF_PRE.caf} mg kafein</small>${preN(1) ? `<b>${preN(1)}</b>` : ""}</button>
+      </div>
+      <button type="button" class="cf-pre-tg" id="cfPreTg" aria-expanded="${cfPreOpen}">İçeriği (1 ölçek)<span>${cfPreOpen ? "▴" : "▾"}</span></button>
+      <div class="cf-pre-tbl" id="cfPreTbl"${cfPreOpen ? "" : " hidden"}>${CF_PRE.rows.map(([k, v, hl]) => `<span${hl ? ` class="hl"` : ""}>${k}</span><span>${v}</span>`).join("")}
+        <p>Antrenmandan 15–30 dk önce, 300 ml suyla. Üretici ilk birkaç kullanımda yarım ölçek öneriyor. Kafeini günlük toplamına eklenir; kahveyle birlikte ${CF.limit} mg sınırına dikkat.</p></div>`;
     document.getElementById("cfGrid").innerHTML = cfAll().map(([nm, k, cf, ic]) => {
       const cnt = CF.cups.filter(c => c.name === nm).length;
       return `<button type="button" class="fr-pick${cnt ? " on" : ""}" data-cf-add="${escHTML(nm)}"><span>${ic}</span>${escHTML(nm)}<small>${cf} mg</small>${cnt ? `<b>${cnt}</b>` : ""}</button>`;
@@ -17280,6 +17450,8 @@ if (themeToggle) {
   document.getElementById("cfModal").addEventListener("click", (e) => {
     if (e.target.id === "cfModal") { e.currentTarget.classList.remove("is-active"); return; }
     const a = e.target.closest("[data-cf-add]"); if (a) { cfAdd(a.dataset.cfAdd); return; }
+    const pw = e.target.closest("[data-cf-pre]"); if (pw) { cfAddPre(parseFloat(pw.dataset.cfPre) === 0.5 ? 0.5 : 1); return; }
+    if (e.target.closest("#cfPreTg")) { cfPreOpen = !cfPreOpen; cfRender(); return; }
     const d = e.target.closest("[data-cf-del]"); if (d) { cfRemove(d.dataset.cfDel); return; }
     const s = e.target.closest("[data-sugar]");
     if (s) { CF.sugar = parseInt(s.dataset.sugar); cfRender(); setDoc(cfPrefRef(), { sugar: CF.sugar }, { merge: true }).catch(() => {}); }
@@ -17948,58 +18120,123 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     k14MealsRender(); k14MealsSave();
   });
 
-  // ---------- Ağrı / sakatlık (antrenman başına) ----------
+  // ---------- Ağrılar (antrenman günü başına birden çok kayıt, her biri saatiyle) ----------
+  // hypertrophy/{gün}.pains = [{ id, at, score(1–10), region, side, note, ex }]; .pain = eski uygulamalar için özet (en yüksek)
   const k14PainColor = (s) => s == null ? "" : s === 0 ? "#3DDC97" : s <= 3 ? "#B6E36B" : s <= 6 ? "#FFD66B" : s <= 8 ? "#FF9F5B" : "#FF6B81";
-  function k14PainRender() {
-    const box = document.getElementById("k14PainScale"); if (!box) return;
-    box.innerHTML = Array.from({ length: 11 }, (_, i) => `<button type="button" data-p="${i}" aria-pressed="${K14.pain.score === i}" aria-label="Ağrı ${i} / 10"${K14.pain.score === i ? ` style="background:${k14PainColor(i)};"` : ""}>${i}</button>`).join("");
-    box.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { const v = parseInt(b.dataset.p); K14.pain.score = K14.pain.score === v ? null : v; k14PainRender(); }));
-    document.getElementById("k14PainNote").value = K14.pain.note || "";
+  const KP_REG = ["Omuz", "Dirsek", "Bilek", "Boyun", "Sırt", "Bel", "Göğüs", "Kalça", "Diz", "Ayak bileği"];
+  const kpHH = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  window.kdPains = (d) => {
+    if (!d) return [];
+    if (Array.isArray(d.pains)) return d.pains.filter(Boolean);
+    const p = d.pain; return p && (p.score != null || p.note) ? [{ id: "p0", at: p.at || 0, score: p.score, note: p.note || "" }] : [];
+  };
+  window.kdPainLabel = (p) => {
+    const where = p.region ? (p.side ? `${p.side} ${p.region.toLocaleLowerCase("tr-TR")}` : p.region) : "";
+    return [where, p.note].filter(Boolean).join(" · ") || "Ağrı";
+  };
+  // Rapor satırı: "19:42 sol omuz · batma 6/10 (Bench Press sırasında)"
+  window.kdPainLine = (p) => `${p.at ? kpHH(p.at) + " " : ""}${window.kdPainLabel(p)}${p.score != null ? ` ${p.score}/10` : ""}${p.ex ? ` (${p.ex} sırasında)` : ""}`;
+  const KP = { list: [], date: null, edit: null, f: null };
+  const kpBlank = () => ({ score: null, region: "", side: "", note: "", ex: "" });
+  function kpSessStart() { try { const T = window.hypSessTimes ? window.hypSessTimes() : null; return T && T.first || 0; } catch (e) { return 0; } }
+  // Ağrı girerken yapılan hareket: formdaki hareket adı, yoksa son 20 dk içinde kaydedilen hareket
+  function kpGuessEx() {
+    if (document.getElementById("logDate").value !== todayLocalStr()) return "";
+    const typed = document.getElementById("exerciseName").value.trim(); if (typed) return typed;
+    const day = window.__hypDay; if (!day || day.date !== document.getElementById("logDate").value) return "";
+    const last = (day.exs || []).slice().sort((a, b) => (b.loggedAt || 0) - (a.loggedAt || 0))[0];
+    return last && last.loggedAt && Date.now() - last.loggedAt < 20 * 60000 ? (last.name || "") : "";
   }
-  function k14PainBox(p) {
+  function k14PainBox() {
     const v = document.getElementById("k14PainBoxV"), box = document.getElementById("k14PainBox"); if (!v) return;
-    K14.painSaved = p || null;
-    const has = p && (p.score != null || p.note);
-    v.textContent = !has ? "yok" : p.score != null ? `${p.score}/10` : "not var";
-    v.style.color = has && p.score != null ? k14PainColor(p.score) : has ? "#FFB46B" : "var(--ink-faint)";
-    box.classList.toggle("on", !!(has && (p.score > 0 || p.note)));
+    const L = KP.list, sc = L.map(p => p.score).filter(x => x != null), mx = sc.length ? Math.max(...sc) : null;
+    v.textContent = !L.length ? "yok" : mx != null ? `${mx}/10` : `${L.length} kayıt`;
+    document.getElementById("k14PainBoxK").textContent = L.length > 1 ? `Ağrı · ${L.length}` : "Ağrı";
+    v.style.color = !L.length ? "var(--ink-faint)" : mx != null ? k14PainColor(mx) : "#FFB46B";
+    box.classList.toggle("on", L.some(p => p.score > 0 || p.note || p.region));
+    box.setAttribute("aria-label", L.length ? `Ağrılar: ${L.length} kayıt${mx != null ? `, en yüksek ${mx}/10` : ""}` : "Ağrı kaydı ekle");
   }
+  function kpListRender() {
+    const box = document.getElementById("kpList"), st = kpSessStart();
+    box.innerHTML = KP.list.slice().sort((a, b) => (a.at || 0) - (b.at || 0)).map(p => {
+      const min = p.at && st && p.at >= st ? Math.round((p.at - st) / 60000) : null;
+      const sub = [p.ex ? `${p.ex} sırasında` : "", min != null && min > 0 ? `antrenmanın ${min}. dk` : ""].filter(Boolean).join(" · ");
+      return `<div class="kp-it${KP.edit === p.id ? " ed" : ""}" data-kp="${escHTML(p.id)}" role="button" tabindex="0" aria-label="${escHTML(window.kdPainLine(p))}. Düzenlemek için dokun">
+        <span class="t">${p.at ? kpHH(p.at) : "—"}</span>
+        <span class="sc${p.score == null ? " na" : ""}"${p.score != null ? ` style="background:${k14PainColor(p.score)}"` : ""}>${p.score != null ? p.score : "?"}</span>
+        <span class="tx">${escHTML(window.kdPainLabel(p))}${sub ? `<small>${escHTML(sub)}</small>` : ""}</span>
+        <button type="button" class="x" data-kpdel="${escHTML(p.id)}" aria-label="Bu ağrıyı sil">✕</button></div>`;
+    }).join("");
+  }
+  function kpFormRender() {
+    const f = KP.f;
+    document.getElementById("kpRegions").innerHTML = KP_REG.map(r => `<button type="button" data-reg="${r}" aria-pressed="${f.region === r}">${r}</button>`).join("");
+    document.querySelectorAll("#kpForm [data-side]").forEach(b => b.setAttribute("aria-pressed", String(f.side === b.dataset.side)));
+    const sc = document.getElementById("k14PainScale");
+    sc.innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(i => `<button type="button" data-p="${i}" aria-pressed="${f.score === i}" aria-label="Şiddet ${i} / 10"${f.score === i ? ` style="background:${k14PainColor(i)};"` : ""}>${i}</button>`).join("");
+    document.getElementById("k14PainNote").value = f.note || "";
+    const ex = document.getElementById("kpEx");
+    ex.hidden = !f.ex; ex.innerHTML = f.ex ? `<span>Hareket: <b>${escHTML(f.ex)}</b></span><button type="button" id="kpExOff">kaldır</button>` : "";
+    document.getElementById("kpFormLab").textContent = KP.edit ? "Ağrıyı düzenle" : KP.list.length ? "Başka bir ağrı" : "Yeni ağrı";
+    document.getElementById("k14PainSave").textContent = KP.edit ? "Değişikliği kaydet" : "Ağrıyı ekle";
+    document.getElementById("kpCancel").hidden = !KP.edit;
+  }
+  function kpRender() { kpListRender(); kpFormRender(); k14PainBox(); }
   function k14PainPopOpen() {
-    k14PainRender();
     const d = document.getElementById("logDate").value;
+    KP.edit = null; KP.f = Object.assign(kpBlank(), { ex: kpGuessEx() });
     document.getElementById("k14PainEye").textContent = d === todayLocalStr() ? "Bugünkü antrenman" : bkD(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
+    document.getElementById("k14PainHint").textContent = d === todayLocalStr() ? "Saati otomatik kaydedilir. Koçun raporunda görünür." : "Geçmiş güne saatsiz eklenir. Koçun raporunda görünür.";
+    kpRender();
     document.getElementById("k14PainPop").classList.add("is-active");
   }
-  function k14PainPopClose() {
-    const p = K14.painSaved; K14.pain = { score: p && p.score != null ? p.score : null, note: (p && p.note) || "" }; // kaydetmeden kapatınca seçim geri alınır
-    document.getElementById("k14PainPop").classList.remove("is-active"); if (document.activeElement) document.activeElement.blur(); }
+  function k14PainPopClose() { KP.edit = null; document.getElementById("k14PainPop").classList.remove("is-active"); if (document.activeElement) document.activeElement.blur(); }
+  window.k14PainLoad = (d) => { KP.date = document.getElementById("logDate").value; KP.list = window.kdPains(d).map(p => Object.assign({}, p)); KP.edit = null; KP.f = kpBlank(); k14PainBox(); if (document.getElementById("k14PainPop").classList.contains("is-active")) kpRender(); };
+  async function kpWrite(msg) {
+    if (!k14Uid()) return false;
+    const ds = KP.date || document.getElementById("logDate").value, L = KP.list;
+    const sc = L.map(p => p.score).filter(x => x != null);
+    const sum = L.length ? { score: sc.length ? Math.max(...sc) : null, note: L.map(window.kdPainLabel).join("; ").slice(0, 160), at: Math.max(...L.map(p => p.at || 0)) || Date.now() } : null;
+    try { await setDoc(doc(db, "users", k14Uid(), "hypertrophy", ds), { pains: L, pain: sum }, { merge: true }); if (msg) showAppToast(msg); return true; }
+    catch (e) { console.error(e); showAppToast("Kaydedilemedi"); return false; }
+  }
   {
     const pop = document.getElementById("k14PainPop");
     document.body.appendChild(pop); // panelin içindeyken ekranı tam kaplamıyor
-    pop.addEventListener("click", (e) => { if (e.target === pop) k14PainPopClose(); });
+    pop.addEventListener("click", (e) => {
+      if (e.target === pop) { k14PainPopClose(); return; }
+      const f = KP.f;
+      const reg = e.target.closest("[data-reg]"); if (reg) { f.region = f.region === reg.dataset.reg ? "" : reg.dataset.reg; kpFormRender(); return; }
+      const sd = e.target.closest("[data-side]"); if (sd) { f.side = f.side === sd.dataset.side ? "" : sd.dataset.side; kpFormRender(); return; }
+      const pb = e.target.closest("#k14PainScale [data-p]"); if (pb) { const v = parseInt(pb.dataset.p); f.score = f.score === v ? null : v; kpFormRender(); return; }
+      if (e.target.closest("#kpExOff")) { f.ex = ""; kpFormRender(); return; }
+      const del = e.target.closest("[data-kpdel]");
+      if (del) {
+        const p = KP.list.find(x => x.id === del.dataset.kpdel); if (!p || !confirm(`"${window.kdPainLabel(p)}" silinsin mi?`)) return;
+        KP.list = KP.list.filter(x => x !== p); if (KP.edit === p.id) { KP.edit = null; KP.f = Object.assign(kpBlank(), { ex: kpGuessEx() }); }
+        kpRender(); kpWrite("Ağrı kaydı silindi"); return;
+      }
+      const it = e.target.closest("[data-kp]");
+      if (it) { const p = KP.list.find(x => x.id === it.dataset.kp); if (!p) return; KP.edit = p.id; KP.f = Object.assign(kpBlank(), p); kpRender(); document.getElementById("kpForm").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    });
     document.getElementById("k14PainClose").addEventListener("click", k14PainPopClose);
     document.getElementById("k14PainBox").addEventListener("click", k14PainPopOpen);
+    document.getElementById("kpCancel").addEventListener("click", () => { KP.edit = null; KP.f = Object.assign(kpBlank(), { ex: kpGuessEx() }); kpRender(); });
   }
-  window.k14PainLoad = (p) => {
-    K14.painDate = document.getElementById("logDate").value;
-    K14.pain = { score: p && p.score != null ? p.score : null, note: (p && p.note) || "" };
-    k14PainBox(p);
-    document.getElementById("k14PainHint").textContent = p && (p.score != null || p.note) ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "0 = ağrı yok. Koçun raporunda görünür.";
-    k14PainRender();
-  };
-  document.getElementById("k14PainNote").addEventListener("input", (e) => { K14.pain.note = e.target.value; });
+  document.getElementById("k14PainNote").addEventListener("input", (e) => { if (KP.f) KP.f.note = e.target.value; });
   document.getElementById("k14PainSave").addEventListener("click", async () => {
     if (!k14Uid()) return;
-    const ds = document.getElementById("logDate").value, note = document.getElementById("k14PainNote").value.trim().slice(0, 160);
-    const val = K14.pain.score == null && !note ? null : { score: K14.pain.score, note, at: Date.now() };
-    try {
-      await setDoc(doc(db, "users", k14Uid(), "hypertrophy", ds), { pain: val }, { merge: true });
-      document.getElementById("k14PainHint").textContent = val ? "Kayıtlı. Değiştirip tekrar kaydedebilirsin." : "Silindi.";
-      k14PainBox(val); k14PainPopClose();
-      showAppToast(val ? (val.score >= 7 ? "Kaydedildi. Ağrı yüksek, o bölgeyi zorlama." : "Ağrı kaydı alındı") : "Ağrı kaydı silindi");
-    } catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
+    const f = KP.f, note = document.getElementById("k14PainNote").value.trim().slice(0, 120);
+    if (f.score == null && !f.region && !note) { showAppToast("Bölge seç ya da şiddetini işaretle"); return; }
+    const isToday = document.getElementById("logDate").value === todayLocalStr();
+    const val = { score: f.score, region: f.region, side: f.region ? f.side : "", note, ex: f.ex || "" };
+    let msg;
+    if (KP.edit) { const p = KP.list.find(x => x.id === KP.edit); if (p) Object.assign(p, val); msg = "Ağrı güncellendi"; }
+    else { KP.list.push(Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: isToday ? Date.now() : 0 }, val)); msg = val.score >= 7 ? "Eklendi. Ağrı yüksek, o bölgeyi zorlama." : `Ağrı eklendi${isToday ? " · " + kpHH(Date.now()) : ""}`; }
+    KP.edit = null; KP.f = Object.assign(kpBlank(), { ex: kpGuessEx() });
+    kpRender();
+    await kpWrite(msg);
   });
-  k14PainRender();
 
   // ---------- Mezura ----------
   const K14_MZ = [["shoulder", "Omuz"], ["chest", "Göğüs"], ["waist", "Bel"], ["rightArm", "Sağ kol (pump)"], ["leftArm", "Sol kol (pump)"], ["thigh", "Uyluk"]];
@@ -18100,10 +18337,10 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       pr.forEach(x => P(`- ${x.name} (${x.list.length} seans): ${x.list.map(s => `${dd(s.ds)} ${k14Fmt(s.w)}×${s.reps}`).join(" → ")} · e1RM ${k14Fmt(x.f.r)} → ${k14Fmt(x.l.r)} kg (${x.pct >= 0 ? "+" : ""}${k14Fmt(x.pct)}%), en iyi ${k14Fmt(x.top.r)}`));
     }
     // ağrı
-    const pains = Object.keys(H).filter(d => d >= start && d <= end && H[d].pain && (H[d].pain.score != null || H[d].pain.note)).sort();
+    const pains = Object.keys(H).filter(d => d >= start && d <= end && window.kdPains(H[d]).length).sort();
     P();
-    P(`### Ağrı / sakatlık (antrenman başına, 0–10)`);
-    if (pains.length) pains.forEach(d => { const p = H[d].pain; P(`- ${d}: ${p.score != null ? p.score + "/10" : "puan yok"}${p.note ? ` · ${String(p.note).replace(/\s+/g, " ")}` : ""}${(H[d].exercises || []).length ? ` (o gün: ${H[d].exercises.map(e => e.name).join(", ")})` : ""}`); });
+    P(`### Ağrı / sakatlık (her kayıt saatiyle, şiddet 1–10)`);
+    if (pains.length) pains.forEach(d => { const L = window.kdPains(H[d]).slice().sort((a, b) => (a.at || 0) - (b.at || 0)); P(`- ${d}: ${L.map(p => String(window.kdPainLine(p)).replace(/\s+/g, " ")).join("; ")}${(H[d].exercises || []).length ? ` (o gün: ${H[d].exercises.map(e => e.name).join(", ")})` : ""}`); });
     else P(`- Bu aralıkta ağrı kaydı yok.`);
     P();
   }
@@ -18156,8 +18393,8 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     card(`Kas başına set · ${dShort(shiftDateStr(ref, -6))} – ${dShort(ref)}`, K.green, rows);
     const pr = k14Progress(H, ref, 42).slice(0, 12);
     if (pr.length) card("Son 6 hafta · e1RM gidişatı", K.violet, pr.map(x => st(`${x.name} · ${x.list.length} seans`, `${trNum(x.f.r)} → ${trNum(x.l.r)} kg`, `${x.pct >= 0 ? "+" : "−"}${trNum(Math.abs(x.pct), 0)}%`)));
-    const pains = workoutDays.filter(w => w.pain && (w.pain.score > 0 || w.pain.note));
-    if (pains.length) card("Ağrı / sakatlık", K.red, pains.map(w => st(`${dShort(w.date)}${w.pain.note ? " · " + w.pain.note : ""}`, w.pain.score != null ? `${w.pain.score}/10` : "—")));
+    const pains = []; workoutDays.forEach(w => (w.pains || []).forEach(pn => pains.push({ date: w.date, p: pn })));
+    if (pains.length) card("Ağrı / sakatlık", K.red, pains.map(({ date, p: pn }) => st(`${dShort(date)}${pn.at ? " " + new Date(pn.at).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : ""} · ${window.kdPainLabel(pn)}${pn.ex ? ` (${pn.ex})` : ""}`, pn.score != null ? `${pn.score}/10` : "—")));
   }
   function k14PdfMz(measurements) {
     const L = k14MzLatest(measurements).filter(x => ["chest", "thigh"].includes(x.k)).map(x => [x.nm, `${k14Fmt(x.v)} cm`, ""]);
