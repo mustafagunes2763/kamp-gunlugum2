@@ -1077,6 +1077,15 @@ html{ color-scheme: dark; }
 .fr-segs{ display:flex; gap:4px; margin-top:10px; }
 .fr-segs i{ flex:1; height:5px; border-radius:3px; background: var(--line); }
 .fr-segs i.on{ background: var(--accent); }
+/* dar telefonda tarih kutuları küçülsün, "Uygula" dışarı taşmasın */
+.kd-range{ flex-wrap:wrap; }
+.kd-range > div{ min-width:104px; }
+.kd-range input[type="date"]{ width:100%; min-width:0; }
+.kd-range > button{ margin-left:auto; }
+#cfSum{ flex-wrap:wrap; row-gap:2px; }
+#cfSum span{ margin-left:0; font-size:12.5px; text-transform:none; letter-spacing:0; white-space:nowrap; }
+#cfSum span:last-child{ margin-left:auto; }
+@media (max-width:340px){ .panel-head-acts{ gap:5px; } .panel-head-acts .st-pdf-btn{ padding-left:9px; padding-right:9px; } .panel-head-acts .st-pdf-btn svg{ display:none; } }
 .fr-sum{ display:flex; align-items:baseline; gap:6px; font-size:14px; color: var(--ink-dim); margin:2px 0 10px; }
 .fr-sum b{ font-family: var(--font-mono); font-size:26px; color: var(--ink); }
 .fr-sum span{ margin-left:auto; font-family: var(--font-mono); font-size:11px; color: var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
@@ -2611,7 +2620,7 @@ html{ color-scheme: dark; }
 .id-acts .ok{ color: var(--accent-text); border-color: rgba(61,220,151,0.4); }
 .id-acts .del{ margin-left:auto; color:#FF8FA3; }
 .id-hint{ font-size:12px; color: var(--ink-faint); margin:2px 0 0; }
-.id-send{ position:sticky; bottom:0; display:grid; grid-template-columns: 1fr auto; gap:8px; padding:12px 0 calc(var(--safe-bottom, 0px) + 12px); margin-top:14px; background: linear-gradient(to top, var(--bg) 70%, transparent); }
+.id-send{ position:sticky; z-index:3; bottom:calc(-1 * (var(--safe-bottom, 0px) + var(--tabbar-h))); display:grid; grid-template-columns: 1fr auto; gap:8px; padding:12px 0 calc(var(--safe-bottom, 0px) + 12px); margin-top:14px; background: linear-gradient(to top, var(--bg) 70%, transparent); }
 .id-send[hidden]{ display:none; }
 .id-send .bc-ghost{ height:auto; }
 /* --- KİTAP/FİLM PDF --- */
@@ -3531,7 +3540,7 @@ html{ color-scheme: dark; }
         <button type="button" data-range="all">Tümü</button>
         <button type="button" data-range="custom">Özel</button>
       </div>
-      <div id="stCustom" style="display:none; gap:8px; align-items:center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;">
+      <div id="stCustom" class="kd-range" style="display:none; gap:8px; align-items:center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;">
         <div style="flex:1; display:flex; flex-direction:column; gap:2px;">
           <label style="font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);">Başlangıç</label>
           <input type="date" id="rangeStartDate" style="background:transparent; border:none; color:var(--ink); font-family:var(--font-mono); font-size:12px; outline:none; padding:2px 0;">
@@ -4684,7 +4693,7 @@ html{ color-scheme: dark; }
               </div>
             </div>
 
-            <div style="display:flex; gap:8px; align-items:center; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 12px;">
+            <div class="kd-range" style="display:flex; gap:8px; align-items:center; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 12px;">
               <div style="flex:1; display:flex; flex-direction:column; gap:2px;">
                 <label style="font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);">Başlangıç</label>
                 <input type="date" id="prChartStartDate" style="background:transparent; border:none; color:var(--ink); font-family:var(--font-mono); font-size:12px; outline:none; padding:2px 0;">
@@ -5271,12 +5280,8 @@ html{ color-scheme: dark; }
       const today = todayLocalStr();
       if (logDateInput.value !== today) return;
       try { await dayLoad; } catch (e) {}
-      if (currentDayOfflineMiss) {
-        showAppToast("Bugünün kaydı telefonda yok. İnternet gelince tekrar dene.");
-        return;
-      }
       addWater(200, "btnWaterGlass");
-      showAppToast(`+200 ml su eklendi · bugün ${(dailyWater / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} L`);
+      showAppToast(currentDayOfflineMiss ? "+200 ml su eklendi" : `+200 ml su eklendi · bugün ${(dailyWater / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} L`);
     } else if (action === "scan") {
       try { await dayLoad; } catch (e) {}
       if (logDateInput.value === todayLocalStr()) openBarcode();
@@ -5368,6 +5373,7 @@ html{ color-scheme: dark; }
 
   // --- SU TAKİP MOTORU ---
   let dailyWater = 0;
+  let waterPend = null; // kaydedilmeyi bekleyen su: { date, delta, abs }
   const waterMax = 3500;
   const waterStatus = document.getElementById("waterStatus");
   const waterProgressBar = document.getElementById("waterProgressBar");
@@ -5395,7 +5401,7 @@ html{ color-scheme: dark; }
   function addWater(amount, btnId) {
     dailyWater += amount;
     updateWaterUI();
-    scheduleWaterSave();
+    scheduleWaterSave(amount);
     
     // Su dolma animasyonu efekti
     if(btnId) {
@@ -5412,10 +5418,11 @@ html{ color-scheme: dark; }
 
   // Suyu Geri Alma (Yanlışlıkla basanlar için)
   document.getElementById("btnWaterUndo").addEventListener("click", () => {
-    dailyWater -= 100; // Her basışta 100 ml siler
-    if(dailyWater < 0) dailyWater = 0; // Eksiye düşmesini engeller
+    const cut = Math.min(100, dailyWater); // Her basışta 100 ml siler, eksiye düşmez
+    if (!cut) return;
+    dailyWater -= cut;
     updateWaterUI();
-    scheduleWaterSave();
+    scheduleWaterSave(-cut);
   });
 
   document.getElementById("btnWaterGlass").addEventListener("click", () => addWater(200, "btnWaterGlass"));
@@ -5446,6 +5453,7 @@ html{ color-scheme: dark; }
     if(typeof updateCalorieBalance === "function") updateCalorieBalance();
     dailyCheckedSupplements = [];
     dailyCheckedPrayers = [];
+    dailyFoods = []; // önceki günün yemekleri yeni güne taşınmasın
   }
 
   // Tarih ve Sayaç
@@ -5478,12 +5486,15 @@ html{ color-scheme: dark; }
 
   // GEÇMİŞ GÜNÜ OKUMA (DÜZENLEME İÇİN)
   let dayLoadSeq = 0;
-  let currentDayOfflineMiss = false; // gün telefonda yoksa kaydederken buluttakini ezmemek için
+  // true: günün buluttaki hali bilinmiyor (yükleniyor, okunamadı ya da telefonda yok) → kaydederken üstüne boş yazılmaz, birleştirilir
+  let currentDayOfflineMiss = false;
+  let dayLoading = false;
   async function loadDayData(dateStr, serverOnly) {
     if (window.frRefresh && !serverOnly) window.frRefresh(dateStr);
     if (window.cfRefresh && !serverOnly) window.cfRefresh(dateStr);
     if(!auth.currentUser) return;
     const mySeq = ++dayLoadSeq; // hızlı gün değiştirmede geç gelen eski cevap ekrana yazılmasın
+    dayLoading = true; currentDayOfflineMiss = true;
     clearFields();
     kdDayWorkoutMin = 0;
     document.getElementById("displayDate").textContent = "Yükleniyor...";
@@ -5555,14 +5566,17 @@ html{ color-scheme: dark; }
         }
         updateCalorieBalance();
         window.checkSleepLimits();
-        dailyWater = data.water || 0;
-        updateWaterUI();
+        dailyWater = parseInt(data.water) || 0;
         dailyFoods = Array.isArray(data.foods) ? data.foods : [];
       } else {
         dailyCheckedSupplements = [];
         dailyCheckedPrayers = [];
         dailyFoods = [];
       }
+      // Gün yüklenirken basılan su da sayılsın
+      if (waterPend && waterPend.date === dateStr) { dailyWater = Math.max(0, dailyWater + waterPend.delta); waterPend.abs = currentDayOfflineMiss ? null : dailyWater; }
+      updateWaterUI();
+      dayLoading = false;
       if (window.k14DayLoaded) window.k14DayLoaded(docSnap.exists() ? docSnap.data() : null);
       if (window.slLoaded) window.slLoaded();
       renderFoodLog();
@@ -5575,7 +5589,10 @@ html{ color-scheme: dark; }
       if (docSnap.offlineMiss) showAppToast("📴 Bu günün verisi telefonda yok, internet gelince görünecek");
       renderTodaySummary(); // Bugün kutuları hemen
       Promise.resolve(loadSupplementsStructure(dateStr)).finally(() => { if (mySeq === dayLoadSeq) renderSupTile(); }); // Takviyeler arkadan
-    } catch(e) { console.error("Okuma hatası", e); }
+    } catch(e) {
+      console.error("Okuma hatası", e);
+      if (mySeq === dayLoadSeq) { dayLoading = false; currentDayOfflineMiss = true; showAppToast("Bu gün okunamadı. Girdiklerin var olanın üstüne yazmadan eklenir."); }
+    }
   }
 
   function shiftDate(days) {
@@ -5718,17 +5735,26 @@ html{ color-scheme: dark; }
 
   // --- Su: + / geri basınca kendiliğinden kaydet (Günü düzenle'ye girmeye gerek yok) ---
   let waterSaveTimer = null;
-  function scheduleWaterSave() {
+  function scheduleWaterSave(delta) {
+    const ds = logDateInput.value;
+    if (waterPend && waterPend.date !== ds) flushWater(); // gün değiştiyse bekleyeni kendi gününe yaz
+    if (!waterPend) waterPend = { date: ds, delta: 0, abs: null };
+    waterPend.delta += delta;
+    waterPend.abs = currentDayOfflineMiss ? null : dailyWater;
     clearTimeout(waterSaveTimer);
-    const dateStr = logDateInput.value;
-    const amount = dailyWater;
-    waterSaveTimer = setTimeout(async () => {
-      if (!auth.currentUser) return;
-      try {
-        await setDoc(doc(db, "users", auth.currentUser.uid, "logs", dateStr), { date: dateStr, water: amount }, { merge: true });
-      } catch (e) { console.error("Su kaydedilemedi:", e); }
-    }, 1200);
+    waterSaveTimer = setTimeout(flushWater, 1200);
   }
+  async function flushWater() {
+    clearTimeout(waterSaveTimer);
+    const w = waterPend; waterPend = null;
+    if (!w || !auth.currentUser) return;
+    // Günün buluttaki suyu bilinmiyorsa üstüne yazmak yerine ekle
+    const water = w.abs == null ? increment(w.delta) : w.abs;
+    try { await setDoc(doc(db, "users", auth.currentUser.uid, "logs", w.date), { date: w.date, water }, { merge: true }); }
+    catch (e) { console.error("Su kaydedilemedi:", e); }
+  }
+  // Uygulama arka plana alınırken bekleyen su kaybolmasın
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushWater(); });
 
   // --- Bugün kutularını doldur ---
   let summarySeq = 0;
@@ -5928,43 +5954,13 @@ saveBtn.addEventListener("click", async () => {
   saveBtn.innerText = "Kaydediliyor...";
   saveBtn.disabled = true;
 
-  // --- 1. FOTOĞRAF YÜKLEME ---
-  // İnternet yoksa (veya yükleme bağlantıdan dolayı düşerse) fotoğraf telefonda bekler,
-  // internet gelince otomatik yüklenip o günün kaydına eklenir.
-  let finalPhotoUrl = currentPhotoUrl;
-  let photoQueued = false;
-  if(selectedPhotoFile) {
-    const queuePhoto = async () => {
-      photoQueued = await putPendingPhoto(auth.currentUser.uid, logDateInput.value, selectedPhotoFile);
-      if (!photoQueued) alert("Fotoğraf telefona kaydedilemedi. Günün diğer verileri kaydedilecek.");
-    };
-    if (!navigator.onLine) {
-      await queuePhoto();
-    } else {
-      saveBtn.innerText = "📸 Fotoğraf Yükleniyor...";
-      try {
-        finalPhotoUrl = await uploadToImgBB(selectedPhotoFile);
-        selectedPhotoFile = null;
-      } catch(err) {
-        console.error(err);
-        if (err.imgbb) {
-          alert("ImgBB Hatası: " + err.message);
-          saveBtn.innerText = "Günü kaydet";
-          saveBtn.disabled = false;
-          return;
-        }
-        await queuePhoto(); // bağlantı sorunu: fotoğraf beklemeye alınır
-      }
-    }
-  }
-
-  // --- 2. VERİYİ HAZIRLA ---
+  // --- 1. VERİYİ HAZIRLA (fotoğraf yüklenirken gün değişse de bu günün verisi kaydedilir) ---
   const payload = {
     date: logDateInput.value, 
     campDay: campDayNumber.textContent.replace(/<[^>]*>?/gm, ''),
     weight: document.getElementById("weightValue").value || "",
     bodyFat: document.getElementById("bodyFatValue").value || "",
-    photoUrl: finalPhotoUrl || "",
+    photoUrl: currentPhotoUrl || "",
     water: dailyWater || 0,
     steps: document.getElementById("stepsValue").value || "",
     sleepH: document.getElementById("sleepHours").value || "",
@@ -5991,12 +5987,45 @@ saveBtn.addEventListener("click", async () => {
     calFull: K14.full,
     ...(kdDayWorkoutMin ? { workoutMin: kdDayWorkoutMin } : {})
   };
+  const dayMiss = currentDayOfflineMiss, stillHere = () => logDateInput.value === payload.date;
+
+  // --- 2. FOTOĞRAF YÜKLEME ---
+  // İnternet yoksa (veya yükleme bağlantıdan dolayı düşerse) fotoğraf telefonda bekler,
+  // internet gelince otomatik yüklenip o günün kaydına eklenir.
+  let finalPhotoUrl = currentPhotoUrl;
+  let photoQueued = false;
+  const photoFile = selectedPhotoFile;
+  if(photoFile) {
+    const queuePhoto = async () => {
+      photoQueued = await putPendingPhoto(auth.currentUser.uid, payload.date, photoFile);
+      if (!photoQueued) alert("Fotoğraf telefona kaydedilemedi. Günün diğer verileri kaydedilecek.");
+    };
+    if (!navigator.onLine) {
+      await queuePhoto();
+    } else {
+      saveBtn.innerText = "📸 Fotoğraf Yükleniyor...";
+      try {
+        finalPhotoUrl = await uploadToImgBB(photoFile);
+        if (stillHere()) selectedPhotoFile = null;
+      } catch(err) {
+        console.error(err);
+        if (err.imgbb) {
+          alert("ImgBB Hatası: " + err.message);
+          saveBtn.innerText = "Günü kaydet";
+          saveBtn.disabled = false;
+          return;
+        }
+        await queuePhoto(); // bağlantı sorunu: fotoğraf beklemeye alınır
+      }
+    }
+  }
+  payload.photoUrl = finalPhotoUrl || "";
 
   // --- 3. KAYDET (internet yoksa telefona yazılır, gelince Firebase kendisi gönderir) ---
   try {
     const logRef = doc(db, "users", auth.currentUser.uid, "logs", payload.date);
     let result;
-    if (currentDayOfflineMiss) {
+    if (dayMiss) {
       // Günün buluttaki hali bilinmiyor: sadece doldurulan alanları birleştir, boşlarla ezme
       const partial = {};
       Object.keys(payload).forEach(k => {
@@ -6006,7 +6035,7 @@ saveBtn.addEventListener("click", async () => {
       partial.date = payload.date;
       result = await setDoc(logRef, partial, { merge: true });
     } else {
-      result = await setDoc(logRef, payload);
+      result = await setDoc(logRef, payload, { merge: true });
     }
     if (result === "synced") {
       saveBtn.innerText = photoQueued ? "✅ Kaydedildi (📸 foto sırada)" : "✅ Efsane Kaydedildi";
@@ -6019,7 +6048,7 @@ saveBtn.addEventListener("click", async () => {
       saveBtn.innerText = "Günü kaydet"; 
       saveBtn.disabled = false; 
     }, 2000);
-    loadDayData(payload.date);
+    if (stillHere()) loadDayData(payload.date);
     setTimeout(() => { if (editPanel.classList.contains('is-active')) closeEditPanel(); }, 900);
   } catch (e) {
     console.error("Yazma Hatası: ", e);
@@ -6652,7 +6681,7 @@ saveBtn.addEventListener("click", async () => {
     const el = row.querySelector('.set-at');
     if (!w && !r) { delete row.dataset.at; el.textContent = ""; el.removeAttribute("aria-label"); if (window.hypSessRender) window.hypSessRender(); return; }
     if (row.dataset.at || (!r && !anyFilled)) return;
-    if (document.getElementById("logDate").value !== todayLocalStr()) return; // geçmiş güne girilen sete saat yazılmaz
+    if (!kdIsLiveDay(document.getElementById("logDate").value)) return; // geçmiş güne girilen sete saat yazılmaz
     row.dataset.at = Date.now();
     el.textContent = setHHMM(+row.dataset.at); el.setAttribute("aria-label", "bitiş " + el.textContent);
     if (window.hypSessRender) window.hypSessRender();
@@ -6689,7 +6718,7 @@ saveBtn.addEventListener("click", async () => {
     const reps = setsContainer.querySelectorAll(".set-reps");
     const setsData = [];
     let bestSetThisSession = null;
-    const saveToday = document.getElementById("logDate").value === todayLocalStr();
+    const saveToday = kdIsLiveDay(document.getElementById("logDate").value);
 
     for(let i=0; i<weights.length; i++){
       const w = parseFloat(weights[i].value) || 0;
@@ -7063,7 +7092,12 @@ saveBtn.addEventListener("click", async () => {
     if (eb) eb.textContent = `${selDate === todayLocalStr() ? "Bugün" : document.getElementById("displayDate").textContent} · ${done}/5`;
   }
 
+  let prayerPend = null;
   window.togglePrayerState = function(id) {
+    if (dayLoading) {
+      document.querySelectorAll(`.prayer-checkbox[data-id="${id}"]`).forEach(cb => { cb.checked = dailyCheckedPrayers.includes(id); });
+      showAppToast("Gün yükleniyor, birazdan tekrar dokun"); return;
+    }
     const idx = dailyCheckedPrayers.indexOf(id);
     if(idx > -1) dailyCheckedPrayers.splice(idx, 1);
     else dailyCheckedPrayers.push(id);
@@ -7079,16 +7113,20 @@ saveBtn.addEventListener("click", async () => {
     renderPrayerWeek();
     // Dokununca kendiliğinden kaydet (art arda dokunuşları tek yazmada topla)
     clearTimeout(prayerSaveTimer);
-    const dateStr = document.getElementById("logDate").value;
-    prayerSaveTimer = setTimeout(async () => {
+    const dateStr = document.getElementById("logDate").value, arr = [...dailyCheckedPrayers], miss = currentDayOfflineMiss; // hızlı gün değişince başka günün işaretleri yazılmasın
+    const savePrayers = async () => {
       if (!auth.currentUser) return;
+      prayerPend = null;
       try {
-        const res = await setDoc(doc(db, "users", auth.currentUser.uid, "logs", dateStr), { date: dateStr, prayerArray: [...dailyCheckedPrayers] }, { merge: true });
+        const res = await setDoc(doc(db, "users", auth.currentUser.uid, "logs", dateStr), { date: dateStr, prayerArray: miss && arr.length ? arrayUnion(...arr) : arr }, { merge: true });
         const cached = prayerWeekLogs.find(l => l.date === dateStr);
-        if (cached) cached.prayerArray = [...dailyCheckedPrayers]; else prayerWeekLogs.push({ date: dateStr, prayerArray: [...dailyCheckedPrayers] });
+        if (cached) cached.prayerArray = [...arr]; else prayerWeekLogs.push({ date: dateStr, prayerArray: [...arr] });
         if (res === "offline" || res === "pending") showAppToast("Telefona kaydedildi, internet gelince buluta gider");
       } catch (e) { console.error(e); showAppToast("Namaz kaydedilemedi"); }
-    }, 700);
+    };
+    if (prayerPend && prayerPend.date !== dateStr) prayerPend.run(); // önceki günün bekleyen kaydı düşmesin
+    prayerPend = { date: dateStr, run: savePrayers };
+    prayerSaveTimer = setTimeout(savePrayers, 700);
   };
 
   // Panel içinden hızlı kaydetme: o günkü namaz tikini doğrudan Firestore'a yazar
@@ -7099,7 +7137,7 @@ saveBtn.addEventListener("click", async () => {
     btn.innerText = "Kaydediliyor...";
     try {
       await setDoc(doc(db, "users", auth.currentUser.uid, "logs", dateStr), {
-        prayerArray: dailyCheckedPrayers
+        date: dateStr, prayerArray: currentDayOfflineMiss && dailyCheckedPrayers.length ? arrayUnion(...dailyCheckedPrayers) : [...dailyCheckedPrayers]
       }, { merge: true });
       btn.innerText = "✅ Kaydedildi";
       loadPrayerStructure(dateStr); // Streak rozetlerini tazele
@@ -9017,6 +9055,33 @@ function renderPPEverywhere() {
   }
   renderPPGrid();
 }
+// Uygulama açık kalıp gün değişince yeni güne geç (yoksa sabah girilenler düne yazılırdı).
+// Ekranda yarım iş varsa (açık pencere, yazılmış set, çalışan kronometre) dokunmaz, bir kez haber verir.
+let kdLastToday = todayLocalStr(), kdRollWarned = "", kdHiddenAt = 0;
+// Gece yarısını geçen antrenman: gün henüz devredilmediyse sabaha kadar aynı antrenman sayılır (set ve ağrı saatleri yazılır)
+function kdIsLiveDay(ds) { return ds === todayLocalStr() || (ds === kdLastToday && new Date().getHours() < 5); }
+function kdDayRoll() {
+  const t = todayLocalStr();
+  if (t === kdLastToday || !auth.currentUser || document.hidden) return;
+  const was = kdLastToday, ds = logDateInput.value;
+  if (ds !== was) { kdLastToday = t; return; } // kullanıcı zaten başka bir güne bakıyordu
+  const away = kdHiddenAt && Date.now() - kdHiddenAt > 2 * 3600000; // uzun aradan sonra açıldı
+  const q = (x) => document.querySelector(x), a = document.activeElement;
+  const typed = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || [...document.querySelectorAll("#exerciseName, #setsContainer input")].some(i => i.value);
+  const layer = q(".bc-modal.is-active, .recipe-modal.is-active, .bk-viewer.is-active, #editPanel.is-active"), panel = q(".full-panel.is-active, .stats-panel.is-active");
+  if (typed || layer || !wtIsIdle() || (panel && !away)) {
+    if (kdRollWarned !== t) { kdRollWarned = t; showAppToast(`Gün değişti ama hâlâ ${displayDate.textContent} açık. Bitirince yeni güne geçilir.`); }
+    return;
+  }
+  kdLastToday = t; kdHiddenAt = 0;
+  closeAllPanels();
+  logDateInput.value = t; updateDateAndCampDay(); loadDayData(t); setTimeout(calculateEfficiency, 500);
+  showAppToast(`Yeni gün: ${displayDate.textContent}`);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) kdHiddenAt = Date.now(); else { kdDayRoll(); if (todayLocalStr() === kdLastToday) kdHiddenAt = 0; } });
+window.addEventListener("pageshow", () => kdDayRoll());
+setInterval(kdDayRoll, 30000);
+
 // Gün değişince (uygulama ertesi gün açılınca) sıradaki fotoğrafa geç
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ppState.rotate && ppShownDay && ppShownDay !== todayLocalStr()) renderPPEverywhere(); });
 setInterval(() => { if (ppState.rotate && ppShownDay && ppShownDay !== todayLocalStr()) renderPPEverywhere(); }, 10 * 60 * 1000);
@@ -9258,7 +9323,7 @@ mainPPBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key ==
 
 // --- YEDEKLEME MOTORU ---
 const BACKUP_COLLECTIONS = ["logs", "hypertrophy", "cardio", "records", "measurements", "matches", "study", "books", "films", "series", "counters", "fruits", "coffee", "dreams"];
-const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", series: "dizi", counters: "sayaç günü", fruits: "meyve günü", coffee: "kahve günü" };
+const BACKUP_LABELS = { logs: "gün", hypertrophy: "antrenman günü", cardio: "kardiyo günü", records: "kayıt", measurements: "ölçüm", matches: "maç", study: "ders günü", books: "kitap", films: "film", series: "dizi", counters: "sayaç günü", fruits: "meyve günü", coffee: "kahve günü", dreams: "rüya" };
 
 function backupAgeText() {
   let at = 0;
@@ -9322,7 +9387,7 @@ document.getElementById("backupDownloadBtn").addEventListener("click", async () 
     try { localStorage.setItem("lastBackupAt", String(Date.now())); } catch (e) {}
     renderBackupAge();
     const kb = Math.max(1, Math.round(blob.size / 1024));
-    status.textContent = `✅ ${name} (${kb} KB) · ` + counts.map(([c, n]) => `${n} ${BACKUP_LABELS[c]}`).join(", ");
+    status.textContent = `✅ ${name} (${kb} KB) · ` + counts.map(([c, n]) => `${n} ${BACKUP_LABELS[c] || c}`).join(", ");
   } catch (e) {
     console.error("Yedek alınamadı:", e);
     status.textContent = "❌ Yedek alınamadı, tekrar dene.";
@@ -10160,7 +10225,7 @@ setTimeout(() => {
     deleteDoc(doc(db, "users", auth.currentUser.uid, "dreams", id)).catch(err => { console.error(err); DR.list.push(r); drSort(); drRender(); showAppToast("❌ Rüya silinemedi"); });
   }
   // Uyku penceresindeki kısayol
-  function drMark() { const n = DR.list ? DR.list.filter(r => r.date === logDateInput.value).length : 0; $("slDreamTxt").textContent = drDrafts().new ? "Yarım kalan rüyana dön" : n ? `Bu gece ${n} rüya yazılı · bir tane daha yaz` : "Rüya gördün mü? Yaz"; }
+  function drMark() { const n = DR.list ? DR.list.filter(r => r.date === logDateInput.value).length : 0; $("slDreamTxt").textContent = drDrafts().new ? "Yarım kalan rüyana dön" : n ? `${n} rüya yazılı · bir tane daha yaz` : "Rüya gördün mü? Yaz"; }
   window.drMark = drMark;
   $("slDream").addEventListener("click", () => drOpen({ date: logDateInput.value }));
   $("slpTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b && b.dataset.t !== DR.tab) drSetTab(b.dataset.t); });
@@ -10225,7 +10290,7 @@ window.hypSessTimes = () => {
 };
 window.hypSessRender = () => {
   const box = document.getElementById("hypSess"); if (!box) return;
-  const ds = logDateInput ? logDateInput.value : "", today = ds === todayLocalStr(), now = Date.now();
+  const ds = logDateInput ? logDateInput.value : "", today = kdIsLiveDay(ds), now = Date.now();
   const T = window.hypSessTimes(), hh = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   const swOn = today && !wtIsIdle() && (WT.date || ds) === ds;
   const swMin = kdDayWorkoutMin + (swOn ? Math.floor(wtMs() / 60000) : 0);
@@ -11292,9 +11357,7 @@ async function calculateEfficiency() {
     }
 
     // 2. SON 7 GÜNÜN ANTRENMANLARINI ÇEK
-    const weekAgo = new Date();
-    weekAgo.setDate(weekAgo.getDate() - 7);
-    const weekAgoStr = weekAgo.toISOString().split('T')[0];
+    const weekAgoStr = shiftDateStr(dateStr, -6); // seçili gün dahil 7 gün (geçmiş güne bakınca da o haftanın ortalaması)
     
     const allHyp = await getDocs(collection(db, "users", auth.currentUser.uid, "hypertrophy"));
     let weeklyVolumes = [];
@@ -14281,7 +14344,8 @@ if (themeToggle) {
   }
 
   // ====== HAREKET GEÇMİŞİ ======
-  const exKey = (n) => String(n || "").trim().toLocaleLowerCase("tr-TR");
+  // "Incline" / "incline" / "İNCLİNE" aynı hareket sayılsın (Türkçede I küçülünce ı olur)
+  const exKey = (n) => String(n || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR").replace(/ı/g, "i");
   const ex1RM = (w, r) => w > 0 ? (r > 1 ? w * (1 + r / 30) : w) : 0;
   const EXH = { name: "", key: "", S: [], top: null, q: "", full: false, tok: 0, logs: {}, phase: null, prof: null, wait: null };
   // Koça en son ne zaman gönderildi (bu telefonda): hareketleri tek tek yollarken hangisinin gittiği görünsün
@@ -18269,7 +18333,7 @@ if (themeToggle) {
     if (CF.date in CF.week) CF.week[CF.date] = { n, caf };
     const isToday = CF.date === todayLocalStr();
     document.getElementById("cfTitle").textContent = isToday ? "Bugün içtiğim kahveler" : bkD(CF.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " kahveleri";
-    document.getElementById("cfSum").innerHTML = `<b>${n}</b> bardak${nPre ? ` + pre-workout` : ""}${n || nPre ? ` · <span class="${caf > CF.limit ? "cf-over" : ""}">~${caf} mg kafein</span>${kcal ? ` · ~${kcal} kcal` : ""}` : ""}<span>sınır ${CF.limit} mg</span>`;
+    document.getElementById("cfSum").innerHTML = `<b>${n}</b> <span>bardak${nPre ? ` + pre-workout` : ""}</span>${n || nPre ? `<span class="${caf > CF.limit ? "cf-over" : ""}">· ~${caf} mg kafein</span>${kcal ? `<span>· ~${kcal} kcal</span>` : ""}` : ""}<span>sınır ${CF.limit} mg</span>`;
     document.getElementById("cfCafBar").innerHTML = `<i style="width:${Math.min(100, caf / CF.limit * 100)}%;" class="${caf > CF.limit ? "over" : ""}"></i>`;
     document.getElementById("cfToday").innerHTML = CF.cups.length ? CF.cups.slice().reverse().map(c => `
       <div class="fr-row${cfIsPre(c) ? " pre" : ""}"><span class="cf-t">${isToday ? cfTime(c.at) : ""}</span><span class="fr-n">${escHTML(c.name)}<small>${c.caf} mg${c.kcal ? ` · ${c.kcal} kcal` : ""}${c.sugar ? ` · ${CF_SUGAR[c.sugar][0].toLocaleLowerCase("tr-TR")}` : ""}</small></span>
@@ -18721,7 +18785,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const ms = []; matS.forEach(d => { const m = d.data(); if (m.date && inR(m.date)) ms.push(m); });
       if (ms.length) {
         ms.sort((a, b) => a.date.localeCompare(b.date));
-        P(`## Halı saha (${ms.length} maç; yaklaşık 60 dk, bacak için yük)`);
+        P(`## Halı saha (${ms.length} maç; ${(() => { const D = ms.map(x => window.kdMDur ? window.kdMDur(x) : null).filter(Boolean); return D.length ? `süresi girilen ${D.length} maç ortalama ${Math.round(D.reduce((a, b) => a + b, 0) / D.length)} dk${D.length < ms.length ? ", diğerleri yaklaşık 60 dk" : ""}` : "yaklaşık 60 dk"; })()}, bacak için yük)`);
         ms.forEach(m => P(`- ${m.date}${m.time ? " " + (window.kdMRange ? window.kdMRange(m) : m.time) : ""}${window.kdMDur && window.kdMDur(m) ? ` (${window.kdMDur(m)} dk)` : ""}: ${m.scoreUs}-${m.scoreRival}${m.played === false ? " · ben oynamadım" : ` · ${m.myGoals || 0} gol, ${m.myAssists || 0} asist`}`));
         P();
       }
@@ -19000,7 +19064,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   function kpSessStart() { try { const T = window.hypSessTimes ? window.hypSessTimes() : null; return T && T.first || 0; } catch (e) { return 0; } }
   // Ağrı girerken yapılan hareket: formdaki hareket adı, yoksa son 20 dk içinde kaydedilen hareket
   function kpGuessEx() {
-    if (document.getElementById("logDate").value !== todayLocalStr()) return "";
+    if (!kdIsLiveDay(document.getElementById("logDate").value)) return "";
     const typed = document.getElementById("exerciseName").value.trim(); if (typed) return typed;
     const day = window.__hypDay; if (!day || day.date !== document.getElementById("logDate").value) return "";
     const last = (day.exs || []).slice().sort((a, b) => (b.loggedAt || 0) - (a.loggedAt || 0))[0];
@@ -19087,7 +19151,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
     if (!k14Uid()) return;
     const f = KP.f, note = document.getElementById("k14PainNote").value.trim().slice(0, 120);
     if (f.score == null && !f.region && !note) { showAppToast("Bölge seç ya da şiddetini işaretle"); return; }
-    const isToday = document.getElementById("logDate").value === todayLocalStr();
+    const isToday = kdIsLiveDay(document.getElementById("logDate").value);
     const val = { score: f.score, region: f.region, side: f.region ? f.side : "", note, ex: f.ex || "" };
     let msg;
     if (KP.edit) { const p = KP.list.find(x => x.id === KP.edit); if (p) Object.assign(p, val); msg = "Ağrı güncellendi"; }
@@ -19827,6 +19891,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
 
   // ====== Ana ekran: takviyeler kutusu -> bulanık pencerede işaretle ======
   function supPopOpen() {
+    if (dayLoading) { showAppToast("Gün yükleniyor, birazdan tekrar dokun"); return; }
     const ds = logDateInput.value, t = todayLocalStr();
     const render = (box) => {
       const list = masterSupplements || [];
@@ -19842,7 +19907,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       const save = async () => {
         renderSupTile(); render(box);
         if (!auth.currentUser) return;
-        try { await setDoc(doc(db, "users", auth.currentUser.uid, "logs", ds), { date: ds, supplementsArray: [...dailyCheckedSupplements] }, { merge: true }); }
+        try { await setDoc(doc(db, "users", auth.currentUser.uid, "logs", ds), { date: ds, supplementsArray: currentDayOfflineMiss && dailyCheckedSupplements.length ? arrayUnion(...dailyCheckedSupplements) : [...dailyCheckedSupplements] }, { merge: true }); }
         catch (e) { console.error(e); showAppToast("Kaydedilemedi"); }
       };
       box.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { toggleSupplementState(b.dataset.sp); save(); }));
