@@ -264,12 +264,77 @@
   .set-chip.pr { background: #2A2410; color: #FFD66B; font-weight: 700; }
   .set-chip i { display: block; font-style: normal; font-size: 9.5px; font-weight: 500; color: var(--ink-faint); margin-top: 2px; text-align: center; letter-spacing: -.2px; }
   .set-chip.pr i { color: rgba(255,214,107,.7); }
+  .tp-card{ border-radius:20px; border:1px solid var(--line); background:var(--panel); padding:14px; }
+  .tp-card[hidden]{ display:none; }
+  .tp-card.empty{ padding:0; border:0; background:none; }
+  .tp-first{ display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:12px; width:100%; padding:12px 14px 12px 12px; border-radius:18px; border:1px dashed rgba(61,220,151,.4); background:rgba(61,220,151,.05); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .tp-first .ic{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#3DDC97; background:rgba(61,220,151,.13); }
+  .tp-first .ic svg{ width:22px; height:22px; }
+  .tp-first b{ display:block; font-size:14.5px; }
+  .tp-first small{ display:block; margin-top:2px; font-size:12px; color:var(--ink-faint); line-height:1.35; }
+  .tp-first .ar{ color:var(--ink-faint); font-size:20px; }
+  .tp-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:28px; }
+  .tp-h b{ display:flex; align-items:center; gap:9px; font-size:15.5px; font-weight:700; min-width:0; overflow-wrap:anywhere; }
+  .tp-h b i{ width:10px; height:10px; border-radius:50%; background:var(--c); flex:none; }
+  .tp-h > span{ font:700 14px var(--font-mono); color:var(--ink-dim); }
+  .tp-lnk{ min-height:36px; padding:0 4px; border:0; background:none; color:var(--accent-text, #3DDC97); font:600 13px var(--font-display); cursor:pointer; }
+  .tp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .tp-t{ position:relative; min-width:0; }
+  .tp-go{ display:flex; flex-direction:column; align-items:flex-start; width:100%; height:100%; min-height:74px; padding:12px 38px 11px 13px; border-radius:15px; border:1px solid var(--line); background:color-mix(in srgb, var(--c) 9%, var(--panel-2)); border-color:color-mix(in srgb, var(--c) 32%, var(--line)); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .tp-go:active{ transform:scale(.98); }
+  .tp-go b{ font-size:14.5px; line-height:1.25; overflow-wrap:anywhere; }
+  .tp-go small{ margin-top:4px; font-size:11.5px; color:var(--ink-dim); line-height:1.35; }
+  .tp-go em{ margin-top:7px; padding:2px 8px; border-radius:999px; font-style:normal; font-size:10.5px; font-weight:700; color:#0A0C14; background:var(--c); }
+  .tp-ed{ position:absolute; top:3px; right:3px; width:38px; height:38px; border:0; background:none; color:var(--ink-faint); display:grid; place-items:center; cursor:pointer; }
+  .tp-ed svg{ width:16px; height:16px; }
+  .tp-bar{ height:5px; border-radius:99px; background:var(--panel-2); margin:10px 0 6px; overflow:hidden; }
+  .tp-bar i{ display:block; height:100%; border-radius:99px; background:var(--c); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+  .tp-rows{ margin:0 -6px; }
+  .tp-row{ display:grid; grid-template-columns:28px minmax(0,1fr); align-items:center; gap:11px; width:100%; min-height:50px; padding:7px 8px; border:0; border-radius:13px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .tp-row .ck{ width:28px; height:28px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--line); font:700 12px var(--font-mono); color:var(--ink-faint); }
+  .tp-row b{ display:block; font-size:14px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+  .tp-row small{ display:block; margin-top:1px; font:500 11.5px/1.4 var(--font-mono); color:var(--ink-faint); }
+  .tp-row.cur{ background:color-mix(in srgb, var(--c) 11%, transparent); }
+  .tp-row.cur .ck{ border-color:var(--c); color:var(--ink); }
+  .tp-row.done .ck{ background:var(--c); border-color:var(--c); color:#0A0C14; }
+  .tp-row.done b{ color:var(--ink-dim); }
+  .tp-ok{ margin:8px 0 10px; font-size:13px; font-weight:600; color:var(--c); }
+  .tp-f{ display:flex; justify-content:space-between; gap:10px; margin-top:6px; padding-top:6px; border-top:1px solid var(--line); }
+  .tp-f .tp-lnk{ color:var(--ink-dim); font-size:12.5px; }
+  .tp-hint{ margin:8px 2px 0; font-size:11.5px; line-height:1.45; color:var(--ink-faint); }
+  .tp-sheet{ max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; }
+  .tp-sheet .dr-tt{ margin-top:0; }
+  .tp-sheet .dr-tt:focus{ border-color:#3DDC97; }
+  .tp-q{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .tp-q:empty{ display:none; }
+  .tp-q button{ min-height:34px; padding:5px 12px; border-radius:17px; border:1px solid var(--line); background:none; color:var(--ink-dim); font:600 12.5px/1.25 var(--font-display); text-align:left; cursor:pointer; }
+  .tp-lab{ margin:16px 0 8px; font-size:12px; font-weight:600; color:var(--ink-dim); }
+  .tp-from{ display:flex; flex-direction:column; gap:6px; }
+  .tp-from button{ width:100%; padding:10px 12px; border-radius:13px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .tp-from b{ display:block; font-size:13px; }
+  .tp-from small{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:11.5px; line-height:1.4; color:var(--ink-faint); }
+  .tp-el{ display:flex; flex-direction:column; gap:6px; }
+  .tp-ei{ display:grid; grid-template-columns:30px minmax(0,1fr) auto 32px; align-items:center; gap:6px; padding:5px 4px 5px 4px; border-radius:13px; border:1px solid var(--line); background:var(--panel); }
+  .tp-ei b{ font-size:13.5px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+  .tp-ei button{ border:0; background:none; color:var(--ink-dim); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .tp-ei .mv button{ width:30px; height:24px; }
+  .tp-ei .mv svg{ width:15px; height:15px; }
+  .tp-ei .mv button:disabled{ opacity:.22; }
+  .tp-ei .ss{ display:grid; grid-template-columns:32px 42px 32px; align-items:center; height:38px; border-radius:11px; background:var(--panel-2); }
+  .tp-ei .ss button{ height:38px; font:700 17px var(--font-display); }
+  .tp-ei .ss span{ text-align:center; font:700 12px var(--font-mono); white-space:nowrap; }
+  .tp-ei .rm{ width:32px; height:38px; color:#FF9DB7; font-size:14px; }
+  .tp-add{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:8px; }
+  .tp-add .bc-ghost{ height:auto; padding:0 16px; }
+  .tp-sheet .btn-save{ margin-top:16px; }
   .hyp-sess{ display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 14px 10px 10px; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
   .hyp-sess[hidden]{ display:none; }
   .hyp-sess .hs-ic{ width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:rgba(61,220,151,.12); color:#3DDC97; }
   .hyp-sess .hs-ic svg{ width:19px; height:19px; }
   .hyp-sess .hs-k{ display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.5px; color:var(--ink-faint); text-transform:uppercase; }
-  .hyp-sess b{ display:block; font-family:var(--font-mono); font-size:18px; font-weight:700; margin-top:2px; white-space:nowrap; }
+  .hyp-sess > div:nth-child(2){ min-width:0; }
+  .hyp-sess b{ display:block; overflow:hidden; text-overflow:ellipsis; font-family:var(--font-mono); font-size:clamp(14px, 4.4vw, 18px); font-weight:700; margin-top:2px; white-space:nowrap; }
+  body:has(.bc-modal.is-active) .net-banner{ display:none; } /* pencerelerdeki Kaydet düğmesini örtmesin */
   .hyp-sess .hs-sub{ text-align:right; font-size:11.5px; color:var(--ink-dim); line-height:1.45; white-space:nowrap; }
   .hyp-sess .hs-sub em{ font-style:normal; display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:700; color:#3DDC97; background:rgba(61,220,151,.12); }
   .hyp-sess.live .hs-ic{ animation:none; box-shadow:0 0 0 1.5px rgba(61,220,151,.45) inset; }
@@ -3310,6 +3375,7 @@ html{ color-scheme: dark; }
           <div><span class="hs-k">Antrenman süresi</span><b id="hypSessV">—</b></div>
           <div class="hs-sub" id="hypSessSub"></div>
         </div>
+        <section class="tp-card" id="tpCard" aria-label="Antrenman şablonu" hidden></section>
         <section class="card">
           <div class="card-head"><div class="tag"><span class="dot" style="background: var(--accent);"></span><h2>Hareket ekle</h2></div></div>
           <div class="card-body">
@@ -3320,6 +3386,7 @@ html{ color-scheme: dark; }
             <div class="last-best" id="lastBestHint" style="display:none;" aria-live="polite"></div>
             <div class="set-head" aria-hidden="true"><span>SET</span><span>KG</span><span></span><span>TEKRAR</span><span></span></div>
             <div id="setsContainer"></div>
+            <p class="tp-hint" id="tpHint" hidden>Gri sayılar geçen seferki setlerin. Kiloyu boş bırakıp sadece tekrarı yazarsan aynı kilo kaydedilir.</p>
             <button id="addSetBtn" class="btn-add-set" type="button">+ Set ekle</button>
             <button id="saveExerciseBtn" class="btn-save" style="margin-top: 15px; font-size: 15px;">Hareketi kaydet</button>
           </div>
@@ -5867,7 +5934,7 @@ html{ color-scheme: dark; }
       const exs = (hypSnap.exists() && Array.isArray(hypSnap.data().exercises)) ? hypSnap.data().exercises : [];
       let vol = 0, sets = 0;
       exs.forEach(ex => (ex.sets || []).forEach(st => { sets++; vol += (parseFloat(st.weight) || 0) * (parseInt(st.reps) || 0); }));
-      if (!tLabel && exs.length) setText('sumTrainType', 'Antrenman');
+      if (!tLabel && exs.length) { const tp = hypSnap.data().tpl; setText('sumTrainType', tp && tp.name ? tp.name : 'Antrenman'); }
       window.__trainMetaBase = exs.length ? `${exs.length} hareket · ${sets} set · ${Math.round(vol).toLocaleString('tr-TR')} kg` : 'Bugün hareket kaydı yok';
       window.kdTrainMetaRefresh();
       const prs = prSnap.exists() ? prSnap.data() : {};
@@ -6663,7 +6730,7 @@ saveBtn.addEventListener("click", async () => {
       if (window.hypSessRender) window.hypSessRender();
     });
     // Set bitiş saati: tekrar yazılınca (setin bittiği an) kaydedilir
-    row.querySelector('.set-reps').addEventListener('change', () => setStamp(row));
+    row.querySelector('.set-reps').addEventListener('change', () => { setFillPrev(row); setStamp(row); });
     row.querySelector('.set-weight').addEventListener('change', () => { if (row.dataset.at) setStamp(row); });
 
     // Önceki setler doluysa "+ Set ekle" onların bittiği an
@@ -6674,6 +6741,11 @@ saveBtn.addEventListener("click", async () => {
     document.querySelectorAll('#setsContainer .set-row').forEach((r, idx) => {
         r.querySelector('.set-number-label b').innerText = String(idx + 1);
     });
+  }
+  // Şablondan gelen satırda kilo boş bırakılıp sadece tekrar yazılırsa geçen seferki kilo yazılır (ek ağırlıksız için 0 yazılabilir)
+  function setFillPrev(row) {
+    const w = row.querySelector('.set-weight'), r = parseInt(row.querySelector('.set-reps').value) || 0;
+    if (row.dataset.pw && r > 0 && w.value === "") w.value = row.dataset.pw;
   }
   const setHHMM = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   function setStamp(row, anyFilled) {
@@ -6714,6 +6786,7 @@ saveBtn.addEventListener("click", async () => {
     const exName = document.getElementById("exerciseName").value.trim();
     if(!exName) { alert("Lütfen hareket adını yaz kanka!"); return; }
 
+    setsContainer.querySelectorAll(".set-row").forEach(setFillPrev);
     const weights = setsContainer.querySelectorAll(".set-weight");
     const reps = setsContainer.querySelectorAll(".set-reps");
     const setsData = [];
@@ -6806,6 +6879,7 @@ saveBtn.addEventListener("click", async () => {
       setsContainer.innerHTML = "";
       createSetRow(); 
       loadHypertrophyData(dateStr); 
+      if (window.tpAfterSave) window.tpAfterSave(exName, dateStr); // şablon açıksa sıradaki hareket gelsin
       exNamesSet([exName], false); // yeni hareket hemen önerilerde (internet olmasa da)
       loadExerciseSuggestions(); // Yeni hareket kaydedilince listeyi güncelle
       document.getElementById("saveExerciseBtn").innerText = "Hareketi kaydet";
@@ -8020,6 +8094,7 @@ saveBtn.addEventListener("click", async () => {
       }
       if (window.k14PainLoad) window.k14PainLoad(docSnap.exists() ? docSnap.data() : null);
       window.__hypDay = { date: dateStr, exs }; if (window.hypSessRender) window.hypSessRender();
+      if (window.tpDayLoaded) window.tpDayLoaded(dateStr, docSnap.exists() ? docSnap.data() : null);
       let setCount = 0;
       exs.forEach(ex => (ex.sets || []).forEach(() => { setCount++; }));
       // Bu gün kırılan rekor sayısı (hacim yerine)
@@ -9067,7 +9142,7 @@ function kdDayRoll() {
   if (ds !== was) { kdLastToday = t; return; } // kullanıcı zaten başka bir güne bakıyordu
   const away = kdHiddenAt && Date.now() - kdHiddenAt > 2 * 3600000; // uzun aradan sonra açıldı
   const q = (x) => document.querySelector(x), a = document.activeElement;
-  const typed = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || [...document.querySelectorAll("#exerciseName, #setsContainer input")].some(i => i.value);
+  const typed = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || [...document.querySelectorAll("#exerciseName, #setsContainer input")].some(i => i.value) && !(window.tpUntouched && window.tpUntouched());
   const layer = q(".bc-modal.is-active, .recipe-modal.is-active, .bk-viewer.is-active, #editPanel.is-active"), panel = q(".full-panel.is-active, .stats-panel.is-active");
   if (typed || layer || !wtIsIdle() || (panel && !away)) {
     if (kdRollWarned !== t) { kdRollWarned = t; showAppToast(`Gün değişti ama hâlâ ${displayDate.textContent} açık. Bitirince yeni güne geçilir.`); }
@@ -10300,7 +10375,7 @@ window.hypSessRender = () => {
   const show = useSw || T.ats.length > 0;
   if (box.hidden === show) box.hidden = !show;
   if (!show) return;
-  const v = useSw ? (swOn ? wtFmt(kdDayWorkoutMin * 60000 + wtMs()) : wtDur(swMin)) : spanMin ? (T.approx && !live ? "≈ " : "") + wtDur(spanMin) : "az önce başladı";
+  const v = useSw ? (swOn ? wtFmt(kdDayWorkoutMin * 60000 + wtMs()) : wtDur(swMin)) : spanMin ? (T.approx && !live ? "≈ " : "") + wtDur(spanMin) : "yeni başladı";
   let sub = "";
   if (T.first) sub = `${hh(T.first)} → ${live ? "<em>sürüyor</em>" : hh(T.last)}`;
   if (useSw) sub = (swOn ? `<em>${WT.running ? "kronometre" : "duraklatıldı"}</em>` : "kronometreyle") + (T.first ? `<br>${hh(T.first)} → ${live ? "şimdi" : hh(T.last)}` : "");
@@ -14567,6 +14642,310 @@ if (themeToggle) {
     if (t && !e.target.closest(".delete-ex-btn")) { e.preventDefault(); openExHistory(t.dataset.exh); }
   });
 
+  // ====== ANTRENMAN ŞABLONLARI ======
+  // users/{uid}/records/workoutTemplates = { items: { [id]: { id, name, tt, c, ex: [{ n, s }], at, upd, del? } } }  (silinen: del:1)
+  // Günün şablonu telefonda (tpDay) ve ilk hareket kaydedilince hypertrophy/{gün}.tpl = { id, name } içinde durur.
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const COL = ["#3DDC97", "#8C7CFF", "#FF9F5B", "#5AA9FF", "#FF7A9C", "#FFD66B", "#2FC4B2"];
+    const TP = { items: null, day: null, hist: null, E: null, key: "", known: false };
+    const ref = () => doc(db, "users", auth.currentUser.uid, "records", "workoutTemplates");
+    const sel = () => $("logDate").value;
+    const list = () => Object.values(TP.items || {}).filter(t => t && !t.del && Array.isArray(t.ex)).sort((a, b) => (a.at || 0) - (b.at || 0));
+    const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
+    const col = (t) => COL[(t.c || 0) % COL.length];
+    const f1 = (v) => (Math.round(v * 100) / 100).toLocaleString("tr-TR");
+    const st = (x) => `${x.w > 0 ? f1(x.w) : "VA"}×${x.r}`;
+    const typeOpts = () => [...document.querySelectorAll("#trainingType option")].filter(o => o.value && !["dinlenme", "aksadi"].includes(o.value)).map(o => [o.value, o.textContent.trim()]);
+    const ttOf = (name) => { const o = typeOpts().find(x => exKey(x[1]) === exKey(name)); return o ? o[0] : ""; };
+    const exs = () => { const d = window.__hypDay; return d && d.date === sel() ? d.exs || [] : []; };
+    const doneMap = () => { const m = new Map(); exs().forEach(e => { const k = exKey(e.name), L = (e.sets || []).map(s => ({ w: n0(s.weight), r: n0(s.reps) })); if (L.length) m.set(k, (m.get(k) || []).concat(L)); }); return m; };
+    // O gün seçili şablon: telefondaki seçim, yoksa kayıttaki
+    function active() {
+      const a = ls("tpDay"), ds = sel();
+      const id = a && a.date === ds ? a.id : TP.day && TP.day.date === ds ? TP.day.id : "";
+      return id ? list().find(t => t.id === id) || null : null;
+    }
+    async function load() {
+      if (!auth.currentUser) return;
+      if (!TP.items) { const c = ls("tpCache"); if (c && c.uid === auth.currentUser.uid) TP.items = c.items; }
+      if (TP.items) render();
+      try {
+        const s = await getDocFast(ref(), (x) => take(x));
+        take(s);
+      } catch (e) { console.error(e); if (!TP.items) TP.items = {}; render(); }
+      loadHist();
+    }
+    function take(s) {
+      if (s.offlineMiss) { if (!TP.items) TP.items = {}; } else TP.items = s.exists() ? s.data().items || {} : {};
+      if (!s.offlineMiss) ls("tpCache", { uid: auth.currentUser.uid, items: TP.items });
+      render();
+    }
+    // Geçmiş: her hareketin seçili günden önceki son seansı, günler ve şablonların en son yapıldığı gün
+    async function loadHist() {
+      const c = collection(db, "users", auth.currentUser.uid, "hypertrophy");
+      const put = (snap) => { const D = []; snap.forEach(d => { const x = d.data(); if (Array.isArray(x.exercises) && x.exercises.length) D.push({ date: d.id, ex: x.exercises, tpl: x.tpl || null }); }); D.sort((a, b) => a.date.localeCompare(b.date)); TP.hist = D; render(); };
+      try { const s = await getDocsFromCache(c); if (s.size) put(s); } catch (e) {}
+      try { put(await getDocs(c)); } catch (e) { console.error(e); if (!TP.hist) TP.hist = []; }
+    }
+    function lastSets(key) {
+      const D = TP.hist || [], ds = sel();
+      for (let i = D.length - 1; i >= 0; i--) {
+        if (D[i].date >= ds) continue;
+        const L = []; D[i].ex.forEach(e => { if (exKey(e.name) === key) (e.sets || []).forEach(s => { const w = n0(s.weight), r = n0(s.reps); if (r > 0) L.push({ w, r }); }); });
+        if (L.length) return { date: D[i].date, sets: L };
+      }
+      return null;
+    }
+    function lastDone(t) {
+      const K = new Set(t.ex.map(x => exKey(x.n))), D = TP.hist || [], ds = sel();
+      for (let i = D.length - 1; i >= 0; i--) {
+        if (D[i].date >= ds) continue;
+        if (D[i].tpl && D[i].tpl.id === t.id) return D[i].date;
+        if (D[i].tpl) continue; // başka bir şablonla yapılmış gün
+        const hit = new Set(D[i].ex.map(e => exKey(e.name)).filter(k => K.has(k))).size;
+        if (hit >= Math.max(1, Math.ceil(K.size * 0.6))) return D[i].date;
+      }
+      return "";
+    }
+    const dayGap = (a, b) => Math.round((bkD(b) - bkD(a)) / 864e5);
+    const ago = (ds) => { const n = dayGap(ds, sel()); return n <= 0 ? "aynı gün" : n === 1 ? "dün" : `${n} gün önce`; };
+    const dl = (ds) => bkD(ds).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+
+    // ---------- kart ----------
+    function render() {
+      const box = $("tpCard"); if (!box || !TP.items) return;
+      const L = list(), A = active();
+      box.hidden = false;
+      if (!A && window.tpUntouched && window.tpUntouched()) clearForm(); // şablon seçili değilse ondan gelen hareket formda kalmasın
+      if (!L.length) {
+        box.className = "tp-card empty";
+        box.innerHTML = `<button type="button" class="tp-first" data-tpnew><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 9h8M8 13h8M8 17h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="tx"><b>Antrenman şablonu oluştur</b><small>Günlerini bir kez kaydet, hareketler sırayla gelsin</small></span><span class="ar" aria-hidden="true">›</span></button>`;
+        return;
+      }
+      if (!A) {
+        const W = L.map(t => ({ t, d: lastDone(t) })), used = W.filter(x => x.d);
+        const next = TP.hist && L.length > 1 && !exs().length ? (W.find(x => !x.d) || used.sort((a, b) => a.d.localeCompare(b.d))[0]) : null;
+        box.className = "tp-card pick";
+        box.innerHTML = `<div class="tp-h"><b>${sel() === todayLocalStr() ? "Bugün ne çalışıyorsun?" : "Bu gün ne çalıştın?"}</b><button type="button" class="tp-lnk" data-tpnew>+ Yeni</button></div>
+          <div class="tp-grid">${W.map(({ t, d }) => `<div class="tp-t" style="--c:${col(t)}"><button type="button" class="tp-go" data-tpgo="${escHTML(t.id)}" aria-label="${escHTML(t.name)} şablonuyla başla"><b>${escHTML(t.name)}</b><small>${t.ex.length} hareket${d ? ` · ${ago(d)}` : ""}</small>${next && next.t === t ? `<em>sırada</em>` : ""}</button><button type="button" class="tp-ed" data-tped="${escHTML(t.id)}" aria-label="${escHTML(t.name)} şablonunu düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button></div>`).join("")}</div>`;
+        return;
+      }
+      const D = doneMap(), nD = A.ex.filter(x => D.has(exKey(x.n))).length, all = nD === A.ex.length;
+      const cur = exKey($("exerciseName").value);
+      box.className = "tp-card on"; box.style.setProperty("--c", col(A));
+      box.innerHTML = `<div class="tp-h"><b><i></i>${escHTML(A.name)}</b><span>${nD}/${A.ex.length}</span></div>
+        <div class="tp-bar" role="img" aria-label="${A.ex.length} hareketten ${nD} tanesi yapıldı"><i style="width:${nD / A.ex.length * 100}%"></i></div>
+        <div class="tp-rows">${A.ex.map((x, i) => {
+          const k = exKey(x.n), d = D.get(k), p = d ? null : lastSets(k);
+          const sub = d ? `${sel() === todayLocalStr() ? "bugün" : "yapıldı:"} ${d.map(st).join(", ")}` : `${x.s} set${p ? ` · ${dl(p.date)}: ${p.sets.map(st).join(", ")}` : TP.hist ? " · ilk kez" : ""}`;
+          return `<button type="button" class="tp-row${d ? " done" : ""}${k === cur ? " cur" : ""}" data-tpx="${i}" aria-label="${escHTML(x.n)}, ${d ? "yapıldı" : "yapılmadı"}. Forma getir"><span class="ck" aria-hidden="true">${d ? "✓" : i + 1}</span><span class="tx"><b>${escHTML(x.n)}</b><small>${escHTML(sub)}</small></span></button>`; }).join("")}</div>
+        ${all ? `<p class="tp-ok">Şablondaki bütün hareketler tamam. Eline sağlık!</p>` : ""}
+        <div class="tp-f"><button type="button" class="tp-lnk" data-tped="${escHTML(A.id)}">Şablonu düzenle</button><button type="button" class="tp-lnk" data-tpoff>Başka şablon seç</button></div>`;
+      autoFill(A, D);
+    }
+
+    // ---------- forma getirme ----------
+    const setVals = () => [...document.querySelectorAll("#setsContainer input")].some(i => i.value !== "");
+    function autoFill(A, D) {
+      const inp = $("exerciseName"), k = exKey(inp.value);
+      if (setVals()) return;                                  // yazılmaya başlanmış
+      if (inp.value && !inp.dataset.tp) return;               // elle başka hareket yazılmış
+      const same = A.ex.find(x => exKey(x.n) === k && (!D.has(k) || inp.dataset.tp === "tap"));
+      const nx = same || A.ex.find(x => !D.has(exKey(x.n)));
+      if (nx) fill(nx, same ? inp.dataset.tp : "auto");
+      else if (inp.dataset.tp) clearForm();
+    }
+    function fill(x, how) {
+      const inp = $("exerciseName"), k = exKey(x.n), p = lastSets(k), sig = JSON.stringify([k, x.s, p]);
+      const box = $("setsContainer");
+      inp.dataset.tp = how;
+      if (TP.key !== sig || inp.value !== x.n || !box.querySelector("[data-tpr]")) {
+        inp.value = x.n; TP.key = sig;
+        box.innerHTML = "";
+        for (let i = 0; i < Math.max(1, x.s); i++) {
+          createSetRow();
+          const row = box.lastElementChild, q = p && (p.sets[i] || p.sets[p.sets.length - 1]); row.dataset.tpr = "1";
+          if (q) { row.querySelector(".set-reps").placeholder = q.r; if (q.w > 0) { row.querySelector(".set-weight").placeholder = f1(q.w); row.dataset.pw = q.w; } }
+        }
+        showLastBest();
+      }
+      $("tpHint").hidden = !box.querySelector("[data-pw]");
+      document.querySelectorAll("#tpCard .tp-row").forEach(r => r.classList.toggle("cur", !!r.querySelector("b") && exKey(r.querySelector("b").textContent) === k));
+    }
+    function clearForm() {
+      const inp = $("exerciseName"); inp.value = ""; delete inp.dataset.tp; TP.key = "";
+      $("setsContainer").innerHTML = ""; createSetRow(); $("tpHint").hidden = true; $("lastBestHint").style.display = "none";
+    }
+    // Hareket adı elle değişirse önceki hareketin gri değerleri kalmasın
+    $("exerciseName").addEventListener("input", (e) => {
+      delete e.target.dataset.tp; TP.key = ""; $("tpHint").hidden = true;
+      document.querySelectorAll("#setsContainer .set-row").forEach(r => { delete r.dataset.pw; delete r.dataset.tpr; r.querySelectorAll("input").forEach(i => { i.placeholder = "—"; }); });
+    });
+
+    // Gün ekrana geldiğinde / hareket kaydedildiğinde (loadHypertrophyData çağırır)
+    window.tpDayLoaded = (date, data) => { TP.day = { date, id: data && data.tpl ? data.tpl.id : "" }; if (TP.items) render(); };
+    window.tpAfterSave = (name, date) => {
+      TP.key = ""; delete $("exerciseName").dataset.tp; $("tpHint").hidden = true;
+      const A = active();
+      if (A && date === sel()) {
+        const day = window.__hypDay; // sonraki hareket hemen gelsin, okumayı bekleme
+        if (day && day.date === date && !day.exs.some(e => exKey(e.name) === exKey(name))) day.exs = day.exs.concat([{ name, sets: [{ weight: 0, reps: 1 }], loggedAt: Date.now() }]);
+        if (A.ex.some(x => exKey(x.n) === exKey(name))) {
+          setDoc(doc(db, "users", auth.currentUser.uid, "hypertrophy", date), { tpl: { id: A.id, name: A.name } }, { merge: true }).catch(() => {});
+          TP.day = { date, id: A.id };
+          // Günün "Antrenman türü" boşsa şablondan doldur
+          const ts = $("trainingType");
+          if (A.tt && ts && !ts.value && !dayLoading && !currentDayOfflineMiss) {
+            ts.value = A.tt;
+            setDoc(doc(db, "users", auth.currentUser.uid, "logs", date), { date, training: A.tt }, { merge: true }).catch(() => {});
+          }
+        }
+        const D = doneMap(), nx = A.ex.find(x => !D.has(exKey(x.n)));
+        if (nx) { fill(nx, "auto"); setTimeout(() => { if ($("exerciseName").dataset.tp) showLastBest(); }, 1700); }
+      }
+      setTimeout(loadHist, 1200);
+    };
+    // Şablondan kendiliğinden gelen ve henüz dokunulmamış hareket "yazılmış" sayılmaz
+    window.tpIdle = () => $("exerciseName").dataset.tp === "auto" && !setVals();
+    window.tpUntouched = () => !!$("exerciseName").dataset.tp && !setVals();
+
+    $("tpCard").addEventListener("click", (e) => {
+      const go = e.target.closest("[data-tpgo]"); if (go) { ls("tpDay", { date: sel(), id: go.dataset.tpgo }); render(); return; }
+      const ed = e.target.closest("[data-tped]"); if (ed) { edOpen(ed.dataset.tped); return; }
+      if (e.target.closest("[data-tpnew]")) { edOpen(""); return; }
+      if (e.target.closest("[data-tpoff]")) { ls("tpDay", { date: sel(), id: "" }); if (window.tpUntouched()) clearForm(); render(); return; }
+      const rw = e.target.closest("[data-tpx]");
+      if (rw) {
+        const A = active(), x = A && A.ex[+rw.dataset.tpx]; if (!x) return;
+        if (setVals() && exKey($("exerciseName").value) !== exKey(x.n) && !confirm(`${$("exerciseName").value || "Bu hareket"} kaydedilmedi. Yazdıkların silinip ${x.n} gelsin mi?`)) return;
+        if (exKey($("exerciseName").value) !== exKey(x.n)) TP.key = "";
+        if (!setVals() || !TP.key) fill(x, "tap");
+        $("exerciseName").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // ---------- düzenleme penceresi ----------
+    function edEnsure() {
+      if ($("tpPop")) return;
+      const pop = document.createElement("div");
+      pop.className = "bc-modal bk-pg-modal"; pop.id = "tpPop";
+      pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-labelledby", "tpTitle");
+      pop.innerHTML = `<div class="bk-pg-sheet tp-sheet">
+        <div class="bk-pg-head"><div><span class="bk-pg-eye">Antrenman şablonu</span><b id="tpTitle">Yeni şablon</b></div><button type="button" class="drawer-close" id="tpClose" aria-label="Kapat">✕</button></div>
+        <input type="text" class="dr-tt" id="tpName" maxlength="40" placeholder="Şablonun adı (ör. Bacak)" aria-label="Şablonun adı" autocomplete="off">
+        <div class="tp-q" id="tpNames" role="group" aria-label="Hazır adlar"></div>
+        <div id="tpFrom"></div>
+        <div class="tp-lab" id="tpLab">Hareketler</div>
+        <div class="tp-el" id="tpEx"></div>
+        <div class="tp-add"><div class="input-shell"><input type="text" id="tpAdd" list="exerciseSuggestions" maxlength="60" placeholder="Hareket ekle" aria-label="Eklenecek hareket" autocomplete="off" enterkeyhint="done"></div><button type="button" class="bc-ghost" id="tpAddBtn">Ekle</button></div>
+        <div class="tp-q" id="tpOften" role="group" aria-label="Sık yaptıkların"></div>
+        <p class="dr-msg" id="tpMsg" role="alert"></p>
+        <button type="button" class="btn-save" id="tpSave">Kaydet</button>
+        <button type="button" class="bn-del" id="tpDel" hidden>Şablonu sil</button></div>`;
+      document.body.appendChild(pop);
+      const E = () => TP.E, dirty = () => { TP.E.dirty = true; $("tpMsg").textContent = ""; };
+      const add = (n, s) => {
+        n = String(n || "").trim().replace(/\s+/g, " "); if (!n) return false;
+        if (E().ex.some(x => exKey(x.n) === exKey(n))) { $("tpMsg").textContent = `${n} zaten listede.`; return false; }
+        const p = lastSets(exKey(n)); E().ex.push({ n, s: Math.max(1, Math.min(8, s || (p ? p.sets.length : 3))) }); dirty(); return true;
+      };
+      TP.addEx = add;
+      const addTyped = () => { if (add($("tpAdd").value)) { $("tpAdd").value = ""; edRender(); return true; } return false; };
+      pop.addEventListener("click", (e) => {
+        if (e.target === pop) { edClose(); return; }
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.nm) { E().name = b.dataset.nm; $("tpName").value = b.dataset.nm; dirty(); edRender(); return; }
+        if (b.dataset.of) { add(b.dataset.of); edRender(); return; }
+        if (b.dataset.fr) {
+          const d = (TP.hist || []).find(x => x.date === b.dataset.fr); if (!d) return;
+          const m = new Map(); d.ex.forEach(x => { const k = exKey(x.name), o = m.get(k) || { n: String(x.name).trim(), s: 0 }; o.s += (x.sets || []).length; m.set(k, o); });
+          E().ex = [...m.values()].map(x => ({ n: x.n, s: Math.max(1, Math.min(8, x.s)) }));
+          if (!E().name && b.dataset.lb) { E().name = b.dataset.lb; $("tpName").value = b.dataset.lb; }
+          dirty(); edRender(); return;
+        }
+        const r = b.closest("[data-i]"); if (!r) return; const i = +r.dataset.i, X = E().ex;
+        if (b.dataset.a === "x") X.splice(i, 1);
+        else if (b.dataset.a === "up" && i) X.splice(i - 1, 0, X.splice(i, 1)[0]);
+        else if (b.dataset.a === "dn" && i < X.length - 1) X.splice(i + 1, 0, X.splice(i, 1)[0]);
+        else if (b.dataset.a === "+") X[i].s = Math.min(8, X[i].s + 1);
+        else if (b.dataset.a === "-") X[i].s = Math.max(1, X[i].s - 1);
+        dirty(); edRender();
+      });
+      $("tpClose").addEventListener("click", edClose);
+      $("tpName").addEventListener("input", (e) => { E().name = e.target.value; dirty(); namesRender(); });
+      $("tpAddBtn").addEventListener("click", () => { if (!$("tpAdd").value.trim()) $("tpAdd").focus(); else addTyped(); });
+      $("tpAdd").addEventListener("input", () => { $("tpMsg").textContent = ""; });
+      $("tpAdd").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addTyped(); } });
+      $("tpSave").addEventListener("click", () => {
+        if ($("tpAdd").value.trim() && !addTyped()) return; // yazılıp "Ekle"ye basılmamış hareket de girsin
+        const name = E().name.trim();
+        if (!name) { $("tpMsg").textContent = "Şablona bir ad ver."; $("tpName").focus(); return; }
+        if (!E().ex.length) { $("tpMsg").textContent = "En az bir hareket ekle."; return; }
+        if (list().some(t => t.id !== E().id && exKey(t.name) === exKey(name))) { $("tpMsg").textContent = `"${name}" adında bir şablonun zaten var.`; return; }
+        const now = Date.now(), old = E().id ? TP.items[E().id] : null, L = list();
+        const t = { id: E().id || now.toString(36) + Math.random().toString(36).slice(2, 5), name, tt: ttOf(name), c: old ? old.c || 0 : (L.length ? Math.max(...L.map(x => x.c || 0)) + 1 : 0) % COL.length, ex: E().ex, at: old ? old.at || now : now, upd: now };
+        write(t); TP.E.dirty = false; edClose();
+        showAppToast(old ? "Şablon güncellendi" : `${name} şablonu hazır`);
+      });
+      $("tpDel").addEventListener("click", () => {
+        const t = TP.items[E().id]; if (!t || !confirm(`"${t.name}" şablonu silinsin mi? Yaptığın antrenmanlar silinmez.`)) return;
+        write({ ...t, del: 1, upd: Date.now() }); TP.E.dirty = false; if (window.tpUntouched()) clearForm(); edClose(); showAppToast("Şablon silindi");
+      });
+    }
+    function write(t) {
+      const before = TP.items[t.id];
+      TP.items = { ...TP.items, [t.id]: t }; ls("tpCache", { uid: auth.currentUser.uid, items: TP.items }); render();
+      // Sadece bu şablon yazılır (diğerlerine dokunmaz); internet yoksa telefona yazılır, gelince gider
+      (async () => setDoc(ref(), { items: { [t.id]: t } }, { merge: true }))().catch(err => {
+        console.error(err); const I = { ...TP.items }; if (before) I[t.id] = before; else delete I[t.id]; TP.items = I; ls("tpCache", { uid: auth.currentUser.uid, items: I }); render(); showAppToast("❌ Şablon kaydedilemedi");
+      });
+    }
+    function edOpen(id) {
+      if (!auth.currentUser || !TP.items) return;
+      edEnsure(); const t = id ? TP.items[id] : null;
+      TP.E = t ? { id, name: t.name, ex: t.ex.map(x => ({ ...x })), dirty: false } : { id: "", name: "", ex: [], dirty: false };
+      $("tpTitle").textContent = t ? "Şablonu düzenle" : "Yeni şablon"; $("tpName").value = TP.E.name; $("tpAdd").value = ""; $("tpMsg").textContent = ""; $("tpDel").hidden = !t;
+      if (!t && !TP.types) getDocs(collection(db, "users", auth.currentUser.uid, "logs")).then(s => { TP.types = {}; s.forEach(d => { const x = d.data(); if (x.training) TP.types[x.date || d.id] = x.training; }); if (TP.E && !TP.E.ex.length && $("tpPop").classList.contains("is-active")) edRender(); }).catch(() => {});
+      edRender(); $("tpPop").classList.add("is-active"); $("tpPop").querySelector(".tp-sheet").scrollTop = 0;
+    }
+    function edClose() {
+      if (TP.E && TP.E.dirty && !confirm("Değişiklikler kaydedilmedi. Yine de kapatılsın mı?")) return;
+      if (document.activeElement && $("tpPop").contains(document.activeElement)) document.activeElement.blur();
+      if (TP.E) TP.E.dirty = false;
+      $("tpPop").classList.remove("is-active");
+    }
+    function namesRender() {
+      const E = TP.E, used = list().filter(t => t.id !== E.id).map(t => exKey(t.name));
+      const N = E.name.trim() ? [] : typeOpts().map(o => o[1]).filter(n => !used.includes(exKey(n)));
+      $("tpNames").innerHTML = N.map(n => `<button type="button" data-nm="${escHTML(n)}">${escHTML(n)}</button>`).join("");
+    }
+    function edRender() {
+      const E = TP.E; namesRender();
+      // Boş şablon: geçmiş bir antrenmandan al
+      let from = "";
+      if (!E.ex.length && TP.hist && TP.hist.length) {
+        const seen = new Set(), R = [];
+        for (let i = TP.hist.length - 1; i >= 0 && R.length < 5; i--) {
+          const d = TP.hist[i], nm = [...new Map(d.ex.map(x => [exKey(x.name), String(x.name).trim()])).entries()]; if (nm.length < 2) continue;
+          const sig = nm.map(x => x[0]).sort().join("|"); if (seen.has(sig)) continue; seen.add(sig);
+          const tt = (TP.types || {})[d.date] || "", lb = (typeOpts().find(o => o[0] === tt) || [])[1] || "";
+          R.push(`<button type="button" data-fr="${d.date}" data-lb="${escHTML(lb)}"><b>${bkD(d.date).toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}${lb ? ` · ${escHTML(lb)}` : ""}</b><small>${nm.map(x => escHTML(x[1])).join(", ")}</small></button>`);
+        }
+        if (R.length) from = `<div class="tp-lab">Yaptığın bir antrenmandan al</div><div class="tp-from">${R.join("")}</div>`;
+      }
+      $("tpFrom").innerHTML = from;
+      $("tpLab").textContent = E.ex.length ? `Hareketler · ${E.ex.length}` : from ? "ya da tek tek ekle" : "Hareketler";
+      $("tpEx").innerHTML = E.ex.map((x, i) => `<div class="tp-ei" data-i="${i}"><div class="mv"><button type="button" data-a="up" aria-label="${escHTML(x.n)} yukarı"${i ? "" : " disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-a="dn" aria-label="${escHTML(x.n)} aşağı"${i < E.ex.length - 1 ? "" : " disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><b>${escHTML(x.n)}</b><div class="ss"><button type="button" data-a="-" aria-label="Seti azalt">−</button><span>${x.s} set</span><button type="button" data-a="+" aria-label="Seti artır">+</button></div><button type="button" class="rm" data-a="x" aria-label="${escHTML(x.n)} hareketini çıkar">✕</button></div>`).join("");
+      // Sık yaptıkların (son 90 gün)
+      const c = new Map(), lim = shiftDateStr(todayLocalStr(), -90);
+      (TP.hist || []).forEach(d => { if (d.date >= lim) d.ex.forEach(x => { const k = exKey(x.name), o = c.get(k) || { n: String(x.name).trim(), c: 0 }; o.c++; o.n = String(x.name).trim(); c.set(k, o); }); });
+      const have = new Set(E.ex.map(x => exKey(x.n)));
+      $("tpOften").innerHTML = [...c.entries()].filter(([k]) => k && !have.has(k)).sort((a, b) => b[1].c - a[1].c).slice(0, 8).map(([, o]) => `<button type="button" data-of="${escHTML(o.n)}">+ ${escHTML(o.n)}</button>`).join("");
+    }
+    $("hypertrophyLink").addEventListener("click", () => { TP.key = ""; if (TP.items) render(); load(); });
+  })();
+
   // ====== SINAVLAR (Ders çalışma panelinde) ======
   // users/{uid}/records/exams -> { list: [{ id, name, date: "YYYY-MM-DD", time: "HH:MM" | "", score: "", createdAt }] }
   var EX = { list: [], loaded: false, editId: null, showPast: false };
@@ -17996,11 +18375,11 @@ if (themeToggle) {
     if (st.length) parts.push(`${Math.round(avg(st)).toLocaleString("tr-TR")} adım`);
     if (parts.length) out.push(`Günlük ortalama: ${parts.join(" · ")}`);
     const H = [];
-    if (hypS) hypS.forEach(d => { if (inR(d.id) && (d.data().exercises || []).length) H.push({ date: d.id, ex: d.data().exercises }); });
+    if (hypS) hypS.forEach(d => { if (inR(d.id) && (d.data().exercises || []).length) H.push({ date: d.id, ex: d.data().exercises, tpl: d.data().tpl }); });
     H.sort((a, b) => a.date.localeCompare(b.date));
     if (H.length) {
       out.push(`Antrenmanlar (${H.length} gün, kg×tekrar):`);
-      H.forEach(h => out.push(`• ${dl(h.date)}: ${h.ex.map(e => `${e.name} ${(e.sets || []).filter(s => n(s.reps) > 0).map(s => `${fx(n(s.weight))}×${parseInt(s.reps)}`).join(", ")}`).join(" | ")}`));
+      H.forEach(h => out.push(`• ${dl(h.date)}${h.tpl && h.tpl.name ? ` (${h.tpl.name})` : ""}: ${h.ex.map(e => `${e.name} ${(e.sets || []).filter(s => n(s.reps) > 0).map(s => `${fx(n(s.weight))}×${parseInt(s.reps)}`).join(", ")}`).join(" | ")}`));
     } else out.push("Antrenman: bu aralıkta kayıt yok");
     const C = [];
     if (carS) carS.forEach(d => { if (inR(d.id)) (d.data().sessions || []).forEach(s => C.push({ date: d.id, ...s })); });
@@ -18729,7 +19108,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
       else {
         P(`Biçim: kg×tekrar. Isınma setlerini genelde yazmıyorum.`);
         hDays.forEach(d => {
-          P(`- ${d} ${bkD(d).toLocaleDateString("tr-TR", { weekday: "short" })}${L[d] && L[d].training ? ` (${trLbl(L[d].training)})` : ""}:`);
+          P(`- ${d} ${bkD(d).toLocaleDateString("tr-TR", { weekday: "short" })}${L[d] && L[d].training ? ` (${trLbl(L[d].training)})` : H[d] && H[d].tpl && H[d].tpl.name ? ` (${H[d].tpl.name})` : ""}:`);
           H[d].exercises.forEach(e => P(`  - ${e.name}: ${(e.sets || []).filter(s => n(s.reps)).map(s => `${fx(n(s.weight) || 0)}×${parseInt(s.reps)}`).join(", ")}`));
         });
         // Hareket gidişatı: her seansın en iyi seti ve tahmini 1RM (Epley)
@@ -19065,7 +19444,7 @@ ${[0, 1, 2].map(i => `<rect x="49" y="${77 + i * 13}" width="10" height="11" rx=
   // Ağrı girerken yapılan hareket: formdaki hareket adı, yoksa son 20 dk içinde kaydedilen hareket
   function kpGuessEx() {
     if (!kdIsLiveDay(document.getElementById("logDate").value)) return "";
-    const typed = document.getElementById("exerciseName").value.trim(); if (typed) return typed;
+    const typed = document.getElementById("exerciseName").value.trim(); if (typed && !(window.tpIdle && window.tpIdle())) return typed; // şablondan kendiliğinden gelen sıradaki hareket henüz yapılmıyor
     const day = window.__hypDay; if (!day || day.date !== document.getElementById("logDate").value) return "";
     const last = (day.exs || []).slice().sort((a, b) => (b.loggedAt || 0) - (a.loggedAt || 0))[0];
     return last && last.loggedAt && Date.now() - last.loggedAt < 20 * 60000 ? (last.name || "") : "";
