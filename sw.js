@@ -4,6 +4,7 @@
 
 const SHELL_VERSION = 'kamp-shell-v2';
 const IMG_CACHE = 'kamp-img-v2';
+const SHARE_CACHE = 'kamp-share'; // paylaşım menüsünden gelen görüntüler, uygulama okuyunca silinir
 const IMG_LIMIT = 150; // en fazla bu kadar fotoğraf telefonda tutulur
 
 // Uygulamanın internetsiz açılması için gereken dış kütüphaneler
@@ -38,7 +39,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = [SHELL_VERSION, IMG_CACHE];
+    const keep = [SHELL_VERSION, IMG_CACHE, SHARE_CACHE];
     for (const key of await caches.keys()) {
       if (!keep.includes(key)) await caches.delete(key);
     }
@@ -135,10 +136,29 @@ async function cacheFirstImage(request) {
   }
 }
 
+// Android'de "Paylaş → Kamp Defteri": Mi Home ekran görüntüsünü sakla, uygulamayı tartı ekranıyla aç
+async function handleShare(request) {
+  const go = Response.redirect(new URL('./?action=tarti', self.registration.scope).href, 303);
+  try {
+    const form = await request.formData();
+    const files = form.getAll('images').filter((f) => f && typeof f !== 'string' && f.size);
+    await caches.delete(SHARE_CACHE);
+    const cache = await caches.open(SHARE_CACHE);
+    await Promise.all(files.slice(0, 12).map((f, i) => cache.put(new URL('./__paylasilan/' + i, self.registration.scope).href, new Response(f, {
+      headers: { 'Content-Type': f.type || 'image/png', 'x-name': encodeURIComponent(f.name || ''), 'x-mod': String(f.lastModified || Date.now()) }
+    }))));
+  } catch (e) { /* okunamadıysa uygulama yine açılsın */ }
+  return go;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (request.method === 'POST' && url.origin === self.location.origin && url.searchParams.get('share') === '1') {
+    event.respondWith(handleShare(request));
+    return;
+  }
+  if (request.method !== 'GET') return;
 
   if (request.mode === 'navigate' && url.origin === self.location.origin) {
     event.respondWith(handleNavigation(event));
